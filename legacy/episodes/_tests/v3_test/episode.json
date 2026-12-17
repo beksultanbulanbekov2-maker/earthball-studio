@@ -1,0 +1,217 @@
+{
+ "title": "v3 motion test",
+ "id": "v3_test",
+ "fps": 60,
+ "format": "landscape",
+ "main": "italy",
+ "seed": 7701,
+ "caption_y": 0.84,
+ "music_volume": 0.22,
+ "scene": "pano_jungle",
+ "camera": {
+  "center": [
+   -100,
+   40
+  ],
+  "view": 5200
+ },
+ "ball_style": "lit",
+ "talk_style": "hop",
+ "handheld": 1.0,
+ "music_engine": "orchestra",
+ "sound_pack": "v2",
+ "music_lib": true,
+ "engine": "v3",
+ "atmos": 1.0,
+ "caption_style": "comic",
+ "characters": {
+  "italy": {
+   "flag": "it",
+   "label": "",
+   "size": 0.204,
+   "voice": {
+    "kokoro": "im_nicola",
+    "ref": "assets/voice_refs/v2/italy.wav",
+    "seed": 7,
+    "expressive": 1.25,
+    "pitch": 0.0,
+    "takes": 3
+   }
+  },
+  "france": {
+   "flag": "fr",
+   "label": "",
+   "size": 0.212,
+   "voice": {
+    "kokoro": "am_echo",
+    "ref": "assets/voice_refs/v2/france.wav",
+    "seed": 7,
+    "expressive": 1.25,
+    "pitch": 0.25,
+    "takes": 3
+   }
+  }
+ },
+ "script": [
+  {
+   "music": "mystery",
+   "intensity": 0.6
+  },
+  {
+   "ambience": [
+    "meadow",
+    "night"
+   ],
+   "vol": 0.14
+  },
+  {
+   "together": [
+    {
+     "enter": "france",
+     "at": [
+      0.08,
+      0.64
+     ],
+     "from": "left",
+     "emotion": "happy",
+     "dur": 0.01
+    },
+    {
+     "enter": "italy",
+     "at": [
+      -0.04,
+      0.66
+     ],
+     "from": "left",
+     "emotion": "normal",
+     "dur": 0.01
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "france",
+     "to": [
+      0.56,
+      0.64
+     ],
+     "dur": 2.6
+    },
+    {
+     "move": "italy",
+     "to": [
+      0.38,
+      0.66
+     ],
+     "dur": 2.7
+    },
+    {
+     "say": "france",
+     "text": "The map says the treasure is right here.",
+     "emotion": "happy",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "say": "italy",
+   "text": "Here? It's a wall of leaves.",
+   "emotion": "smug",
+   "gesture": "shrug"
+  },
+  {
+   "together": [
+    {
+     "flash": true
+    },
+    {
+     "sfx": "crash_collision",
+     "vol": 0.7
+    },
+    {
+     "emotion": {
+      "italy": "shock",
+      "france": "shock"
+     }
+    }
+   ]
+  },
+  {
+   "say": "france",
+   "text": "Uh... what was that?",
+   "emotion": "scared"
+  },
+  {
+   "together": [
+    {
+     "scene": "pano_cave",
+     "transition": "whip",
+     "dur": 0.3
+    },
+    {
+     "ambience": [
+      "stream"
+     ],
+     "vol": 0.14
+    },
+    {
+     "music": "epic",
+     "intensity": 0.6
+    },
+    {
+     "move": "france",
+     "to": [
+      0.6,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "italy",
+     "to": [
+      0.12,
+      0.66
+     ],
+     "dur": 0.01
+    },
+    {
+     "emotion": {
+      "italy": "scared",
+      "france": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "italy",
+     "to": [
+      0.4,
+      0.66
+     ],
+     "dur": 1.3
+    },
+    {
+     "sfx": "choir",
+     "vol": 0.5
+    },
+    {
+     "say": "france",
+     "text": "Oh... wow.",
+     "emotion": "love",
+     "block": 0.0
+    }
+   ]
+  },
+  {
+   "say": "italy",
+   "text": "Okay. I take it back.",
+   "emotion": "happy"
+  },
+  {
+   "wait": 0.2
+  }
+ ]
+}

@@ -6,8 +6,8 @@ was deleted). Everything important is committed and pushed here after every impo
 
 ## Read first, every session
 1. `docs/ULTIMATE_STUDIO_MASTER.md` — owner's permanent master instructions (2026-12-14, highest priority).
-2. `docs/OWNER_RULES.md` — the standing rules recovered from memory (the original OWNER_INSTRUCTIONS.md #1–#61 was lost; if a rule
-   is not written there, say so — never pretend to remember).
+2. `docs/OWNER_INSTRUCTIONS.md` — the ORIGINAL owner rules #1–#60 (recovered 2026-12-17 from a deleted laptop copy) + #61–#62. `docs/OWNER_RULES.md` = short English summary.
+
 3. `docs/LESSONS_2026-12.md` — mistakes that must never repeat.
 4. `episodes/<id>/` — approved script, metadata, status.
 

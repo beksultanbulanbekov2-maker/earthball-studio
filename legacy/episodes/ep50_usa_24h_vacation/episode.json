@@ -1,0 +1,5269 @@
+{
+ "title": "USA Takes a Day Off",
+ "id": "ep50_usa_24h_vacation",
+ "fps": 60,
+ "format": "landscape",
+ "main": "usa",
+ "seed": 5024,
+ "caption_y": 0.84,
+ "music_volume": 0.24,
+ "scene": "pano_usa_home",
+ "camera": {
+  "center": [
+   -100,
+   40
+  ],
+  "view": 5200
+ },
+ "bg_blur": 5.0,
+ "ball_style": "lit",
+ "talk_style": "hop",
+ "handheld": 1.0,
+ "bottom_vignette": 0.45,
+ "music_engine": "orchestra",
+ "sound_pack": "v2",
+ "music_lib": true,
+ "engine": "v3",
+ "atmos": 1.0,
+ "bloom": 0.0,
+ "punch_grade": 0.0,
+ "bg_grade": {
+  "dim": 0.85,
+  "sat": 1.2,
+  "contrast": 1.1,
+  "vignette": 0.25
+ },
+ "caption_style": "comic",
+ "storyboard": {
+  "format": "hour-by-hour countdown comedy (USA leaves for 24 hours -> 8 hour cards of harmless chaos across 5 travelling worlds -> cover-up return -> loop gag)",
+  "hook": "Earth to camera: 'Today is the scariest day of my whole life. USA is going on vacation.'",
+  "variants": [
+   "A: everything happens in USA's backyard only (rejected: one place, owner #58 wants travel)",
+   "B: each country gets one hour and one location; island cutaways to a clueless USA between hours (chosen)",
+   "C: USA watches everything on TV from the beach (rejected: kills the cover-up payoff)",
+   "D: USA catches everyone at the end and gets angry (rejected: mean ending)",
+   "E: everyone covers up badly, USA is touched they 'did nothing', announces a year off, chaos restarts at once (chosen ending)"
+  ],
+  "runners": [
+   "USA on the beach: 'Not my problem. I'm on vacation.' while missed calls climb 1 -> 47 -> 312",
+   "Germany: 'This was not on the schedule.' -> parrot steals the schedule -> finally useful in the cleanup",
+   "France 'Boss of the World' -> crown stolen by a toucan -> crown back on in the last 10 seconds",
+   "Nanny-Bot's hugs: UK hug -> endless dance -> nap cave -> 'ready for hugs' at the end",
+   "Canada's 'sorry' -> the magic word that frees everyone -> 'Sorry. Yes.' (still has the key)"
+  ],
+  "heart": "UK shares the only tea bag at sea ('tea is for sharing'); Japan admits he built the robot to impress USA",
+  "chosen": "B + E: canyon (USA's backyard) -> island -> canyon -> snow -> ship -> island -> jungle -> canyon party -> island -> cave -> canyon cover-up/return; loop-gag ending 'Oh, come on! Not again!'"
+ },
+ "characters": {
+  "usa": {
+   "flag": "us",
+   "label": "",
+   "size": 0.24,
+   "voice": {
+    "kokoro": "am_fenrir",
+    "ref": "assets/voice_refs/v2/usa.wav",
+    "seed": 7,
+    "expressive": 1.25,
+    "pitch": -0.75,
+    "takes": 3
+   },
+   "accessory": "cowboy"
+  },
+  "earth": {
+   "flag": "earth",
+   "label": "",
+   "size": 0.23,
+   "voice": {
+    "kokoro": "bm_george",
+    "ref": "assets/voice_refs/v2/narrator.wav",
+    "seed": 7,
+    "expressive": 1.25,
+    "pitch": -1.5,
+    "takes": 3
+   }
+  },
+  "france": {
+   "flag": "fr",
+   "label": "",
+   "size": 0.212,
+   "voice": {
+    "kokoro": "am_echo",
+    "ref": "assets/voice_refs/v2/france.wav",
+    "seed": 7,
+    "expressive": 1.25,
+    "pitch": 0.25,
+    "takes": 3
+   }
+  },
+  "uk": {
+   "flag": "gb",
+   "label": "",
+   "size": 0.21,
+   "voice": {
+    "kokoro": "bm_george",
+    "ref": "assets/voice_refs/v2/uk.wav",
+    "seed": 7,
+    "expressive": 1.25,
+    "pitch": -0.25,
+    "takes": 3
+   }
+  },
+  "germany": {
+   "flag": "de",
+   "label": "",
+   "size": 0.215,
+   "voice": {
+    "kokoro": "bm_daniel",
+    "ref": "assets/voice_refs/v2/germany.wav",
+    "seed": 7,
+    "expressive": 1.25,
+    "pitch": -0.5,
+    "takes": 3
+   }
+  },
+  "japan": {
+   "flag": "jp",
+   "label": "",
+   "size": 0.2,
+   "voice": {
+    "kokoro": "am_liam",
+    "ref": "assets/voice_refs/v2/japan.wav",
+    "seed": 7,
+    "expressive": 1.25,
+    "pitch": 2.0,
+    "takes": 3
+   }
+  },
+  "brazil": {
+   "flag": "br",
+   "label": "",
+   "size": 0.215,
+   "voice": {
+    "kokoro": "pm_alex",
+    "ref": "assets/voice_refs/v2/brazil.wav",
+    "seed": 7,
+    "expressive": 1.25,
+    "pitch": 0.75,
+    "takes": 3
+   }
+  },
+  "mexico": {
+   "flag": "mx",
+   "label": "",
+   "size": 0.212,
+   "voice": {
+    "kokoro": "em_alex",
+    "ref": "assets/voice_refs/v2/mexico.wav",
+    "seed": 7,
+    "expressive": 1.25,
+    "pitch": 0.5,
+    "takes": 3
+   }
+  },
+  "canada": {
+   "flag": "ca",
+   "label": "",
+   "size": 0.22,
+   "voice": {
+    "kokoro": "am_puck",
+    "ref": "assets/voice_refs/v2/canada.wav",
+    "seed": 7,
+    "expressive": 1.25,
+    "pitch": 1.5,
+    "takes": 3
+   }
+  }
+ },
+ "script": [
+  {
+   "music": "mystery",
+   "intensity": 0.5
+  },
+  {
+   "ambience": [
+    "desert"
+   ],
+   "vol": 0.12
+  },
+  {
+   "together": [
+    {
+     "enter": "earth",
+     "at": [
+      0.5,
+      0.66
+     ],
+     "from": "pop",
+     "emotion": "scared",
+     "dur": 0.01
+    },
+    {
+     "prop": {
+      "id": "statue",
+      "emoji": "🗽",
+      "at": [
+       0.93,
+       0.5
+      ],
+      "size": 0.14,
+      "dur": 300,
+      "wobble": 1,
+      "sfx": "reveal"
+     },
+     "block": 0.0
+    }
+   ]
+  },
+  {
+   "say": "earth",
+   "text": "Hi. I'm Earth. Today is the scariest day of my life.",
+   "emotion": "scared",
+   "gesture": "scared"
+  },
+  {
+   "together": [
+    {
+     "say": "earth",
+     "text": "Because today... USA is going on vacation.",
+     "emotion": "shock",
+     "gesture": "surprised",
+     "punch": true
+    },
+    {
+     "sfx": "vineboom",
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "music": "bouncy",
+     "intensity": 0.65
+    },
+    {
+     "enter": "usa",
+     "at": [
+      0.3,
+      0.68
+     ],
+     "from": "left",
+     "emotion": "happy",
+     "dur": 0.45,
+     "accessory": "cowboy"
+    },
+    {
+     "enter": "france",
+     "at": [
+      0.62,
+      0.63
+     ],
+     "from": "right",
+     "emotion": "normal",
+     "dur": 0.45
+    },
+    {
+     "enter": "uk",
+     "at": [
+      0.72,
+      0.63
+     ],
+     "from": "right",
+     "emotion": "normal",
+     "dur": 0.45
+    },
+    {
+     "enter": "germany",
+     "at": [
+      0.82,
+      0.67
+     ],
+     "from": "right",
+     "emotion": "normal",
+     "dur": 0.45
+    },
+    {
+     "enter": "japan",
+     "at": [
+      0.08,
+      0.69
+     ],
+     "from": "left",
+     "emotion": "happy",
+     "dur": 0.45
+    },
+    {
+     "enter": "brazil",
+     "at": [
+      0.18,
+      0.64
+     ],
+     "from": "left",
+     "emotion": "happy",
+     "dur": 0.45
+    },
+    {
+     "enter": "mexico",
+     "at": [
+      1.35,
+      0.64
+     ],
+     "from": "pop",
+     "emotion": "happy",
+     "dur": 0.01
+    },
+    {
+     "enter": "canada",
+     "at": [
+      1.35,
+      0.65
+     ],
+     "from": "pop",
+     "emotion": "happy",
+     "dur": 0.01
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.4,
+      0.68
+     ],
+     "dur": 1.2,
+     "hop": true
+    },
+    {
+     "move": "earth",
+     "to": [
+      0.52,
+      0.66
+     ],
+     "dur": 0.6
+    },
+    {
+     "say": "usa",
+     "text": "Attention, world! Big announcement!",
+     "emotion": "happy",
+     "gesture": "cheer",
+     "delivery": "shout"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "mexico",
+     "to": [
+      0.9,
+      0.64
+     ],
+     "dur": 1.2,
+     "hop": true
+    },
+    {
+     "move": "canada",
+     "to": [
+      0.98,
+      0.65
+     ],
+     "dur": 1.3,
+     "hop": true
+    },
+    {
+     "sfx": "swish",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "drum",
+     "vol": 0.6
+    },
+    {
+     "say": "usa",
+     "text": "I am taking a day off. Twenty-four whole hours.",
+     "emotion": "smug",
+     "gesture": "smug"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "accessory": {
+      "usa": "sunglasses"
+     }
+    },
+    {
+     "prop": {
+      "id": "case",
+      "emoji": "🧳",
+      "at": [
+       0.34,
+       0.62
+      ],
+      "size": 0.07,
+      "dur": 300,
+      "wobble": 1,
+      "sfx": "zipper"
+     },
+     "block": 0.0
+    },
+    {
+     "sfx": "sparkle",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emotion": {
+      "uk": "closed"
+     }
+    },
+    {
+     "say": "uk",
+     "text": "You don't take days off. You take second helpings.",
+     "emotion": "closed",
+     "gesture": "shrug"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.6,
+      0.68
+     ],
+     "dur": 1.0,
+     "hop": true
+    },
+    {
+     "say": "usa",
+     "text": "Rules. Don't touch my house. Don't touch my Statue.",
+     "emotion": "normal",
+     "gesture": "talk"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "key",
+      "emoji": "🔑",
+      "at": [
+       0.95,
+       0.56
+      ],
+      "size": 0.045,
+      "dur": 300,
+      "wobble": 3,
+      "sfx": "ding"
+     },
+     "block": 0.0
+    },
+    {
+     "say": "usa",
+     "text": "Canada. You hold the key. You're in charge.",
+     "emotion": "happy",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emotion": {
+      "canada": "surprised"
+     }
+    },
+    {
+     "say": "canada",
+     "text": "Me? Oh gosh. Sorry. I mean, thanks. Sorry.",
+     "emotion": "surprised",
+     "gesture": "shrug",
+     "delivery": "fast"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "mexico",
+     "to": [
+      0.86,
+      0.64
+     ],
+     "dur": 0.4,
+     "hop": true
+    },
+    {
+     "say": "mexico",
+     "text": "Amigo... his house has a pool.",
+     "emotion": "smug",
+     "gesture": "smug",
+     "delivery": "whisper"
+    }
+   ]
+  },
+  {
+   "say": "canada",
+   "text": "Mexico, no.",
+   "emotion": "closed",
+   "gesture": "facepalm"
+  },
+  {
+   "say": "mexico",
+   "text": "Mexico, yes.",
+   "emotion": "smug",
+   "gesture": "smug"
+  },
+  {
+   "together": [
+    {
+     "say": "usa",
+     "text": "Twenty-four hours. Don't miss me too much!",
+     "emotion": "happy",
+     "gesture": "wave",
+     "delivery": "shout"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      1.35,
+      0.68
+     ],
+     "dur": 1.2,
+     "hop": true
+    },
+    {
+     "prop_off": "case"
+    },
+    {
+     "sfx": "whoosh",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "together": [
+    {
+     "prop_off": "key"
+    },
+    {
+     "say": "earth",
+     "text": "He's gone. Stay calm. What could possibly go wrong?",
+     "emotion": "scared",
+     "gesture": "hold"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emotion": {
+      "france": "smug",
+      "uk": "smug",
+      "germany": "smug",
+      "japan": "smug",
+      "brazil": "smug",
+      "mexico": "smug",
+      "canada": "smug"
+     }
+    },
+    {
+     "sfx": "dun",
+     "vol": 0.6
+    },
+    {
+     "music": "sneaky",
+     "intensity": 0.6
+    }
+   ]
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "say": "france",
+   "text": "Everything, mon ami.",
+   "emotion": "smug",
+   "gesture": "smug"
+  },
+  {
+   "together": [
+    {
+     "text": "HOUR 1",
+     "y": 0.16,
+     "size": 130,
+     "dur": 2.2,
+     "sound": "tick",
+     "color": [
+      255,
+      236,
+      80
+     ],
+     "block": 1.0
+    },
+    {
+     "sfx": "whoosh",
+     "vol": 0.5
+    },
+    {
+     "punch": 0.08
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "france",
+     "to": [
+      0.5,
+      0.63
+     ],
+     "dur": 0.8,
+     "hop": true
+    },
+    {
+     "move": "earth",
+     "to": [
+      0.36,
+      0.66
+     ],
+     "dur": 0.6,
+     "hop": true
+    },
+    {
+     "say": "france",
+     "text": "Since nobody is in charge of the world...",
+     "emotion": "smug",
+     "gesture": "talk"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "canada",
+     "to": [
+      0.8,
+      0.65
+     ],
+     "dur": 0.6,
+     "hop": true
+    },
+    {
+     "say": "canada",
+     "text": "Actually, I have the key...",
+     "emotion": "surprised",
+     "gesture": "hold"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "accessory": {
+      "france": "crown"
+     }
+    },
+    {
+     "flash": true
+    },
+    {
+     "sfx": "fanfare",
+     "vol": 0.7
+    },
+    {
+     "say": "france",
+     "text": "...I, France, am now Boss of the World!",
+     "emotion": "love",
+     "gesture": "cheer",
+     "delivery": "shout"
+    }
+   ]
+  },
+  {
+   "say": "earth",
+   "text": "Can he do that?",
+   "emotion": "shock",
+   "gesture": "surprised"
+  },
+  {
+   "say": "germany",
+   "text": "There is no rule against it. I checked. Twice.",
+   "emotion": "closed",
+   "gesture": "shrug"
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "bag1",
+      "emoji": "🥖",
+      "at": [
+       0.72,
+       0.55
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 3,
+      "sfx": "pop"
+     },
+     "block": 0.0
+    },
+    {
+     "prop": {
+      "id": "bag2",
+      "emoji": "🥖",
+      "at": [
+       0.82,
+       0.58
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 3,
+      "sfx": ""
+     },
+     "block": 0.0
+    },
+    {
+     "prop": {
+      "id": "bag3",
+      "emoji": "🥖",
+      "at": [
+       0.08,
+       0.6
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 3,
+      "sfx": ""
+     },
+     "block": 0.0
+    },
+    {
+     "say": "france",
+     "text": "First rule. Everyone carries a baguette. At all times.",
+     "emotion": "smug",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "say": "uk",
+   "text": "What if I'm swimming?",
+   "emotion": "surprised",
+   "gesture": "talk"
+  },
+  {
+   "say": "france",
+   "text": "Then you carry a wet baguette. With dignity.",
+   "emotion": "smug",
+   "gesture": "smug"
+  },
+  {
+   "together": [
+    {
+     "prop_off": "bag1"
+    },
+    {
+     "prop_off": "bag2"
+    },
+    {
+     "prop_off": "bag3"
+    },
+    {
+     "move": "germany",
+     "to": [
+      0.66,
+      0.67
+     ],
+     "dur": 0.8,
+     "hop": true
+    },
+    {
+     "prop": {
+      "id": "sched",
+      "emoji": "📋",
+      "at": [
+       0.66,
+       0.55
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 2,
+      "sfx": "page"
+     },
+     "block": 0.0
+    },
+    {
+     "say": "germany",
+     "text": "Stop. Nobody move. I made a schedule.",
+     "emotion": "normal",
+     "gesture": "hold"
+    }
+   ]
+  },
+  {
+   "say": "germany",
+   "text": "Seven o'clock, wake up. Seven-oh-one, coffee. Seven-oh-two, more coffee.",
+   "emotion": "normal",
+   "gesture": "talk",
+   "delivery": "fast"
+  },
+  {
+   "say": "japan",
+   "text": "When is fun?",
+   "emotion": "normal",
+   "gesture": "think"
+  },
+  {
+   "say": "germany",
+   "text": "Fun is Thursday. Between three-fifteen and three-twenty.",
+   "emotion": "smug",
+   "gesture": "point"
+  },
+  {
+   "together": [
+    {
+     "move": "brazil",
+     "to": [
+      0.24,
+      0.64
+     ],
+     "dur": 0.5,
+     "hop": true
+    },
+    {
+     "say": "brazil",
+     "text": "Five minutes of fun? That's not fun. That's a sneeze.",
+     "emotion": "shock",
+     "gesture": "surprised"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop_off": "sched"
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.14,
+      0.69
+     ],
+     "dur": 0.6,
+     "hop": true
+    },
+    {
+     "say": "japan",
+     "text": "Don't worry. I built a helper.",
+     "emotion": "happy",
+     "gesture": "cheer"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "bot",
+      "emoji": "🤖",
+      "at": [
+       0.2,
+       0.55
+      ],
+      "size": 0.09,
+      "dur": 300,
+      "wobble": 2,
+      "sfx": "reveal"
+     },
+     "block": 0.0
+    },
+    {
+     "music": "quirky",
+     "intensity": 0.6
+    },
+    {
+     "sfx": "sparkle",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "say": "japan",
+   "text": "Meet Nanny-Bot. He takes care of everybody.",
+   "emotion": "love",
+   "gesture": "point"
+  },
+  {
+   "say": "uk",
+   "text": "Does he make tea?",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "together": [
+    {
+     "prop_off": "bot"
+    },
+    {
+     "prop": {
+      "id": "bot",
+      "emoji": "🤖",
+      "at": [
+       0.66,
+       0.55
+      ],
+      "size": 0.09,
+      "dur": 300,
+      "wobble": 2,
+      "sfx": "squish"
+     },
+     "block": 0.0
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.74,
+      0.63
+     ],
+     "dur": 0.4,
+     "hop": true
+    },
+    {
+     "squash": {
+      "uk": 0.25
+     }
+    },
+    {
+     "emotion": {
+      "uk": "shock"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "shake": "uk",
+     "dur": 0.6
+    },
+    {
+     "say": "uk",
+     "text": "He's hugging me. He won't stop hugging me.",
+     "emotion": "scared",
+     "gesture": "scared"
+    }
+   ]
+  },
+  {
+   "say": "japan",
+   "text": "That means he likes you!",
+   "emotion": "happy",
+   "gesture": "shrug"
+  },
+  {
+   "together": [
+    {
+     "music": "sneaky",
+     "intensity": 0.65
+    },
+    {
+     "move": "mexico",
+     "to": [
+      1.35,
+      0.64
+     ],
+     "dur": 1.6,
+     "hop": true
+    },
+    {
+     "move": "canada",
+     "to": [
+      1.35,
+      0.65
+     ],
+     "dur": 1.8,
+     "hop": true
+    },
+    {
+     "sfx": "tiptoe",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "say": "earth",
+   "text": "Wait. Where are Canada and Mexico going?",
+   "emotion": "surprised",
+   "gesture": "point"
+  },
+  {
+   "say": "mexico",
+   "text": "Nowhere! Bathroom! Both of us! Together!",
+   "emotion": "happy",
+   "gesture": "wave",
+   "delivery": "fast"
+  },
+  {
+   "say": "earth",
+   "text": "That's... a very big bathroom trip.",
+   "emotion": "closed",
+   "gesture": "facepalm"
+  },
+  {
+   "together": [
+    {
+     "scene": "pano_island",
+     "transition": "whip",
+     "dur": 0.3
+    },
+    {
+     "ambience": [
+      "beach"
+     ],
+     "vol": 0.12
+    },
+    {
+     "music": "tropical",
+     "intensity": 0.55
+    },
+    {
+     "prop_off": "bot"
+    },
+    {
+     "prop_off": "statue"
+    },
+    {
+     "move": "usa",
+     "to": [
+      0.45,
+      0.68
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "earth",
+     "to": [
+      1.35,
+      0.66
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "france",
+     "to": [
+      1.35,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "uk",
+     "to": [
+      1.35,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "germany",
+     "to": [
+      1.35,
+      0.67
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "japan",
+     "to": [
+      1.35,
+      0.69
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "brazil",
+     "to": [
+      1.35,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "mexico",
+     "to": [
+      1.35,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "canada",
+     "to": [
+      1.35,
+      0.65
+     ],
+     "dur": 0.01
+    },
+    {
+     "emotion": {
+      "usa": "love"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "coco",
+      "emoji": "🥥",
+      "at": [
+       0.55,
+       0.62
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 2,
+      "sfx": "pop"
+     },
+     "block": 0.0
+    },
+    {
+     "move": "usa",
+     "to": [
+      0.42,
+      0.68
+     ],
+     "dur": 0.6
+    },
+    {
+     "say": "usa",
+     "text": "Ahh. Sun, sand, and nobody needs me. Perfect.",
+     "emotion": "love",
+     "gesture": "happy"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "phone",
+      "emoji": "📱",
+      "at": [
+       0.36,
+       0.6
+      ],
+      "size": 0.045,
+      "dur": 300,
+      "wobble": 6,
+      "sfx": "phone_ring"
+     },
+     "block": 0.0
+    },
+    {
+     "sfx": "phone_ring",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "Phone's ringing. Nope. Vacation mode.",
+   "emotion": "closed",
+   "gesture": "shrug"
+  },
+  {
+   "together": [
+    {
+     "prop_off": "phone"
+    },
+    {
+     "sfx": "rustle",
+     "vol": 0.6
+    },
+    {
+     "say": "usa",
+     "text": "Into the sand you go, little buddy.",
+     "emotion": "smug",
+     "gesture": "smug"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "scene": "pano_usa_home",
+     "transition": "whip",
+     "dur": 0.3
+    },
+    {
+     "ambience": [
+      "desert"
+     ],
+     "vol": 0.12
+    },
+    {
+     "music": "bouncy",
+     "intensity": 0.6
+    },
+    {
+     "prop_off": "coco"
+    },
+    {
+     "move": "usa",
+     "to": [
+      1.35,
+      0.68
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "earth",
+     "to": [
+      0.3,
+      0.66
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "france",
+     "to": [
+      0.62,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.46,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "germany",
+     "to": [
+      0.16,
+      0.67
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.06,
+      0.69
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "brazil",
+     "to": [
+      0.74,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "mexico",
+     "to": [
+      1.35,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "canada",
+     "to": [
+      1.35,
+      0.65
+     ],
+     "dur": 0.01
+    },
+    {
+     "emotion": {
+      "france": "smug",
+      "earth": "normal"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "statue",
+      "emoji": "🗽",
+      "at": [
+       0.93,
+       0.5
+      ],
+      "size": 0.14,
+      "dur": 300,
+      "wobble": 1,
+      "sfx": ""
+     },
+     "block": 0.0
+    },
+    {
+     "together": [
+      {
+       "text": "HOUR 3",
+       "y": 0.16,
+       "size": 130,
+       "dur": 2.2,
+       "sound": "tick",
+       "color": [
+        255,
+        236,
+        80
+       ],
+       "block": 1.0
+      },
+      {
+       "sfx": "whoosh",
+       "vol": 0.5
+      },
+      {
+       "punch": 0.08
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "france",
+     "to": [
+      0.8,
+      0.63
+     ],
+     "dur": 1.0,
+     "hop": true
+    },
+    {
+     "say": "france",
+     "text": "Boss rule fourteen: the Statue gets a makeover.",
+     "emotion": "smug",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "libbag",
+      "emoji": "🥖",
+      "at": [
+       0.9,
+       0.42
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 2,
+      "sfx": "pop"
+     },
+     "block": 0.0
+    },
+    {
+     "say": "france",
+     "text": "Fun fact: this statue was my gift. Dedicated in eighteen eighty-six.",
+     "emotion": "love",
+     "gesture": "talk"
+    },
+    {
+     "text": "1886",
+     "y": 0.76,
+     "size": 150,
+     "dur": 2.0,
+     "sound": "impact",
+     "color": [
+      255,
+      236,
+      80
+     ]
+    }
+   ]
+  },
+  {
+   "say": "uk",
+   "text": "Then why is it green? Is it seasick?",
+   "emotion": "surprised",
+   "gesture": "think"
+  },
+  {
+   "together": [
+    {
+     "move": "earth",
+     "to": [
+      0.36,
+      0.66
+     ],
+     "dur": 0.5,
+     "hop": true
+    },
+    {
+     "say": "earth",
+     "text": "It's copper. Rain and air turned it green. Like an old penny.",
+     "emotion": "happy",
+     "gesture": "talk"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "cup",
+      "emoji": "☕",
+      "at": [
+       0.46,
+       0.53
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 2,
+      "sfx": "teacup"
+     },
+     "block": 0.0
+    },
+    {
+     "say": "uk",
+     "text": "Fascinating. I'll pop the kettle on.",
+     "emotion": "happy",
+     "gesture": "hold"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "rustle",
+     "vol": 0.6
+    },
+    {
+     "say": "uk",
+     "text": "Hm. That's odd. The tin is empty.",
+     "emotion": "surprised",
+     "gesture": "think"
+    }
+   ]
+  },
+  {
+   "say": "uk",
+   "text": "No, no. There's always a backup tin.",
+   "emotion": "scared",
+   "gesture": "hold",
+   "delivery": "fast"
+  },
+  {
+   "together": [
+    {
+     "sfx": "creak",
+     "vol": 0.6
+    },
+    {
+     "wait": 0.3
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "music": "tension",
+     "intensity": 0.7
+    },
+    {
+     "sfx": "vineboom",
+     "vol": 0.7
+    },
+    {
+     "punch": 0.12
+    },
+    {
+     "say": "uk",
+     "text": "The backup tin... is also empty.",
+     "emotion": "shock",
+     "gesture": "surprised",
+     "delivery": "slow"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop_off": "cup"
+    },
+    {
+     "say": "germany",
+     "text": "This was not on the schedule.",
+     "emotion": "closed",
+     "gesture": "facepalm"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "shake": "uk",
+     "dur": 0.8
+    },
+    {
+     "camshake": 0.006,
+     "dur": 0.4
+    },
+    {
+     "say": "uk",
+     "text": "Don't panic. Nobody panic. I'm panicking!",
+     "emotion": "scared",
+     "gesture": "scared",
+     "delivery": "shout"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "scene": "pano_snow",
+     "transition": "whip",
+     "dur": 0.3
+    },
+    {
+     "ambience": [
+      "wind",
+      "snow"
+     ],
+     "vol": 0.12
+    },
+    {
+     "music": "sneaky",
+     "intensity": 0.55
+    },
+    {
+     "prop_off": "libbag"
+    },
+    {
+     "prop_off": "statue"
+    },
+    {
+     "move": "usa",
+     "to": [
+      1.35,
+      0.68
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "earth",
+     "to": [
+      1.35,
+      0.66
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "france",
+     "to": [
+      1.35,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "uk",
+     "to": [
+      1.35,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "germany",
+     "to": [
+      1.35,
+      0.67
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "japan",
+     "to": [
+      1.35,
+      0.69
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "brazil",
+     "to": [
+      1.35,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "mexico",
+     "to": [
+      -0.32,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "canada",
+     "to": [
+      -0.2,
+      0.65
+     ],
+     "dur": 0.01
+    },
+    {
+     "emotion": {
+      "canada": "happy",
+      "mexico": "scared"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "text": "HOUR 5",
+     "y": 0.16,
+     "size": 130,
+     "dur": 2.2,
+     "sound": "tick",
+     "color": [
+      255,
+      236,
+      80
+     ],
+     "block": 1.0
+    },
+    {
+     "sfx": "whoosh",
+     "vol": 0.5
+    },
+    {
+     "punch": 0.08
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "canada",
+     "to": [
+      0.58,
+      0.65
+     ],
+     "dur": 2.0,
+     "hop": true
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.4,
+      0.64
+     ],
+     "dur": 2.2,
+     "hop": true
+    },
+    {
+     "shake": "mexico",
+     "dur": 1.0
+    },
+    {
+     "say": "mexico",
+     "text": "Amigo. Why are we in a freezer?",
+     "emotion": "scared",
+     "gesture": "scared"
+    }
+   ]
+  },
+  {
+   "say": "canada",
+   "text": "This is my house! It's spring!",
+   "emotion": "happy",
+   "gesture": "cheer"
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "maple",
+      "emoji": "🍁",
+      "at": [
+       0.62,
+       0.55
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 3,
+      "sfx": "pop"
+     },
+     "block": 0.0
+    },
+    {
+     "say": "canada",
+     "text": "Party supplies! Maple syrup. Lots of it.",
+     "emotion": "happy",
+     "gesture": "hold"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "cheese",
+      "emoji": "🧀",
+      "at": [
+       0.38,
+       0.55
+      ],
+      "size": 0.06,
+      "dur": 300,
+      "wobble": 3,
+      "sfx": "pop"
+     },
+     "block": 0.0
+    },
+    {
+     "say": "mexico",
+     "text": "And I bring the cheese. A LOT of cheese.",
+     "emotion": "smug",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "say": "canada",
+   "text": "Should we really throw a party at USA's house?",
+   "emotion": "sad",
+   "gesture": "think"
+  },
+  {
+   "say": "mexico",
+   "text": "He said don't touch his house. So we dance NEAR it.",
+   "emotion": "smug",
+   "gesture": "smug"
+  },
+  {
+   "say": "canada",
+   "text": "I may have invited... everyone.",
+   "emotion": "closed",
+   "gesture": "shrug",
+   "delivery": "slow"
+  },
+  {
+   "together": [
+    {
+     "emotion": {
+      "mexico": "shock"
+     }
+    },
+    {
+     "squash": {
+      "mexico": 0.2
+     }
+    },
+    {
+     "say": "mexico",
+     "text": "Everyone everyone?",
+     "emotion": "shock",
+     "gesture": "surprised"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "vineboom",
+     "vol": 0.6
+    },
+    {
+     "say": "canada",
+     "text": "Sorry. I was being polite.",
+     "emotion": "closed",
+     "gesture": "facepalm"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "scene": "pano_ship",
+     "transition": "whip",
+     "dur": 0.3
+    },
+    {
+     "ambience": [
+      "harbour"
+     ],
+     "vol": 0.1
+    },
+    {
+     "music": "action",
+     "intensity": 0.7
+    },
+    {
+     "prop_off": "cheese"
+    },
+    {
+     "prop_off": "maple"
+    },
+    {
+     "move": "usa",
+     "to": [
+      1.35,
+      0.68
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "earth",
+     "to": [
+      0.14,
+      0.66
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "france",
+     "to": [
+      1.35,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.6,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "germany",
+     "to": [
+      0.28,
+      0.67
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.42,
+      0.69
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "brazil",
+     "to": [
+      1.35,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "mexico",
+     "to": [
+      1.35,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "canada",
+     "to": [
+      1.35,
+      0.65
+     ],
+     "dur": 0.01
+    },
+    {
+     "emotion": {
+      "uk": "angry",
+      "germany": "normal",
+      "japan": "happy",
+      "earth": "scared"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "text": "HOUR 8",
+     "y": 0.16,
+     "size": 130,
+     "dur": 2.2,
+     "sound": "tick",
+     "color": [
+      255,
+      236,
+      80
+     ],
+     "block": 1.0
+    },
+    {
+     "sfx": "whoosh",
+     "vol": 0.5
+    },
+    {
+     "punch": 0.08
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "uk",
+     "to": [
+      0.66,
+      0.63
+     ],
+     "dur": 0.8,
+     "hop": true
+    },
+    {
+     "say": "uk",
+     "text": "Full speed ahead! Somewhere out there is tea!",
+     "emotion": "angry",
+     "gesture": "point",
+     "delivery": "shout"
+    }
+   ]
+  },
+  {
+   "say": "germany",
+   "text": "Where did you get a ship?",
+   "emotion": "surprised",
+   "gesture": "talk"
+  },
+  {
+   "say": "uk",
+   "text": "I've always had a ship. I'm British.",
+   "emotion": "smug",
+   "gesture": "smug"
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "vest",
+      "emoji": "🦺",
+      "at": [
+       0.42,
+       0.56
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 2,
+      "sfx": "zipper"
+     },
+     "block": 0.0
+    },
+    {
+     "say": "japan",
+     "text": "Nanny-Bot packed life jackets. For everyone.",
+     "emotion": "happy",
+     "gesture": "hold"
+    }
+   ]
+  },
+  {
+   "say": "germany",
+   "text": "He put one on the ship.",
+   "emotion": "closed",
+   "gesture": "point"
+  },
+  {
+   "say": "japan",
+   "text": "Safety first!",
+   "emotion": "happy",
+   "gesture": "cheer"
+  },
+  {
+   "together": [
+    {
+     "prop_off": "vest"
+    },
+    {
+     "ambience": [
+      "storm"
+     ],
+     "vol": 0.12
+    },
+    {
+     "flash": true
+    },
+    {
+     "sfx": "thunder",
+     "vol": 0.8
+    },
+    {
+     "prop": {
+      "id": "wave",
+      "emoji": "🌊",
+      "at": [
+       0.9,
+       0.56
+      ],
+      "size": 0.13,
+      "dur": 300,
+      "wobble": 6,
+      "sfx": "splash"
+     },
+     "block": 0.0
+    },
+    {
+     "camshake": 0.01,
+     "dur": 0.6
+    },
+    {
+     "emotion": {
+      "earth": "scared",
+      "germany": "scared"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "shake": "earth",
+     "dur": 0.6
+    },
+    {
+     "say": "earth",
+     "text": "Ooh. I feel dizzy.",
+     "emotion": "scared",
+     "gesture": "sad"
+    }
+   ]
+  },
+  {
+   "say": "japan",
+   "text": "Earth, you're dizzy? You spin all day!",
+   "emotion": "surprised",
+   "gesture": "think"
+  },
+  {
+   "together": [
+    {
+     "say": "earth",
+     "text": "At my middle, I spin a thousand miles an hour. Every day.",
+     "emotion": "sad",
+     "gesture": "talk"
+    },
+    {
+     "text": "1,000 MPH",
+     "y": 0.76,
+     "size": 150,
+     "dur": 2.0,
+     "sound": "impact",
+     "color": [
+      255,
+      236,
+      80
+     ]
+    }
+   ]
+  },
+  {
+   "say": "uk",
+   "text": "Stage one of no tea: denial. I'm fine.",
+   "emotion": "smug",
+   "gesture": "hold"
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "umb",
+      "emoji": "☂️",
+      "at": [
+       0.66,
+       0.52
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 3,
+      "sfx": "pop"
+     },
+     "block": 0.0
+    },
+    {
+     "say": "uk",
+     "text": "Stage two: Ocean, I'll trade my umbrella for one tea bag.",
+     "emotion": "sad",
+     "gesture": "hold",
+     "delivery": "slow"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop_off": "umb"
+    },
+    {
+     "prop": {
+      "id": "fish",
+      "emoji": "🐟",
+      "at": [
+       0.76,
+       0.6
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 5,
+      "sfx": "splash"
+     },
+     "block": 0.0
+    },
+    {
+     "say": "uk",
+     "text": "Stage three: I'm talking to a fish.",
+     "emotion": "closed",
+     "gesture": "facepalm"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop_off": "fish"
+    },
+    {
+     "music": "sad",
+     "intensity": 0.5
+    },
+    {
+     "say": "uk",
+     "text": "He doesn't have tea either. Nobody has tea!",
+     "emotion": "crying",
+     "gesture": "sad",
+     "delivery": "shout"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop_off": "wave"
+    },
+    {
+     "ambience": [
+      "harbour"
+     ],
+     "vol": 0.1
+    },
+    {
+     "prop": {
+      "id": "bag",
+      "emoji": "🍵",
+      "at": [
+       0.8,
+       0.6
+      ],
+      "size": 0.045,
+      "dur": 300,
+      "wobble": 4,
+      "sfx": "sparkle"
+     },
+     "block": 0.0
+    },
+    {
+     "move": "germany",
+     "to": [
+      0.36,
+      0.67
+     ],
+     "dur": 0.5,
+     "hop": true
+    },
+    {
+     "say": "germany",
+     "text": "Look. Something is floating!",
+     "emotion": "surprised",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "say": "japan",
+   "text": "It's a single tea bag!",
+   "emotion": "shock",
+   "gesture": "cheer",
+   "delivery": "shout"
+  },
+  {
+   "together": [
+    {
+     "emotion": {
+      "uk": "love"
+     }
+    },
+    {
+     "say": "uk",
+     "text": "Bring it to me. Gently. Like a baby bird.",
+     "emotion": "love",
+     "gesture": "hold",
+     "delivery": "whisper"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop_off": "bag"
+    },
+    {
+     "prop": {
+      "id": "bag",
+      "emoji": "🍵",
+      "at": [
+       0.62,
+       0.54
+      ],
+      "size": 0.045,
+      "dur": 300,
+      "wobble": 2,
+      "sfx": "grab"
+     },
+     "block": 0.0
+    },
+    {
+     "music": "heartfelt",
+     "intensity": 0.45
+    }
+   ]
+  },
+  {
+   "say": "uk",
+   "text": "One bag. And there are four of us.",
+   "emotion": "sad",
+   "gesture": "think"
+  },
+  {
+   "say": "uk",
+   "text": "Grandad always said: tea is for sharing.",
+   "emotion": "sad",
+   "gesture": "talk",
+   "delivery": "slow"
+  },
+  {
+   "together": [
+    {
+     "move": "earth",
+     "to": [
+      0.2,
+      0.66
+     ],
+     "dur": 0.6,
+     "hop": true
+    },
+    {
+     "say": "earth",
+     "text": "That's... actually beautiful.",
+     "emotion": "love",
+     "gesture": "happy"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "teacup",
+     "vol": 0.6
+    },
+    {
+     "emotion": {
+      "germany": "happy",
+      "japan": "happy",
+      "earth": "happy"
+     }
+    },
+    {
+     "say": "uk",
+     "text": "Right. Four tiny cups. Very, very weak tea.",
+     "emotion": "happy",
+     "gesture": "cheer"
+    }
+   ]
+  },
+  {
+   "say": "germany",
+   "text": "This is the worst tea I have ever had.",
+   "emotion": "happy",
+   "gesture": "hold"
+  },
+  {
+   "say": "uk",
+   "text": "Best tea of my life.",
+   "emotion": "love",
+   "gesture": "happy"
+  },
+  {
+   "together": [
+    {
+     "scene": "pano_island",
+     "transition": "whip",
+     "dur": 0.3
+    },
+    {
+     "ambience": [
+      "beach"
+     ],
+     "vol": 0.12
+    },
+    {
+     "music": "tropical",
+     "intensity": 0.6
+    },
+    {
+     "prop_off": "bag"
+    },
+    {
+     "move": "usa",
+     "to": [
+      0.4,
+      0.68
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "earth",
+     "to": [
+      1.35,
+      0.66
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "france",
+     "to": [
+      1.35,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "uk",
+     "to": [
+      1.35,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "germany",
+     "to": [
+      1.35,
+      0.67
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "japan",
+     "to": [
+      1.35,
+      0.69
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "brazil",
+     "to": [
+      1.35,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "mexico",
+     "to": [
+      1.35,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "canada",
+     "to": [
+      1.35,
+      0.65
+     ],
+     "dur": 0.01
+    },
+    {
+     "emotion": {
+      "usa": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "castle",
+      "emoji": "🏰",
+      "at": [
+       0.58,
+       0.6
+      ],
+      "size": 0.08,
+      "dur": 300,
+      "wobble": 1,
+      "sfx": "pop"
+     },
+     "block": 0.0
+    },
+    {
+     "say": "usa",
+     "text": "Look. A sandcastle of my house.",
+     "emotion": "happy",
+     "gesture": "cheer"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "phone_ring",
+     "vol": 0.6
+    },
+    {
+     "text": "47 CALLS",
+     "y": 0.76,
+     "size": 150,
+     "dur": 2.0,
+     "sound": "tick",
+     "color": [
+      255,
+      236,
+      80
+     ]
+    },
+    {
+     "say": "usa",
+     "text": "Forty-seven missed calls? Wow. Everyone misses me.",
+     "emotion": "smug",
+     "gesture": "smug"
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "Not my problem. I'm on vacation.",
+   "emotion": "smug",
+   "gesture": "shrug"
+  },
+  {
+   "together": [
+    {
+     "sfx": "splash",
+     "vol": 0.8
+    },
+    {
+     "prop_off": "castle"
+    },
+    {
+     "squash": {
+      "usa": 0.2
+     }
+    },
+    {
+     "emotion": {
+      "usa": "closed"
+     }
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "...That's not a sign. That's just a wave.",
+   "emotion": "closed",
+   "gesture": "shrug"
+  },
+  {
+   "together": [
+    {
+     "scene": "pano_jungle",
+     "transition": "whip",
+     "dur": 0.3
+    },
+    {
+     "ambience": [
+      "meadow",
+      "night"
+     ],
+     "vol": 0.12
+    },
+    {
+     "music": "bouncy",
+     "intensity": 0.8
+    },
+    {
+     "move": "usa",
+     "to": [
+      1.35,
+      0.68
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "earth",
+     "to": [
+      0.3,
+      0.66
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "france",
+     "to": [
+      0.7,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.84,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "germany",
+     "to": [
+      0.16,
+      0.67
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.04,
+      0.69
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "brazil",
+     "to": [
+      0.5,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "mexico",
+     "to": [
+      1.35,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "canada",
+     "to": [
+      1.35,
+      0.65
+     ],
+     "dur": 0.01
+    },
+    {
+     "emotion": {
+      "brazil": "love",
+      "earth": "surprised",
+      "france": "smug",
+      "uk": "happy",
+      "germany": "angry",
+      "japan": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "text": "HOUR 12",
+     "y": 0.16,
+     "size": 130,
+     "dur": 2.2,
+     "sound": "tick",
+     "color": [
+      255,
+      236,
+      80
+     ],
+     "block": 1.0
+    },
+    {
+     "sfx": "whoosh",
+     "vol": 0.5
+    },
+    {
+     "punch": 0.08
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "drum",
+     "vol": 0.8
+    },
+    {
+     "flash": true
+    },
+    {
+     "prop": {
+      "id": "drum",
+      "emoji": "🥁",
+      "at": [
+       0.56,
+       0.56
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 3,
+      "sfx": ""
+     },
+     "block": 0.0
+    },
+    {
+     "prop": {
+      "id": "feather",
+      "emoji": "🪶",
+      "at": [
+       0.44,
+       0.5
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 5,
+      "sfx": ""
+     },
+     "block": 0.0
+    },
+    {
+     "move": "brazil",
+     "to": [
+      0.52,
+      0.64
+     ],
+     "dur": 0.6,
+     "hop": true
+    },
+    {
+     "say": "brazil",
+     "text": "Welcome, everybody, to Carnival in the Amazon!",
+     "emotion": "love",
+     "gesture": "cheer",
+     "delivery": "shout"
+    }
+   ]
+  },
+  {
+   "say": "earth",
+   "text": "Brazil, it isn't even Carnival season!",
+   "emotion": "shock",
+   "gesture": "surprised"
+  },
+  {
+   "say": "brazil",
+   "text": "With Brazil, it's always a little bit Carnival.",
+   "emotion": "smug",
+   "gesture": "smug"
+  },
+  {
+   "together": [
+    {
+     "say": "brazil",
+     "text": "Fun fact: the Amazon is the biggest tropical rainforest on Earth.",
+     "emotion": "happy",
+     "gesture": "talk"
+    },
+    {
+     "text": "BIGGEST RAINFOREST",
+     "y": 0.76,
+     "size": 110,
+     "dur": 2.0,
+     "sound": "impact",
+     "color": [
+      255,
+      236,
+      80
+     ]
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "brazil",
+     "to": [
+      0.56,
+      0.64
+     ],
+     "dur": 0.5,
+     "hop": true
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emotion": {
+      "france": "happy"
+     }
+    },
+    {
+     "move": "france",
+     "to": [
+      0.66,
+      0.63
+     ],
+     "dur": 0.8,
+     "hop": true
+    },
+    {
+     "say": "france",
+     "text": "As Boss, I forbid... ooh, nice rhythm.",
+     "emotion": "happy",
+     "gesture": "cheer"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "germany",
+     "to": [
+      0.2,
+      0.67
+     ],
+     "dur": 0.5,
+     "hop": true
+    },
+    {
+     "say": "germany",
+     "text": "Dancing is on Thursday. Three-fifteen.",
+     "emotion": "angry",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "say": "brazil",
+   "text": "It's Thursday somewhere!",
+   "emotion": "happy",
+   "gesture": "cheer",
+   "delivery": "shout"
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "sched2",
+      "emoji": "📋",
+      "at": [
+       0.2,
+       0.55
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 2,
+      "sfx": "page"
+     },
+     "block": 0.0
+    },
+    {
+     "wait": 0.3
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop_off": "sched2"
+    },
+    {
+     "prop": {
+      "id": "parrot",
+      "emoji": "🦜",
+      "at": [
+       0.12,
+       0.44
+      ],
+      "size": 0.06,
+      "dur": 300,
+      "wobble": 6,
+      "sfx": "bird"
+     },
+     "block": 0.0
+    },
+    {
+     "sfx": "swish",
+     "vol": 0.5
+    },
+    {
+     "emotion": {
+      "germany": "shock"
+     }
+    }
+   ]
+  },
+  {
+   "say": "germany",
+   "text": "That parrot took my schedule!",
+   "emotion": "shock",
+   "gesture": "point",
+   "delivery": "shout"
+  },
+  {
+   "together": [
+    {
+     "move": "germany",
+     "to": [
+      0.02,
+      0.67
+     ],
+     "dur": 0.9,
+     "hop": true
+    },
+    {
+     "sfx": "run",
+     "vol": 0.6
+    },
+    {
+     "say": "germany",
+     "text": "Give it back! My whole week is in there!",
+     "emotion": "angry",
+     "gesture": "angry"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop_off": "parrot"
+    },
+    {
+     "prop": {
+      "id": "bot",
+      "emoji": "🤖",
+      "at": [
+       0.24,
+       0.55
+      ],
+      "size": 0.09,
+      "dur": 300,
+      "wobble": 8,
+      "sfx": "sparkle"
+     },
+     "block": 0.0
+    },
+    {
+     "say": "japan",
+     "text": "Nanny-Bot is dancing!",
+     "emotion": "love",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "accessory": {
+      "france": null
+     }
+    },
+    {
+     "prop": {
+      "id": "crownT",
+      "emoji": "👑",
+      "at": [
+       0.88,
+       0.4
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 4,
+      "sfx": ""
+     },
+     "block": 0.0
+    },
+    {
+     "sfx": "swish",
+     "vol": 0.6
+    },
+    {
+     "emotion": {
+      "france": "shock"
+     }
+    }
+   ]
+  },
+  {
+   "say": "france",
+   "text": "My crown! A toucan is wearing my crown!",
+   "emotion": "shock",
+   "gesture": "surprised",
+   "delivery": "shout"
+  },
+  {
+   "together": [
+    {
+     "music": "sad",
+     "intensity": 0.4
+    },
+    {
+     "say": "france",
+     "text": "I had a good career.",
+     "emotion": "sad",
+     "gesture": "sad",
+     "delivery": "slow"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "music": "mystery",
+     "intensity": 0.5
+    },
+    {
+     "say": "earth",
+     "text": "Has anybody checked on USA's house?",
+     "emotion": "surprised",
+     "gesture": "think"
+    }
+   ]
+  },
+  {
+   "say": "japan",
+   "text": "Canada has the key. Canada is very responsible.",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "together": [
+    {
+     "sfx": "cheer",
+     "vol": 0.35
+    },
+    {
+     "sfx": "fireworks",
+     "vol": 0.3
+    },
+    {
+     "emotion": {
+      "earth": "scared"
+     }
+    },
+    {
+     "say": "earth",
+     "text": "Then why do I hear cheering... from USA's backyard?",
+     "emotion": "scared",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "scene": "pano_usa_home",
+     "transition": "whip",
+     "dur": 0.3
+    },
+    {
+     "ambience": [
+      "plaza"
+     ],
+     "vol": 0.12
+    },
+    {
+     "music": "bouncy",
+     "intensity": 0.85
+    },
+    {
+     "prop_off": "bot"
+    },
+    {
+     "prop_off": "crownT"
+    },
+    {
+     "prop_off": "drum"
+    },
+    {
+     "prop_off": "feather"
+    },
+    {
+     "move": "usa",
+     "to": [
+      1.35,
+      0.68
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "earth",
+     "to": [
+      1.35,
+      0.66
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "france",
+     "to": [
+      1.35,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "uk",
+     "to": [
+      1.35,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "germany",
+     "to": [
+      1.35,
+      0.67
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "japan",
+     "to": [
+      1.35,
+      0.69
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "brazil",
+     "to": [
+      1.35,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.5,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "canada",
+     "to": [
+      0.66,
+      0.65
+     ],
+     "dur": 0.01
+    },
+    {
+     "emotion": {
+      "mexico": "love",
+      "canada": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "statue",
+      "emoji": "🗽",
+      "at": [
+       0.93,
+       0.5
+      ],
+      "size": 0.14,
+      "dur": 300,
+      "wobble": 1,
+      "sfx": ""
+     },
+     "block": 0.0
+    },
+    {
+     "together": [
+      {
+       "text": "HOUR 16",
+       "y": 0.16,
+       "size": 130,
+       "dur": 2.2,
+       "sound": "tick",
+       "color": [
+        255,
+        236,
+        80
+       ],
+       "block": 1.0
+      },
+      {
+       "sfx": "whoosh",
+       "vol": 0.5
+      },
+      {
+       "punch": 0.08
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "accessory": {
+      "canada": "cowboy"
+     }
+    },
+    {
+     "sfx": "fanfare",
+     "vol": 0.6
+    },
+    {
+     "prop": {
+      "id": "party",
+      "emoji": "🎉",
+      "at": [
+       0.4,
+       0.46
+      ],
+      "size": 0.06,
+      "dur": 300,
+      "wobble": 5,
+      "sfx": "pop"
+     },
+     "block": 0.0
+    },
+    {
+     "say": "mexico",
+     "text": "Welcome to the party of the century!",
+     "emotion": "love",
+     "gesture": "cheer",
+     "delivery": "shout"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "fount",
+      "emoji": "🫕",
+      "at": [
+       0.78,
+       0.56
+      ],
+      "size": 0.08,
+      "dur": 300,
+      "wobble": 3,
+      "sfx": "reveal"
+     },
+     "block": 0.0
+    },
+    {
+     "say": "mexico",
+     "text": "And now... the cheese fountain!",
+     "emotion": "smug",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "sizzle",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "say": "mexico",
+   "text": "Relax. Nachos were invented in Mexico, you know.",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "together": [
+    {
+     "say": "mexico",
+     "text": "In nineteen forty-three, by a guy named Ignacio. Nickname: Nacho.",
+     "emotion": "love",
+     "gesture": "talk"
+    },
+    {
+     "text": "1943",
+     "y": 0.76,
+     "size": 150,
+     "dur": 2.0,
+     "sound": "impact",
+     "color": [
+      255,
+      236,
+      80
+     ]
+    }
+   ]
+  },
+  {
+   "say": "canada",
+   "text": "Wait. He named the snack after himself?",
+   "emotion": "surprised",
+   "gesture": "surprised"
+  },
+  {
+   "say": "mexico",
+   "text": "Wouldn't you?",
+   "emotion": "smug",
+   "gesture": "shrug"
+  },
+  {
+   "say": "canada",
+   "text": "I'd call it a Canada. And apologize to everyone who ate it.",
+   "emotion": "happy",
+   "gesture": "shrug"
+  },
+  {
+   "together": [
+    {
+     "music": "victory",
+     "intensity": 0.75
+    },
+    {
+     "sfx": "cheer",
+     "vol": 0.6
+    },
+    {
+     "move": "brazil",
+     "to": [
+      -0.2,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "france",
+     "to": [
+      -0.3,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "uk",
+     "to": [
+      -0.4,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "germany",
+     "to": [
+      -0.5,
+      0.67
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "japan",
+     "to": [
+      -0.6,
+      0.69
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "earth",
+     "to": [
+      -0.7,
+      0.66
+     ],
+     "dur": 0.01
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "brazil",
+     "to": [
+      0.36,
+      0.64
+     ],
+     "dur": 1.6,
+     "hop": true
+    },
+    {
+     "move": "france",
+     "to": [
+      0.26,
+      0.63
+     ],
+     "dur": 1.8,
+     "hop": true
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.16,
+      0.63
+     ],
+     "dur": 2.0,
+     "hop": true
+    },
+    {
+     "move": "germany",
+     "to": [
+      0.06,
+      0.67
+     ],
+     "dur": 2.1,
+     "hop": true
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.86,
+      0.69
+     ],
+     "dur": 2.4,
+     "hop": true
+    },
+    {
+     "move": "earth",
+     "to": [
+      0.96,
+      0.66
+     ],
+     "dur": 2.6,
+     "hop": true
+    },
+    {
+     "emotion": {
+      "brazil": "love",
+      "france": "happy",
+      "uk": "happy",
+      "germany": "angry",
+      "japan": "happy",
+      "earth": "scared"
+     }
+    },
+    {
+     "say": "brazil",
+     "text": "Did somebody say party? Carnival is here!",
+     "emotion": "love",
+     "gesture": "cheer",
+     "delivery": "shout"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "uk",
+     "to": [
+      0.2,
+      0.63
+     ],
+     "dur": 0.5,
+     "hop": true
+    },
+    {
+     "say": "uk",
+     "text": "Canada. Is that USA's cowboy hat on your head?",
+     "emotion": "surprised",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "say": "canada",
+   "text": "It was on the hook. It looked lonely.",
+   "emotion": "closed",
+   "gesture": "shrug"
+  },
+  {
+   "together": [
+    {
+     "sfx": "sizzle",
+     "vol": 0.8
+    },
+    {
+     "shake": "mexico",
+     "dur": 0.2
+    },
+    {
+     "say": "japan",
+     "text": "Um. The cheese fountain is shaking.",
+     "emotion": "scared",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "say": "mexico",
+   "text": "That's normal. That's the cheese being happy.",
+   "emotion": "smug",
+   "gesture": "shrug"
+  },
+  {
+   "say": "earth",
+   "text": "Cheese should not be that happy!",
+   "emotion": "shock",
+   "gesture": "surprised",
+   "delivery": "shout"
+  },
+  {
+   "together": [
+    {
+     "flash": true
+    },
+    {
+     "sfx": "splat",
+     "vol": 0.9
+    },
+    {
+     "sfx": "boom",
+     "vol": 0.5
+    },
+    {
+     "camshake": 0.012,
+     "dur": 0.6
+    },
+    {
+     "punch": 0.14
+    },
+    {
+     "prop_off": "fount"
+    },
+    {
+     "prop_off": "party"
+    },
+    {
+     "prop": {
+      "id": "goo",
+      "emoji": "🧀",
+      "at": [
+       0.93,
+       0.47
+      ],
+      "size": 0.09,
+      "dur": 300,
+      "wobble": 1,
+      "sfx": "squish"
+     },
+     "block": 0.0
+    },
+    {
+     "squash": {
+      "mexico": 0.3,
+      "canada": 0.3,
+      "brazil": 0.25,
+      "uk": 0.25,
+      "france": 0.25,
+      "japan": 0.25
+     }
+    },
+    {
+     "emotion": {
+      "mexico": "shock",
+      "canada": "shock",
+      "brazil": "shock",
+      "uk": "shock",
+      "france": "shock",
+      "japan": "shock",
+      "germany": "shock"
+     }
+    },
+    {
+     "music": "tension",
+     "intensity": 0.6
+    }
+   ]
+  },
+  {
+   "say": "uk",
+   "text": "Oh dear. The Statue.",
+   "emotion": "shock",
+   "gesture": "surprised",
+   "delivery": "slow"
+  },
+  {
+   "say": "france",
+   "text": "My beautiful gift... is covered in nacho cheese!",
+   "emotion": "crying",
+   "gesture": "sad",
+   "delivery": "shout"
+  },
+  {
+   "together": [
+    {
+     "shake": "canada",
+     "dur": 0.6
+    },
+    {
+     "say": "canada",
+     "text": "Sorry! Sorry! So sorry! Sorry to the Statue!",
+     "emotion": "crying",
+     "gesture": "scared",
+     "delivery": "fast"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "mexico",
+     "to": [
+      0.84,
+      0.64
+     ],
+     "dur": 0.6,
+     "hop": true
+    },
+    {
+     "sfx": "squish",
+     "vol": 0.6
+    },
+    {
+     "say": "mexico",
+     "text": "Cheese comes off. Cheese does NOT come off.",
+     "emotion": "shock",
+     "gesture": "facepalm"
+    }
+   ]
+  },
+  {
+   "say": "germany",
+   "text": "This was NOT on the schedule!",
+   "emotion": "angry",
+   "gesture": "angry",
+   "delivery": "shout",
+   "punch": true
+  },
+  {
+   "together": [
+    {
+     "scene": "pano_island",
+     "transition": "whip",
+     "dur": 0.3
+    },
+    {
+     "ambience": [
+      "beach",
+      "night"
+     ],
+     "vol": 0.12
+    },
+    {
+     "music": "calm",
+     "intensity": 0.45
+    },
+    {
+     "prop_off": "goo"
+    },
+    {
+     "prop_off": "statue"
+    },
+    {
+     "move": "usa",
+     "to": [
+      0.5,
+      0.68
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "earth",
+     "to": [
+      1.35,
+      0.66
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "france",
+     "to": [
+      1.35,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "uk",
+     "to": [
+      1.35,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "germany",
+     "to": [
+      1.35,
+      0.67
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "japan",
+     "to": [
+      1.35,
+      0.69
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "brazil",
+     "to": [
+      1.35,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "mexico",
+     "to": [
+      1.35,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "canada",
+     "to": [
+      1.35,
+      0.65
+     ],
+     "dur": 0.01
+    },
+    {
+     "emotion": {
+      "usa": "love"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "fireworks",
+     "vol": 0.4
+    },
+    {
+     "say": "usa",
+     "text": "Ooh, fireworks over the ocean. Pretty.",
+     "emotion": "love",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "phone_ring",
+     "vol": 0.6
+    },
+    {
+     "text": "312 CALLS",
+     "y": 0.76,
+     "size": 150,
+     "dur": 2.0,
+     "sound": "tick",
+     "color": [
+      255,
+      236,
+      80
+     ]
+    },
+    {
+     "say": "usa",
+     "text": "Three hundred twelve calls. Wow. They really, really miss me.",
+     "emotion": "smug",
+     "gesture": "smug"
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "Not my problem. I'm on vacation.",
+   "emotion": "smug",
+   "gesture": "shrug"
+  },
+  {
+   "together": [
+    {
+     "scene": "pano_cave",
+     "transition": "whip",
+     "dur": 0.3
+    },
+    {
+     "ambience": [
+      "stream"
+     ],
+     "vol": 0.12
+    },
+    {
+     "music": "mystery",
+     "intensity": 0.5
+    },
+    {
+     "move": "usa",
+     "to": [
+      1.35,
+      0.68
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "earth",
+     "to": [
+      0.5,
+      0.66
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "france",
+     "to": [
+      0.26,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.62,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "germany",
+     "to": [
+      0.14,
+      0.67
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.38,
+      0.69
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "brazil",
+     "to": [
+      0.74,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.96,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "canada",
+     "to": [
+      0.86,
+      0.65
+     ],
+     "dur": 0.01
+    },
+    {
+     "emotion": {
+      "earth": "scared",
+      "japan": "closed",
+      "uk": "sad",
+      "brazil": "happy",
+      "france": "sad",
+      "germany": "angry",
+      "canada": "scared",
+      "mexico": "scared"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "text": "HOUR 20",
+     "y": 0.16,
+     "size": 130,
+     "dur": 2.2,
+     "sound": "tick",
+     "color": [
+      255,
+      236,
+      80
+     ],
+     "block": 1.0
+    },
+    {
+     "sfx": "whoosh",
+     "vol": 0.5
+    },
+    {
+     "punch": 0.08
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "bot",
+      "emoji": "🤖",
+      "at": [
+       0.06,
+       0.55
+      ],
+      "size": 0.09,
+      "dur": 300,
+      "wobble": 1,
+      "sfx": ""
+     },
+     "block": 0.0
+    },
+    {
+     "prop": {
+      "id": "zz",
+      "emoji": "💤",
+      "at": [
+       0.62,
+       0.46
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 4,
+      "sfx": "snore"
+     },
+     "block": 0.0
+    },
+    {
+     "say": "earth",
+     "text": "Where are we? Why is it so quiet?",
+     "emotion": "scared",
+     "gesture": "think",
+     "delivery": "whisper"
+    }
+   ]
+  },
+  {
+   "say": "japan",
+   "text": "Nanny-Bot decided we were too messy. So: nap cave.",
+   "emotion": "closed",
+   "gesture": "shrug"
+  },
+  {
+   "together": [
+    {
+     "prop_off": "zz"
+    },
+    {
+     "say": "uk",
+     "text": "He tucked me in. With a rock.",
+     "emotion": "sad",
+     "gesture": "hold"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "choir",
+     "vol": 0.4
+    },
+    {
+     "say": "brazil",
+     "text": "He sang me a lullaby. Honestly? Beautiful.",
+     "emotion": "happy",
+     "gesture": "shrug"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "canada",
+     "to": [
+      0.8,
+      0.65
+     ],
+     "dur": 0.5,
+     "hop": true
+    },
+    {
+     "say": "canada",
+     "text": "USA comes home in four hours!",
+     "emotion": "scared",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "thud",
+     "vol": 0.7
+    },
+    {
+     "camshake": 0.006,
+     "dur": 0.3
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.18,
+      0.69
+     ],
+     "dur": 0.8,
+     "hop": true
+    },
+    {
+     "say": "japan",
+     "text": "Nanny-Bot, please. Let us go.",
+     "emotion": "sad",
+     "gesture": "hold"
+    }
+   ]
+  },
+  {
+   "say": "japan",
+   "text": "He wants the magic word.",
+   "emotion": "surprised",
+   "gesture": "think"
+  },
+  {
+   "say": "germany",
+   "text": "Schedule?",
+   "emotion": "normal",
+   "gesture": "think"
+  },
+  {
+   "say": "france",
+   "text": "Croissant?",
+   "emotion": "normal",
+   "gesture": "think"
+  },
+  {
+   "say": "uk",
+   "text": "Tea?",
+   "emotion": "sad",
+   "gesture": "think"
+  },
+  {
+   "say": "canada",
+   "text": "...Please?",
+   "emotion": "scared",
+   "gesture": "shrug",
+   "delivery": "whisper"
+  },
+  {
+   "together": [
+    {
+     "sfx": "ding",
+     "vol": 0.7
+    },
+    {
+     "sfx": "sparkle",
+     "vol": 0.5
+    },
+    {
+     "prop_off": "bot"
+    },
+    {
+     "prop": {
+      "id": "bot",
+      "emoji": "🤖",
+      "at": [
+       0.02,
+       0.6
+      ],
+      "size": 0.08,
+      "dur": 300,
+      "wobble": 1,
+      "sfx": ""
+     },
+     "block": 0.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emotion": {
+      "canada": "surprised"
+     }
+    },
+    {
+     "say": "japan",
+     "text": "Correct! Canada, you're a genius!",
+     "emotion": "love",
+     "gesture": "cheer"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "music": "heartfelt",
+     "intensity": 0.45
+    },
+    {
+     "say": "japan",
+     "text": "Sorry, everyone. I built him so USA would think I'm cool.",
+     "emotion": "sad",
+     "gesture": "sad",
+     "delivery": "slow"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "earth",
+     "to": [
+      0.3,
+      0.66
+     ],
+     "dur": 0.8,
+     "hop": true
+    },
+    {
+     "say": "earth",
+     "text": "Japan, you don't need a robot for that.",
+     "emotion": "love",
+     "gesture": "happy"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emotion": {
+      "japan": "happy"
+     }
+    },
+    {
+     "say": "brazil",
+     "text": "Yeah! The robot is cool. But you're cooler.",
+     "emotion": "happy",
+     "gesture": "cheer"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "scene": "pano_usa_home",
+     "transition": "whip",
+     "dur": 0.3
+    },
+    {
+     "ambience": [
+      "desert"
+     ],
+     "vol": 0.12
+    },
+    {
+     "music": "chase",
+     "intensity": 0.75
+    },
+    {
+     "prop_off": "bot"
+    },
+    {
+     "move": "usa",
+     "to": [
+      1.35,
+      0.68
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "earth",
+     "to": [
+      0.42,
+      0.66
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "france",
+     "to": [
+      0.78,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.66,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "germany",
+     "to": [
+      0.54,
+      0.67
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.06,
+      0.69
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "brazil",
+     "to": [
+      0.18,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.3,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "canada",
+     "to": [
+      0.86,
+      0.65
+     ],
+     "dur": 0.01
+    },
+    {
+     "emotion": {
+      "earth": "shock",
+      "germany": "smug",
+      "uk": "scared",
+      "mexico": "sad",
+      "france": "smug",
+      "brazil": "happy",
+      "japan": "happy",
+      "canada": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "statue",
+      "emoji": "🗽",
+      "at": [
+       0.93,
+       0.5
+      ],
+      "size": 0.14,
+      "dur": 300,
+      "wobble": 1,
+      "sfx": ""
+     },
+     "block": 0.0
+    },
+    {
+     "prop": {
+      "id": "goo",
+      "emoji": "🧀",
+      "at": [
+       0.93,
+       0.47
+      ],
+      "size": 0.09,
+      "dur": 300,
+      "wobble": 1,
+      "sfx": ""
+     },
+     "block": 0.0
+    },
+    {
+     "together": [
+      {
+       "text": "HOUR 23",
+       "y": 0.16,
+       "size": 130,
+       "dur": 2.2,
+       "sound": "tick",
+       "color": [
+        255,
+        236,
+        80
+       ],
+       "block": 1.0
+      },
+      {
+       "sfx": "whoosh",
+       "vol": 0.5
+      },
+      {
+       "punch": 0.08
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "tick",
+     "vol": 0.7
+    },
+    {
+     "say": "earth",
+     "text": "One hour left! USA lands in one hour!",
+     "emotion": "shock",
+     "gesture": "surprised",
+     "delivery": "shout"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "sched3",
+      "emoji": "📋",
+      "at": [
+       0.54,
+       0.55
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 2,
+      "sfx": "page"
+     },
+     "block": 0.0
+    },
+    {
+     "say": "germany",
+     "text": "Finally. My moment. Cleaning schedule!",
+     "emotion": "smug",
+     "gesture": "cheer"
+    }
+   ]
+  },
+  {
+   "say": "germany",
+   "text": "Minute one: panic. Minute two: stop panicking. Minute three: scrub!",
+   "emotion": "normal",
+   "gesture": "talk",
+   "delivery": "fast"
+  },
+  {
+   "together": [
+    {
+     "prop_off": "sched3"
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.82,
+      0.63
+     ],
+     "dur": 0.8,
+     "hop": true
+    },
+    {
+     "say": "uk",
+     "text": "The cheese has dried. It's like concrete now.",
+     "emotion": "scared",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "france",
+     "to": [
+      0.74,
+      0.63
+     ],
+     "dur": 0.4,
+     "hop": true
+    },
+    {
+     "say": "france",
+     "text": "The cheese won't come off. So we make it fashion.",
+     "emotion": "smug",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "plume",
+      "emoji": "🪶",
+      "at": [
+       0.97,
+       0.38
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 4,
+      "sfx": "pop"
+     },
+     "block": 0.0
+    },
+    {
+     "move": "brazil",
+     "to": [
+      0.62,
+      0.64
+     ],
+     "dur": 1.0,
+     "hop": true
+    },
+    {
+     "say": "brazil",
+     "text": "Feathers! Everything looks better with feathers!",
+     "emotion": "happy",
+     "gesture": "cheer"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "libbag",
+      "emoji": "🥖",
+      "at": [
+       0.88,
+       0.42
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 2,
+      "sfx": "pop"
+     },
+     "block": 0.0
+    },
+    {
+     "say": "france",
+     "text": "And a baguette in its hand. Now it's art.",
+     "emotion": "love",
+     "gesture": "smug"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "gold",
+      "emoji": "✨",
+      "at": [
+       0.93,
+       0.5
+      ],
+      "size": 0.08,
+      "dur": 300,
+      "wobble": 6,
+      "sfx": "sparkle"
+     },
+     "block": 0.0
+    },
+    {
+     "say": "japan",
+     "text": "Nanny-Bot painted the cheese gold!",
+     "emotion": "happy",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "whoosh",
+     "vol": 0.7
+    },
+    {
+     "move": "canada",
+     "to": [
+      0.1,
+      0.65
+     ],
+     "dur": 1.0,
+     "hop": true
+    },
+    {
+     "say": "canada",
+     "text": "I'll vacuum the whole lawn!",
+     "emotion": "happy",
+     "gesture": "cheer"
+    }
+   ]
+  },
+  {
+   "say": "earth",
+   "text": "You can't vacuum grass!",
+   "emotion": "shock",
+   "gesture": "surprised"
+  },
+  {
+   "say": "canada",
+   "text": "I've already started, so...",
+   "emotion": "closed",
+   "gesture": "shrug"
+  },
+  {
+   "together": [
+    {
+     "sfx": "riser",
+     "vol": 0.6
+    },
+    {
+     "flash": true
+    },
+    {
+     "emotion": {
+      "earth": "scared",
+      "germany": "scared",
+      "uk": "scared",
+      "mexico": "scared",
+      "france": "scared",
+      "brazil": "scared",
+      "japan": "scared",
+      "canada": "scared"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "shake": "earth",
+     "dur": 0.5
+    },
+    {
+     "say": "earth",
+     "text": "He's here! Everybody act normal!",
+     "emotion": "scared",
+     "gesture": "scared",
+     "delivery": "shout"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "japan",
+     "to": [
+      0.06,
+      0.69
+     ],
+     "dur": 0.4,
+     "hop": true
+    },
+    {
+     "move": "brazil",
+     "to": [
+      0.16,
+      0.64
+     ],
+     "dur": 0.4,
+     "hop": true
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.26,
+      0.64
+     ],
+     "dur": 0.4,
+     "hop": true
+    },
+    {
+     "move": "canada",
+     "to": [
+      0.36,
+      0.65
+     ],
+     "dur": 0.4,
+     "hop": true
+    },
+    {
+     "move": "earth",
+     "to": [
+      0.46,
+      0.66
+     ],
+     "dur": 0.4,
+     "hop": true
+    },
+    {
+     "move": "germany",
+     "to": [
+      0.56,
+      0.67
+     ],
+     "dur": 0.4,
+     "hop": true
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.66,
+      0.63
+     ],
+     "dur": 0.4,
+     "hop": true
+    },
+    {
+     "move": "france",
+     "to": [
+      0.76,
+      0.63
+     ],
+     "dur": 0.4,
+     "hop": true
+    },
+    {
+     "sfx": "swish",
+     "vol": 0.6
+    },
+    {
+     "prop": {
+      "id": "zz",
+      "emoji": "💤",
+      "at": [
+       0.03,
+       0.44
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 3,
+      "sfx": ""
+     },
+     "block": 0.0
+    },
+    {
+     "prop": {
+      "id": "bot",
+      "emoji": "🤖",
+      "at": [
+       0.03,
+       0.56
+      ],
+      "size": 0.08,
+      "dur": 300,
+      "wobble": 1,
+      "sfx": ""
+     },
+     "block": 0.0
+    },
+    {
+     "emotion": {
+      "japan": "happy",
+      "brazil": "happy",
+      "mexico": "happy",
+      "canada": "happy",
+      "earth": "happy",
+      "germany": "happy",
+      "uk": "happy",
+      "france": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "music": "sneaky",
+     "intensity": 0.55
+    },
+    {
+     "together": [
+      {
+       "text": "HOUR 24",
+       "y": 0.16,
+       "size": 130,
+       "dur": 2.2,
+       "sound": "tick",
+       "color": [
+        255,
+        236,
+        80
+       ],
+       "block": 1.0
+      },
+      {
+       "sfx": "whoosh",
+       "vol": 0.5
+      },
+      {
+       "punch": 0.08
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      1.3,
+      0.68
+     ],
+     "dur": 0.01
+    },
+    {
+     "prop": {
+      "id": "case",
+      "emoji": "🧳",
+      "at": [
+       0.98,
+       0.62
+      ],
+      "size": 0.07,
+      "dur": 300,
+      "wobble": 1,
+      "sfx": ""
+     },
+     "block": 0.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.86,
+      0.68
+     ],
+     "dur": 1.4,
+     "hop": true
+    },
+    {
+     "prop_off": "case"
+    },
+    {
+     "prop": {
+      "id": "case",
+      "emoji": "🧳",
+      "at": [
+       0.94,
+       0.63
+      ],
+      "size": 0.07,
+      "dur": 300,
+      "wobble": 1,
+      "sfx": ""
+     },
+     "block": 0.0
+    },
+    {
+     "say": "usa",
+     "text": "I'm back! Did you miss me?",
+     "emotion": "love",
+     "gesture": "cheer",
+     "delivery": "shout"
+    }
+   ]
+  },
+  {
+   "say": "france",
+   "text": "USA! We didn't even notice you were gone.",
+   "emotion": "happy",
+   "gesture": "wave",
+   "delivery": "fast"
+  },
+  {
+   "say": "usa",
+   "text": "Really? It's been twenty-four hours.",
+   "emotion": "surprised",
+   "gesture": "talk"
+  },
+  {
+   "together": [
+    {
+     "say": "earth",
+     "text": "Exactly one day. The time it takes me to spin once.",
+     "emotion": "happy",
+     "gesture": "talk"
+    },
+    {
+     "text": "24 HOURS",
+     "y": 0.76,
+     "size": 150,
+     "dur": 2.0,
+     "sound": "impact",
+     "color": [
+      255,
+      236,
+      80
+     ]
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "So... anything happen?",
+   "emotion": "smug",
+   "gesture": "think"
+  },
+  {
+   "say": "germany",
+   "text": "Nothing.",
+   "emotion": "closed",
+   "gesture": "hold"
+  },
+  {
+   "say": "uk",
+   "text": "Nothing at all. Dreadfully boring.",
+   "emotion": "happy",
+   "gesture": "shrug"
+  },
+  {
+   "say": "brazil",
+   "text": "So boring. Zero music. Zero dancing.",
+   "emotion": "happy",
+   "gesture": "shrug",
+   "delivery": "fast"
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.88,
+      0.68
+     ],
+     "dur": 0.6,
+     "hop": true
+    },
+    {
+     "say": "usa",
+     "text": "Huh. Is my Statue... gold? And wearing feathers?",
+     "emotion": "surprised",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "say": "france",
+   "text": "That's... the weather.",
+   "emotion": "closed",
+   "gesture": "shrug"
+  },
+  {
+   "say": "usa",
+   "text": "Why does it smell like nachos?",
+   "emotion": "surprised",
+   "gesture": "think"
+  },
+  {
+   "say": "mexico",
+   "text": "Nachos? What are nachos? Never heard of them.",
+   "emotion": "scared",
+   "gesture": "shrug",
+   "delivery": "fast"
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.5,
+      0.68
+     ],
+     "dur": 1.0,
+     "hop": true
+    },
+    {
+     "say": "usa",
+     "text": "And Canada. Is that my hat?",
+     "emotion": "normal",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "say": "canada",
+   "text": "This is a hat? Sorry. I thought it was a cold-weather bowl.",
+   "emotion": "scared",
+   "gesture": "shrug",
+   "delivery": "fast"
+  },
+  {
+   "together": [
+    {
+     "accessory": {
+      "canada": null
+     }
+    },
+    {
+     "say": "usa",
+     "text": "Why is my lawn so clean?",
+     "emotion": "surprised",
+     "gesture": "surprised"
+    }
+   ]
+  },
+  {
+   "say": "canada",
+   "text": "Gardeners? Very tidy gardeners.",
+   "emotion": "closed",
+   "gesture": "shrug"
+  },
+  {
+   "together": [
+    {
+     "sfx": "snore",
+     "vol": 0.6
+    },
+    {
+     "say": "usa",
+     "text": "And why is a robot asleep in my backyard?",
+     "emotion": "surprised",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "say": "japan",
+   "text": "That's a garden statue. Very modern.",
+   "emotion": "scared",
+   "gesture": "shrug"
+  },
+  {
+   "together": [
+    {
+     "sfx": "snore",
+     "vol": 0.7
+    },
+    {
+     "say": "usa",
+     "text": "It's snoring.",
+     "emotion": "closed",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "say": "japan",
+   "text": "Very, very modern.",
+   "emotion": "scared",
+   "gesture": "hold"
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "together": [
+    {
+     "music": "heartfelt",
+     "intensity": 0.4
+    },
+    {
+     "say": "usa",
+     "text": "Wow. You really did nothing without me.",
+     "emotion": "love",
+     "gesture": "happy"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "ooh",
+     "vol": 0.3
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "That vacation was amazing. So... I'm taking a whole year off!",
+   "emotion": "smug",
+   "gesture": "smug"
+  },
+  {
+   "together": [
+    {
+     "sfx": "vineboom",
+     "vol": 0.8
+    },
+    {
+     "punch": 0.14
+    },
+    {
+     "camshake": 0.01,
+     "dur": 0.5
+    },
+    {
+     "music": "tension",
+     "intensity": 0.75
+    },
+    {
+     "squash": {
+      "earth": 0.3,
+      "france": 0.25,
+      "uk": 0.25,
+      "germany": 0.25,
+      "japan": 0.25,
+      "brazil": 0.25,
+      "mexico": 0.25,
+      "canada": 0.25
+     }
+    },
+    {
+     "emotion": {
+      "earth": "shock",
+      "france": "shock",
+      "uk": "shock",
+      "germany": "shock",
+      "japan": "shock",
+      "brazil": "shock",
+      "mexico": "shock",
+      "canada": "shock"
+     }
+    }
+   ]
+  },
+  {
+   "say": "earth",
+   "text": "A year? That's three hundred sixty-five days!",
+   "emotion": "shock",
+   "gesture": "surprised",
+   "delivery": "shout"
+  },
+  {
+   "together": [
+    {
+     "say": "japan",
+     "text": "Three sixty-five and a quarter. That's why leap years exist.",
+     "emotion": "scared",
+     "gesture": "talk"
+    },
+    {
+     "text": "365¼",
+     "y": 0.76,
+     "size": 150,
+     "dur": 2.0,
+     "sound": "impact",
+     "color": [
+      255,
+      236,
+      80
+     ]
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "Even better. Bonus quarter day! Bye!",
+   "emotion": "happy",
+   "gesture": "wave",
+   "delivery": "shout"
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      1.35,
+      0.68
+     ],
+     "dur": 1.0,
+     "hop": true
+    },
+    {
+     "prop_off": "case"
+    },
+    {
+     "sfx": "whoosh",
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "music": "bouncy",
+     "intensity": 0.85
+    },
+    {
+     "say": "earth",
+     "text": "Oh, come on! Not again!",
+     "emotion": "crying",
+     "gesture": "angry",
+     "delivery": "shout",
+     "punch": true
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "accessory": {
+      "france": "crown"
+     }
+    },
+    {
+     "sfx": "fanfare",
+     "vol": 0.7
+    },
+    {
+     "say": "france",
+     "text": "Boss of the World, day one!",
+     "emotion": "love",
+     "gesture": "cheer",
+     "delivery": "shout"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "drum",
+     "vol": 0.7
+    },
+    {
+     "move": "brazil",
+     "to": [
+      0.2,
+      0.64
+     ],
+     "dur": 0.5,
+     "hop": true
+    },
+    {
+     "say": "brazil",
+     "text": "Carnival, day one!",
+     "emotion": "happy",
+     "gesture": "cheer",
+     "delivery": "shout"
+    }
+   ]
+  },
+  {
+   "say": "uk",
+   "text": "Somebody buy tea. A YEAR of tea!",
+   "emotion": "scared",
+   "gesture": "point",
+   "delivery": "shout"
+  },
+  {
+   "together": [
+    {
+     "prop_off": "zz"
+    },
+    {
+     "sfx": "ding",
+     "vol": 0.6
+    },
+    {
+     "say": "japan",
+     "text": "Nanny-Bot is awake. And he's... ready for hugs.",
+     "emotion": "scared",
+     "gesture": "scared"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "mexico",
+     "to": [
+      0.32,
+      0.64
+     ],
+     "dur": 0.4,
+     "hop": true
+    },
+    {
+     "say": "mexico",
+     "text": "Canada. Do you still have the key?",
+     "emotion": "smug",
+     "gesture": "smug"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "key",
+      "emoji": "🔑",
+      "at": [
+       0.4,
+       0.55
+      ],
+      "size": 0.045,
+      "dur": 300,
+      "wobble": 3,
+      "sfx": "ding"
+     },
+     "block": 0.0
+    },
+    {
+     "say": "canada",
+     "text": "Sorry. Yes.",
+     "emotion": "smug",
+     "gesture": "shrug",
+     "delivery": "whisper"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "earth",
+     "to": [
+      0.5,
+      0.66
+     ],
+     "dur": 0.6,
+     "hop": true
+    },
+    {
+     "say": "earth",
+     "text": "Day one of three sixty-five. Please... send help.",
+     "emotion": "scared",
+     "gesture": "hold",
+     "delivery": "slow"
+    },
+    {
+     "text": "DAY 1 OF 365",
+     "y": 0.16,
+     "size": 110,
+     "dur": 2.8,
+     "sound": "reveal",
+     "color": [
+      255,
+      236,
+      80
+     ]
+    }
+   ]
+  },
+  {
+   "wait": 0.9
+  }
+ ],
+ "cover_text": [
+  "24H",
+  "VACATION"
+ ],
+ "youtube": {
+  "long": true,
+  "title": "USA Takes a 24-Hour Vacation… and the World Goes Crazy 🏖️",
+  "hook": "USA puts on his sunglasses and leaves the world alone for just 24 hours. What could go wrong? Hour by hour, France crowns himself Boss of the World, UK runs out of tea, Japan's robot babysitter hugs a little too hard, Brazil turns the Amazon into a carnival, and Canada and Mexico throw a giant party at USA's house. Then USA comes home, and everybody has to hide the evidence. Fast. Which hour was your favorite? Tell us in the comments!",
+  "facts": [
+   "One solar day on Earth is about 24 hours: the time it takes Earth to spin once so the Sun returns to the same spot in the sky.",
+   "At the equator, Earth's surface spins at about 1,000 miles (1,670 km) per hour.",
+   "The Statue of Liberty was a gift from the people of France and was dedicated in 1886; its copper skin slowly turned green as it weathered.",
+   "The Amazon is the largest tropical rainforest on Earth.",
+   "Nachos were invented in 1943 in Piedras Negras, Mexico, by Ignacio \"Nacho\" Anaya.",
+   "A year is about 365.25 days long, which is why a leap day is added almost every four years."
+  ],
+  "sources": "NASA Space Place (day length, leap year); NASA (Earth's rotation speed); U.S. National Park Service (Statue of Liberty); National Geographic and Britannica (Amazon rainforest); Smithsonian Magazine and Britannica (nachos)",
+  "topic_tags": [
+   "usa vacation",
+   "24 hours",
+   "hour by hour",
+   "statue of liberty",
+   "amazon rainforest",
+   "carnival",
+   "nachos",
+   "tea",
+   "robot",
+   "leap year",
+   "usa",
+   "france",
+   "uk",
+   "germany",
+   "japan",
+   "brazil",
+   "mexico",
+   "canada",
+   "funny countryballs"
+  ],
+  "hashtags": [
+   "#countryballs",
+   "#usa",
+   "#funny"
+  ]
+ }
+}

@@ -1,0 +1,6007 @@
+{
+ "title": "The Lost Treasure",
+ "id": "ep49_lost_treasure",
+ "fps": 60,
+ "format": "landscape",
+ "main": "usa",
+ "seed": 4912,
+ "caption_y": 0.84,
+ "music_volume": 0.24,
+ "scene": "pano_snow",
+ "camera": {
+  "center": [
+   -100,
+   40
+  ],
+  "view": 5200
+ },
+ "bg_blur": 5.0,
+ "ball_style": "lit",
+ "talk_style": "hop",
+ "handheld": 1.0,
+ "bottom_vignette": 0.45,
+ "music_engine": "orchestra",
+ "sound_pack": "v2",
+ "music_lib": true,
+ "engine": "v3",
+ "atmos": 1.0,
+ "bloom": 0.0,
+ "punch_grade": 0.0,
+ "bg_grade": {
+  "dim": 0.85,
+  "sat": 1.2,
+  "contrast": 1.1,
+  "vignette": 0.25
+ },
+ "caption_style": "comic",
+ "storyboard": {
+  "format": "long adventure (cold open mystery + 7 travelling locations + runners + midpoint reversal + heart + cliffhanger)",
+  "hook": "Antarctica: 'There is a map frozen in my ice.' The X is glowing.",
+  "variants": [
+   "A: one island, crew digs everywhere, finds nothing (rejected: stays in one place)",
+   "B: France is a rival with the other half of the map; forced team-up (chosen)",
+   "C: Mexico reads the map upside down the whole time (rejected: makes the smart one dumb)",
+   "D: treasure is chocolate coins (rejected: cheap payoff)",
+   "E: real gold + a second, bigger map pointing back to Antarctica, something knocks under the ice (chosen ending)"
+  ],
+  "runners": [
+   "USA 'Relax. I have a plan.' -> every plan fails -> on the bridge 'I never had a plan' -> asks Mexico 'What's the plan?' -> last line 'Mexico? Plan?'",
+   "UK 'Lovely day for it.' in every disaster (snow, storm, bridge)",
+   "'Spiritually' (USA's footprints -> France's spiritual shoes)"
+  ],
+  "heart": "Mexico talks USA across the rope bridge: 'One step. Then one more. That's the whole plan.'",
+  "chosen": "B + E: travel snow -> ship -> island -> jungle -> canyon -> cave -> treasure; Mexico secretly the smartest; cliffhanger: three knocks under Antarctica's ice"
+ },
+ "characters": {
+  "usa": {
+   "flag": "us",
+   "label": "",
+   "size": 0.24,
+   "voice": {
+    "kokoro": "am_fenrir",
+    "ref": "assets/voice_refs/v2/usa.wav",
+    "seed": 7,
+    "expressive": 1.25,
+    "pitch": -0.75,
+    "takes": 3
+   },
+   "accessory": "cowboy"
+  },
+  "uk": {
+   "flag": "gb",
+   "label": "",
+   "size": 0.21,
+   "voice": {
+    "kokoro": "bm_george",
+    "ref": "assets/voice_refs/v2/uk.wav",
+    "seed": 7,
+    "expressive": 1.25,
+    "pitch": -0.25,
+    "takes": 3
+   }
+  },
+  "france": {
+   "flag": "fr",
+   "label": "",
+   "size": 0.212,
+   "voice": {
+    "kokoro": "am_echo",
+    "ref": "assets/voice_refs/v2/france.wav",
+    "seed": 7,
+    "expressive": 1.25,
+    "pitch": 0.25,
+    "takes": 3
+   }
+  },
+  "mexico": {
+   "flag": "mx",
+   "label": "",
+   "size": 0.212,
+   "voice": {
+    "kokoro": "em_alex",
+    "ref": "assets/voice_refs/v2/mexico.wav",
+    "seed": 7,
+    "expressive": 1.25,
+    "pitch": 0.5,
+    "takes": 3
+   }
+  },
+  "japan": {
+   "flag": "jp",
+   "label": "",
+   "size": 0.2,
+   "voice": {
+    "kokoro": "am_liam",
+    "ref": "assets/voice_refs/v2/japan.wav",
+    "seed": 7,
+    "expressive": 1.25,
+    "pitch": 2.0,
+    "takes": 3
+   }
+  },
+  "antarctica": {
+   "flag": "aq",
+   "label": "",
+   "size": 0.21,
+   "voice": {
+    "kokoro": "bm_lewis",
+    "ref": "assets/voice_refs/v2/antarctica.wav",
+    "seed": 7,
+    "expressive": 1.25,
+    "pitch": 0.25,
+    "takes": 3
+   }
+  }
+ },
+ "script": [
+  {
+   "music": "mystery",
+   "intensity": 0.55
+  },
+  {
+   "ambience": "wind_ice",
+   "vol": 0.13
+  },
+  {
+   "together": [
+    {
+     "enter": "antarctica",
+     "at": [
+      0.3,
+      0.66
+     ],
+     "from": "pop",
+     "emotion": "closed",
+     "dur": 0.01
+    },
+    {
+     "prop": {
+      "id": "ice",
+      "emoji": "🧊",
+      "at": [
+       0.6,
+       0.55
+      ],
+      "size": 0.17,
+      "dur": 300,
+      "wobble": 1,
+      "sfx": "crack"
+     },
+     "block": 0.0
+    },
+    {
+     "prop": {
+      "id": "map1",
+      "emoji": "🗺️",
+      "at": [
+       0.6,
+       0.55
+      ],
+      "size": 0.08,
+      "dur": 300,
+      "wobble": 1,
+      "sfx": ""
+     },
+     "block": 0.0
+    },
+    {
+     "flash": true
+    },
+    {
+     "sfx": "crack",
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "glow",
+      "emoji": "✨",
+      "at": [
+       0.6,
+       0.44
+      ],
+      "size": 0.07,
+      "dur": 300,
+      "wobble": 6,
+      "sfx": "sparkle"
+     },
+     "block": 0.0
+    },
+    {
+     "say": "antarctica",
+     "text": "There is a map frozen in my ice. And the X... is glowing.",
+     "emotion": "surprised",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "enter": "usa",
+     "at": [
+      0.72,
+      0.68
+     ],
+     "from": "left",
+     "emotion": "happy",
+     "dur": 0.01
+    },
+    {
+     "move": "usa",
+     "to": [
+      0.8,
+      0.68
+     ],
+     "dur": 0.01
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.82,
+      0.68
+     ],
+     "dur": 1.4,
+     "hop": true
+    },
+    {
+     "face": {
+      "antarctica": "right"
+     }
+    },
+    {
+     "say": "usa",
+     "text": "Did somebody say treasure?",
+     "emotion": "happy",
+     "gesture": "cheer",
+     "delivery": "shout"
+    }
+   ]
+  },
+  {
+   "say": "antarctica",
+   "text": "Nobody said treasure.",
+   "emotion": "closed",
+   "gesture": "shrug"
+  },
+  {
+   "say": "usa",
+   "text": "I heard it in my heart.",
+   "emotion": "smug",
+   "gesture": "smug"
+  },
+  {
+   "together": [
+    {
+     "enter": "uk",
+     "at": [
+      1.05,
+      0.63
+     ],
+     "from": "right",
+     "emotion": "happy",
+     "dur": 0.01
+    },
+    {
+     "move": "uk",
+     "to": [
+      1.05,
+      0.63
+     ],
+     "dur": 0.01
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "uk",
+     "to": [
+      0.92,
+      0.63
+     ],
+     "dur": 1.3
+    },
+    {
+     "prop": {
+      "id": "cup",
+      "emoji": "☕",
+      "at": [
+       0.95,
+       0.52
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 2,
+      "sfx": "teacup"
+     },
+     "block": 0.0
+    },
+    {
+     "say": "uk",
+     "text": "Bit nippy. Lovely day for it, though.",
+     "emotion": "happy",
+     "gesture": "hold"
+    }
+   ]
+  },
+  {
+   "prop_off": "cup"
+  },
+  {
+   "together": [
+    {
+     "enter": "japan",
+     "at": [
+      0.1,
+      0.69
+     ],
+     "from": "left",
+     "emotion": "normal",
+     "dur": 0.45
+    },
+    {
+     "enter": "mexico",
+     "at": [
+      0.16,
+      0.63
+     ],
+     "from": "left",
+     "emotion": "happy",
+     "dur": 0.45
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "comp",
+      "emoji": "🧭",
+      "at": [
+       0.1,
+       0.58
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 2,
+      "sfx": "pop"
+     },
+     "block": 0.0
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.12,
+      0.69
+     ],
+     "dur": 0.6
+    },
+    {
+     "say": "japan",
+     "text": "I brought a heater, a compass, and nine snacks.",
+     "emotion": "happy",
+     "gesture": "hold"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "chili",
+      "emoji": "🌶️",
+      "at": [
+       0.18,
+       0.52
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 4,
+      "sfx": "pop"
+     },
+     "block": 0.0
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.18,
+      0.62
+     ],
+     "dur": 0.5
+    },
+    {
+     "say": "mexico",
+     "text": "I brought chilies. For warmth.",
+     "emotion": "happy",
+     "gesture": "happy"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop_off": "comp"
+    },
+    {
+     "prop_off": "chili"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "say": "antarctica",
+     "text": "My ice holds about seventy percent of Earth's fresh water. Not maps.",
+     "emotion": "smug",
+     "gesture": "talk"
+    },
+    {
+     "text": "70%",
+     "y": 0.76,
+     "size": 150,
+     "dur": 2.0,
+     "sound": "impact",
+     "color": [
+      255,
+      236,
+      80
+     ]
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "Relax. I have a plan.",
+   "emotion": "smug",
+   "gesture": "point"
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.68,
+      0.68
+     ],
+     "dur": 0.5,
+     "ease": "in"
+    },
+    {
+     "music": "comedic",
+     "intensity": 0.7
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "flash": true
+    },
+    {
+     "sfx": "crack",
+     "vol": 0.8
+    },
+    {
+     "sfx": "bonk",
+     "vol": 0.6
+    },
+    {
+     "prop_off": "ice"
+    },
+    {
+     "squash": {
+      "usa": 0.3
+     }
+    },
+    {
+     "punch": 0.14
+    },
+    {
+     "emotion": {
+      "usa": "closed",
+      "japan": "shock",
+      "mexico": "shock"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "shake": "usa",
+     "dur": 0.6
+    },
+    {
+     "say": "usa",
+     "text": "Step one... headbutt. Done.",
+     "emotion": "closed",
+     "gesture": "cheer"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "japan",
+     "to": [
+      0.48,
+      0.68
+     ],
+     "dur": 1.0,
+     "hop": true
+    },
+    {
+     "say": "japan",
+     "text": "The map is torn! Half is missing!",
+     "emotion": "surprised",
+     "gesture": "surprised"
+    }
+   ]
+  },
+  {
+   "say": "mexico",
+   "text": "Half a map is still a map, amigo.",
+   "emotion": "happy",
+   "gesture": "shrug"
+  },
+  {
+   "say": "usa",
+   "text": "Then let's go. To the boat!",
+   "emotion": "happy",
+   "gesture": "cheer",
+   "delivery": "shout"
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      1.15,
+      0.68
+     ],
+     "dur": 0.9,
+     "hop": true
+    },
+    {
+     "move": "uk",
+     "to": [
+      1.15,
+      0.63
+     ],
+     "dur": 1.0
+    },
+    {
+     "move": "mexico",
+     "to": [
+      1.15,
+      0.62
+     ],
+     "dur": 1.2,
+     "hop": true
+    },
+    {
+     "move": "japan",
+     "to": [
+      1.15,
+      0.68
+     ],
+     "dur": 1.1,
+     "hop": true
+    },
+    {
+     "face": {
+      "antarctica": "right"
+     }
+    }
+   ]
+  },
+  {
+   "wait": 0.3
+  },
+  {
+   "say": "antarctica",
+   "text": "...You forgot the map.",
+   "emotion": "closed",
+   "gesture": "point"
+  },
+  {
+   "together": [
+    {
+     "move": "japan",
+     "to": [
+      0.62,
+      0.68
+     ],
+     "dur": 0.6
+    },
+    {
+     "sfx": "zip",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop_off": "map1"
+    },
+    {
+     "prop_off": "glow"
+    },
+    {
+     "sfx": "grab",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "japan",
+     "to": [
+      1.15,
+      0.68
+     ],
+     "dur": 0.5
+    },
+    {
+     "say": "japan",
+     "text": "Thank you. Sorry. Bye.",
+     "emotion": "happy",
+     "gesture": "wave",
+     "delivery": "fast"
+    }
+   ]
+  },
+  {
+   "say": "antarctica",
+   "text": "Please don't come back.",
+   "emotion": "closed",
+   "gesture": "wave"
+  },
+  {
+   "together": [
+    {
+     "scene": "pano_ship",
+     "transition": "whip",
+     "dur": 0.3
+    },
+    {
+     "ambience": [
+      "storm"
+     ],
+     "vol": 0.12
+    },
+    {
+     "music": "tension",
+     "intensity": 0.75
+    },
+    {
+     "move": "antarctica",
+     "to": [
+      1.3,
+      0.66
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "usa",
+     "to": [
+      0.5,
+      0.68
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.2,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.33,
+      0.7
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.76,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "emotion": {
+      "usa": "happy",
+      "uk": "closed",
+      "japan": "scared",
+      "mexico": "sad"
+     }
+    },
+    {
+     "prop": {
+      "id": "wave",
+      "emoji": "🌊",
+      "at": [
+       0.88,
+       0.58
+      ],
+      "size": 0.12,
+      "dur": 300,
+      "wobble": 6,
+      "sfx": "splash"
+     },
+     "block": 0.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "flash": true
+    },
+    {
+     "sfx": "thunder",
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.54,
+      0.68
+     ],
+     "dur": 0.8
+    },
+    {
+     "say": "usa",
+     "text": "Captain USA, sailing to glory!",
+     "emotion": "happy",
+     "gesture": "cheer",
+     "delivery": "shout"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "uk",
+     "to": [
+      0.14,
+      0.63
+     ],
+     "dur": 0.5
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.2,
+      0.63
+     ],
+     "dur": 0.5
+    },
+    {
+     "shake": "uk",
+     "dur": 0.6
+    },
+    {
+     "say": "uk",
+     "text": "Lovely day for it.",
+     "emotion": "closed",
+     "gesture": "hold"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "shake": "japan",
+     "dur": 0.8
+    },
+    {
+     "say": "japan",
+     "text": "Waves, three meters. I'm calm. I'm very calm.",
+     "emotion": "scared",
+     "gesture": "scared",
+     "delivery": "fast"
+    }
+   ]
+  },
+  {
+   "say": "mexico",
+   "text": "My stomach is dancing salsa. Why?",
+   "emotion": "sad",
+   "gesture": "sad"
+  },
+  {
+   "say": "japan",
+   "text": "Eyes say still, inner ear says moving. Mixed signals. That's seasickness.",
+   "emotion": "normal",
+   "gesture": "talk"
+  },
+  {
+   "say": "mexico",
+   "text": "Then tell my brain to pick one!",
+   "emotion": "angry",
+   "gesture": "angry",
+   "delivery": "shout"
+  },
+  {
+   "say": "japan",
+   "text": "Look at the horizon. It helps.",
+   "emotion": "happy",
+   "gesture": "point"
+  },
+  {
+   "together": [
+    {
+     "flash": true
+    },
+    {
+     "sfx": "thunder",
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "say": "uk",
+   "text": "Which one? I count four.",
+   "emotion": "closed",
+   "gesture": "shrug"
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "bigwave",
+      "emoji": "🌊",
+      "at": [
+       0.95,
+       0.46
+      ],
+      "size": 0.2,
+      "dur": 300,
+      "wobble": 8,
+      "sfx": "splash"
+     },
+     "block": 0.0
+    },
+    {
+     "music": "action",
+     "intensity": 0.8
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "Relax. I have a plan. We steer INTO it!",
+   "emotion": "smug",
+   "gesture": "point",
+   "punch": true
+  },
+  {
+   "together": [
+    {
+     "emotion": {
+      "uk": "shock",
+      "japan": "shock",
+      "mexico": "shock"
+     }
+    },
+    {
+     "squash": {
+      "uk": 0.25,
+      "japan": 0.25,
+      "mexico": 0.25
+     }
+    },
+    {
+     "say": "mexico",
+     "text": "No, no, no, NO!",
+     "emotion": "shock",
+     "gesture": "scared",
+     "delivery": "shout"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "flash": true
+    },
+    {
+     "sfx": "splash",
+     "vol": 0.8
+    },
+    {
+     "camshake": 0.012,
+     "dur": 0.6
+    },
+    {
+     "prop_off": "bigwave"
+    },
+    {
+     "move": "usa",
+     "to": [
+      0.88,
+      0.68
+     ],
+     "dur": 0.6
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.62,
+      0.63
+     ],
+     "dur": 0.6
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.74,
+      0.7
+     ],
+     "dur": 0.6
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.9,
+      0.62
+     ],
+     "dur": 0.6
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.4,
+      0.68
+     ],
+     "dur": 0.7
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.12,
+      0.63
+     ],
+     "dur": 0.7
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.26,
+      0.7
+     ],
+     "dur": 0.7
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.6,
+      0.62
+     ],
+     "dur": 0.7
+    },
+    {
+     "sfx": "slide_whistle",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop_off": "wave"
+    },
+    {
+     "music": "mystery",
+     "intensity": 0.5
+    },
+    {
+     "ambience": [
+      "harbour"
+     ],
+     "vol": 0.1
+    },
+    {
+     "emotion": {
+      "usa": "closed",
+      "uk": "closed",
+      "japan": "normal",
+      "mexico": "sad"
+     }
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "Step two... worked great.",
+   "emotion": "closed",
+   "gesture": "cheer"
+  },
+  {
+   "say": "uk",
+   "text": "Marvellous. I'm mostly sea now.",
+   "emotion": "closed",
+   "gesture": "facepalm"
+  },
+  {
+   "say": "usa",
+   "text": "Real pirates sailed seas like this, right?",
+   "emotion": "surprised",
+   "gesture": "talk"
+  },
+  {
+   "together": [
+    {
+     "move": "japan",
+     "to": [
+      0.3,
+      0.7
+     ],
+     "dur": 0.5
+    },
+    {
+     "say": "japan",
+     "text": "The pirate ship Whydah sank off Cape Cod in 1717.",
+     "emotion": "normal",
+     "gesture": "talk"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "say": "japan",
+     "text": "Found in 1984. Its bell proved the name.",
+     "emotion": "happy",
+     "gesture": "point"
+    },
+    {
+     "prop": {
+      "id": "bell",
+      "emoji": "🔔",
+      "at": [
+       0.3,
+       0.52
+      ],
+      "size": 0.06,
+      "dur": 300,
+      "wobble": 3,
+      "sfx": "bell"
+     },
+     "block": 0.0
+    },
+    {
+     "text": "1984",
+     "y": 0.76,
+     "size": 150,
+     "dur": 2.0,
+     "sound": "impact",
+     "color": [
+      255,
+      236,
+      80
+     ]
+    }
+   ]
+  },
+  {
+   "prop_off": "bell"
+  },
+  {
+   "say": "usa",
+   "text": "So pirate treasure is REAL.",
+   "emotion": "love",
+   "gesture": "cheer"
+  },
+  {
+   "say": "uk",
+   "text": "Usually at the bottom of the sea, sadly.",
+   "emotion": "sad",
+   "gesture": "shrug"
+  },
+  {
+   "together": [
+    {
+     "music": "bouncy",
+     "intensity": 0.6
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.66,
+      0.62
+     ],
+     "dur": 0.6,
+     "hop": true
+    },
+    {
+     "say": "mexico",
+     "text": "Land! I see land!",
+     "emotion": "happy",
+     "gesture": "point",
+     "delivery": "shout"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "scene": "pano_island",
+     "transition": "whip",
+     "dur": 0.3
+    },
+    {
+     "ambience": [
+      "beach"
+     ],
+     "vol": 0.12
+    },
+    {
+     "music": "tropical",
+     "intensity": 0.6
+    },
+    {
+     "move": "usa",
+     "to": [
+      -0.15,
+      0.68
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "uk",
+     "to": [
+      -0.15,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "japan",
+     "to": [
+      -0.15,
+      0.7
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "mexico",
+     "to": [
+      -0.15,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "emotion": {
+      "usa": "happy",
+      "uk": "happy",
+      "japan": "normal",
+      "mexico": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.44,
+      0.68
+     ],
+     "dur": 2.0,
+     "hop": true
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.3,
+      0.64
+     ],
+     "dur": 2.2
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.12,
+      0.63
+     ],
+     "dur": 2.4
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.2,
+      0.7
+     ],
+     "dur": 2.3
+    },
+    {
+     "say": "usa",
+     "text": "Treasure Island! Smell that? That's victory.",
+     "emotion": "happy",
+     "gesture": "cheer"
+    }
+   ]
+  },
+  {
+   "say": "uk",
+   "text": "That's seaweed, old chap.",
+   "emotion": "closed",
+   "gesture": "point"
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "fp1",
+      "emoji": "👣",
+      "at": [
+       0.62,
+       0.72
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 0,
+      "sfx": "squish"
+     },
+     "block": 0.0
+    },
+    {
+     "prop": {
+      "id": "fp2",
+      "emoji": "👣",
+      "at": [
+       0.72,
+       0.7
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 0,
+      "sfx": ""
+     },
+     "block": 0.0
+    },
+    {
+     "music": "sneaky",
+     "intensity": 0.6
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "japan",
+     "to": [
+      0.54,
+      0.7
+     ],
+     "dur": 1.1
+    },
+    {
+     "say": "japan",
+     "text": "Footprints. Fresh ones.",
+     "emotion": "surprised",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "Relax. They're mine.",
+   "emotion": "smug",
+   "gesture": "smug"
+  },
+  {
+   "say": "uk",
+   "text": "You've been on the boat all day.",
+   "emotion": "normal",
+   "gesture": "shrug"
+  },
+  {
+   "say": "usa",
+   "text": "...Spiritually mine.",
+   "emotion": "closed",
+   "gesture": "shrug"
+  },
+  {
+   "together": [
+    {
+     "move": "mexico",
+     "to": [
+      0.4,
+      0.64
+     ],
+     "dur": 0.8
+    },
+    {
+     "say": "mexico",
+     "text": "They go behind that palm tree. Shh.",
+     "emotion": "scared",
+     "gesture": "point",
+     "delivery": "whisper"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.66,
+      0.68
+     ],
+     "dur": 1.6
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.54,
+      0.7
+     ],
+     "dur": 1.6
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.42,
+      0.64
+     ],
+     "dur": 1.6
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.28,
+      0.63
+     ],
+     "dur": 1.6
+    },
+    {
+     "sfx": "tiptoe",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "coco",
+      "emoji": "🥥",
+      "at": [
+       0.66,
+       0.12
+      ],
+      "size": 0.07,
+      "dur": 300,
+      "wobble": 0,
+      "sfx": "",
+      "to": [
+       0.66,
+       0.52
+      ],
+      "fly": 0.45
+     },
+     "block": 0.0
+    },
+    {
+     "sfx": "whoosh",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "together": [
+    {
+     "sfx": "bonk",
+     "vol": 0.8
+    },
+    {
+     "squash": {
+      "usa": 0.32
+     }
+    },
+    {
+     "punch": 0.12
+    },
+    {
+     "emotion": {
+      "usa": "angry"
+     }
+    },
+    {
+     "prop_off": "coco"
+    },
+    {
+     "prop_off": "fp1"
+    },
+    {
+     "prop_off": "fp2"
+    },
+    {
+     "prop": {
+      "id": "coco2",
+      "emoji": "🥥",
+      "at": [
+       0.74,
+       0.72
+      ],
+      "size": 0.06,
+      "dur": 300,
+      "wobble": 1,
+      "sfx": ""
+     },
+     "block": 0.0
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "Ow! Who threw that?!",
+   "emotion": "angry",
+   "gesture": "angry",
+   "delivery": "shout"
+  },
+  {
+   "together": [
+    {
+     "enter": "france",
+     "at": [
+      0.86,
+      0.63
+     ],
+     "from": "right",
+     "emotion": "smug",
+     "dur": 0.5
+    },
+    {
+     "music": "quirky",
+     "intensity": 0.6
+    }
+   ]
+  },
+  {
+   "say": "france",
+   "text": "Bonjour. I threw nothing. That was gravity.",
+   "emotion": "smug",
+   "gesture": "shrug"
+  },
+  {
+   "together": [
+    {
+     "emotion": {
+      "usa": "shock",
+      "japan": "shock",
+      "mexico": "shock",
+      "uk": "surprised"
+     }
+    },
+    {
+     "squash": {
+      "usa": 0.25,
+      "japan": 0.2,
+      "mexico": 0.2
+     }
+    },
+    {
+     "say": "usa",
+     "text": "France?! What are you doing here?",
+     "emotion": "shock",
+     "gesture": "surprised",
+     "delivery": "shout"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "map2",
+      "emoji": "🗺️",
+      "at": [
+       0.86,
+       0.5
+      ],
+      "size": 0.07,
+      "dur": 300,
+      "wobble": 2,
+      "sfx": "page"
+     },
+     "block": 0.0
+    },
+    {
+     "say": "france",
+     "text": "Same as you. Hunting treasure.",
+     "emotion": "smug",
+     "gesture": "hold"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "japan",
+     "to": [
+      0.6,
+      0.7
+     ],
+     "dur": 0.5,
+     "hop": true
+    },
+    {
+     "say": "japan",
+     "text": "He has the other half!",
+     "emotion": "surprised",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "say": "france",
+   "text": "It washed up in a bottle, on my beach in Nice. Very nice.",
+   "emotion": "smug",
+   "gesture": "talk"
+  },
+  {
+   "together": [
+    {
+     "move": "mexico",
+     "to": [
+      0.74,
+      0.64
+     ],
+     "dur": 1.0
+    },
+    {
+     "prop_off": "coco2"
+    },
+    {
+     "prop": {
+      "id": "coco3",
+      "emoji": "🥥",
+      "at": [
+       0.8,
+       0.52
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 1,
+      "sfx": ""
+     },
+     "block": 0.0
+    },
+    {
+     "music": "heartfelt",
+     "intensity": 0.4
+    },
+    {
+     "say": "mexico",
+     "text": "Coconuts can float across oceans and still sprout on a new beach. Brave little guys.",
+     "emotion": "love",
+     "gesture": "hold"
+    }
+   ]
+  },
+  {
+   "prop_off": "coco3"
+  },
+  {
+   "together": [
+    {
+     "music": "tension",
+     "intensity": 0.6
+    },
+    {
+     "move": "usa",
+     "to": [
+      0.68,
+      0.68
+     ],
+     "dur": 0.6
+    },
+    {
+     "say": "usa",
+     "text": "Give us your half.",
+     "emotion": "angry",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "france",
+     "to": [
+      0.84,
+      0.63
+     ],
+     "dur": 0.4
+    },
+    {
+     "say": "france",
+     "text": "Give me YOUR half.",
+     "emotion": "angry",
+     "gesture": "angry",
+     "punch": true
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "uk",
+     "to": [
+      0.52,
+      0.63
+     ],
+     "dur": 1.2
+    },
+    {
+     "say": "uk",
+     "text": "Gentlemen. Or... we join the halves and share?",
+     "emotion": "normal",
+     "gesture": "talk"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emotion": {
+      "usa": "closed",
+      "france": "closed"
+     }
+    },
+    {
+     "say": "france",
+     "text": "Fine. But I get the biggest share.",
+     "emotion": "smug",
+     "gesture": "smug"
+    }
+   ]
+  },
+  {
+   "say": "japan",
+   "text": "I'll do the math later.",
+   "emotion": "closed",
+   "gesture": "facepalm"
+  },
+  {
+   "together": [
+    {
+     "prop_off": "map2"
+    },
+    {
+     "prop": {
+      "id": "mapfull",
+      "emoji": "🗺️",
+      "at": [
+       0.76,
+       0.48
+      ],
+      "size": 0.1,
+      "dur": 300,
+      "wobble": 2,
+      "sfx": "sparkle"
+     },
+     "block": 0.0
+    },
+    {
+     "flash": true
+    },
+    {
+     "sfx": "chime",
+     "vol": 0.6
+    },
+    {
+     "music": "mystery",
+     "intensity": 0.6
+    },
+    {
+     "emotion": {
+      "usa": "surprised",
+      "france": "surprised",
+      "japan": "surprised",
+      "mexico": "surprised",
+      "uk": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "say": "japan",
+   "text": "The path goes through a jungle temple.",
+   "emotion": "surprised",
+   "gesture": "point"
+  },
+  {
+   "say": "france",
+   "text": "A jungle? My shoes are from Paris.",
+   "emotion": "sad",
+   "gesture": "facepalm"
+  },
+  {
+   "say": "uk",
+   "text": "You don't have feet.",
+   "emotion": "closed",
+   "gesture": "shrug"
+  },
+  {
+   "say": "france",
+   "text": "...Spiritual shoes.",
+   "emotion": "smug",
+   "gesture": "smug"
+  },
+  {
+   "together": [
+    {
+     "prop_off": "mapfull"
+    },
+    {
+     "music": "quirky",
+     "intensity": 0.6
+    },
+    {
+     "prop": {
+      "id": "pool",
+      "emoji": "🌊",
+      "at": [
+       0.76,
+       0.77
+      ],
+      "size": 0.1,
+      "dur": 300,
+      "wobble": 4,
+      "sfx": "splash"
+     },
+     "block": 0.0
+    },
+    {
+     "prop": {
+      "id": "st1",
+      "emoji": "🪨",
+      "at": [
+       0.64,
+       0.75
+      ],
+      "size": 0.045,
+      "dur": 300,
+      "wobble": 0,
+      "sfx": ""
+     },
+     "block": 0.0
+    },
+    {
+     "prop": {
+      "id": "st2",
+      "emoji": "🪨",
+      "at": [
+       0.76,
+       0.71
+      ],
+      "size": 0.045,
+      "dur": 300,
+      "wobble": 0,
+      "sfx": ""
+     },
+     "block": 0.0
+    },
+    {
+     "prop": {
+      "id": "st3",
+      "emoji": "🪨",
+      "at": [
+       0.88,
+       0.75
+      ],
+      "size": 0.045,
+      "dur": 300,
+      "wobble": 0,
+      "sfx": ""
+     },
+     "block": 0.0
+    },
+    {
+     "move": "usa",
+     "to": [
+      0.42,
+      0.68
+     ],
+     "dur": 1.6
+    },
+    {
+     "move": "france",
+     "to": [
+      0.52,
+      0.63
+     ],
+     "dur": 1.6
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.33,
+      0.7
+     ],
+     "dur": 1.6
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.22,
+      0.64
+     ],
+     "dur": 1.6
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.12,
+      0.63
+     ],
+     "dur": 1.6
+    },
+    {
+     "say": "japan",
+     "text": "Map says: to reach the jungle, walk like the guard.",
+     "emotion": "normal",
+     "gesture": "hold"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "crab",
+      "emoji": "🦀",
+      "at": [
+       0.76,
+       0.66
+      ],
+      "size": 0.06,
+      "dur": 300,
+      "wobble": 5,
+      "sfx": "snap"
+     },
+     "block": 0.0
+    },
+    {
+     "jump": "france",
+     "height": 0.06
+    },
+    {
+     "emotion": {
+      "france": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "snap",
+     "vol": 0.8
+    },
+    {
+     "shake": "france",
+     "dur": 0.5
+    },
+    {
+     "move": "france",
+     "to": [
+      0.5,
+      0.63
+     ],
+     "dur": 0.35,
+     "hop": true
+    },
+    {
+     "emotion": {
+      "france": "scared"
+     }
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "Relax. I have a plan. Full speed, straight across!",
+   "emotion": "smug",
+   "gesture": "cheer"
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.66,
+      0.71
+     ],
+     "dur": 0.55,
+     "hop": true,
+     "ease": "in"
+    },
+    {
+     "sfx": "whoosh",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "flash": true
+    },
+    {
+     "sfx": "splash",
+     "vol": 0.8
+    },
+    {
+     "camshake": 0.008,
+     "dur": 0.5
+    },
+    {
+     "squash": {
+      "usa": 0.3
+     }
+    },
+    {
+     "punch": 0.12
+    },
+    {
+     "emotion": {
+      "usa": "closed",
+      "japan": "shock",
+      "mexico": "shock"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.42,
+      0.68
+     ],
+     "dur": 1.0,
+     "hop": true
+    },
+    {
+     "shake": "usa",
+     "dur": 0.5
+    },
+    {
+     "say": "usa",
+     "text": "Step three... very refreshing.",
+     "emotion": "closed",
+     "gesture": "facepalm"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "mexico",
+     "to": [
+      0.25,
+      0.64
+     ],
+     "dur": 0.6
+    },
+    {
+     "say": "mexico",
+     "text": "Look, amigo. He walks sideways. Zig, zag. Like the stones.",
+     "emotion": "happy",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "snack",
+      "emoji": "🍙",
+      "at": [
+       0.33,
+       0.58
+      ],
+      "size": 0.045,
+      "dur": 300,
+      "wobble": 3,
+      "sfx": "pop"
+     },
+     "block": 0.0
+    },
+    {
+     "say": "japan",
+     "text": "Snack for the guard. I packed nine. Now... seven?",
+     "emotion": "surprised",
+     "gesture": "hold"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emotion": {
+      "japan": "angry"
+     }
+    },
+    {
+     "say": "usa",
+     "text": "Don't look at me. I'm wet.",
+     "emotion": "closed",
+     "gesture": "shrug",
+     "delivery": "fast"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop_off": "snack"
+    },
+    {
+     "prop_off": "crab"
+    },
+    {
+     "prop": {
+      "id": "crab2",
+      "emoji": "🦀",
+      "at": [
+       0.76,
+       0.66
+      ],
+      "size": 0.06,
+      "dur": 300,
+      "wobble": 5,
+      "sfx": "",
+      "to": [
+       0.95,
+       0.72
+      ],
+      "fly": 0.6
+     },
+     "block": 0.0
+    },
+    {
+     "sfx": "grab",
+     "vol": 0.5
+    },
+    {
+     "sfx": "squeak",
+     "vol": 0.5
+    },
+    {
+     "emotion": {
+      "japan": "happy",
+      "usa": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.54,
+      0.65
+     ],
+     "dur": 0.5,
+     "hop": true
+    },
+    {
+     "move": "france",
+     "to": [
+      0.62,
+      0.6
+     ],
+     "dur": 0.5,
+     "hop": true
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.45,
+      0.67
+     ],
+     "dur": 0.5,
+     "hop": true
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.37,
+      0.61
+     ],
+     "dur": 0.5,
+     "hop": true
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.24,
+      0.6
+     ],
+     "dur": 0.5,
+     "hop": true
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.66,
+      0.68
+     ],
+     "dur": 0.5,
+     "hop": true
+    },
+    {
+     "move": "france",
+     "to": [
+      0.74,
+      0.63
+     ],
+     "dur": 0.5,
+     "hop": true
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.57,
+      0.7
+     ],
+     "dur": 0.5,
+     "hop": true
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.49,
+      0.64
+     ],
+     "dur": 0.5,
+     "hop": true
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.36,
+      0.63
+     ],
+     "dur": 0.5,
+     "hop": true
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      1.15,
+      0.68
+     ],
+     "dur": 1.0,
+     "hop": true
+    },
+    {
+     "move": "france",
+     "to": [
+      1.15,
+      0.63
+     ],
+     "dur": 0.9,
+     "hop": true
+    },
+    {
+     "move": "japan",
+     "to": [
+      1.15,
+      0.7
+     ],
+     "dur": 1.1,
+     "hop": true
+    },
+    {
+     "move": "mexico",
+     "to": [
+      1.15,
+      0.64
+     ],
+     "dur": 1.2,
+     "hop": true
+    },
+    {
+     "move": "uk",
+     "to": [
+      1.15,
+      0.63
+     ],
+     "dur": 1.2,
+     "hop": true
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop_off": "pool"
+    },
+    {
+     "prop_off": "st1"
+    },
+    {
+     "prop_off": "st2"
+    },
+    {
+     "prop_off": "st3"
+    },
+    {
+     "prop_off": "crab2"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "scene": "pano_jungle",
+     "transition": "whip",
+     "dur": 0.3
+    },
+    {
+     "ambience": [
+      "meadow",
+      "night"
+     ],
+     "vol": 0.12
+    },
+    {
+     "music": "sneaky",
+     "intensity": 0.6
+    },
+    {
+     "prop_off": "mapfull"
+    },
+    {
+     "move": "usa",
+     "to": [
+      -0.12,
+      0.68
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "japan",
+     "to": [
+      -0.24,
+      0.7
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "mexico",
+     "to": [
+      -0.36,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "france",
+     "to": [
+      -0.48,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "uk",
+     "to": [
+      -0.6,
+      0.62
+     ],
+     "dur": 0.01
+    },
+    {
+     "emotion": {
+      "usa": "smug",
+      "japan": "normal",
+      "mexico": "happy",
+      "france": "sad",
+      "uk": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.62,
+      0.68
+     ],
+     "dur": 2.4
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.48,
+      0.7
+     ],
+     "dur": 2.4
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.34,
+      0.64
+     ],
+     "dur": 2.4
+    },
+    {
+     "move": "france",
+     "to": [
+      0.2,
+      0.63
+     ],
+     "dur": 2.4
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.08,
+      0.62
+     ],
+     "dur": 2.4
+    },
+    {
+     "say": "usa",
+     "text": "Relax. I have a plan. Follow me.",
+     "emotion": "smug",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "say": "japan",
+   "text": "The map says: do not step on the shiny stone.",
+   "emotion": "normal",
+   "gesture": "hold"
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.7,
+      0.68
+     ],
+     "dur": 0.5
+    },
+    {
+     "sfx": "click",
+     "vol": 0.8
+    },
+    {
+     "prop": {
+      "id": "stone",
+      "emoji": "💎",
+      "at": [
+       0.71,
+       0.73
+      ],
+      "size": 0.04,
+      "dur": 300,
+      "wobble": 0,
+      "sfx": ""
+     },
+     "block": 0.0
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "What shiny stone?",
+   "emotion": "surprised",
+   "gesture": "shrug"
+  },
+  {
+   "together": [
+    {
+     "sfx": "rustle",
+     "vol": 0.8
+    },
+    {
+     "prop": {
+      "id": "lf1",
+      "emoji": "🍃",
+      "at": [
+       0.66,
+       0.3
+      ],
+      "size": 0.07,
+      "dur": 300,
+      "wobble": 8,
+      "sfx": "",
+      "to": [
+       0.7,
+       0.6
+      ],
+      "fly": 0.8
+     },
+     "block": 0.0
+    },
+    {
+     "prop": {
+      "id": "lf2",
+      "emoji": "🍂",
+      "at": [
+       0.74,
+       0.25
+      ],
+      "size": 0.07,
+      "dur": 300,
+      "wobble": 8,
+      "sfx": "",
+      "to": [
+       0.72,
+       0.62
+      ],
+      "fly": 0.9
+     },
+     "block": 0.0
+    },
+    {
+     "prop": {
+      "id": "lf3",
+      "emoji": "🍃",
+      "at": [
+       0.7,
+       0.2
+      ],
+      "size": 0.08,
+      "dur": 300,
+      "wobble": 8,
+      "sfx": "",
+      "to": [
+       0.68,
+       0.64
+      ],
+      "fly": 1.0
+     },
+     "block": 0.0
+    },
+    {
+     "music": "comedic",
+     "intensity": 0.7
+    }
+   ]
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "together": [
+    {
+     "emotion": {
+      "usa": "closed"
+     }
+    },
+    {
+     "squash": {
+      "usa": 0.2
+     }
+    },
+    {
+     "say": "uk",
+     "text": "Ah. Autumn came early.",
+     "emotion": "happy",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop_off": "lf1"
+    },
+    {
+     "prop_off": "lf2"
+    },
+    {
+     "prop_off": "lf3"
+    },
+    {
+     "prop_off": "stone"
+    },
+    {
+     "shake": "usa",
+     "dur": 0.4
+    },
+    {
+     "sfx": "swish",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "france",
+     "to": [
+      0.3,
+      0.63
+     ],
+     "dur": 0.8
+    },
+    {
+     "prop": {
+      "id": "vine",
+      "emoji": "🌿",
+      "at": [
+       0.3,
+       0.52
+      ],
+      "size": 0.09,
+      "dur": 300,
+      "wobble": 6,
+      "sfx": "squish"
+     },
+     "block": 0.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emotion": {
+      "france": "scared"
+     }
+    },
+    {
+     "shake": "france",
+     "dur": 0.8
+    },
+    {
+     "say": "france",
+     "text": "Help! The vine! It is in love with me!",
+     "emotion": "scared",
+     "gesture": "scared",
+     "delivery": "shout"
+    }
+   ]
+  },
+  {
+   "say": "mexico",
+   "text": "It's just sticky. Wiggle left, amigo.",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "together": [
+    {
+     "shake": "france",
+     "dur": 0.5
+    },
+    {
+     "sfx": "squish",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop_off": "vine"
+    },
+    {
+     "sfx": "boing",
+     "vol": 0.6
+    },
+    {
+     "jump": "france",
+     "height": 0.08
+    },
+    {
+     "emotion": {
+      "france": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "say": "france",
+   "text": "Free! I am free! Magnifique!",
+   "emotion": "happy",
+   "gesture": "cheer"
+  },
+  {
+   "together": [
+    {
+     "music": "sneaky",
+     "intensity": 0.6
+    },
+    {
+     "prop": {
+      "id": "door",
+      "emoji": "🗿",
+      "at": [
+       0.88,
+       0.52
+      ],
+      "size": 0.16,
+      "dur": 300,
+      "wobble": 0,
+      "sfx": "stone"
+     },
+     "block": 0.0
+    },
+    {
+     "move": "usa",
+     "to": [
+      0.72,
+      0.68
+     ],
+     "dur": 1.4
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.6,
+      0.7
+     ],
+     "dur": 1.8
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.48,
+      0.64
+     ],
+     "dur": 1.8
+    },
+    {
+     "move": "france",
+     "to": [
+      0.36,
+      0.63
+     ],
+     "dur": 1.8
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.24,
+      0.62
+     ],
+     "dur": 1.8
+    },
+    {
+     "say": "japan",
+     "text": "Temple door. It opens only for good manners.",
+     "emotion": "surprised",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.77,
+      0.68
+     ],
+     "dur": 0.5,
+     "hop": true
+    },
+    {
+     "say": "usa",
+     "text": "OPEN UP! ...Pretty please?",
+     "emotion": "angry",
+     "gesture": "angry",
+     "delivery": "shout",
+     "punch": true
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "fail",
+     "vol": 0.5
+    },
+    {
+     "emotion": {
+      "usa": "sad"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "uk",
+     "to": [
+      0.54,
+      0.62
+     ],
+     "dur": 1.2
+    },
+    {
+     "say": "uk",
+     "text": "Terribly sorry to bother you. Might we come in?",
+     "emotion": "normal",
+     "gesture": "talk"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "stone",
+     "vol": 0.8
+    },
+    {
+     "camshake": 0.01,
+     "dur": 0.8
+    },
+    {
+     "flash": true
+    },
+    {
+     "prop_off": "door"
+    },
+    {
+     "prop": {
+      "id": "chest",
+      "emoji": "📦",
+      "at": [
+       0.88,
+       0.64
+      ],
+      "size": 0.07,
+      "dur": 300,
+      "wobble": 2,
+      "sfx": "chime"
+     },
+     "block": 0.0
+    },
+    {
+     "music": "dramatic_reveal",
+     "intensity": 0.6
+    },
+    {
+     "emotion": {
+      "usa": "surprised",
+      "japan": "surprised",
+      "mexico": "surprised",
+      "france": "surprised",
+      "uk": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "say": "mexico",
+   "text": "Of course it opened. The door is British.",
+   "emotion": "happy",
+   "gesture": "shrug"
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.81,
+      0.68
+     ],
+     "dur": 0.5,
+     "hop": true
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.72,
+      0.7
+     ],
+     "dur": 0.8
+    },
+    {
+     "prop": {
+      "id": "note",
+      "emoji": "📝",
+      "at": [
+       0.86,
+       0.52
+      ],
+      "size": 0.06,
+      "dur": 300,
+      "wobble": 3,
+      "sfx": "page"
+     },
+     "block": 0.0
+    },
+    {
+     "say": "japan",
+     "text": "Empty. A note: 'Wrong temple. Gold is past the canyon.'",
+     "emotion": "surprised",
+     "gesture": "hold"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "music": "tension",
+     "intensity": 0.65
+    },
+    {
+     "emotion": {
+      "usa": "shock",
+      "mexico": "sad",
+      "uk": "surprised"
+     }
+    },
+    {
+     "say": "france",
+     "text": "A trick! Then France goes alone. With MY half.",
+     "emotion": "angry",
+     "gesture": "point",
+     "punch": true
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "france",
+     "to": [
+      0.18,
+      0.63
+     ],
+     "dur": 1.4,
+     "hop": true
+    },
+    {
+     "say": "mexico",
+     "text": "Half a map is still a map. Half a team is just lonely.",
+     "emotion": "sad",
+     "gesture": "talk"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "click",
+     "vol": 0.8
+    },
+    {
+     "prop_off": "note"
+    },
+    {
+     "emotion": {
+      "usa": "closed"
+     }
+    },
+    {
+     "say": "usa",
+     "text": "Small question. Was the chest... shiny?",
+     "emotion": "closed",
+     "gesture": "shrug"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "roll",
+     "vol": 0.8
+    },
+    {
+     "camshake": 0.008,
+     "dur": 1.0
+    },
+    {
+     "music": "chase",
+     "intensity": 0.85
+    },
+    {
+     "prop": {
+      "id": "bigcoco",
+      "emoji": "🥥",
+      "at": [
+       0.02,
+       0.58
+      ],
+      "size": 0.16,
+      "dur": 3.4,
+      "wobble": 0,
+      "sfx": "",
+      "to": [
+       1.1,
+       0.62
+      ],
+      "fly": 3.4
+     },
+     "block": 0.0
+    }
+   ]
+  },
+  {
+   "say": "japan",
+   "text": "Rolling coconut. Very big. RUN!",
+   "emotion": "scared",
+   "gesture": "scared",
+   "delivery": "shout"
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      1.15,
+      0.68
+     ],
+     "dur": 1.3,
+     "hop": true
+    },
+    {
+     "move": "japan",
+     "to": [
+      1.15,
+      0.7
+     ],
+     "dur": 1.2,
+     "hop": true
+    },
+    {
+     "move": "mexico",
+     "to": [
+      1.15,
+      0.64
+     ],
+     "dur": 1.4,
+     "hop": true
+    },
+    {
+     "move": "france",
+     "to": [
+      1.15,
+      0.63
+     ],
+     "dur": 1.5,
+     "hop": true
+    },
+    {
+     "move": "uk",
+     "to": [
+      1.15,
+      0.62
+     ],
+     "dur": 1.8
+    },
+    {
+     "say": "france",
+     "text": "I am too beautiful to be squished!",
+     "emotion": "crying",
+     "gesture": "scared",
+     "delivery": "shout"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "say": "uk",
+     "text": "Brisk walk, everyone. Brisk walk.",
+     "emotion": "closed",
+     "gesture": "hold"
+    },
+    {
+     "emotion": {
+      "uk": "closed"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop_off": "chest"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "scene": "pano_canyon",
+     "transition": "whip",
+     "dur": 0.3
+    },
+    {
+     "ambience": [
+      "stream"
+     ],
+     "vol": 0.12
+    },
+    {
+     "music": "suspense",
+     "intensity": 0.6
+    },
+    {
+     "prop_off": "bigcoco"
+    },
+    {
+     "move": "usa",
+     "to": [
+      0.16,
+      0.66
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.06,
+      0.69
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.28,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "france",
+     "to": [
+      -0.12,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "uk",
+     "to": [
+      -0.24,
+      0.62
+     ],
+     "dur": 0.01
+    },
+    {
+     "emotion": {
+      "usa": "surprised",
+      "japan": "surprised",
+      "mexico": "love",
+      "france": "scared",
+      "uk": "normal"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "france",
+     "to": [
+      0.08,
+      0.62
+     ],
+     "dur": 0.8,
+     "hop": true
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.4,
+      0.62
+     ],
+     "dur": 1.6
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.04,
+      0.69
+     ],
+     "dur": 0.3
+    },
+    {
+     "say": "mexico",
+     "text": "Whoa. Look at that waterfall!",
+     "emotion": "love",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "say": "japan",
+     "text": "Angel Falls in Venezuela is higher. Nine hundred seventy-nine meters!",
+     "emotion": "happy",
+     "gesture": "point"
+    },
+    {
+     "text": "979 m",
+     "y": 0.76,
+     "size": 150,
+     "dur": 2.0,
+     "sound": "impact",
+     "color": [
+      255,
+      236,
+      80
+     ]
+    }
+   ]
+  },
+  {
+   "say": "france",
+   "text": "Show-off waterfall.",
+   "emotion": "smug",
+   "gesture": "shrug"
+  },
+  {
+   "together": [
+    {
+     "move": "france",
+     "to": [
+      0.1,
+      0.62
+     ],
+     "dur": 0.4,
+     "hop": true
+    },
+    {
+     "say": "france",
+     "text": "I only ran with you because the coconut ran at me.",
+     "emotion": "smug",
+     "gesture": "shrug"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "france",
+     "to": [
+      0.38,
+      0.63
+     ],
+     "dur": 0.9,
+     "hop": true
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.52,
+      0.62
+     ],
+     "dur": 1.2
+    },
+    {
+     "music": "heartfelt",
+     "intensity": 0.4
+    },
+    {
+     "say": "mexico",
+     "text": "I'm glad the coconut chased you our way, amigo.",
+     "emotion": "happy",
+     "gesture": "talk"
+    }
+   ]
+  },
+  {
+   "say": "france",
+   "text": "...Fine. Alone, nobody laughs at my jokes. Knock knock.",
+   "emotion": "closed",
+   "gesture": "shrug"
+  },
+  {
+   "say": "mexico",
+   "text": "Who's there?",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "say": "france",
+   "text": "France.",
+   "emotion": "smug",
+   "gesture": "smug"
+  },
+  {
+   "say": "mexico",
+   "text": "France who?",
+   "emotion": "surprised",
+   "gesture": "shrug"
+  },
+  {
+   "together": [
+    {
+     "emotion": {
+      "france": "love"
+     }
+    },
+    {
+     "say": "france",
+     "text": "France-ly... I missed you, amigo.",
+     "emotion": "love",
+     "gesture": "happy"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "jump": "mexico",
+     "height": 0.05
+    },
+    {
+     "emotion": {
+      "mexico": "happy"
+     }
+    },
+    {
+     "move": "france",
+     "to": [
+      0.12,
+      0.63
+     ],
+     "dur": 1.0,
+     "hop": true
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.4,
+      0.62
+     ],
+     "dur": 1.0
+    },
+    {
+     "music": "suspense",
+     "intensity": 0.6
+    },
+    {
+     "say": "uk",
+     "text": "Dreadful. Absolutely dreadful.",
+     "emotion": "happy",
+     "gesture": "facepalm"
+    }
+   ]
+  },
+  {
+   "say": "japan",
+   "text": "Map says: cross where the canyon answers.",
+   "emotion": "normal",
+   "gesture": "think"
+  },
+  {
+   "together": [
+    {
+     "sfx": "whoosh",
+     "vol": 0.8
+    },
+    {
+     "camshake": 0.006,
+     "dur": 0.6
+    },
+    {
+     "shake": "japan",
+     "dur": 0.6
+    },
+    {
+     "shake": "france",
+     "dur": 0.6
+    },
+    {
+     "shake": "uk",
+     "dur": 0.6
+    },
+    {
+     "shake": "mexico",
+     "dur": 0.6
+    },
+    {
+     "prop": {
+      "id": "map4",
+      "emoji": "🗺️",
+      "at": [
+       0.06,
+       0.56
+      ],
+      "size": 0.06,
+      "dur": 300,
+      "wobble": 6,
+      "sfx": "",
+      "to": [
+       0.16,
+       0.6
+      ],
+      "fly": 0.5
+     },
+     "block": 0.0
+    },
+    {
+     "emotion": {
+      "japan": "shock"
+     }
+    }
+   ]
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "together": [
+    {
+     "sfx": "splat",
+     "vol": 0.6
+    },
+    {
+     "squash": {
+      "usa": 0.25
+     }
+    },
+    {
+     "punch": 0.1
+    },
+    {
+     "emotion": {
+      "usa": "closed"
+     }
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "Got it! ...With my face.",
+   "emotion": "closed",
+   "gesture": "hold"
+  },
+  {
+   "together": [
+    {
+     "emotion": {
+      "japan": "happy"
+     }
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.08,
+      0.69
+     ],
+     "dur": 0.4,
+     "hop": true
+    },
+    {
+     "say": "japan",
+     "text": "Thank you, face.",
+     "emotion": "happy",
+     "gesture": "wave"
+    }
+   ]
+  },
+  {
+   "prop_off": "map4"
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.19,
+      0.66
+     ],
+     "dur": 0.5,
+     "hop": true
+    },
+    {
+     "say": "usa",
+     "text": "HELLO, CANYON! I AM AWESOME!",
+     "emotion": "happy",
+     "gesture": "cheer",
+     "delivery": "shout"
+    }
+   ]
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "say": "japan",
+   "text": "...awesome... awesome...",
+   "emotion": "normal",
+   "gesture": "hold",
+   "delivery": "whisper",
+   "vol": 0.7
+  },
+  {
+   "together": [
+    {
+     "emotion": {
+      "usa": "closed"
+     }
+    },
+    {
+     "say": "usa",
+     "text": "Japan.",
+     "emotion": "closed",
+     "gesture": "facepalm"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "creak",
+     "vol": 0.5
+    },
+    {
+     "say": "mexico",
+     "text": "The real echo came from there. Look, a bridge!",
+     "emotion": "happy",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "say": "japan",
+     "text": "Echo in two seconds. Sound goes about 340 meters a second. So, 340 meters.",
+     "emotion": "happy",
+     "gesture": "point"
+    },
+    {
+     "text": "340 m/s",
+     "y": 0.76,
+     "size": 150,
+     "dur": 2.0,
+     "sound": "impact",
+     "color": [
+      255,
+      236,
+      80
+     ]
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "creak",
+     "vol": 0.6
+    },
+    {
+     "say": "usa",
+     "text": "Relax. I have a plan. I go first.",
+     "emotion": "smug",
+     "gesture": "cheer"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.5,
+      0.66
+     ],
+     "dur": 2.2
+    },
+    {
+     "sfx": "creak",
+     "vol": 0.7
+    },
+    {
+     "music": "tension",
+     "intensity": 0.7
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emotion": {
+      "usa": "scared"
+     }
+    },
+    {
+     "shake": "usa",
+     "dur": 1.0
+    },
+    {
+     "sfx": "creak",
+     "vol": 0.8
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "Guys? I don't have a plan.",
+   "emotion": "scared",
+   "gesture": "scared",
+   "delivery": "whisper"
+  },
+  {
+   "together": [
+    {
+     "music": "sad",
+     "intensity": 0.4
+    },
+    {
+     "say": "usa",
+     "text": "I never had a plan.",
+     "emotion": "crying",
+     "gesture": "sad",
+     "delivery": "sad"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emotion": {
+      "japan": "shock",
+      "france": "shock"
+     }
+    },
+    {
+     "say": "uk",
+     "text": "We rather knew, old chap.",
+     "emotion": "sad",
+     "gesture": "shrug"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "mexico",
+     "to": [
+      0.38,
+      0.65
+     ],
+     "dur": 1.4
+    },
+    {
+     "music": "heartfelt",
+     "intensity": 0.5
+    },
+    {
+     "say": "mexico",
+     "text": "Hey. Look at me, not down. One step, then one more. That's the whole plan.",
+     "emotion": "normal",
+     "gesture": "talk"
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "...That's a terrible plan.",
+   "emotion": "sad",
+   "gesture": "shrug"
+  },
+  {
+   "say": "mexico",
+   "text": "Best one we've had all day.",
+   "emotion": "happy",
+   "gesture": "happy"
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.86,
+      0.66
+     ],
+     "dur": 2.3
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.74,
+      0.65
+     ],
+     "dur": 2.3
+    },
+    {
+     "emotion": {
+      "usa": "happy"
+     }
+    },
+    {
+     "sfx": "creak",
+     "vol": 0.5
+    },
+    {
+     "say": "usa",
+     "text": "One step. One more. Okay. Okay!",
+     "emotion": "happy",
+     "gesture": "cheer"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "music": "bouncy",
+     "intensity": 0.6
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.58,
+      0.69
+     ],
+     "dur": 1.6
+    },
+    {
+     "say": "japan",
+     "text": "One ball at a time. I checked the ropes.",
+     "emotion": "normal",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "crack",
+     "vol": 0.8
+    },
+    {
+     "sfx": "slide_whistle",
+     "vol": 0.5
+    },
+    {
+     "shake": "japan",
+     "dur": 0.6
+    },
+    {
+     "prop": {
+      "id": "plank",
+      "emoji": "🪵",
+      "at": [
+       0.66,
+       0.72
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 4,
+      "sfx": "",
+      "to": [
+       0.66,
+       1.05
+      ],
+      "fly": 0.7
+     },
+     "block": 0.0
+    },
+    {
+     "emotion": {
+      "japan": "shock"
+     }
+    },
+    {
+     "music": "tension",
+     "intensity": 0.65
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.52,
+      0.69
+     ],
+     "dur": 0.4,
+     "hop": true
+    },
+    {
+     "say": "japan",
+     "text": "The ropes are fine. But three planks just fell off!",
+     "emotion": "shock",
+     "gesture": "surprised"
+    }
+   ]
+  },
+  {
+   "prop_off": "plank"
+  },
+  {
+   "say": "japan",
+   "text": "Plan: something round fills the gap. Everyone hops over.",
+   "emotion": "normal",
+   "gesture": "think"
+  },
+  {
+   "together": [
+    {
+     "emotion": {
+      "japan": "smug",
+      "france": "smug",
+      "uk": "smug",
+      "mexico": "smug"
+     }
+    },
+    {
+     "say": "usa",
+     "text": "Why is everyone looking at me?",
+     "emotion": "surprised",
+     "gesture": "surprised"
+    }
+   ]
+  },
+  {
+   "say": "uk",
+   "text": "You are the biggest, old chap.",
+   "emotion": "normal",
+   "gesture": "shrug"
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.66,
+      0.71
+     ],
+     "dur": 0.9,
+     "hop": true
+    },
+    {
+     "music": "bouncy",
+     "intensity": 0.6
+    },
+    {
+     "say": "usa",
+     "text": "Fine. USA is the bridge. Be gentle.",
+     "emotion": "closed",
+     "gesture": "cheer"
+    }
+   ]
+  },
+  {
+   "move": "japan",
+   "to": [
+    0.8,
+    0.69
+   ],
+   "dur": 0.7,
+   "hop": true
+  },
+  {
+   "together": [
+    {
+     "squash": {
+      "usa": 0.3
+     }
+    },
+    {
+     "sfx": "squeak",
+     "vol": 0.6
+    },
+    {
+     "say": "usa",
+     "text": "Ow. Teamwork. Ow.",
+     "emotion": "closed",
+     "gesture": "hold"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "france",
+     "to": [
+      0.46,
+      0.63
+     ],
+     "dur": 0.9,
+     "hop": true
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.84,
+      0.69
+     ],
+     "dur": 0.4
+    },
+    {
+     "say": "france",
+     "text": "Adieu, cruel world!",
+     "emotion": "crying",
+     "gesture": "sad",
+     "delivery": "shout"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "france",
+     "to": [
+      0.66,
+      0.6
+     ],
+     "dur": 0.6
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.94,
+      0.69
+     ],
+     "dur": 0.5
+    },
+    {
+     "say": "france",
+     "text": "...Oh. I'm across.",
+     "emotion": "surprised",
+     "gesture": "shrug"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "squash": {
+      "usa": 0.3
+     }
+    },
+    {
+     "sfx": "squeak",
+     "vol": 0.6
+    },
+    {
+     "say": "usa",
+     "text": "France. You're standing on my face.",
+     "emotion": "closed",
+     "gesture": "facepalm"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "france",
+     "to": [
+      0.84,
+      0.63
+     ],
+     "dur": 0.6,
+     "hop": true
+    },
+    {
+     "move": "usa",
+     "to": [
+      0.64,
+      0.66
+     ],
+     "dur": 0.8,
+     "hop": true
+    },
+    {
+     "emotion": {
+      "usa": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "uk",
+     "to": [
+      0.42,
+      0.62
+     ],
+     "dur": 1.6
+    },
+    {
+     "prop": {
+      "id": "cup2",
+      "emoji": "☕",
+      "at": [
+       0.42,
+       0.5
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 2,
+      "sfx": "teacup"
+     },
+     "block": 0.0
+    },
+    {
+     "say": "uk",
+     "text": "Lovely day for it.",
+     "emotion": "happy",
+     "gesture": "hold"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "snap",
+     "vol": 0.9
+    },
+    {
+     "sfx": "creak",
+     "vol": 0.7
+    },
+    {
+     "flash": true
+    },
+    {
+     "camshake": 0.012,
+     "dur": 0.6
+    },
+    {
+     "punch": 0.14
+    },
+    {
+     "emotion": {
+      "usa": "shock",
+      "japan": "shock",
+      "mexico": "shock",
+      "france": "shock",
+      "uk": "shock"
+     }
+    },
+    {
+     "squash": {
+      "usa": 0.25,
+      "japan": 0.25,
+      "mexico": 0.25,
+      "france": 0.25,
+      "uk": 0.25
+     }
+    },
+    {
+     "music": "action",
+     "intensity": 0.85
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "uk",
+     "to": [
+      0.3,
+      0.62
+     ],
+     "dur": 0.6,
+     "hop": true
+    },
+    {
+     "prop_off": "cup2"
+    },
+    {
+     "say": "japan",
+     "text": "The bridge... is gone!",
+     "emotion": "shock",
+     "gesture": "surprised",
+     "delivery": "shout"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "music": "heartfelt",
+     "intensity": 0.5
+    },
+    {
+     "say": "usa",
+     "text": "No way back? Then we go forward. Together.",
+     "emotion": "love",
+     "gesture": "cheer"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "mexico",
+     "to": [
+      0.8,
+      0.65
+     ],
+     "dur": 0.5,
+     "hop": true
+    },
+    {
+     "say": "mexico",
+     "text": "There! A cave, behind the water!",
+     "emotion": "happy",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "scene": "pano_cave",
+     "transition": "whip",
+     "dur": 0.3
+    },
+    {
+     "ambience": [
+      "stream"
+     ],
+     "vol": 0.12
+    },
+    {
+     "music": "mystery",
+     "intensity": 0.6
+    },
+    {
+     "move": "usa",
+     "to": [
+      -0.12,
+      0.67
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "mexico",
+     "to": [
+      -0.24,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "japan",
+     "to": [
+      -0.36,
+      0.69
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "france",
+     "to": [
+      -0.48,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "uk",
+     "to": [
+      -0.6,
+      0.62
+     ],
+     "dur": 0.01
+    },
+    {
+     "emotion": {
+      "usa": "surprised",
+      "mexico": "happy",
+      "japan": "normal",
+      "france": "love",
+      "uk": "surprised"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.66,
+      0.67
+     ],
+     "dur": 2.2
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.52,
+      0.64
+     ],
+     "dur": 2.2
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.38,
+      0.69
+     ],
+     "dur": 2.2
+    },
+    {
+     "move": "france",
+     "to": [
+      0.24,
+      0.63
+     ],
+     "dur": 2.2
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.1,
+      0.62
+     ],
+     "dur": 2.2
+    },
+    {
+     "prop": {
+      "id": "torch",
+      "emoji": "🔦",
+      "at": [
+       0.4,
+       0.56
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 2,
+      "sfx": "click"
+     },
+     "block": 0.0
+    },
+    {
+     "sfx": "sparkle",
+     "vol": 0.5
+    },
+    {
+     "say": "france",
+     "text": "Magnifique. A cave of giant diamonds!",
+     "emotion": "love",
+     "gesture": "cheer"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop_off": "torch"
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.54,
+      0.64
+     ],
+     "dur": 0.3
+    },
+    {
+     "say": "mexico",
+     "text": "Not diamonds. Gypsum. Like the Cave of the Crystals.",
+     "emotion": "smug",
+     "gesture": "talk"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "say": "mexico",
+     "text": "In Naica, my home. Miners found it in 2000. Some crystals are over ten meters long!",
+     "emotion": "happy",
+     "gesture": "point"
+    },
+    {
+     "text": "10+ m",
+     "y": 0.76,
+     "size": 150,
+     "dur": 2.0,
+     "sound": "impact",
+     "color": [
+      255,
+      236,
+      80
+     ]
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "wall",
+      "emoji": "🪨",
+      "at": [
+       0.88,
+       0.55
+      ],
+      "size": 0.14,
+      "dur": 300,
+      "wobble": 0,
+      "sfx": "stone"
+     },
+     "block": 0.0
+    },
+    {
+     "prop": {
+      "id": "sun",
+      "emoji": "☀️",
+      "at": [
+       0.88,
+       0.5
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 1,
+      "sfx": ""
+     },
+     "block": 0.0
+    },
+    {
+     "move": "usa",
+     "to": [
+      0.72,
+      0.67
+     ],
+     "dur": 0.6,
+     "hop": true
+    },
+    {
+     "music": "sneaky",
+     "intensity": 0.6
+    },
+    {
+     "say": "japan",
+     "text": "No way through. A stone wall, with a little sun carved on it.",
+     "emotion": "surprised",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "france",
+     "to": [
+      0.8,
+      0.63
+     ],
+     "dur": 1.0,
+     "hop": true
+    },
+    {
+     "say": "france",
+     "text": "Bonjour, beautiful wall. Open, s'il vous plaît?",
+     "emotion": "love",
+     "gesture": "talk"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "fail",
+     "vol": 0.5
+    },
+    {
+     "emotion": {
+      "france": "sad"
+     }
+    },
+    {
+     "say": "uk",
+     "text": "Manners only work on British doors, I'm afraid.",
+     "emotion": "smug",
+     "gesture": "shrug"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "mexico",
+     "to": [
+      0.6,
+      0.64
+     ],
+     "dur": 0.5,
+     "hop": true
+    },
+    {
+     "say": "mexico",
+     "text": "The sun needs light. Japan, the torch!",
+     "emotion": "happy",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "torch2",
+      "emoji": "🔦",
+      "at": [
+       0.38,
+       0.56
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 2,
+      "sfx": "click"
+     },
+     "block": 0.0
+    },
+    {
+     "prop": {
+      "id": "beam",
+      "emoji": "✨",
+      "at": [
+       0.4,
+       0.5
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 6,
+      "sfx": "",
+      "to": [
+       0.62,
+       0.42
+      ],
+      "fly": 0.6
+     },
+     "block": 0.0
+    },
+    {
+     "prop": {
+      "id": "crys",
+      "emoji": "💎",
+      "at": [
+       0.62,
+       0.46
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 2,
+      "sfx": "sparkle"
+     },
+     "block": 0.0
+    },
+    {
+     "say": "japan",
+     "text": "Light bounces off a smooth surface at the same angle it hits. Crystals can aim it!",
+     "emotion": "happy",
+     "gesture": "talk"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.66,
+      0.67
+     ],
+     "dur": 0.4,
+     "hop": true
+    },
+    {
+     "flash": true
+    },
+    {
+     "sfx": "sparkle",
+     "vol": 0.6
+    },
+    {
+     "prop": {
+      "id": "glare",
+      "emoji": "✨",
+      "at": [
+       0.8,
+       0.5
+      ],
+      "size": 0.06,
+      "dur": 300,
+      "wobble": 6,
+      "sfx": ""
+     },
+     "block": 0.0
+    },
+    {
+     "emotion": {
+      "france": "shock"
+     }
+    },
+    {
+     "say": "usa",
+     "text": "Aiming! ...I'm aiming at France.",
+     "emotion": "happy",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "shake": "france",
+     "dur": 0.6
+    },
+    {
+     "emotion": {
+      "france": "love"
+     }
+    },
+    {
+     "say": "france",
+     "text": "My eyes! ...Wait. Do I look radiant?",
+     "emotion": "love",
+     "gesture": "happy"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop_off": "glare"
+    },
+    {
+     "move": "usa",
+     "to": [
+      0.72,
+      0.67
+     ],
+     "dur": 0.4,
+     "hop": true
+    },
+    {
+     "sfx": "chime",
+     "vol": 0.7
+    },
+    {
+     "flash": true
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop_off": "wall"
+    },
+    {
+     "prop_off": "sun"
+    },
+    {
+     "prop_off": "beam"
+    },
+    {
+     "prop_off": "crys"
+    },
+    {
+     "prop_off": "torch2"
+    },
+    {
+     "sfx": "stone",
+     "vol": 0.8
+    },
+    {
+     "camshake": 0.008,
+     "dur": 0.6
+    },
+    {
+     "prop": {
+      "id": "river",
+      "emoji": "🌊",
+      "at": [
+       0.88,
+       0.74
+      ],
+      "size": 0.12,
+      "dur": 300,
+      "wobble": 4,
+      "sfx": "splash"
+     },
+     "block": 0.0
+    },
+    {
+     "move": "france",
+     "to": [
+      0.56,
+      0.63
+     ],
+     "dur": 0.7,
+     "hop": true
+    },
+    {
+     "emotion": {
+      "usa": "surprised",
+      "mexico": "surprised",
+      "japan": "surprised",
+      "france": "surprised",
+      "uk": "surprised"
+     }
+    },
+    {
+     "say": "mexico",
+     "text": "It opened! ...But now there's a river.",
+     "emotion": "surprised",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "enter": "antarctica",
+     "at": [
+      0.92,
+      0.66
+     ],
+     "from": "pop",
+     "emotion": "closed",
+     "dur": 0.4
+    },
+    {
+     "emotion": {
+      "usa": "shock",
+      "mexico": "shock",
+      "japan": "shock",
+      "france": "shock",
+      "uk": "shock"
+     }
+    },
+    {
+     "squash": {
+      "usa": 0.25,
+      "mexico": 0.2,
+      "japan": 0.2,
+      "france": 0.2,
+      "uk": 0.2
+     }
+    },
+    {
+     "music": "quirky",
+     "intensity": 0.6
+    },
+    {
+     "say": "usa",
+     "text": "ANTARCTICA?!",
+     "emotion": "shock",
+     "gesture": "surprised",
+     "delivery": "shout",
+     "punch": true
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop_off": "river"
+    },
+    {
+     "prop": {
+      "id": "ice2",
+      "emoji": "🧊",
+      "at": [
+       0.82,
+       0.74
+      ],
+      "size": 0.12,
+      "dur": 300,
+      "wobble": 1,
+      "sfx": "crack"
+     },
+     "block": 0.0
+    },
+    {
+     "flash": true
+    },
+    {
+     "sfx": "crack",
+     "vol": 0.8
+    },
+    {
+     "say": "antarctica",
+     "text": "Your river. My ice. You're welcome.",
+     "emotion": "smug",
+     "gesture": "talk"
+    }
+   ]
+  },
+  {
+   "say": "antarctica",
+   "text": "Also... I was never here.",
+   "emotion": "closed",
+   "gesture": "wave"
+  },
+  {
+   "exit": "antarctica",
+   "to": "pop",
+   "dur": 0.4
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.7,
+      0.67
+     ],
+     "dur": 0.8,
+     "hop": true
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.54,
+      0.64
+     ],
+     "dur": 0.8,
+     "hop": true
+    },
+    {
+     "move": "france",
+     "to": [
+      0.44,
+      0.63
+     ],
+     "dur": 0.8,
+     "hop": true
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.32,
+      0.69
+     ],
+     "dur": 0.8,
+     "hop": true
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.16,
+      0.62
+     ],
+     "dur": 0.8,
+     "hop": true
+    },
+    {
+     "music": "mystery",
+     "intensity": 0.55
+    },
+    {
+     "emotion": {
+      "usa": "surprised",
+      "mexico": "happy",
+      "japan": "surprised",
+      "france": "surprised",
+      "uk": "normal"
+     }
+    }
+   ]
+  },
+  {
+   "prop_off": "ice2"
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.7,
+      0.67
+     ],
+     "dur": 0.4
+    },
+    {
+     "say": "usa",
+     "text": "How do you know all this?",
+     "emotion": "surprised",
+     "gesture": "surprised"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "music": "heartfelt",
+     "intensity": 0.4
+    },
+    {
+     "say": "mexico",
+     "text": "Nobody ever asks Mexico.",
+     "emotion": "sad",
+     "gesture": "shrug"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.68,
+      0.67
+     ],
+     "dur": 0.3
+    },
+    {
+     "say": "usa",
+     "text": "I'm asking now. What's the plan?",
+     "emotion": "happy",
+     "gesture": "talk"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emotion": {
+      "mexico": "love"
+     }
+    },
+    {
+     "say": "mexico",
+     "text": "The X matches that big crystal. Push it.",
+     "emotion": "happy",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "gapA",
+      "emoji": "🪨",
+      "at": [
+       0.76,
+       0.55
+      ],
+      "size": 0.07,
+      "dur": 300,
+      "wobble": 0,
+      "sfx": ""
+     },
+     "block": 0.0
+    },
+    {
+     "prop": {
+      "id": "gapB",
+      "emoji": "🪨",
+      "at": [
+       0.76,
+       0.75
+      ],
+      "size": 0.07,
+      "dur": 300,
+      "wobble": 0,
+      "sfx": ""
+     },
+     "block": 0.0
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.88,
+      0.69
+     ],
+     "dur": 1.3,
+     "hop": true
+    },
+    {
+     "sfx": "zip",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.76,
+      0.67
+     ],
+     "dur": 0.5
+    },
+    {
+     "sfx": "squeak",
+     "vol": 0.7
+    },
+    {
+     "squash": {
+      "usa": 0.25
+     }
+    },
+    {
+     "shake": "usa",
+     "dur": 0.6
+    },
+    {
+     "emotion": {
+      "usa": "shock"
+     }
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "Uh. I'm stuck. Why am I stuck?",
+   "emotion": "scared",
+   "gesture": "scared"
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "crumbs",
+      "emoji": "🍙",
+      "at": [
+       0.74,
+       0.57
+      ],
+      "size": 0.04,
+      "dur": 300,
+      "wobble": 3,
+      "sfx": "pop"
+     },
+     "block": 0.0
+    },
+    {
+     "say": "japan",
+     "text": "Six snacks are missing. And you have crumbs on your flag.",
+     "emotion": "angry",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "...Spiritually, I ate zero.",
+   "emotion": "closed",
+   "gesture": "shrug"
+  },
+  {
+   "together": [
+    {
+     "prop_off": "crumbs"
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.66,
+      0.64
+     ],
+     "dur": 0.6
+    },
+    {
+     "move": "france",
+     "to": [
+      0.56,
+      0.63
+     ],
+     "dur": 0.8
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.46,
+      0.62
+     ],
+     "dur": 1.0
+    },
+    {
+     "say": "mexico",
+     "text": "Everybody push! One, two, THREE!",
+     "emotion": "happy",
+     "gesture": "cheer",
+     "delivery": "shout"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "flash": true
+    },
+    {
+     "sfx": "pop",
+     "vol": 0.9
+    },
+    {
+     "punch": 0.1
+    },
+    {
+     "move": "usa",
+     "to": [
+      0.94,
+      0.67
+     ],
+     "dur": 0.45,
+     "hop": true
+    },
+    {
+     "squash": {
+      "usa": 0.3
+     }
+    },
+    {
+     "emotion": {
+      "usa": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "mexico",
+     "to": [
+      1.15,
+      0.64
+     ],
+     "dur": 0.9,
+     "hop": true
+    },
+    {
+     "sfx": "swish",
+     "vol": 0.5
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "music": "heartfelt",
+     "intensity": 0.45
+    },
+    {
+     "emotion": {
+      "uk": "scared"
+     }
+    },
+    {
+     "shake": "uk",
+     "dur": 0.5
+    },
+    {
+     "say": "uk",
+     "text": "Lovely day for it... Grandad said it in every storm.",
+     "emotion": "sad",
+     "gesture": "hold",
+     "delivery": "slow"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "france",
+     "to": [
+      0.54,
+      0.63
+     ],
+     "dur": 0.4
+    },
+    {
+     "say": "france",
+     "text": "Then we say it together, mon ami.",
+     "emotion": "happy",
+     "gesture": "talk"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emotion": {
+      "uk": "happy",
+      "france": "happy"
+     }
+    },
+    {
+     "move": "france",
+     "to": [
+      1.15,
+      0.63
+     ],
+     "dur": 1.3,
+     "hop": true
+    },
+    {
+     "move": "uk",
+     "to": [
+      1.15,
+      0.62
+     ],
+     "dur": 1.5,
+     "hop": true
+    },
+    {
+     "say": "uk",
+     "text": "Lovely day for it!",
+     "emotion": "happy",
+     "gesture": "cheer"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "japan",
+     "to": [
+      0.84,
+      0.69
+     ],
+     "dur": 1.4,
+     "hop": true
+    },
+    {
+     "say": "japan",
+     "text": "Pushing. Respectfully.",
+     "emotion": "closed",
+     "gesture": "hold"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "stone",
+     "vol": 0.8
+    },
+    {
+     "camshake": 0.01,
+     "dur": 0.9
+    },
+    {
+     "flash": true
+    },
+    {
+     "music": "epic",
+     "intensity": 0.75
+    },
+    {
+     "emotion": {
+      "usa": "shock",
+      "mexico": "shock",
+      "japan": "shock",
+      "france": "shock",
+      "uk": "shock"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "scene": "pano_treasure",
+     "transition": "whip",
+     "dur": 0.3
+    },
+    {
+     "ambience": "roomtone",
+     "vol": 0.12
+    },
+    {
+     "music": "triumph",
+     "intensity": 0.8
+    },
+    {
+     "move": "usa",
+     "to": [
+      -0.12,
+      0.67
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "mexico",
+     "to": [
+      -0.24,
+      0.64
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "japan",
+     "to": [
+      -0.36,
+      0.69
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "france",
+     "to": [
+      -0.48,
+      0.63
+     ],
+     "dur": 0.01
+    },
+    {
+     "move": "uk",
+     "to": [
+      -0.6,
+      0.62
+     ],
+     "dur": 0.01
+    },
+    {
+     "emotion": {
+      "usa": "love",
+      "mexico": "love",
+      "japan": "surprised",
+      "france": "love",
+      "uk": "surprised"
+     }
+    },
+    {
+     "prop": {
+      "id": "gold1",
+      "emoji": "💰",
+      "at": [
+       0.5,
+       0.56
+      ],
+      "size": 0.11,
+      "dur": 300,
+      "wobble": 1,
+      "sfx": "cash_register"
+     },
+     "block": 0.0
+    },
+    {
+     "prop": {
+      "id": "gold2",
+      "emoji": "🪙",
+      "at": [
+       0.42,
+       0.62
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 3,
+      "sfx": ""
+     },
+     "block": 0.0
+    },
+    {
+     "prop": {
+      "id": "gold3",
+      "emoji": "🪙",
+      "at": [
+       0.58,
+       0.62
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 3,
+      "sfx": ""
+     },
+     "block": 0.0
+    },
+    {
+     "prop": {
+      "id": "crown",
+      "emoji": "👑",
+      "at": [
+       0.5,
+       0.42
+      ],
+      "size": 0.07,
+      "dur": 300,
+      "wobble": 2,
+      "sfx": ""
+     },
+     "block": 0.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.36,
+      0.67
+     ],
+     "dur": 2.0,
+     "hop": true
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.66,
+      0.64
+     ],
+     "dur": 2.3,
+     "hop": true
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.22,
+      0.69
+     ],
+     "dur": 2.0
+    },
+    {
+     "move": "france",
+     "to": [
+      0.8,
+      0.63
+     ],
+     "dur": 2.4,
+     "hop": true
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.1,
+      0.62
+     ],
+     "dur": 2.0
+    },
+    {
+     "sfx": "sparkle",
+     "vol": 0.6
+    },
+    {
+     "say": "usa",
+     "text": "Gold. Real gold!",
+     "emotion": "love",
+     "gesture": "cheer",
+     "delivery": "shout"
+    }
+   ]
+  },
+  {
+   "say": "france",
+   "text": "Three hundred years old and still shiny!",
+   "emotion": "love",
+   "gesture": "happy"
+  },
+  {
+   "say": "japan",
+   "text": "Gold doesn't rust or tarnish. That's why it lasts.",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.46,
+      0.67
+     ],
+     "dur": 0.6,
+     "hop": true
+    },
+    {
+     "emotion": {
+      "usa": "love"
+     }
+    },
+    {
+     "sfx": "cash_register",
+     "vol": 0.5
+    },
+    {
+     "say": "usa",
+     "text": "Mine! All mine! I mean... mostly mine!",
+     "emotion": "love",
+     "gesture": "cheer",
+     "delivery": "shout"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "stone",
+     "vol": 0.7
+    },
+    {
+     "camshake": 0.006,
+     "dur": 0.5
+    },
+    {
+     "prop": {
+      "id": "scroll",
+      "emoji": "📜",
+      "at": [
+       0.5,
+       0.3
+      ],
+      "size": 0.06,
+      "dur": 300,
+      "wobble": 2,
+      "sfx": "page"
+     },
+     "block": 0.0
+    },
+    {
+     "music": "gameshow",
+     "intensity": 0.6
+    },
+    {
+     "emotion": {
+      "usa": "surprised"
+     }
+    },
+    {
+     "say": "japan",
+     "text": "Stop! A riddle. 'The more you take, the more you leave behind.'",
+     "emotion": "surprised",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "Gold! It's always gold.",
+   "emotion": "happy",
+   "gesture": "cheer",
+   "delivery": "shout"
+  },
+  {
+   "sfx": "fail",
+   "vol": 0.5
+  },
+  {
+   "together": [
+    {
+     "move": "france",
+     "to": [
+      0.72,
+      0.63
+     ],
+     "dur": 0.6,
+     "hop": true
+    },
+    {
+     "say": "france",
+     "text": "Paris. Everyone takes photos, and leaves their heart.",
+     "emotion": "love",
+     "gesture": "talk"
+    }
+   ]
+  },
+  {
+   "sfx": "fail",
+   "vol": 0.5
+  },
+  {
+   "together": [
+    {
+     "move": "uk",
+     "to": [
+      0.16,
+      0.62
+     ],
+     "dur": 0.8
+    },
+    {
+     "say": "uk",
+     "text": "Biscuits. One takes one, and leaves the crumbs.",
+     "emotion": "happy",
+     "gesture": "hold"
+    }
+   ]
+  },
+  {
+   "sfx": "fail",
+   "vol": 0.5
+  },
+  {
+   "together": [
+    {
+     "move": "mexico",
+     "to": [
+      0.6,
+      0.64
+     ],
+     "dur": 0.5,
+     "hop": true
+    },
+    {
+     "say": "mexico",
+     "text": "Chilies. You take one, you leave in tears.",
+     "emotion": "smug",
+     "gesture": "shrug"
+    }
+   ]
+  },
+  {
+   "sfx": "fail",
+   "vol": 0.5
+  },
+  {
+   "together": [
+    {
+     "move": "japan",
+     "to": [
+      0.3,
+      0.69
+     ],
+     "dur": 0.6,
+     "hop": true
+    },
+    {
+     "say": "japan",
+     "text": "Footprints. More steps, more prints.",
+     "emotion": "happy",
+     "gesture": "point"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "chime",
+     "vol": 0.7
+    },
+    {
+     "flash": true
+    },
+    {
+     "prop_off": "scroll"
+    },
+    {
+     "music": "triumph",
+     "intensity": 0.7
+    },
+    {
+     "emotion": {
+      "mexico": "happy",
+      "france": "happy",
+      "uk": "happy",
+      "japan": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "...Spiritually, I said footprints.",
+   "emotion": "closed",
+   "gesture": "shrug"
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.5,
+      0.66
+     ],
+     "dur": 0.5,
+     "hop": true
+    },
+    {
+     "prop": {
+      "id": "stack",
+      "emoji": "💰",
+      "at": [
+       0.5,
+       0.5
+      ],
+      "size": 0.08,
+      "dur": 300,
+      "wobble": 3,
+      "sfx": "cash_register"
+     },
+     "block": 0.0
+    },
+    {
+     "say": "usa",
+     "text": "Then I'll carry it all. For safety!",
+     "emotion": "smug",
+     "gesture": "cheer"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "squash": {
+      "usa": 0.35
+     }
+    },
+    {
+     "shake": "usa",
+     "dur": 0.8
+    },
+    {
+     "sfx": "groan",
+     "vol": 0.6
+    },
+    {
+     "emotion": {
+      "usa": "scared"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "text": "12 kg",
+     "y": 0.76,
+     "size": 150,
+     "dur": 2.0,
+     "sound": "impact",
+     "color": [
+      255,
+      236,
+      80
+     ]
+    },
+    {
+     "say": "japan",
+     "text": "One standard gold bar weighs about twelve kilograms. That bag is a lot of bars.",
+     "emotion": "normal",
+     "gesture": "talk"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "music": "heartfelt",
+     "intensity": 0.45
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.6,
+      0.65
+     ],
+     "dur": 0.4
+    },
+    {
+     "emotion": {
+      "usa": "sad"
+     }
+    },
+    {
+     "say": "mexico",
+     "text": "Gold won't carry you, amigo. Friends will.",
+     "emotion": "normal",
+     "gesture": "talk"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop_off": "stack"
+    },
+    {
+     "sfx": "cash_register",
+     "vol": 0.4
+    },
+    {
+     "emotion": {
+      "usa": "love"
+     }
+    },
+    {
+     "move": "usa",
+     "to": [
+      0.38,
+      0.67
+     ],
+     "dur": 0.6,
+     "hop": true
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.66,
+      0.64
+     ],
+     "dur": 0.6,
+     "hop": true
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.22,
+      0.69
+     ],
+     "dur": 0.6,
+     "hop": true
+    },
+    {
+     "move": "france",
+     "to": [
+      0.8,
+      0.63
+     ],
+     "dur": 0.6,
+     "hop": true
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.1,
+      0.62
+     ],
+     "dur": 0.6,
+     "hop": true
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "Okay. New plan. We share it. Equal parts.",
+   "emotion": "happy",
+   "gesture": "talk"
+  },
+  {
+   "together": [
+    {
+     "emotion": {
+      "mexico": "happy",
+      "japan": "happy",
+      "uk": "happy"
+     }
+    },
+    {
+     "say": "france",
+     "text": "Equal. But I wear the crown.",
+     "emotion": "smug",
+     "gesture": "smug"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop_off": "crown"
+    },
+    {
+     "prop": {
+      "id": "crownF",
+      "emoji": "👑",
+      "at": [
+       0.8,
+       0.5
+      ],
+      "size": 0.05,
+      "dur": 300,
+      "wobble": 2,
+      "sfx": "ding"
+     },
+     "block": 0.0
+    }
+   ]
+  },
+  {
+   "say": "japan",
+   "text": "Also. USA owes me six snacks.",
+   "emotion": "smug",
+   "gesture": "point"
+  },
+  {
+   "together": [
+    {
+     "sfx": "cash_register",
+     "vol": 0.5
+    },
+    {
+     "say": "usa",
+     "text": "Fine. Six gold coins. Best snacks I ever had.",
+     "emotion": "happy",
+     "gesture": "shrug"
+    }
+   ]
+  },
+  {
+   "say": "mexico",
+   "text": "Wait. There's something under the gold.",
+   "emotion": "surprised",
+   "gesture": "point"
+  },
+  {
+   "together": [
+    {
+     "prop_off": "gold1"
+    },
+    {
+     "prop": {
+      "id": "map3",
+      "emoji": "🗺️",
+      "at": [
+       0.5,
+       0.52
+      ],
+      "size": 0.12,
+      "dur": 300,
+      "wobble": 3,
+      "sfx": "page"
+     },
+     "block": 0.0
+    },
+    {
+     "music": "mystery",
+     "intensity": 0.6
+    }
+   ]
+  },
+  {
+   "say": "japan",
+   "text": "Another map. With a much bigger X.",
+   "emotion": "surprised",
+   "gesture": "surprised"
+  },
+  {
+   "say": "uk",
+   "text": "That shape is white. And rather large.",
+   "emotion": "normal",
+   "gesture": "think"
+  },
+  {
+   "together": [
+    {
+     "emotion": {
+      "usa": "shock",
+      "mexico": "shock",
+      "japan": "shock",
+      "france": "shock",
+      "uk": "shock"
+     }
+    },
+    {
+     "say": "japan",
+     "text": "That's... Antarctica.",
+     "emotion": "shock",
+     "gesture": "surprised"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "enter": "antarctica",
+     "at": [
+      0.5,
+      0.7
+     ],
+     "from": "drop",
+     "emotion": "closed",
+     "dur": 0.5
+    },
+    {
+     "prop_off": "map3"
+    },
+    {
+     "prop_off": "gold2"
+    },
+    {
+     "prop_off": "gold3"
+    }
+   ]
+  },
+  {
+   "say": "antarctica",
+   "text": "Hello. I was going to tell you.",
+   "emotion": "closed",
+   "gesture": "wave"
+  },
+  {
+   "say": "usa",
+   "text": "Tell us WHAT?!",
+   "emotion": "shock",
+   "gesture": "surprised",
+   "delivery": "shout",
+   "punch": true
+  },
+  {
+   "say": "antarctica",
+   "text": "My ice is about two kilometers thick.",
+   "emotion": "normal",
+   "gesture": "talk"
+  },
+  {
+   "together": [
+    {
+     "music": "suspense",
+     "intensity": 0.7
+    },
+    {
+     "say": "antarctica",
+     "text": "And this morning, something under it... knocked back.",
+     "emotion": "scared",
+     "gesture": "scared",
+     "delivery": "whisper"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "thud",
+     "vol": 0.8
+    },
+    {
+     "camshake": 0.006,
+     "dur": 0.3
+    }
+   ]
+  },
+  {
+   "wait": 0.35
+  },
+  {
+   "together": [
+    {
+     "sfx": "thud",
+     "vol": 0.8
+    },
+    {
+     "camshake": 0.008,
+     "dur": 0.3
+    }
+   ]
+  },
+  {
+   "wait": 0.35
+  },
+  {
+   "together": [
+    {
+     "sfx": "thud",
+     "vol": 0.9
+    },
+    {
+     "camshake": 0.012,
+     "dur": 0.4
+    },
+    {
+     "flash": true
+    },
+    {
+     "punch": 0.14
+    },
+    {
+     "squash": {
+      "usa": 0.25,
+      "mexico": 0.25,
+      "japan": 0.25,
+      "france": 0.25,
+      "uk": 0.25,
+      "antarctica": 0.2
+     }
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "...Mexico? Plan?",
+   "emotion": "scared",
+   "gesture": "scared",
+   "delivery": "whisper"
+  },
+  {
+   "together": [
+    {
+     "say": "mexico",
+     "text": "Pack warm, amigos.",
+     "emotion": "smug",
+     "gesture": "point"
+    },
+    {
+     "text": "TO BE CONTINUED...",
+     "y": 0.16,
+     "size": 96,
+     "dur": 2.6,
+     "sound": "reveal",
+     "color": [
+      255,
+      236,
+      80
+     ]
+    }
+   ]
+  },
+  {
+   "wait": 0.8
+  }
+ ],
+ "cover_text": [
+  "LOST",
+  "TREASURE"
+ ],
+ "youtube": {
+  "long": true,
+  "title": "Countryballs Hunt for the Lost Treasure 🗺️",
+  "hook": "Antarctica finds a torn treasure map frozen in his ice, and USA, UK, Japan and Mexico sail off to find the X. Storms, a rival France with the other half, jungle traps, a rope bridge and a crystal cave stand in the way. But the treasure holds one more secret. What do you think is under Antarctica's ice? Tell us in the comments!",
+  "facts": [
+   "The Antarctic ice sheet holds about 70% of the world's fresh water.",
+   "Seasickness happens when your eyes and your inner ear send the brain mixed signals about motion; looking at the horizon can help.",
+   "The pirate ship Whydah sank off Cape Cod in 1717; it was discovered in 1984 and its bell, inscribed with the ship's name, confirmed it.",
+   "Coconuts can float across oceans for long distances and still sprout when they wash ashore.",
+   "Angel Falls in Venezuela is the world's highest uninterrupted waterfall, about 979 m (3,212 ft).",
+   "The Cave of the Crystals in Naica, Mexico, found by miners in 2000, holds gypsum crystals over 10 m long, in heat close to 58 °C.",
+   "Gold does not rust or tarnish, which is why very old gold objects still shine.",
+   "The Antarctic ice sheet is about 2 km thick on average.",
+   "Sound travels through air at about 340 meters (1,115 feet) per second near sea level.",
+   "Light reflects off a smooth surface at the same angle it hits it (the law of reflection), which is how mirrors and polished crystals can aim a beam.",
+   "A standard Good Delivery gold bar holds about 400 troy ounces of gold and weighs about 12.4 kg (27 lb)."
+  ],
+  "sources": "NSIDC (Antarctic ice sheet); British Antarctic Survey (ice thickness); NHS and CDC (motion sickness); Whydah Pirate Museum and National Geographic (Whydah); Britannica (coconut palm, Angel Falls, Naica crystals); National Geographic (Cave of the Crystals); USGS (gold); NASA Glenn Research Center (speed of sound); Britannica (law of reflection); LBMA, London Bullion Market Association (Good Delivery gold bar)",
+  "topic_tags": [
+   "treasure hunt",
+   "treasure map",
+   "pirate ship",
+   "whydah",
+   "angel falls",
+   "cave of the crystals",
+   "naica",
+   "antarctica",
+   "adventure cartoon",
+   "usa",
+   "uk",
+   "france",
+   "mexico",
+   "japan",
+   "geography facts"
+  ],
+  "hashtags": [
+   "#countryballs",
+   "#treasure",
+   "#adventure"
+  ]
+ }
+}
