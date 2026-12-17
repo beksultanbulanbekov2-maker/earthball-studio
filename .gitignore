@@ -1,0 +1,9 @@
+node_modules/
+out/
+renders/
+*.mp4
+.venv*/
+__pycache__/
+npm_install.log
+cache/
+public/gen/
