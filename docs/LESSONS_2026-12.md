@@ -4,3 +4,9 @@
 - 2026-12-17 (V2 run): the search found an old copy inside C:\$Recycle.Bin first. Recycle Bin paths are skipped; the folder with .venv-cb (the one the laptop really renders in) wins.
 - 2026-12-17 (V3 run): no main folder on C: at all; the only copy was in the Recycle Bin (folder deleted). Empty Enter at the prompt gave a meaningless error. V4: Recycle Bin copy is the last-resort source, empty input is handled.
 - 2026-12-17 (V4 run): the Recycle-Bin copy was only 34 files (partial old package). V5 finds the project by the file tools\laptop_render.py on every drive, whatever the folder is called, and requires remotion3d\package.json (only the full project has it).
+
+## 2026-12-17: engine decision
+- Recovered legacy engine is incomplete: render.py needs 8+ lost modules (geo world-map data, sfx, music, limbs, lipsync, scenes, panos, atmos) and Video.tsx needs lost illus/inst/sets/paint/worlds2d. Guessing all their interfaces would take longer and break silently.
+- Decision: build engine v4 in this repo. Balls are drawn natively in three.js (flag texture sphere, black outline hull, emotion eyes/mouth textures), worlds are three.js sets, Python only does voices, timing, audio mix and the timeline. No per-frame PNG sprites -> renders fast on the RTX GPU (and still works on cloud CPU for short tests).
+- Legacy code stays as reference (cbstudio/, tools/, remotion3d/src/worlds*.tsx, cine.ts).
+- Owner can render on the RTX by running Claude Code locally on the laptop (cloud sessions cannot use Windows computers).
