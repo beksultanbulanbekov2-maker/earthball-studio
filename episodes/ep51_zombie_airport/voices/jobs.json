@@ -1,0 +1,89 @@
+[
+ {
+  "id": "usa_87658776",
+  "text": "Okay. Nobody panic.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "scared",
+  "delivery": "whisper",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/usa_87658776.wav"
+ },
+ {
+  "id": "mexico_63568117",
+  "text": "EVERYBODY PANIC!",
+  "voice": {
+   "kokoro": "em_alex",
+   "lang": "a",
+   "expressive": 0.15
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/mexico_63568117.wav"
+ },
+ {
+  "id": "germany_06818972",
+  "text": "Thirty minutes. One plane. Ten countries.",
+  "voice": {
+   "kokoro": "am_onyx",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/germany_06818972.wav"
+ },
+ {
+  "id": "france_19328781",
+  "text": "And something in that hallway is moaning!",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "scared",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/france_19328781.wav"
+ },
+ {
+  "id": "zombies_61212444",
+  "text": "Boarding... pass...",
+  "voice": {
+   "kokoro": "am_michael",
+   "lang": "a",
+   "expressive": -0.1
+  },
+  "emo": "sleepy",
+  "delivery": "slow",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/zombies_61212444.wav"
+ },
+ {
+  "id": "usa_78304118",
+  "text": "ZOMBIES. At the AIRPORT.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/usa_78304118.wav"
+ },
+ {
+  "id": "australia_91772994",
+  "text": "Mate, I've seen worse at a barbecue.",
+  "voice": {
+   "kokoro": "am_puck",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/australia_91772994.wav"
+ }
+]

@@ -1,0 +1,132 @@
+// EARTHBALL engine v4 composition. All story logic (positions, emotions, lip-sync, camera) is precomputed by
+// Python (tools/eb4.py) into public/v4/timeline.json; this file only draws a frame.
+import React, { useEffect, useState } from "react";
+import * as THREE from "three";
+import { AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig, delayRender, continueRender, getInputProps } from "remotion";
+import { ThreeCanvas } from "@remotion/three";
+import { useThree } from "@react-three/fiber";
+import { EffectComposer, Bloom, Vignette, DepthOfField } from "@react-three/postprocessing";
+import { Ball, BallState } from "./Ball";
+import { AirportHall } from "./Airport";
+
+const IP = getInputProps() as any;
+const LITE = !!IP.lite;
+
+export type TL = {
+  fps: number; w: number; h: number; n: number;
+  chars: Record<string, { flag: string }>;
+  emos: string[]; vis: string[];
+  scenes: { f0: number; f1: number; world: string; opts?: any }[];
+  cam: number[][];                                   // per frame: px py pz tx ty tz fov focus
+  st: Record<string, (number[] | null)[]>;           // per frame: x y z turn tilt sq r emo blink vis lx ly zombie
+  caps: { f0: number; f1: number; who: string; words: [string, number, number][] }[];
+  shakes?: [number, number, number][]; flashes?: [number, number][];
+};
+
+function useTimeline(): TL | null {
+  const [tl, setTl] = useState<TL | null>(null);
+  const [h] = useState(() => delayRender("timeline"));
+  useEffect(() => {
+    fetch(staticFile("v4/timeline.json")).then((r) => r.json()).then((j) => { setTl(j); continueRender(h); });
+  }, [h]);
+  return tl;
+}
+
+function useFlags(tl: TL | null): Record<string, HTMLCanvasElement> | null {
+  const [flags, setFlags] = useState<Record<string, HTMLCanvasElement> | null>(null);
+  const [h] = useState(() => delayRender("flags"));
+  useEffect(() => {
+    if (!tl) return;
+    const keys = Array.from(new Set(Object.values(tl.chars).map((c) => c.flag)));
+    Promise.all(keys.map((k) => new Promise<[string, HTMLCanvasElement]>((res) => {
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement("canvas"); c.width = c.height = 1024; const g = c.getContext("2d")!;
+        const s = Math.max(1024 / img.width, 1024 / img.height);       // cover-fit, centred (like the 2D engine)
+        g.drawImage(img, (1024 - img.width * s) / 2, (1024 - img.height * s) / 2, img.width * s, img.height * s);
+        res([k, c]);
+      };
+      img.onerror = () => { const c = document.createElement("canvas"); c.width = c.height = 8; res([k, c]); };
+      img.src = staticFile(`flags/${k}.svg`);
+    }))).then((arr) => { setFlags(Object.fromEntries(arr)); continueRender(h); });
+  }, [tl, h]);
+  return flags;
+}
+
+const Cam: React.FC<{ c: number[]; shake: number; t: number }> = ({ c, shake, t }) => {
+  const { camera } = useThree();
+  const cam = camera as THREE.PerspectiveCamera;
+  const sx = shake * (Math.sin(t * 61.0) * 0.6 + Math.sin(t * 37.3) * 0.4), sy = shake * (Math.sin(t * 53.1 + 1) * 0.6 + Math.sin(t * 29.7) * 0.4);
+  cam.position.set(c[0] + sx, c[1] + sy, c[2]);
+  cam.fov = c[6]; cam.near = 0.1; cam.far = 120; cam.updateProjectionMatrix();
+  cam.lookAt(c[3] + sx * 0.5, c[4] + sy * 0.5, c[5]);
+  return null;
+};
+
+const World: React.FC<{ name: string; t: number; opts: any }> = ({ name, t, opts }) => {
+  if (name === "hall") return <AirportHall t={t} lite={LITE} {...(opts || {})} />;
+  return <AirportHall t={t} lite={LITE} {...(opts || {})} />;
+};
+
+const Caption: React.FC<{ tl: TL; f: number }> = ({ tl, f }) => {
+  const cap = tl.caps.find((c) => f >= c.f0 && f < c.f1);
+  if (!cap) return null;
+  const land = tl.w > tl.h;
+  return (
+    <div style={{ position: "absolute", left: 0, right: 0, bottom: land ? 70 : 380, display: "flex", justifyContent: "center", padding: "0 80px" }}>
+      <div style={{ maxWidth: land ? 1500 : 940, display: "flex", flexWrap: "wrap", justifyContent: "center", columnGap: land ? 20 : 24, lineHeight: 1.12 }}>
+        {cap.words.map(([w, a], i) => {
+          const on = f >= a;
+          return (
+            <span key={i} style={{
+              fontFamily: "Inter, Arial, sans-serif", fontWeight: 900, fontSize: land ? 64 : 74,
+              color: on ? "#ffd23a" : "#ffffff", WebkitTextStroke: "11px #000", paintOrder: "stroke fill",
+              textShadow: "0 6px 0 rgba(0,0,0,0.55)", display: "inline-block", transform: on && f - a < 4 ? "scale(1.12)" : "scale(1)",
+            }}>{w}</span>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+export const EBVideo: React.FC = () => {
+  const frame = useCurrentFrame();
+  const { width, height, fps } = useVideoConfig();
+  const tl = useTimeline();
+  const flags = useFlags(tl);
+  if (!tl || !flags) return <AbsoluteFill style={{ background: "#000" }} />;
+  const f = Math.min(frame, tl.n - 1);
+  const t = f / fps;
+  const sc = tl.scenes.find((s) => f >= s.f0 && f < s.f1) ?? tl.scenes[tl.scenes.length - 1];
+  const shake = (tl.shakes || []).reduce((a, [f0, f1, amp]) => (f >= f0 && f < f1 ? Math.max(a, amp * (1 - (f - f0) / (f1 - f0))) : a), 0);
+  const flash = (tl.flashes || []).reduce((a, [f0, f1]) => (f >= f0 && f < f1 ? Math.max(a, 1 - (f - f0) / (f1 - f0)) : a), 0);
+  const balls: React.ReactNode[] = [];
+  for (const [name, arr] of Object.entries(tl.st)) {
+    const v = arr[f]; if (!v) continue;
+    const s: BallState = { x: v[0], y: v[1], z: v[2], turn: v[3], tilt: v[4], sq: v[5], r: v[6], emo: tl.emos[v[7]],
+      blink: v[8], vis: tl.vis[v[9]], lx: v[10], ly: v[11], zombie: v[12] };
+    balls.push(<Ball key={name} flag={flags[tl.chars[name].flag]} s={s} floorY={0} />);
+  }
+  const c = tl.cam[f];
+  return (
+    <AbsoluteFill style={{ background: "#000" }}>
+      <ThreeCanvas width={width} height={height} shadows={!LITE} gl={{ antialias: true, preserveDrawingBuffer: true }}
+        onCreated={({ gl }) => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.05; }}>
+        <Cam c={c} shake={shake} t={t} />
+        <World name={sc.world} t={(f - sc.f0) / fps} opts={sc.opts} />
+        {balls}
+        {LITE ? null : (
+          <EffectComposer multisampling={4}>
+            <DepthOfField focusDistance={0} focalLength={0.02} bokehScale={c[7] ?? 2.0} target={[c[3], c[4], c[5]]} />
+            <Bloom intensity={0.55} luminanceThreshold={0.82} luminanceSmoothing={0.2} mipmapBlur />
+            <Vignette eskil={false} offset={0.22} darkness={0.62} />
+          </EffectComposer>
+        )}
+      </ThreeCanvas>
+      {flash > 0 ? <AbsoluteFill style={{ background: "#fff", opacity: flash * 0.85 }} /> : null}
+      <Caption tl={tl} f={f} />
+      <Audio src={staticFile("v4/mix.wav")} />
+    </AbsoluteFill>
+  );
+};

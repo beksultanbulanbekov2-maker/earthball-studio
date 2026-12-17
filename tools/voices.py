@@ -1,0 +1,92 @@
+"""EARTHBALL voices (free, local): Kokoro-82M (Apache-2.0) gives every country a fixed timbre reference, Chatterbox
+(Resemble AI, MIT) performs each line from that reference with emotion. Runs inside .venv-cb.
+
+python tools/voices.py jobs.json        jobs = [{"id","text","voice","emo","delivery","out"}]
+Cached: a job whose `out` exists is skipped. Uses CUDA when available (RTX laptop), else CPU.
+"""
+import json, os, re, sys, hashlib
+import numpy as np, soundfile as sf, torch
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REFS = os.path.join(ROOT, "assets", "voice_refs")
+DEV = "cuda" if torch.cuda.is_available() else "cpu"
+SR_OUT = 48000
+
+# one reference sentence per character, said in their own Kokoro voice (no real person's voice is used)
+REF_TEXT = ("Okay everybody, listen to me. We have one plane, thirty minutes, and a very strange airport. "
+            "Stay together, walk slowly, and nobody panic. Seriously. Nobody panic!")
+
+# emotion -> Chatterbox exaggeration / cfg (more exaggeration = bigger acting, lower cfg = slower, more dramatic)
+EMO = {"normal": (0.5, 0.5), "happy": (0.65, 0.5), "smug": (0.55, 0.45), "sad": (0.55, 0.35), "crying": (0.75, 0.3),
+       "angry": (0.85, 0.45), "scared": (0.75, 0.4), "worried": (0.6, 0.4), "shock": (0.9, 0.4), "surprised": (0.8, 0.45),
+       "determined": (0.65, 0.5), "sleepy": (0.45, 0.3), "yawn": (0.5, 0.3), "love": (0.6, 0.45), "closed": (0.45, 0.5)}
+DELIV = {"shout": (0.25, 0.0), "whisper": (-0.15, -0.05), "fast": (0.0, 0.15), "slow": (0.0, -0.15)}
+
+_kok = {}
+def kokoro_ref(voice, lang):
+    os.makedirs(REFS, exist_ok=True)
+    p = os.path.join(REFS, f"{voice}.wav")
+    if os.path.exists(p): return p
+    from kokoro import KPipeline
+    if lang not in _kok: _kok[lang] = KPipeline(lang_code=lang, repo_id="hexgrad/Kokoro-82M")
+    parts = [a for (_, _, a) in _kok[lang](REF_TEXT, voice=voice, speed=1.0)]
+    w = np.concatenate([np.asarray(a, dtype=np.float32) for a in parts])
+    sf.write(p, w, 24000); print("ref", p, flush=True)
+    return p
+
+
+def clean(text):
+    t = re.sub(r"\*[^*]*\*", "", text)               # stage directions
+    t = t.replace("—", ", ").replace("…", "...")
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def main():
+    jobs = json.load(open(sys.argv[1], encoding="utf-8"))
+    todo = [j for j in jobs if not os.path.exists(j["out"])]
+    if not todo: print("voices: all cached"); return
+    engine = os.environ.get("EB_VOICE", "chatterbox")
+    for j in todo: j["ref"] = kokoro_ref(j["voice"]["kokoro"], j["voice"].get("lang", "a"))
+    if engine == "kokoro":                            # fast fallback: Kokoro speaks the line directly
+        from kokoro import KPipeline
+        for j in todo:
+            lang = j["voice"].get("lang", "a")
+            if lang not in _kok: _kok[lang] = KPipeline(lang_code=lang, repo_id="hexgrad/Kokoro-82M")
+            sp = float(j["voice"].get("speed", 1.0)) * (1.12 if j.get("delivery") == "fast" else 0.9 if j.get("delivery") == "slow" else 1.0)
+            w = np.concatenate([np.asarray(a, dtype=np.float32) for (_, _, a) in _kok[lang](clean(j["text"]), voice=j["voice"]["kokoro"], speed=sp)])
+            write(j["out"], w, 24000)
+        return
+    from chatterbox.tts import ChatterboxTTS
+    model = ChatterboxTTS.from_pretrained(device=DEV)
+    for j in todo:
+        ex, cfg = EMO.get(j.get("emo", "normal"), EMO["normal"])
+        dx, dc = DELIV.get(j.get("delivery", ""), (0, 0))
+        ex = float(np.clip(ex + dx + float(j["voice"].get("expressive", 0.0)), 0.25, 1.2)); cfg = float(np.clip(cfg + dc, 0.2, 0.7))
+        best = None
+        for take in range(int(j.get("takes", 2))):     # best of N takes: closest to the expected length, no runaway tail
+            seed = int(hashlib.md5((j["id"] + str(take)).encode()).hexdigest()[:6], 16)
+            torch.manual_seed(seed)
+            w = model.generate(clean(j["text"]), audio_prompt_path=j["ref"], exaggeration=ex, cfg_weight=cfg, temperature=0.8)
+            w = w.squeeze(0).cpu().numpy().astype(np.float32)
+            words = max(1, len(clean(j["text"]).split()))
+            exp = words / 2.6 + 0.4
+            score = abs(len(w) / model.sr - exp) / exp
+            if best is None or score < best[0]: best = (score, w)
+        write(j["out"], best[1], model.sr)
+        print("voice", j["id"], f"{len(best[1]) / model.sr:.2f}s", flush=True)
+
+
+def write(out, w, sr):
+    """trim silence, resample to 48 kHz, light fade; peak -3 dBFS (final loudness is set once on the master mix)."""
+    import scipy.signal as ss
+    a = np.abs(w); thr = max(1e-4, a.max() * 0.02)
+    idx = np.where(a > thr)[0]
+    if len(idx): w = w[max(0, idx[0] - int(0.03 * sr)): idx[-1] + int(0.08 * sr)]
+    w = ss.resample_poly(w, SR_OUT, sr).astype(np.float32)
+    f = int(0.008 * SR_OUT); w[:f] *= np.linspace(0, 1, f); w[-f:] *= np.linspace(1, 0, f)
+    w *= 0.708 / max(1e-6, np.abs(w).max())
+    os.makedirs(os.path.dirname(out), exist_ok=True); sf.write(out, w, SR_OUT)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,58 @@
+// Native three.js countryball: flag on a sphere (planar front projection keeps the flag undistorted from the front,
+// like the classic 2D look), thick black outline (inverted hull), face decal (eyes + mouth) that lip-syncs.
+import React, { useMemo } from "react";
+import * as THREE from "three";
+import { DecalGeometry } from "three/examples/jsm/geometries/DecalGeometry.js";
+import { faceTexture } from "./face";
+
+export type BallState = {
+  x: number; y: number; z: number; turn: number; tilt: number; sq: number; r: number;
+  emo: string; blink: number; vis: string; lx: number; ly: number; zombie: number; vis_on?: number;
+};
+
+const SPHERE = (() => {
+  const g = new THREE.SphereGeometry(1, 96, 64);
+  const p = g.attributes.position as THREE.BufferAttribute, uv = g.attributes.uv as THREE.BufferAttribute;
+  for (let i = 0; i < p.count; i++) uv.setXY(i, 0.5 + p.getX(i) * 0.5, 0.5 + p.getY(i) * 0.5);
+  uv.needsUpdate = true; return g;
+})();
+const OUTLINE_MAT = new THREE.MeshBasicMaterial({ color: "#0b0b0b", side: THREE.BackSide });
+const FACE_GEO = (() => {
+  const m = new THREE.Mesh(SPHERE); m.updateMatrixWorld();
+  return new DecalGeometry(m, new THREE.Vector3(0, 0.04, 1), new THREE.Euler(0, 0, 0), new THREE.Vector3(1.55, 1.55, 1.2));
+})();
+const SHADOW_TEX = (() => {
+  const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d")!;
+  const gr = g.createRadialGradient(64, 64, 4, 64, 64, 62);
+  gr.addColorStop(0, "rgba(0,0,0,0.55)"); gr.addColorStop(0.6, "rgba(0,0,0,0.22)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); return t;
+})();
+
+export const Ball: React.FC<{ flag: HTMLCanvasElement | null; s: BallState; floorY: number }> = ({ flag, s, floorY }) => {
+  const flagTex = useMemo(() => {
+    if (!flag) return null;
+    const t = new THREE.CanvasTexture(flag); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+  }, [flag]);
+  const mat = useMemo(() => new THREE.MeshStandardMaterial({ map: flagTex, roughness: 0.42, metalness: 0.0 }), [flagTex]);
+  // sleepy "zombie": the flag turns pale green (multiply + soft green glow), no wounds
+  mat.color.setRGB(1 - 0.38 * s.zombie, 1 - 0.05 * s.zombie, 1 - 0.42 * s.zombie);
+  mat.emissive.setRGB(0.10 * s.zombie, 0.22 * s.zombie, 0.08 * s.zombie);
+  const face = faceTexture(s.emo, s.blink, s.vis, s.lx, s.ly, s.zombie > 0.5);
+  const fmat = useMemo(() => new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -4, depthWrite: false }), []);
+  fmat.map = face; fmat.needsUpdate = true;
+  const sx = s.r / Math.sqrt(s.sq), sy = s.r * s.sq;
+  const lift = s.y;
+  return (
+    <group>
+      <mesh position={[s.x, floorY + 0.002, s.z]} rotation={[-Math.PI / 2, 0, 0]} scale={[s.r * 2.3 / (1 + lift * 1.5), s.r * 1.6 / (1 + lift * 1.5), 1]} renderOrder={1}>
+        <planeGeometry args={[1, 1]} />
+        <meshBasicMaterial map={SHADOW_TEX} transparent depthWrite={false} opacity={1 / (1 + lift * 2)} />
+      </mesh>
+      <group position={[s.x, floorY + sy + lift, s.z]} rotation={[0, s.turn, s.tilt]} scale={[sx, sy, sx]}>
+        <mesh geometry={SPHERE} material={mat} castShadow />
+        <mesh geometry={SPHERE} material={OUTLINE_MAT} scale={1.05} />
+        <mesh geometry={FACE_GEO} material={fmat} renderOrder={2} />
+      </group>
+    </group>
+  );
+};

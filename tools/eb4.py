@@ -1,0 +1,497 @@
+"""EARTHBALL engine v4 director: episode.json -> remotion3d/public/v4/timeline.json + mix.wav.
+
+Python decides everything (timing, positions, acting, lip-sync, camera, sound); the Remotion/three.js side only draws.
+python tools/eb4.py episodes/<id>/episode.json [--start S --end E] [--lite]
+Voices must exist (tools/make_ep.py runs tools/voices.py + tools/align.py first).
+"""
+import argparse, hashlib, json, math, os, random, sys
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+SR = 48000
+EMOS = ["normal", "happy", "angry", "sad", "scared", "surprised", "shock", "smug", "sleepy", "crying", "closed", "love",
+        "worried", "determined", "yawn"]
+VIS = ["rest", "A", "O", "E", "M", "F"]
+
+
+def H(s):
+    return int(hashlib.md5(str(s).encode()).hexdigest()[:8], 16)
+
+
+def ease(x, kind="inout"):
+    x = min(1.0, max(0.0, x))
+    if kind == "linear": return x
+    if kind == "out": return 1 - (1 - x) ** 3
+    if kind == "in": return x ** 3
+    if kind == "back": c = 1.7; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2
+    return 3 * x * x - 2 * x * x * x
+
+
+def noise1(t, seed):
+    """smooth 1D value noise in [-1, 1]"""
+    i = math.floor(t); f = t - i; u = f * f * (3 - 2 * f)
+    a = (H((seed, i)) % 10000) / 5000 - 1; b = (H((seed, i + 1)) % 10000) / 5000 - 1
+    return a + (b - a) * u
+
+
+class Track:
+    """step track: value set at times"""
+    def __init__(self, v): self.k = [(-1e9, v)]
+    def set(self, t, v): self.k.append((t, v)); self.k.sort(key=lambda e: e[0])
+    def at(self, t):
+        v = self.k[0][1]
+        for (tt, vv) in self.k:
+            if tt <= t: v = vv
+            else: break
+        return v
+    def last_change(self, t):
+        lc = -1e9
+        for (tt, _) in self.k:
+            if tt <= t: lc = tt
+        return lc
+
+
+# ------------------------------------------------------------------ the episode model
+class Episode:
+    def __init__(self, spec, base):
+        self.spec = spec; self.base = base; self.fps = int(spec.get("fps", 60))
+        self.seed = int(spec.get("seed", 1))
+        self.land = spec.get("format", "landscape") == "landscape"
+        self.chars = {}
+        for name, c in spec["cast"].items():
+            self.chars[name] = {"cfg": c, "r": float(c.get("r", 0.5)), "moves": [], "pos0": None,
+                                "present": Track(False), "emo": Track(c.get("emo", "sleepy" if c.get("zombie") else "normal")),
+                                "look": Track(None), "zombie": [(-1e9, 1.0 if c.get("zombie") else 0.0, 0.0)],
+                                "talks": [], "hops": [], "impulses": []}
+        self.scenes = []; self.audio = []; self.music = []; self.amb = []; self.cams = []; self.shots = []
+        self.lines = []; self.shakes = []; self.flashes = []; self.t = 0.0
+        self.voice_dir = os.path.join(base, "voices")
+        self.words = json.load(open(os.path.join(self.voice_dir, "words.json"))) if os.path.exists(os.path.join(self.voice_dir, "words.json")) else {}
+        self.compile(spec["script"])
+        self.duration = self.t + float(spec.get("tail", 1.5))
+
+    # -------------- helpers
+    def line_id(self, name, text):
+        return f"{name}_{H(name + '|' + text) % 10 ** 8:08d}"
+
+    def wav(self, lid):
+        import soundfile as sf
+        p = os.path.join(self.voice_dir, lid + ".wav")
+        if not os.path.exists(p): raise SystemExit(f"missing voice {p} (run tools/make_ep.py, it makes the voices first)")
+        w, sr = sf.read(p, dtype="float32")
+        if w.ndim > 1: w = w.mean(axis=1)
+        assert sr == SR, p
+        return w
+
+    def pos(self, name, t):
+        c = self.chars[name]; p = c["pos0"]
+        for (t0, t1, a, b, style) in c["moves"]:
+            if t >= t1: p = b
+            elif t >= t0:
+                k = (t - t0) / max(1e-6, t1 - t0)
+                k = ease(k, "linear" if style in ("run", "shuffle") else "inout")
+                p = (a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k)
+            else: break
+        return p
+
+    def moving(self, name, t):
+        for (t0, t1, a, b, style) in self.chars[name]["moves"]:
+            if t0 <= t < t1: return style, (t - t0), (t1 - t0), (b[0] - a[0])
+        return None
+
+    def zombie_at(self, name, t):
+        z = self.chars[name]["zombie"]; v = 0.0
+        for (t0, val, dur) in z:
+            if t >= t0:
+                prev = v; v = val if dur <= 0 or t >= t0 + dur else prev + (val - prev) * ease((t - t0) / dur)
+        return v
+
+    # -------------- compiler (returns the time each step blocks)
+    def compile(self, steps):
+        for st in steps:
+            self.t += self.step(st, self.t)
+
+    def step(self, st, t):
+        if "together" in st:
+            return max([0.0] + [self.step(s, t) for s in st["together"]])
+        if "scene" in st:
+            self.scenes.append({"t": t, "world": st["scene"], "opts": st.get("opts", {})})
+            for name, p in st.get("place", {}).items():
+                c = self.chars[name]
+                if c["pos0"] is None: c["pos0"] = (p[0], p[1])
+                c["moves"].append((t, t + 1e-3, self.pos(name, t) or (p[0], p[1]), (p[0], p[1]), "cut"))
+                c["present"].set(t, True)
+            for name in st.get("remove", []): self.chars[name]["present"].set(t, False)
+            if st.get("cam"): self.cams.append({"t": t, **({"shot": st["cam"]} if isinstance(st["cam"], str) else st["cam"])})
+            return float(st.get("block", 0.0))
+        if "say" in st:
+            name = st["say"]; text = st["text"]; lid = self.line_id(name, text)
+            w = self.wav(lid); dur = len(w) / SR
+            lead = float(st.get("lead", 0.0))
+            c = self.chars[name]
+            if st.get("emo"): self.set_emo(name, t, st["emo"])
+            if st.get("to"): c["look"].set(t, st["to"]);
+            if st.get("to") and st["to"] in self.chars and not st.get("no_listen"):
+                self.chars[st["to"]]["look"].set(t, name)
+            pan = st.get("pan")
+            self.audio.append({"t": t + lead, "w": w, "gain": float(st.get("gain", 1.0)), "who": name, "pan": pan, "kind": "voice"})
+            words = self.words.get(lid) or self.fake_words(text, dur)
+            c["talks"].append((t + lead, dur, w, words))
+            self.lines.append({"t0": t + lead, "t1": t + lead + dur, "who": name, "to": st.get("to"), "emo": st.get("emo"),
+                               "delivery": st.get("delivery"), "words": [[x, a + t + lead, b + t + lead] for (x, a, b) in words],
+                               "cam": st.get("cam"), "loud": st.get("delivery") == "shout" or str(st.get("emo")) in ("shock", "angry")})
+            if st.get("then"): self.set_emo(name, t + lead + dur, st["then"])
+            if st.get("delivery") == "shout" or st.get("emo") in ("shock", "surprised"):
+                c["impulses"].append((t + lead, 0.14))
+            return lead + dur + float(st.get("gap", 0.22))
+        if "move" in st:
+            name = st["move"]; c = self.chars[name]
+            a = self.pos(name, t); b = tuple(st["to"]); style = st.get("style", "walk")
+            dist = math.hypot(b[0] - a[0], b[1] - a[1])
+            speed = {"walk": 1.6, "run": 5.5, "hop": 2.4, "shuffle": 0.9, "slide": 3.0}.get(style, 1.6) * float(st.get("speed", 1.0))
+            dur = float(st.get("dur", max(0.35, dist / speed)))
+            c["moves"].append((t, t + dur, a, b, style)); c["moves"].sort(key=lambda m: m[0])
+            if not c["present"].at(t): c["present"].set(t, True)
+            if style in ("walk", "run", "hop") and not st.get("silent"):
+                step = {"walk": 0.36, "run": 0.17, "hop": 0.42}[style]
+                k = 0
+                while k * step < dur:
+                    self.sfx(t + k * step, "step_run" if style == "run" else "step", 0.35 if style != "run" else 0.5, name); k += 1
+            return dur if st.get("block", True) else 0.0
+        if "enter" in st:
+            name = st["enter"]; c = self.chars[name]; b = tuple(st["at"]); a = tuple(st.get("from", (b[0] - 6, b[1])))
+            if c["pos0"] is None: c["pos0"] = a
+            c["moves"].append((t, t + 1e-3, a, a, "cut")); c["present"].set(t, True)
+            return self.step({"move": name, "to": list(b), "style": st.get("style", "walk"), "dur": st.get("dur"), "block": st.get("block", True)}, t + 1e-3)
+        if "exit" in st:
+            name = st["exit"]; a = self.pos(name, t); b = tuple(st.get("to", (a[0] + 9, a[1])))
+            d = self.step({"move": name, "to": list(b), "style": st.get("style", "walk"), "dur": st.get("dur"), "block": st.get("block", True)}, t)
+            mv = self.chars[name]["moves"][-1]; self.chars[name]["present"].set(mv[1], False)
+            return d
+        if "emo" in st:
+            for name, e in st["emo"].items(): self.set_emo(name, t, e)
+            return float(st.get("block", 0.0))
+        if "look" in st:
+            for name, tgt in st["look"].items(): self.chars[name]["look"].set(t, tgt)
+            return float(st.get("block", 0.0))
+        if "zombify" in st:
+            names = st["zombify"] if isinstance(st["zombify"], list) else [st["zombify"]]
+            for name in names:
+                self.chars[name]["zombie"].append((t, 1.0, float(st.get("dur", 1.2))))
+                self.set_emo(name, t + 0.2, "sleepy")
+            self.sfx(t, "zombify", 0.7)
+            return float(st.get("block", 0.0))
+        if "wake" in st:
+            names = st["wake"] if isinstance(st["wake"], list) else [st["wake"]]
+            for name in names:
+                self.chars[name]["zombie"].append((t, 0.0, float(st.get("dur", 0.6))))
+                self.set_emo(name, t, st.get("emo_to", "surprised"))
+            return float(st.get("block", 0.0))
+        if "hop" in st:
+            for name in (st["hop"] if isinstance(st["hop"], list) else [st["hop"]]):
+                self.chars[name]["hops"].append((t, float(st.get("dur", 0.45)), float(st.get("h", 0.35))))
+            return float(st.get("block", 0.0))
+        if "wait" in st:
+            return float(st["wait"])
+        if "sfx" in st:
+            self.sfx(t + float(st.get("at", 0.0)), st["sfx"], float(st.get("vol", 0.7)), st.get("who"))
+            return float(st.get("block", 0.0))
+        if "music" in st:
+            self.music.append((t, st["music"], float(st.get("vol", 1.0))))
+            return 0.0
+        if "amb" in st:
+            self.amb.append((t, st["amb"], float(st.get("vol", 1.0))))
+            return 0.0
+        if "cam" in st:
+            c = st["cam"] if isinstance(st["cam"], dict) else {"shot": st["cam"]}
+            self.cams.append({"t": t, **c})
+            return float(st.get("block", 0.0))
+        if "shake" in st:
+            self.shakes.append((t, t + float(st.get("dur", 0.6)), float(st["shake"])))
+            return 0.0
+        if "flash" in st:
+            self.flashes.append((t, t + float(st["flash"])))
+            return 0.0
+        raise SystemExit(f"unknown step: {st}")
+
+    def set_emo(self, name, t, e):
+        c = self.chars[name]
+        if e not in EMOS: raise SystemExit(f"unknown emotion {e} for {name}")
+        if c["emo"].at(t) != e and e in ("shock", "surprised", "scared"): c["impulses"].append((t, 0.12))
+        c["emo"].set(t, e)
+
+    def sfx(self, t, name, vol, who=None):
+        self.audio.append({"t": t, "sfx": name, "gain": vol, "who": who, "kind": "sfx"})
+
+    @staticmethod
+    def fake_words(text, dur):
+        ws = [w for w in text.replace("—", " ").split() if w.strip("*")]
+        tot = sum(len(w) + 2 for w in ws); out = []; a = 0.05
+        for w in ws:
+            d = (dur - 0.1) * (len(w) + 2) / tot; out.append((w, a, a + d * 0.92)); a += d
+        return out
+
+
+# ------------------------------------------------------------------ acting per frame
+LETTER_VIS = {**{c: "A" for c in "a"}, **{c: "E" for c in "eiy"}, **{c: "O" for c in "ouw"}, **{c: "F" for c in "fv"},
+              **{c: "M" for c in "mbp"}}
+
+
+def viseme(word, k):
+    """viseme at fraction k of a word: walk its letters (consonant clusters fall back to the nearest vowel shape)"""
+    w = "".join(ch for ch in word.lower() if ch.isalpha()) or "a"
+    i = min(len(w) - 1, int(k * len(w)))
+    ch = w[i]
+    if ch in LETTER_VIS: return LETTER_VIS[ch]
+    for d in range(1, len(w)):
+        for j in (i + d, i - d):
+            if 0 <= j < len(w) and w[j] in "aeiouy": return LETTER_VIS[w[j]]
+    return "E"
+
+
+def char_frame(ep, name, t, prev):
+    c = ep.chars[name]
+    if not c["present"].at(t) or c["pos0"] is None: return None
+    x, z = ep.pos(name, t); r = c["r"]
+    sd = H(name) % 997
+    y = 0.0; tilt = 0.0; sq = 1.0 + 0.018 * math.sin(t * 2.4 + sd)
+    mv = ep.moving(name, t)
+    zom = ep.zombie_at(name, t)
+    if mv:
+        style, el, du, dx = mv
+        if style == "walk": ph = el / 0.36 * math.pi; y = abs(math.sin(ph)) * 0.09 * r * 2; sq *= 1 - 0.05 * abs(math.cos(ph)); tilt = -0.08 * np.sign(dx)
+        elif style == "run": ph = el / 0.17 * math.pi; y = abs(math.sin(ph)) * 0.16 * r * 2; sq *= 1 - 0.09 * abs(math.cos(ph)); tilt = -0.2 * np.sign(dx)
+        elif style == "hop": ph = el / 0.42 * math.pi; y = abs(math.sin(ph)) * 0.35 * r * 2; sq *= 1 + 0.08 * math.sin(ph * 2)
+        elif style == "shuffle": tilt = 0.16 * math.sin(el * 2.6 + sd)
+    if zom > 0.5 and not mv: tilt += 0.09 * math.sin(t * 1.3 + sd) * zom; y += 0.0
+    for (t0, du, h) in c["hops"]:
+        if t0 <= t < t0 + du: k = (t - t0) / du; y += 4 * k * (1 - k) * h; sq *= 1 + 0.1 * math.sin(k * math.pi * 2)
+    for (t0, a) in c["impulses"]:
+        if 0 <= t - t0 < 0.6: e = t - t0; sq *= 1 + a * math.exp(-e * 7) * math.cos(e * 26)
+    # talking: amplitude, viseme
+    vis = "rest"; amp = 0.0
+    for (t0, dur, w, words) in c["talks"]:
+        if t0 <= t < t0 + dur:
+            i = int((t - t0) * SR); seg = w[max(0, i - 600): i + 600]
+            amp = float(np.sqrt(np.mean(seg ** 2)) / 0.18) if len(seg) else 0.0
+            for (wd, a, b) in words:
+                if a <= t - t0 < b:
+                    vis = viseme(wd, (t - t0 - a) / max(1e-3, b - a)) if amp > 0.12 else "M"
+                    break
+            else:
+                vis = "rest" if amp < 0.15 else "E"
+            if amp < 0.06: vis = "rest"
+    sq *= 1 + 0.035 * min(1.5, amp)
+    tilt += 0.03 * noise1(t * 2.2, sd) * min(1.0, amp * 2)
+    # look + turn toward the target (countryballs keep their face mostly to camera)
+    tgt = c["look"].at(t); lx = 0.0; ly = 0.0; turn = 0.0
+    if mv and abs(mv[3]) > 0.05: tgt_dx = mv[3]
+    elif tgt and tgt in ep.chars and ep.chars[tgt]["present"].at(t) and ep.chars[tgt]["pos0"] is not None:
+        tgt_dx = ep.pos(tgt, t)[0] - x
+    else: tgt_dx = 0.0
+    if tgt_dx: lx = max(-0.85, min(0.85, tgt_dx * 0.6)); turn = max(-0.55, min(0.55, tgt_dx * 0.35))
+    if zom > 0.5: ly = 0.6; lx *= 0.4
+    if prev is not None:                       # springy smoothing (no snapping heads)
+        turn = prev[3] + (turn - prev[3]) * 0.16; lx = prev[10] + (lx - prev[10]) * 0.25
+    # blinks: seeded every 2.2-5 s, 0.16 s long; zombies blink slowly
+    blink = 0.0; rr = random.Random(sd); tb = rr.uniform(0.3, 2.0)
+    while tb < t + 1:
+        bl = 0.16 if zom < 0.5 else 0.45
+        if tb <= t < tb + bl: k = (t - tb) / bl; blink = 1 - abs(2 * k - 1)
+        tb += rr.uniform(2.2, 5.0)
+    emo = c["emo"].at(t)
+    if zom > 0.5 and emo == "normal": emo = "sleepy"
+    return [round(x, 4), round(y, 4), round(z, 4), round(turn, 4), round(tilt, 4), round(sq, 4), r,
+            EMOS.index(emo), round(blink, 2), VIS.index(vis), round(lx, 3), round(ly, 3), round(zom, 3)]
+
+
+# ------------------------------------------------------------------ camera director
+SHOTS = ["two", "cu", "ots", "wide", "cu", "low", "react", "two", "cu", "ots"]
+
+
+def cam_pose(ep, shot, t, subj, other, k, rnd):
+    """returns (pos, target, fov). Countryball scale: r ~0.5 m, eyes at ~0.55 m. Camera stays in front (+z)."""
+    def P(n): x, z = ep.pos(n, t); return np.array([x, ep.chars[n]["r"] * 1.05, z])
+    present = [n for n in ep.chars if ep.chars[n]["present"].at(t) and ep.chars[n]["pos0"] is not None and not ep.chars[n]["cfg"].get("extra")]
+    if not present: return np.array([0, 1.6, 7.0]), np.array([0, 0.8, 0]), 40
+    if shot == "custom":
+        return None
+    if shot == "wide" or subj is None:
+        pts = np.array([P(n) for n in present]); c = pts.mean(axis=0)
+        span = max(2.5, pts[:, 0].max() - pts[:, 0].min() + 2.2)
+        d = span / (2 * math.tan(math.radians(40 / 2))) / (16 / 9) * 1.15 * (1.06 - 0.08 * k)
+        az = math.radians(rnd[0] * 14 + 6 * (k - 0.5))
+        return c + np.array([math.sin(az) * d, 1.2 + 0.25 * d * 0.15, math.cos(az) * d]), c + np.array([0, 0.15, 0]), 40
+    s = P(subj); r = ep.chars[subj]["r"]
+    o = P(other) if other and other in present else None
+    side = 1.0 if (o is None or o[0] < s[0]) else -1.0          # camera sits on the listener's side of the line
+    if shot == "cu":
+        d = r * (5.0 - 0.9 * k); az = math.radians(side * (12 + rnd[1] * 10))
+        return s + np.array([math.sin(az) * d, 0.08 + 0.1 * rnd[2], math.cos(az) * d]), s + np.array([0, 0.05, 0]), 32
+    if shot == "react":
+        return cam_pose(ep, "cu", t, other or subj, subj, k, rnd)
+    if shot == "low":
+        d = r * (6.0 - 1.0 * k); az = math.radians(side * (18 + rnd[1] * 8))
+        return s + np.array([math.sin(az) * d, -0.32 * r, math.cos(az) * d]), s + np.array([0, 0.25 * r, 0]), 38
+    if shot == "ots" and o is not None:
+        # behind-and-beside the listener, looking at the speaker; listener blurred in the foreground
+        dirv = s - o; L = max(1e-3, np.linalg.norm(dirv[[0, 2]])); u = dirv / L
+        back = o - u * (r * 2.4) + np.array([0, 0.35, 0]) + np.array([0, 0, 1.4 + 0.4 * (1 - k)])
+        return back, s + np.array([0, 0.05, 0]), 34
+    if shot in ("two", "ots"):
+        if o is None: return cam_pose(ep, "cu", t, subj, None, k, rnd)
+        c = (s + o) / 2; span = abs(s[0] - o[0]) + 2.4 * r * 2
+        d = span / (2 * math.tan(math.radians(36 / 2))) / (16 / 9) * 1.25 * (1.04 - 0.06 * k)
+        az = math.radians(side * (8 + 10 * rnd[1]))
+        return c + np.array([math.sin(az) * d, 0.55 + 0.1 * d * 0.1, math.cos(az) * d]), c + np.array([0, 0.05, 0]), 36
+    return cam_pose(ep, "wide", t, None, None, k, rnd)
+
+
+def build_shots(ep):
+    """one shot per line (merged when lines are very short), explicit cams override; scene starts are wide."""
+    cuts = []
+    for sc in ep.scenes: cuts.append({"t": sc["t"], "shot": "wide", "subj": None, "other": None, "forced": True})
+    for c in ep.cams: cuts.append({**c, "shot": c.get("shot", "wide"), "subj": c.get("on"), "other": c.get("with"), "forced": True, "fov": c.get("fov")})
+    k = 0
+    for ln in ep.lines:
+        if ln.get("cam") == "keep": continue
+        if any(c.get("forced") and c.get("hold") and c["t"] - 0.05 <= ln["t0"] < c["t"] + c["hold"] for c in cuts): continue
+        shot = ln["cam"] if isinstance(ln.get("cam"), str) else SHOTS[(k + H(ep.seed)) % len(SHOTS)]
+        if ln["loud"] and shot not in ("cu",): shot = "cu"
+        cuts.append({"t": ln["t0"] - 0.05, "shot": shot, "subj": ln["who"], "other": ln["to"], "forced": False, "loud": ln["loud"]})
+        k += 1
+    cuts.sort(key=lambda c: c["t"])
+    out = []
+    for c in cuts:                       # min shot 1.2 s unless forced
+        if out and c["t"] - out[-1]["t"] < 1.2 and not c["forced"]: continue
+        if out and abs(c["t"] - out[-1]["t"]) < 1e-3: out[-1] = c; continue
+        # never the same shot on the same subject twice in a row
+        if out and c["shot"] == out[-1]["shot"] and c["subj"] == out[-1]["subj"] and not c["forced"]: c["shot"] = "two" if c["shot"] != "two" else "cu"
+        out.append(c)
+    return out
+
+
+def camera_track(ep, n, t0):
+    shots = build_shots(ep); cam = []
+    for f in range(n):
+        t = t0 + f / ep.fps
+        i = max(0, sum(1 for s in shots if s["t"] <= t) - 1); s = shots[i]
+        te = shots[i + 1]["t"] if i + 1 < len(shots) else ep.duration
+        k = ease((t - s["t"]) / max(0.5, te - s["t"]), "inout")
+        rnd = [((H((ep.seed, i, j)) % 1000) / 500 - 1) for j in range(3)]
+        if s["shot"] == "custom":                 # explicit move: pos/look -> to_pos/to_look
+            p0 = np.array(s["pos"], float); l0 = np.array(s["look"], float)
+            p1 = np.array(s.get("to_pos", s["pos"]), float); l1 = np.array(s.get("to_look", s["look"]), float)
+            pos, tgt, fov = p0 + (p1 - p0) * k, l0 + (l1 - l0) * k, float(s.get("fov") or 40)
+        else:
+            pos, tgt, fov = cam_pose(ep, s["shot"], t, s["subj"], s["other"], k, rnd)
+        if s.get("fov"): fov = s["fov"]
+        if s.get("loud") and t - s["t"] < 0.35: fov *= 1 + 0.25 * (1 - ease((t - s["t"]) / 0.35, "out"))   # crash-in on a loud line
+        hh = 0.012                                                                               # handheld float
+        pos = pos + np.array([noise1(t * 0.7, 11) * hh * 3, noise1(t * 0.6, 12) * hh * 2, 0])
+        tgt = tgt + np.array([noise1(t * 0.5, 13) * hh, noise1(t * 0.55, 14) * hh, 0])
+        focus = 2.6 if s["shot"] in ("cu", "react", "ots", "low") else 1.2
+        cam.append([round(float(v), 4) for v in (*pos, *tgt)] + [round(fov, 3), focus])
+    return cam, shots
+
+
+# ------------------------------------------------------------------ sound
+def build_mix(ep, t0, t1, out):
+    import soundfile as sf, sfx as SFX, orchestra
+    n = int((t1 - t0) * SR) + 1
+    mix = np.zeros((2, n), np.float32); voice_env = np.zeros(n, np.float32)
+    def put(w, t, gain, pan):
+        i = int((t - t0) * SR)
+        if i >= n or i + len(w) <= 0: return
+        a = max(0, -i); b = min(len(w), n - i)
+        l = math.cos((pan + 1) * math.pi / 4); r = math.sin((pan + 1) * math.pi / 4)
+        mix[0, i + a: i + b] += w[a:b] * gain * l * 1.41; mix[1, i + a: i + b] += w[a:b] * gain * r * 1.41
+    for ev in ep.audio:
+        who = ev.get("who"); pan = ev.get("pan")
+        if pan is None and who in ep.chars and ep.chars[who]["pos0"] is not None:
+            pan = max(-0.45, min(0.45, ep.pos(who, ev["t"])[0] / 8))
+        pan = pan or 0.0
+        if ev["kind"] == "voice":
+            put(ev["w"], ev["t"], ev["gain"], pan)
+            i = int((ev["t"] - t0) * SR); a = max(0, i); b = min(n, i + len(ev["w"]))
+            if b > a: voice_env[a:b] = 1.0
+        else:
+            w = SFX.get(ev["sfx"], H((ev["t"], ev["sfx"])) % 9973)
+            put(w, ev["t"], ev["gain"], pan)
+    # ducking envelope (attack 60 ms, release 400 ms)
+    k = int(0.4 * SR); duck = np.convolve(voice_env, np.ones(k) / k, mode="same").clip(0, 1)
+    # music: each cue until the next one, its own seeded take, 0.8 s crossfades
+    cues = sorted(ep.music) + [(ep.duration + 2, None, 0)]
+    cache = os.path.join(ep.base, "music"); os.makedirs(cache, exist_ok=True)
+    for (ta, mood, vol), (tb, _, _) in zip(cues, cues[1:]):
+        if not mood or mood == "off" or tb <= t0 or ta >= t1: continue
+        dur = tb - ta + 1.0
+        p = os.path.join(cache, f"{mood}_{int(ta * 100)}_{int(dur * 10)}.wav")
+        if not os.path.exists(p): orchestra.render_cue(mood, dur, p, seed=ep.seed * 100 + int(ta), bed=True)
+        m, sr = sf.read(p, dtype="float32")
+        if m.ndim == 1: m = np.stack([m, m], 1)
+        m = m[: int(dur * SR)].T.copy()
+        f = int(0.8 * SR); m[:, :f] *= np.linspace(0, 1, f); m[:, -f:] *= np.linspace(1, 0, f)
+        m *= 10 ** (float(ep.spec.get("music_db", -14)) / 20) / max(1e-4, np.sqrt(np.mean(m ** 2)) / 0.25) * vol
+        i = int((ta - t0) * SR); a = max(0, -i); b = min(m.shape[1], n - i)
+        if b > a: mix[:, i + a: i + b] += m[:, a:b] * (1 - 0.5 * duck[i + a: i + b])
+    # ambience beds
+    ambs = sorted(ep.amb) + [(ep.duration + 2, None, 0)]
+    for (ta, name, vol), (tb, _, _) in zip(ambs, ambs[1:]):
+        if not name or name == "off" or tb <= t0 or ta >= t1: continue
+        bed = SFX.ambience(name, tb - ta + 1.0, ep.seed) * vol
+        f = int(1.0 * SR); bed[:, :f] *= np.linspace(0, 1, f); bed[:, -f:] *= np.linspace(1, 0, f)
+        i = int((ta - t0) * SR); a = max(0, -i); b = min(bed.shape[1], n - i)
+        if b > a: mix[:, i + a: i + b] += bed[:, a:b] * (1 - 0.3 * duck[i + a: i + b])
+    sf.write(out, mix.T, SR, subtype="FLOAT")
+    return out
+
+
+# ------------------------------------------------------------------ export
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("spec"); ap.add_argument("--start", type=float, default=0.0)
+    ap.add_argument("--end", type=float, default=None); ap.add_argument("--out", default=os.path.join(ROOT, "remotion3d", "public", "v4"))
+    a = ap.parse_args()
+    spec = json.load(open(a.spec, encoding="utf-8"))
+    ep = Episode(spec, os.path.dirname(os.path.abspath(a.spec)))
+    t0 = a.start; t1 = min(a.end or ep.duration, ep.duration)
+    n = int(round((t1 - t0) * ep.fps))
+    os.makedirs(a.out, exist_ok=True)
+    st = {}
+    for name in ep.chars:
+        arr = []; prev = None
+        for f in range(n):
+            v = char_frame(ep, name, t0 + f / ep.fps, prev); arr.append(v); prev = v
+        if any(v is not None for v in arr): st[name] = arr
+    cam, shots = camera_track(ep, n, t0)
+    scenes = []
+    for i, s in enumerate(ep.scenes):
+        te = ep.scenes[i + 1]["t"] if i + 1 < len(ep.scenes) else ep.duration
+        if te <= t0 or s["t"] >= t1: continue
+        scenes.append({"f0": max(0, int(round((s["t"] - t0) * ep.fps))), "f1": int(round((te - t0) * ep.fps)), "world": s["world"],
+                       "opts": {**s["opts"], "_t0": round(s["t"] - t0, 3)}})
+    caps = []
+    for ln in ep.lines:
+        if ln["t1"] <= t0 or ln["t0"] >= t1: continue
+        words = [[w, int(round((x - t0) * ep.fps)), int(round((y - t0) * ep.fps))] for (w, x, y) in ln["words"]]
+        # long lines are split into caption chunks of max 6 words
+        for k in range(0, len(words), 6):
+            ch = words[k:k + 6]
+            caps.append({"f0": ch[0][1] - 2, "f1": (words[k + 6][1] - 2) if k + 6 < len(words) else int(round((ln["t1"] - t0) * ep.fps)) + 8,
+                         "who": ln["who"], "words": ch})
+    W, Hh = (1920, 1080) if ep.land else (1080, 1920)
+    tl = {"fps": ep.fps, "w": W, "h": Hh, "n": n, "chars": {k: {"flag": ep.chars[k]["cfg"]["flag"]} for k in st},
+          "emos": EMOS, "vis": VIS, "scenes": scenes, "cam": cam, "st": st, "caps": caps if spec.get("captions", True) else [],
+          "shakes": [[int((s0 - t0) * ep.fps), int((s1 - t0) * ep.fps), amp] for (s0, s1, amp) in ep.shakes if s1 > t0 and s0 < t1],
+          "flashes": [[int((s0 - t0) * ep.fps), int((s1 - t0) * ep.fps)] for (s0, s1) in ep.flashes if s1 > t0 and s0 < t1]}
+    json.dump(tl, open(os.path.join(a.out, "timeline.json"), "w"), separators=(",", ":"))
+    build_mix(ep, t0, t1, os.path.join(a.out, "mix.wav"))
+    json.dump({"duration": ep.duration, "shots": [{k: v for k, v in s.items()} for s in shots],
+               "lines": [{k: v for k, v in ln.items() if k != "words"} for ln in ep.lines]},
+              open(os.path.join(a.out, "director.json"), "w"), indent=1, default=float)
+    print(f"timeline: {n} frames ({t1 - t0:.2f}s of {ep.duration:.2f}s), {len(st)} balls, {len(shots)} shots, {len(caps)} captions")
+
+
+if __name__ == "__main__":
+    main()
