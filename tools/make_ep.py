@@ -108,12 +108,12 @@ def main():
     run(cmd)
     # 3) GPU render (silent), audio is mastered separately
     gpu = has_gpu()
-    gl = "angle" if (WIN and gpu) else ("angle-egl" if gpu else "swangle")
+    gl = "angle" if WIN else "angle-egl"      # angle-egl on Linux: GPU, or multi-threaded llvmpipe (10x faster than swangle)
     conc = a.concurrency or str(max(1, (os.cpu_count() or 4) // (2 if gpu else 1)))
     vid = os.path.join(out, "video.mp4")
     props = json.dumps({"lite": bool(a.lite)})
     rc = [npx(), "remotion", "render", "src/index.ts", "EB", vid, f"--gl={gl}", f"--concurrency={conc}", "--muted",
-          "--codec=h264", "--crf=16", "--pixel-format=yuv420p", f"--props={props}", "--log=error"]
+          "--codec=h264", "--crf=16", "--timeout=300000", "--pixel-format=yuv420p", f"--props={props}", "--log=error"]
     if a.frames: rc.append(f"--frames={a.frames}")
     run(rc, cwd=R3)
     # 4) master audio + deliveries

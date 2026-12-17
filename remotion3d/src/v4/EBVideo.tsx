@@ -11,6 +11,7 @@ import { AirportHall } from "./Airport";
 
 const IP = getInputProps() as any;
 const LITE = !!IP.lite;
+const DBG: string = IP.dbg ?? "";
 
 export type TL = {
   fps: number; w: number; h: number; n: number;
@@ -111,11 +112,11 @@ export const EBVideo: React.FC = () => {
   const c = tl.cam[f];
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      <ThreeCanvas width={width} height={height} shadows={!LITE} gl={{ antialias: true, preserveDrawingBuffer: true }}
+      <ThreeCanvas width={width} height={height} shadows={!LITE} gl={{ antialias: !LITE, preserveDrawingBuffer: true }}
         onCreated={({ gl }) => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.05; }}>
         <Cam c={c} shake={shake} t={t} />
-        <World name={sc.world} t={(f - sc.f0) / fps} opts={sc.opts} />
-        {balls}
+        {DBG.includes("noworld") ? null : <World name={sc.world} t={(f - sc.f0) / fps} opts={sc.opts} />}
+        {DBG.includes("noballs") ? null : balls}
         {LITE ? null : (
           <EffectComposer multisampling={4}>
             <DepthOfField focusDistance={0} focalLength={0.02} bokehScale={c[7] ?? 2.0} target={[c[3], c[4], c[5]]} />

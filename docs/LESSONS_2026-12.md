@@ -10,3 +10,11 @@
 - Decision: build engine v4 in this repo. Balls are drawn natively in three.js (flag texture sphere, black outline hull, emotion eyes/mouth textures), worlds are three.js sets, Python only does voices, timing, audio mix and the timeline. No per-frame PNG sprites -> renders fast on the RTX GPU (and still works on cloud CPU for short tests).
 - Legacy code stays as reference (cbstudio/, tools/, remotion3d/src/worlds*.tsx, cine.ts).
 - Owner can render on the RTX by running Claude Code locally on the laptop (cloud sessions cannot use Windows computers).
+
+## 2026-12-17: render speed (measured, cloud CPU 4 cores, 1080p, EP51 hall)
+- `--gl=swangle` (SwiftShader): lite ~8 s/frame, full ~40 s/frame -> never use it in the cloud.
+- `--gl=angle-egl` with Mesa llvmpipe (multi-threaded): lite ~1 s/frame (24 frames in 30 s incl. start), full (shadows, DOF, bloom, MSAA) ~6.5 s/frame. Same image as swangle (compared side by side).
+- So: cloud = lite previews only (fewer lights, no shadows/DOF/AA). Final quality = RTX laptop (`--gl=angle` on Windows).
+- Remotion render needs `--timeout=300000` in the cloud: first frame compiles shaders slowly; the 30 s default timed out.
+- Voices: Chatterbox can mispronounce ("one plane" -> "one playing"). voices.py now transcribes every take with faster-whisper and keeps the take with all words right (WER 0); lines that still have WER > 0 print "CHECK BY EAR".
+- Close-ups must look into the face: the camera azimuth follows the ball's own head turn; a ball in front of the face or hogging the frame moves the camera (occlusion check).

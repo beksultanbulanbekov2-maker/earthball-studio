@@ -43,7 +43,7 @@ function drawBoard(g: CanvasRenderingContext2D, W: number, H: number, flip: numb
   }
 }
 
-const Board: React.FC<{ t: number; flipAt: number; clock: string }> = ({ t, flipAt, clock }) => {
+const Board: React.FC<{ t: number; flipAt: number; clock: string; lite?: boolean }> = ({ t, flipAt, clock, lite }) => {
   const { tex, ctx } = useMemo(() => {
     const c = document.createElement("canvas"); c.width = 2048; c.height = 1024;
     const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
@@ -55,12 +55,12 @@ const Board: React.FC<{ t: number; flipAt: number; clock: string }> = ({ t, flip
     <group position={[-1.2, 3.6, -9.6]}>
       <mesh position={[0, 0, -0.2]}><boxGeometry args={[9.0, 4.7, 0.3]} /><meshStandardMaterial color="#1a1f27" metalness={0.6} roughness={0.35} /></mesh>
       <mesh><planeGeometry args={[8.6, 4.3]} /><meshBasicMaterial map={tex} toneMapped={false} /></mesh>
-      <pointLight position={[0, -1, 2.5]} intensity={6} distance={9} color="#9fc3ff" />
+      {lite ? null : <pointLight position={[0, -1, 2.5]} intensity={6} distance={9} color="#9fc3ff" />}
     </group>
   );
 };
 
-const Window: React.FC<{ t: number }> = ({ t }) => {
+const Window: React.FC<{ t: number; lite?: boolean }> = ({ t, lite }) => {
   const sky = useMemo(() => canvasTex(2048, 768, (g, w, h) => {
     const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#050816"); gr.addColorStop(0.62, "#1b2347"); gr.addColorStop(0.66, "#2c2234"); gr.addColorStop(1, "#0b0c12");
     g.fillStyle = gr; g.fillRect(0, 0, w, h);
@@ -84,7 +84,7 @@ const Window: React.FC<{ t: number }> = ({ t }) => {
       {[-8, -4, 0, 4, 8].map((x) => <mesh key={x} position={[x, 0, 0.05]}><boxGeometry args={[0.18, 6.8, 0.2]} />{mullion}</mesh>)}
       {[-3.4, 0.6, 3.4].map((y) => <mesh key={y} position={[0, y, 0.05]}><boxGeometry args={[16, 0.14, 0.2]} />{mullion}</mesh>)}
       {/* blinking beacon of the plane outside */}
-      <pointLight position={[-4, -1.5, 1]} intensity={Math.sin(t * 4) > 0.6 ? 2.5 : 0} distance={4} color="#ff4040" />
+      {lite ? null : <pointLight position={[-4, -1.5, 1]} intensity={Math.sin(t * 4) > 0.6 ? 2.5 : 0} distance={4} color="#ff4040" />}
     </group>
   );
 };
@@ -117,7 +117,8 @@ export const AirportHall: React.FC<{ t: number; flipAt?: number; clock?: string;
     <group>
       <color attach="background" args={["#05070c"]} />
       <fog attach="fog" args={["#0a0f1a", 14, 40]} />
-      <hemisphereLight args={["#7e95c8", "#2a2630", 0.55]} />
+      <hemisphereLight args={["#7e95c8", "#2a2630", lite ? 1.1 : 0.55]} />
+      {lite ? <directionalLight position={[-3, 8, 4]} intensity={0.9} color="#ffe6c2" /> : null}
       <ambientLight intensity={0.18} />
       <directionalLight position={[4, 9, 6]} intensity={1.6} color="#ffe3bf" castShadow={!lite}
         shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-12} shadow-camera-right={12}
@@ -132,13 +133,13 @@ export const AirportHall: React.FC<{ t: number; flipAt?: number; clock?: string;
       {[-12, -6, 0, 6, 12].map((x) => (
         <group key={x}>
           <mesh position={[x, 7.5, -2]}><boxGeometry args={[0.35, 0.08, 18]} /><meshBasicMaterial color="#fff3dc" toneMapped={false} /></mesh>
-          <pointLight position={[x, 6.6, -3]} intensity={9} distance={11} color="#ffe6c2" />
+          {lite ? null : <pointLight position={[x, 6.6, -3]} intensity={9} distance={11} color="#ffe6c2" />}
         </group>
       ))}
       {/* pillars */}
       {[-9, 3.2, 15].map((x) => <mesh key={x} position={[x, 3.8, -7.5]} castShadow><cylinderGeometry args={[0.45, 0.45, 7.6, 24]} /><meshStandardMaterial color="#d8dbe2" roughness={0.35} metalness={0.2} /></mesh>)}
-      <Board t={t} flipAt={flipAt} clock={clock} />
-      <Window t={t} />
+      <Board t={t} flipAt={flipAt} clock={clock} lite={lite} />
+      <Window t={t} lite={lite} />
       {/* dark corridor opening on the left with green light */}
       <group position={[-12.5, 0, -6]}>
         <mesh position={[0, 3.0, -0.2]}><planeGeometry args={[5.5, 6]} /><meshBasicMaterial color="#020403" /></mesh>
