@@ -65,6 +65,17 @@ def loudnorm(src, dst, I=-14.0, TP=-1.5):
     run(["ffmpeg", "-v", "error", "-y", "-i", src, "-af", af, "-ar", "48000", "-c:a", "pcm_s16le", dst])
 
 
+def true_peak(path):
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-af", "ebur128=peak=true", "-vn", "-f", "null", "-"], capture_output=True, text=True).stderr
+    tp = re.findall(r"Peak:\s+(-?[\d.]+) dBFS", r)
+    return float(tp[-1]) if tp else 0.0
+
+
+def mux(vid, wav, out, enc, gain_db=0.0):
+    run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-i", wav, "-map", "0:v", "-map", "1:a", "-r", "60"] + enc +
+        ["-pix_fmt", "yuv420p", "-af", f"volume={gain_db}dB", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-shortest", "-movflags", "+faststart", out])
+
+
 def qc(path, report):
     lines = []
     def ff(args):
@@ -92,6 +103,7 @@ def main():
     ap.add_argument("--end", type=float, default=None); ap.add_argument("--lite", action="store_true")
     ap.add_argument("--name", default=""); ap.add_argument("--frames", default=None, help="render only a frame range a-b (preview)")
     ap.add_argument("--concurrency", default=None); ap.add_argument("--skip-voices", action="store_true")
+    ap.add_argument("--skip-render", action="store_true", help="reuse out/.../video.mp4, only redo audio + deliveries + QC")
     a = ap.parse_args()
     T0 = time.time()
     spec_p = os.path.abspath(a.spec); spec = json.load(open(spec_p, encoding="utf-8")); base = os.path.dirname(spec_p)
@@ -115,15 +127,19 @@ def main():
     rc = [npx(), "remotion", "render", "src/index.ts", "EB", vid, f"--gl={gl}", f"--concurrency={conc}", "--muted",
           "--codec=h264", "--crf=16", "--timeout=300000", "--pixel-format=yuv420p", f"--props={props}", "--log=error"]
     if a.frames: rc.append(f"--frames={a.frames}")
-    run(rc, cwd=R3)
+    if not (a.skip_render and os.path.exists(vid)): run(rc, cwd=R3)
     # 4) master audio + deliveries
     mix = os.path.join(R3, "public", "v4", "mix.wav"); master = os.path.join(out, "master.wav")
-    loudnorm(mix, master)
+    loudnorm(mix, master, TP=-2.0)
     enc = (["-c:v", "h264_nvenc", "-preset", "p6", "-rc", "vbr", "-cq", "19", "-b:v", "0", "-maxrate", "12M", "-bufsize", "24M"] if has_nvenc()
            else ["-c:v", "libx264", "-preset", "slow", "-crf", "18", "-maxrate", "12M", "-bufsize", "24M"])
     f1080 = os.path.join(out, f"{eid}{'_' + a.name if a.name else ''}_1080p.mp4"); f720 = f1080.replace("_1080p", "_720p")
-    run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-i", master, "-map", "0:v", "-map", "1:a", "-r", "60"] + enc +
-        ["-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-shortest", "-movflags", "+faststart", f1080])
+    g = 0.0
+    for _ in range(4):                       # AAC can add inter-sample peaks: measure the real file, lower until <= -1.2 dBTP
+        mux(vid, master, f1080, enc, g)
+        tp = true_peak(f1080); print(f"true peak after AAC: {tp:.2f} dBTP (gain {g:+.2f} dB)", flush=True)
+        if tp <= -1.2: break
+        g -= tp + 1.3
     run(["ffmpeg", "-v", "error", "-y", "-i", f1080, "-vf", "scale=1280:-2:flags=lanczos", "-r", "60", "-c:v", "libx264", "-preset", "slow",
          "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", f720])
     rep = os.path.join(out, "QC.txt"); open(rep, "w").write(f"EARTHBALL auto QC {eid} {time.strftime('%Y-%m-%d %H:%M')}\n\n")

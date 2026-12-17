@@ -66,6 +66,7 @@ class Episode:
                                 "talks": [], "hops": [], "impulses": []}
         self.scenes = []; self.audio = []; self.music = []; self.amb = []; self.cams = []; self.shots = []
         self.lines = []; self.shakes = []; self.flashes = []; self.t = 0.0
+        self.props = {}; self.blacks = []
         self.voice_dir = os.path.join(base, "voices")
         self.words = json.load(open(os.path.join(self.voice_dir, "words.json"))) if os.path.exists(os.path.join(self.voice_dir, "words.json")) else {}
         self.compile(spec["script"])
@@ -78,7 +79,10 @@ class Episode:
     def wav(self, lid):
         import soundfile as sf
         p = os.path.join(self.voice_dir, lid + ".wav")
-        if not os.path.exists(p): raise SystemExit(f"missing voice {p} (run tools/make_ep.py, it makes the voices first)")
+        if not os.path.exists(p):
+            if os.environ.get("EB_DRY"):                 # dry run: estimate the line length (2.4 words/s) to plan timing
+                return np.zeros(int(SR * (len(self._dry_text.get(lid, "a b").split()) / 2.4 + 0.35)), np.float32)
+            raise SystemExit(f"missing voice {p} (run tools/make_ep.py, it makes the voices first)")
         w, sr = sf.read(p, dtype="float32")
         if w.ndim > 1: w = w.mean(axis=1)
         assert sr == SR, p
@@ -116,7 +120,10 @@ class Episode:
         if "together" in st:
             return max([0.0] + [self.step(s, t) for s in st["together"]])
         if "scene" in st:
-            self.scenes.append({"t": t, "world": st["scene"], "opts": st.get("opts", {})})
+            self.scenes.append({"t": t, "world": st["scene"], "opts": dict(st.get("opts", {}))})
+            keep = set(st.get("keep", [])) | set(st.get("place", {}))
+            for name, c in self.chars.items():                 # a new scene shows only who is placed (or kept)
+                if name not in keep and c["present"].at(t): c["present"].set(t, False)
             for name, p in st.get("place", {}).items():
                 c = self.chars[name]
                 if c["pos0"] is None: c["pos0"] = (p[0], p[1])
@@ -127,6 +134,7 @@ class Episode:
             return float(st.get("block", 0.0))
         if "say" in st:
             name = st["say"]; text = st["text"]; lid = self.line_id(name, text)
+            self._dry_text = getattr(self, "_dry_text", {}); self._dry_text[lid] = text
             w = self.wav(lid); dur = len(w) / SR
             lead = float(st.get("lead", 0.0))
             c = self.chars[name]
@@ -145,12 +153,20 @@ class Episode:
             if st.get("delivery") == "shout" or st.get("emo") in ("shock", "surprised"):
                 c["impulses"].append((t + lead, 0.14))
             return lead + dur + float(st.get("gap", 0.22))
+        if "scene_opt" in st:     # change a set option at this moment, e.g. {"xrayAt": 0.8} (seconds from now)
+            sc = self.scenes[-1]
+            for k, v in st["scene_opt"].items(): sc["opts"][k] = round(t - sc["t"] + float(v), 3)
+            return float(st.get("block", 0.0))
+        if "move_by" in st:
+            name = st["move_by"]; a = self.pos(name, t)
+            return self.step({"move": name, "to": [a[0] + float(st.get("dx", 0)), a[1] + float(st.get("dz", 0))], "style": st.get("style", "walk"),
+                              "dur": st.get("dur"), "speed": st.get("speed", 1.0), "block": st.get("block", False)}, t)
         if "move" in st:
             name = st["move"]; c = self.chars[name]
             a = self.pos(name, t); b = tuple(st["to"]); style = st.get("style", "walk")
             dist = math.hypot(b[0] - a[0], b[1] - a[1])
             speed = {"walk": 1.6, "run": 5.5, "hop": 2.4, "shuffle": 0.9, "slide": 3.0}.get(style, 1.6) * float(st.get("speed", 1.0))
-            dur = float(st.get("dur", max(0.35, dist / speed)))
+            dur = float(st.get("dur") or max(0.35, dist / speed))
             c["moves"].append((t, t + dur, a, b, style)); c["moves"].sort(key=lambda m: m[0])
             if not c["present"].at(t): c["present"].set(t, True)
             if style in ("walk", "run", "hop") and not st.get("silent"):
@@ -184,10 +200,11 @@ class Episode:
             return float(st.get("block", 0.0))
         if "wake" in st:
             names = st["wake"] if isinstance(st["wake"], list) else [st["wake"]]
+            t = t + float(st.get("at", 0.0))
             for name in names:
                 self.chars[name]["zombie"].append((t, 0.0, float(st.get("dur", 0.6))))
                 self.set_emo(name, t, st.get("emo_to", "surprised"))
-            return float(st.get("block", 0.0))
+            return 0.0
         if "hop" in st:
             for name in (st["hop"] if isinstance(st["hop"], list) else [st["hop"]]):
                 self.chars[name]["hops"].append((t, float(st.get("dur", 0.45)), float(st.get("h", 0.35))))
@@ -207,6 +224,17 @@ class Episode:
             c = st["cam"] if isinstance(st["cam"], dict) else {"shot": st["cam"]}
             self.cams.append({"t": t, **c})
             return float(st.get("block", 0.0))
+        if "prop" in st:          # {"prop": {"id","kind","on": ball | "at": [x,y,z], "off":[dx,dy], "size", "text"}, "dur"}
+            p = dict(st["prop"]); p.setdefault("id", p["kind"]); p["t0"] = t; p["t1"] = t + float(st.get("dur", 1e9))
+            self.props.setdefault(p["id"], []).append(p)
+            return float(st.get("block", 0.0))
+        if "prop_off" in st:
+            for p in self.props.get(st["prop_off"], []):
+                if p["t0"] <= t < p["t1"]: p["t1"] = t
+            return 0.0
+        if "black" in st:
+            self.blacks.append((t, t + float(st["black"])))
+            return float(st["black"])
         if "shake" in st:
             self.shakes.append((t, t + float(st.get("dur", 0.6)), float(st["shake"])))
             return 0.0
@@ -363,18 +391,26 @@ def occluded(ep, t, cam, subj, fov=34.0):
     return False
 
 
-def clear_pose(ep, shot, t, subj, other, k, rnd, turn_of):
-    """close shots: try the planned angle, then swing left/right / rise until the face is not covered."""
+SWINGS = ((0, 0, 1), (0.35, 0, 1), (-0.35, 0, 1), (0.6, 0.3, 0.9), (-0.6, 0.3, 0.9), (0, 0.9, 0.85))
+
+
+def swing(base, sw):
+    """rotate the camera around the subject by sw = (angle, rise, distance factor)"""
+    da, dy, dd = sw
+    if not da and not dy and dd == 1: return base
+    s = base[1]; v = base[0] - s; a = math.atan2(v[0], v[2]) + da; R = math.hypot(v[0], v[2]) * dd
+    return s + np.array([math.sin(a) * R, v[1] + dy, math.cos(a) * R]), base[1], base[2]
+
+
+def clear_swing(ep, shot, t, subj, other, k, rnd, turn_of):
+    """close shots: the first swing (planned angle first) whose view of the face is not covered."""
+    if shot not in ("cu", "low", "react") or subj is None: return SWINGS[0]
     base = cam_pose(ep, shot, t, subj, other, k, rnd, turn_of)
-    if shot not in ("cu", "low", "react") or subj is None: return base
     who = other if shot == "react" and other else subj
-    if not occluded(ep, t, base[0], who, base[2]): return base
-    s = base[1]
-    for da, dy, dd in ((0.35, 0, 1), (-0.35, 0, 1), (0.6, 0.3, 0.9), (-0.6, 0.3, 0.9), (0, 0.9, 0.85)):
-        v = base[0] - s; a = math.atan2(v[0], v[2]) + da; R = math.hypot(v[0], v[2]) * dd
-        cam = s + np.array([math.sin(a) * R, v[1] + dy, math.cos(a) * R])
-        if not occluded(ep, t, cam, who, base[2]): return cam, base[1], base[2]
-    return base
+    for sw in SWINGS:
+        p = swing(base, sw)
+        if not occluded(ep, t, p[0], who, p[2]): return sw
+    return SWINGS[0]
 
 
 def build_shots(ep):
@@ -419,11 +455,8 @@ def camera_track(ep, n, t0, st=None):
                 return v[3] if v else 0.0
             if "fix" not in s:              # decide the clear angle once per shot (at its middle) so it never jumps
                 tm = s["t"] + 0.5 * max(0.5, te - s["t"])
-                p_mid = cam_pose(ep, s["shot"], tm, s["subj"], s["other"], 0.5, rnd, turn_of)
-                p_ok = clear_pose(ep, s["shot"], tm, s["subj"], s["other"], 0.5, rnd, turn_of)
-                s["fix"] = (p_ok[0] - p_mid[0]).tolist()
-            pos, tgt, fov = cam_pose(ep, s["shot"], t, s["subj"], s["other"], k, rnd, turn_of)
-            pos = pos + np.array(s["fix"])
+                s["fix"] = list(clear_swing(ep, s["shot"], tm, s["subj"], s["other"], 0.5, rnd, turn_of))
+            pos, tgt, fov = swing(cam_pose(ep, s["shot"], t, s["subj"], s["other"], k, rnd, turn_of), s["fix"])
         if s.get("fov"): fov = s["fov"]
         if s.get("loud") and t - s["t"] < 0.35: fov *= 1 + 0.25 * (1 - ease((t - s["t"]) / 0.35, "out"))   # crash-in on a loud line
         hh = 0.012                                                                               # handheld float
@@ -518,11 +551,27 @@ def main():
             ch = words[k:k + 6]
             caps.append({"f0": ch[0][1] - 2, "f1": (words[k + 6][1] - 2) if k + 6 < len(words) else int(round((ln["t1"] - t0) * ep.fps)) + 8,
                          "who": ln["who"], "words": ch})
+    props = []
+    for pid, lst in ep.props.items():
+        tr = []
+        for f in range(n):
+            t = t0 + f / ep.fps; v = None
+            for p in lst:
+                if p["t0"] <= t < p["t1"]:
+                    sz = float(p.get("size", 0.6)) * ease(min(1, (t - p["t0"]) / 0.25), "back")
+                    if p.get("on") and p["on"] in st and st[p["on"]][f]:
+                        b = st[p["on"]][f]; off = p.get("off", [0.75, 0.2])
+                        v = [round(b[0] + off[0] * b[6] * 2, 3), round(b[1] + b[6] * b[5] + off[1], 3), round(b[2] + 0.35, 3), round(sz, 3)]
+                    elif p.get("at"):
+                        a = p["at"]; v = [a[0], a[1], a[2], round(sz, 3)]
+            tr.append(v)
+        if any(tr): props.append({"id": pid, "kind": lst[0]["kind"], "text": lst[0].get("text"), "tr": tr})
     W, Hh = (1920, 1080) if ep.land else (1080, 1920)
     tl = {"fps": ep.fps, "w": W, "h": Hh, "n": n, "chars": {k: {"flag": ep.chars[k]["cfg"]["flag"]} for k in st},
           "emos": EMOS, "vis": VIS, "scenes": scenes, "cam": cam, "st": st, "caps": caps if spec.get("captions", True) else [],
           "shakes": [[int((s0 - t0) * ep.fps), int((s1 - t0) * ep.fps), amp] for (s0, s1, amp) in ep.shakes if s1 > t0 and s0 < t1],
-          "flashes": [[int((s0 - t0) * ep.fps), int((s1 - t0) * ep.fps)] for (s0, s1) in ep.flashes if s1 > t0 and s0 < t1]}
+          "flashes": [[int((s0 - t0) * ep.fps), int((s1 - t0) * ep.fps)] for (s0, s1) in ep.flashes if s1 > t0 and s0 < t1],
+          "props": props, "black": [[int((s0 - t0) * ep.fps), int((s1 - t0) * ep.fps)] for (s0, s1) in ep.blacks if s1 > t0 and s0 < t1]}
     json.dump(tl, open(os.path.join(a.out, "timeline.json"), "w"), separators=(",", ":"))
     build_mix(ep, t0, t1, os.path.join(a.out, "mix.wav"))
     json.dump({"duration": ep.duration, "shots": [{k: v for k, v in s.items()} for s in shots],

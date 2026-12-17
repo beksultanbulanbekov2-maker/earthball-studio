@@ -8,6 +8,8 @@ import { useThree } from "@react-three/fiber";
 import { EffectComposer, Bloom, Vignette, DepthOfField } from "@react-three/postprocessing";
 import { Ball, BallState } from "./Ball";
 import { AirportHall } from "./Airport";
+import { Security, Walkway, FoodCourt, Baggage, Gate, Cabin } from "./Sets2";
+import { Prop } from "./Props";
 
 const IP = getInputProps() as any;
 const LITE = !!IP.lite;
@@ -22,6 +24,8 @@ export type TL = {
   st: Record<string, (number[] | null)[]>;           // per frame: x y z turn tilt sq r emo blink vis lx ly zombie
   caps: { f0: number; f1: number; who: string; words: [string, number, number][] }[];
   shakes?: [number, number, number][]; flashes?: [number, number][];
+  props?: { id: string; kind: string; text?: string; tr: (number[] | null)[] }[];   // tr per frame: x y z size
+  black?: [number, number][];
 };
 
 function useTimeline(): TL | null {
@@ -65,8 +69,14 @@ const Cam: React.FC<{ c: number[]; shake: number; t: number }> = ({ c, shake, t 
 };
 
 const World: React.FC<{ name: string; t: number; opts: any }> = ({ name, t, opts }) => {
-  if (name === "hall") return <AirportHall t={t} lite={LITE} {...(opts || {})} />;
-  return <AirportHall t={t} lite={LITE} {...(opts || {})} />;
+  const o = opts || {};
+  if (name === "security") return <Security t={t} lite={LITE} {...o} />;
+  if (name === "walkway") return <Walkway t={t} lite={LITE} {...o} />;
+  if (name === "food") return <FoodCourt t={t} lite={LITE} {...o} />;
+  if (name === "baggage") return <Baggage t={t} lite={LITE} {...o} />;
+  if (name === "gate") return <Gate t={t} lite={LITE} {...o} />;
+  if (name === "cabin") return <Cabin t={t} lite={LITE} {...o} />;
+  return <AirportHall t={t} lite={LITE} {...o} />;
 };
 
 const Caption: React.FC<{ tl: TL; f: number }> = ({ tl, f }) => {
@@ -117,6 +127,7 @@ export const EBVideo: React.FC = () => {
         <Cam c={c} shake={shake} t={t} />
         {DBG.includes("noworld") ? null : <World name={sc.world} t={(f - sc.f0) / fps} opts={sc.opts} />}
         {DBG.includes("noballs") ? null : balls}
+        {(tl.props || []).map((p) => { const v = p.tr[f]; return v ? <Prop key={p.id} p={{ id: p.id, kind: p.kind, text: p.text, x: v[0], y: v[1], z: v[2], s: v[3], rot: 0 }} /> : null; })}
         {LITE ? null : (
           <EffectComposer multisampling={4}>
             <DepthOfField focusDistance={0} focalLength={0.02} bokehScale={c[7] ?? 2.0} target={[c[3], c[4], c[5]]} />
@@ -126,6 +137,7 @@ export const EBVideo: React.FC = () => {
         )}
       </ThreeCanvas>
       {flash > 0 ? <AbsoluteFill style={{ background: "#fff", opacity: flash * 0.85 }} /> : null}
+      {(tl.black || []).some(([a, b]) => f >= a && f < b) ? <AbsoluteFill style={{ background: "#000" }} /> : null}
       <Caption tl={tl} f={f} />
       <Audio src={staticFile("v4/mix.wav")} />
     </AbsoluteFill>

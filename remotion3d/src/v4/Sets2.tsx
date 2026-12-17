@@ -1,0 +1,244 @@
+// EP51 sets after the hall: security, moving walkway, food court, baggage hall (+ coffee cart), gate, cabin.
+// Same building language as the hall (night, glossy tiles, warm ceiling strips, painted canvas signs).
+// Layout convention: the action happens around x in [-6, 6], z in [-3, 1]; camera stays at z > 1.
+import React, { useMemo } from "react";
+import * as THREE from "three";
+import { canvasTex, tiles, label, rng } from "./tex";
+
+const Shell: React.FC<{ lite?: boolean; floor?: [string, string]; wall?: string; fog?: string; amb?: number; lights?: number[] }> = (
+  { lite, floor = ["#c9ccd2", "#9aa0aa"], wall = "#39424f", fog = "#0a0f1a", amb = 0.55, lights = [-12, -6, 0, 6, 12] }) => {
+  const floorTex = useMemo(() => { const t = tiles(floor[0], floor[1], 4, 7); t.repeat.set(14, 9); return t; }, [floor[0]]);
+  return (
+    <group>
+      <color attach="background" args={["#05070c"]} />
+      <fog attach="fog" args={[fog, 14, 40]} />
+      <hemisphereLight args={["#7e95c8", "#2a2630", lite ? amb * 2 : amb]} />
+      <ambientLight intensity={0.18} />
+      {lite ? <directionalLight position={[-3, 8, 4]} intensity={0.9} color="#ffe6c2" /> : null}
+      <directionalLight position={[4, 9, 6]} intensity={1.6} color="#ffe3bf" castShadow={!lite}
+        shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-12} shadow-camera-right={12}
+        shadow-camera-top={10} shadow-camera-bottom={-10} shadow-bias={-0.0004} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[60, 34]} /><meshStandardMaterial map={floorTex} roughness={0.22} metalness={0.15} /></mesh>
+      <mesh position={[0, 4, -10.4]}><planeGeometry args={[60, 8]} /><meshStandardMaterial color={wall} roughness={0.8} /></mesh>
+      <mesh position={[0, 7.6, 0]} rotation={[Math.PI / 2, 0, 0]}><planeGeometry args={[60, 34]} /><meshStandardMaterial color="#1a1e26" roughness={0.9} /></mesh>
+      {lights.map((x) => (
+        <group key={x}>
+          <mesh position={[x, 7.5, -2]}><boxGeometry args={[0.35, 0.08, 18]} /><meshBasicMaterial color="#fff3dc" toneMapped={false} /></mesh>
+          {lite ? null : <pointLight position={[x, 6.6, -3]} intensity={9} distance={11} color="#ffe6c2" />}
+        </group>
+      ))}
+    </group>
+  );
+};
+
+const Sign: React.FC<{ text: string; pos: [number, number, number]; w?: number; bg?: string; fg?: string }> = ({ text, pos, w = 3.4, bg = "#1b3d66", fg = "#ffd23a" }) => {
+  const t = useMemo(() => label(text, { bg, fg, w: 1024, h: 200 }), [text, bg, fg]);
+  return <mesh position={pos}><planeGeometry args={[w, w * 200 / 1024]} /><meshBasicMaterial map={t} toneMapped={false} /></mesh>;
+};
+
+const Stanchions: React.FC<{ rows: number; x0: number; x1: number; z0: number; dz: number }> = ({ rows, x0, x1, z0, dz }) => {
+  const posts: React.ReactNode[] = [];
+  for (let r = 0; r <= rows; r++) {
+    const z = z0 - r * dz;
+    for (const x of [x0, (x0 + x1) / 2, x1]) posts.push(
+      <group key={`${r}-${x}`} position={[x, 0, z]}>
+        <mesh position={[0, 0.5, 0]}><cylinderGeometry args={[0.04, 0.04, 1.0, 12]} /><meshStandardMaterial color="#c8ccd4" metalness={0.9} roughness={0.2} /></mesh>
+        <mesh position={[0, 0.02, 0]}><cylinderGeometry args={[0.18, 0.2, 0.04, 20]} /><meshStandardMaterial color="#555b66" metalness={0.8} roughness={0.3} /></mesh>
+      </group>);
+    const span = (r % 2 ? [x0 + 1.4, x1] : [x0, x1 - 1.4]);
+    posts.push(<mesh key={`b${r}`} position={[(span[0] + span[1]) / 2, 0.92, z]}><boxGeometry args={[span[1] - span[0], 0.07, 0.02]} /><meshStandardMaterial color="#2f62c9" roughness={0.5} /></mesh>);
+  }
+  return <group>{posts}</group>;
+};
+
+export const Security: React.FC<{ t: number; lite?: boolean; xrayAt?: number }> = ({ t, lite, xrayAt = 999 }) => {
+  const xray = useMemo(() => canvasTex(512, 320, (g, w, h) => {
+    g.fillStyle = "#08131f"; g.fillRect(0, 0, w, h);
+    g.strokeStyle = "#6ff0ff"; g.lineWidth = 6; g.fillStyle = "rgba(111,240,255,0.25)";
+    g.save(); g.translate(w / 2, h * 0.58); g.rotate(-0.15); g.beginPath(); g.ellipse(0, 0, w * 0.34, h * 0.1, 0, 0, Math.PI * 2); g.fill(); g.stroke(); g.restore();
+    g.fillStyle = "rgba(255,120,200,0.45)"; g.strokeStyle = "#ff8ad8"; g.beginPath(); g.ellipse(w * 0.62, h * 0.38, w * 0.09, h * 0.06, 0.2, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(w * 0.62, h * 0.31); g.lineTo(w * 0.63, h * 0.26); g.stroke();
+    g.fillStyle = "#6ff0ff"; g.font = `800 28px "Courier New", monospace`; g.fillText("SCAN 01", 16, 36);
+  }), []);
+  const blank = useMemo(() => canvasTex(512, 320, (g, w, h) => { g.fillStyle = "#08131f"; g.fillRect(0, 0, w, h); g.fillStyle = "#335"; g.fillRect(0, h * 0.5, w, 3); }), []);
+  const belt = Math.max(0, t - 0) * 0.6;
+  return (
+    <group>
+      <Shell lite={lite} wall="#3a3f4a" />
+      <Sign text="SECURITY CHECK" pos={[0, 5.6, -9.9]} w={5.2} />
+      <Sign text="GATES B  →" pos={[7.5, 5.6, -9.9]} w={3.6} />
+      <Stanchions rows={4} x0={-9.5} x1={-3.0} z0={0.2} dz={1.1} />
+      {/* walk-through metal detector arch */}
+      <group position={[2.2, 0, -2.0]}>
+        {[-0.85, 0.85].map((x) => <mesh key={x} position={[x, 1.25, 0]} castShadow><boxGeometry args={[0.22, 2.5, 0.55]} /><meshStandardMaterial color="#d9dce2" roughness={0.35} /></mesh>)}
+        <mesh position={[0, 2.55, 0]}><boxGeometry args={[1.95, 0.25, 0.55]} /><meshStandardMaterial color="#d9dce2" roughness={0.35} /></mesh>
+        <mesh position={[0, 2.55, 0.28]}><planeGeometry args={[0.5, 0.12]} /><meshBasicMaterial color={t > xrayAt ? "#3cff6a" : "#ff3b3b"} toneMapped={false} /></mesh>
+      </group>
+      {/* x-ray scanner with conveyor and screen */}
+      <group position={[5.0, 0, -2.6]}>
+        <mesh position={[0, 0.45, 0]} receiveShadow><boxGeometry args={[4.4, 0.9, 1.1]} /><meshStandardMaterial color="#5d6573" roughness={0.5} /></mesh>
+        <mesh position={[(belt % 1) - 0.5, 0.91, 0]}><boxGeometry args={[4.4, 0.02, 0.95]} /><meshStandardMaterial color="#1b1d22" roughness={0.9} /></mesh>
+        <mesh position={[0, 1.4, 0]} castShadow><boxGeometry args={[1.8, 1.1, 1.2]} /><meshStandardMaterial color="#c9ced8" roughness={0.4} /></mesh>
+        <mesh position={[0, 1.4, 0.61]}><planeGeometry args={[1.2, 0.7]} /><meshStandardMaterial color="#2a2f38" /></mesh>
+        <group position={[-1.6, 2.1, 0.2]} rotation={[0, 0.35, 0]}>
+          <mesh><boxGeometry args={[1.05, 0.7, 0.08]} /><meshStandardMaterial color="#20242b" /></mesh>
+          <mesh position={[0, 0, 0.05]}><planeGeometry args={[0.95, 0.6]} /><meshBasicMaterial map={t > xrayAt ? xray : blank} toneMapped={false} /></mesh>
+        </group>
+      </group>
+      {/* grey trays stack */}
+      {[0, 1, 2, 3].map((i) => <mesh key={i} position={[-1.2, 0.05 + i * 0.08, -3.2]}><boxGeometry args={[0.8, 0.07, 0.55]} /><meshStandardMaterial color="#8a919c" roughness={0.6} /></mesh>)}
+    </group>
+  );
+};
+
+export const Walkway: React.FC<{ t: number; lite?: boolean; speed?: number }> = ({ t, lite, speed = 1.2 }) => {
+  // a very long moving walkway running along x; its belt texture scrolls
+  const beltTex = useMemo(() => canvasTex(256, 256, (g, w, h) => {
+    g.fillStyle = "#2b2f36"; g.fillRect(0, 0, w, h); g.fillStyle = "#3a3f48"; for (let i = 0; i < 16; i++) g.fillRect(i * 16, 0, 8, h);
+  }, [60, 1]), []);
+  beltTex.offset.x = -(t * speed) / 1.0 * (60 / 80);
+  const rail = <meshStandardMaterial color="#c8ccd4" metalness={0.85} roughness={0.2} />;
+  const glass = <meshStandardMaterial color="#9fc3e6" transparent opacity={0.18} roughness={0.05} metalness={0.3} />;
+  return (
+    <group>
+      <Shell lite={lite} wall="#2f3844" lights={[-24, -12, 0, 12, 24]} />
+      <mesh position={[0, 0.06, -0.6]} receiveShadow><boxGeometry args={[80, 0.12, 2.6]} /><meshStandardMaterial map={beltTex} roughness={0.7} /></mesh>
+      {[-1.95, 0.75].map((z) => (
+        <group key={z}>
+          <mesh position={[0, 0.55, z]}><boxGeometry args={[80, 0.9, 0.06]} />{glass}</mesh>
+          <mesh position={[0, 1.02, z]}><boxGeometry args={[80, 0.08, 0.14]} /><meshStandardMaterial color="#111317" roughness={0.6} /></mesh>
+          <mesh position={[0, 0.08, z]}><boxGeometry args={[80, 0.16, 0.2]} />{rail}</mesh>
+        </group>
+      ))}
+      {/* window wall with runway lights along the whole walkway */}
+      {Array.from({ length: 9 }).map((_, i) => <Sign key={i} text={i % 3 === 0 ? "GATES B  →" : i % 3 === 1 ? "B 30 - B 52  →" : "KEEP RIGHT"} pos={[-32 + i * 8, 5.4, -9.9]} w={3.2} />)}
+    </group>
+  );
+};
+
+export const FoodCourt: React.FC<{ t: number; lite?: boolean }> = ({ t, lite }) => {
+  const neon = (txt: string, col: string) => label(txt, { bg: "#0b0b12", fg: col, w: 1024, h: 220, border: col });
+  const signs = useMemo(() => [neon("PIZZA", "#ff5a7a"), neon("NOODLES", "#5af0ff"), neon("BURGERS", "#ffd23a"), neon("COFFEE  CLOSED", "#9a9aa8")], []);
+  const flick = Math.sin(t * 23) > 0.9 ? 0.3 : 1;
+  return (
+    <group>
+      <Shell lite={lite} wall="#2c2433" floor={["#bfb8b0", "#8f877e"]} />
+      {[[-7.5, "#ff5a7a"], [-2.5, "#5af0ff"], [2.5, "#ffd23a"], [7.5, "#9a9aa8"]].map(([x, col], i) => (
+        <group key={i} position={[x as number, 0, -7.5]}>
+          <mesh position={[0, 1.3, 0]}><boxGeometry args={[4.4, 2.6, 2]} /><meshStandardMaterial color="#3a3340" roughness={0.6} /></mesh>
+          <mesh position={[0, 1.05, 1.02]}><boxGeometry args={[4.2, 0.1, 0.4]} /><meshStandardMaterial color="#d8d2c8" roughness={0.3} /></mesh>
+          <mesh position={[0, 3.3, 1.01]}><planeGeometry args={[3.6, 0.78]} /><meshBasicMaterial map={signs[i]} toneMapped={false} opacity={i === 3 ? flick : 1} transparent /></mesh>
+          {lite ? null : <pointLight position={[0, 3.0, 2.2]} intensity={5} distance={7} color={col as string} />}
+        </group>
+      ))}
+      {/* tables + chairs */}
+      {[[-5, -3], [-1.5, -3.5], [2, -3], [5.5, -3.4], [-3.5, -5.2], [3.8, -5.3]].map(([x, z], i) => (
+        <group key={i} position={[x, 0, z]}>
+          <mesh position={[0, 0.72, 0]} castShadow><cylinderGeometry args={[0.6, 0.6, 0.05, 28]} /><meshStandardMaterial color="#e8e2d8" roughness={0.35} /></mesh>
+          <mesh position={[0, 0.36, 0]}><cylinderGeometry args={[0.05, 0.05, 0.72, 10]} /><meshStandardMaterial color="#888" metalness={0.8} roughness={0.3} /></mesh>
+        </group>
+      ))}
+    </group>
+  );
+};
+
+export const Baggage: React.FC<{ t: number; lite?: boolean; alarmAt?: number; sprayAt?: number }> = ({ t, lite, alarmAt = 999, sprayAt = 999 }) => {
+  const cases = useMemo(() => { const r = rng(9); return Array.from({ length: 14 }).map(() => ({ c: ["#c0392b", "#2c7a7b", "#8e44ad", "#d35400", "#2c3e50", "#16a085"][Math.floor(r() * 6)], w: 0.45 + r() * 0.3, h: 0.3 + r() * 0.25 })); }, []);
+  const R = 3.2, cx = 1.5, cz = -4.0;
+  const alarm = t > alarmAt && t < alarmAt + 5 ? (Math.sin(t * 12) > 0 ? 1 : 0.25) : 0;
+  return (
+    <group>
+      <Shell lite={lite} wall="#2e3641" />
+      <Sign text="BAGGAGE CLAIM  3" pos={[-3, 5.6, -9.9]} w={4.6} />
+      {/* carousel: oval track with moving suitcases */}
+      <group position={[cx, 0, cz]}>
+        <mesh position={[0, 0.25, 0]} scale={[1.9, 1, 1]}><cylinderGeometry args={[R, R, 0.5, 64]} /><meshStandardMaterial color="#5d6573" metalness={0.6} roughness={0.35} /></mesh>
+        <mesh position={[0, 0.52, 0]} scale={[1.9, 1, 1]}><cylinderGeometry args={[R * 0.72, R * 0.72, 0.12, 64]} /><meshStandardMaterial color="#9aa3b0" metalness={0.7} roughness={0.25} /></mesh>
+        {cases.map((c, i) => {
+          const a = i / cases.length * Math.PI * 2 + t * 0.25;
+          return <mesh key={i} position={[Math.cos(a) * R * 0.86 * 1.9, 0.5 + c.h / 2, Math.sin(a) * R * 0.86]} rotation={[0, -a, 0]} castShadow>
+            <boxGeometry args={[c.w, c.h, 0.3]} /><meshStandardMaterial color={c.c} roughness={0.5} /></mesh>;
+        })}
+      </group>
+      {/* warning beacons (yellow) flash when the alarm clock rings */}
+      {[-6, 9].map((x) => (
+        <group key={x} position={[x, 4.2, -8]}>
+          <mesh><sphereGeometry args={[0.25, 20, 14]} /><meshBasicMaterial color={alarm ? "#ffd23a" : "#5a4a10"} toneMapped={false} /></mesh>
+          {lite ? null : <pointLight intensity={alarm * 14} distance={14} color="#ffc83a" />}
+        </group>
+      ))}
+      {/* coffee cart on the far right */}
+      <group position={[9.0, 0, -1.8]}>
+        <mesh position={[0, 0.6, 0]} castShadow><boxGeometry args={[1.6, 1.0, 0.9]} /><meshStandardMaterial color="#6b3e1f" roughness={0.5} /></mesh>
+        <mesh position={[0, 2.0, 0]}><boxGeometry args={[1.8, 0.08, 1.1]} /><meshStandardMaterial color="#c0392b" roughness={0.5} /></mesh>
+        {[-0.8, 0.8].map((x) => <mesh key={x} position={[x, 1.55, 0.45]}><cylinderGeometry args={[0.03, 0.03, 0.9, 8]} /><meshStandardMaterial color="#ccc" metalness={0.8} /></mesh>)}
+        <mesh position={[0, 1.45, 0]} castShadow><cylinderGeometry args={[0.32, 0.36, 0.9, 28]} /><meshStandardMaterial color="#d7dbe2" metalness={0.85} roughness={0.15} /></mesh>
+        <Sign text="FRESH" pos={[0, 1.5, 0.37]} w={0.6} bg="#111" fg="#ffd23a" />
+        {[-0.5, 0.5].map((x) => <mesh key={x} position={[x, 0.12, 0.3]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[0.12, 0.12, 0.08, 16]} /><meshStandardMaterial color="#222" /></mesh>)}
+      </group>
+      <CoffeeMist t={t - sprayAt} lite={lite} />
+    </group>
+  );
+};
+
+// warm golden coffee mist that sweeps over the hall (slow-motion win). t < 0: nothing.
+export const CoffeeMist: React.FC<{ t: number; lite?: boolean }> = ({ t, lite }) => {
+  const parts = useMemo(() => { const r = rng(21); return Array.from({ length: 160 }).map(() => ({ a: r() * Math.PI * 0.9 + Math.PI * 0.55, v: 2 + r() * 5, y: 1.2 + r() * 2.5, s: 0.3 + r() * 0.8, d: r() * 0.6 })); }, []);
+  const tex = useMemo(() => canvasTex(128, 128, (g) => { const gr = g.createRadialGradient(64, 64, 2, 64, 64, 62); gr.addColorStop(0, "rgba(255,214,140,0.9)"); gr.addColorStop(0.5, "rgba(214,150,70,0.35)"); gr.addColorStop(1, "rgba(160,100,40,0)"); g.fillStyle = gr; g.fillRect(0, 0, 128, 128); }), []);
+  if (t < 0 || t > 9) return null;
+  const fade = Math.min(1, t / 0.4) * Math.min(1, (9 - t) / 2);
+  return (
+    <group position={[9.0, 1.9, -1.4]}>
+      {parts.map((p, i) => {
+        const tt = Math.max(0, t - p.d); const d = p.v * (1 - Math.exp(-tt * 0.6)) * 3;
+        return <sprite key={i} position={[Math.cos(p.a) * d, p.y - 1.9 + Math.sin(tt * 0.8 + i) * 0.2, Math.sin(p.a) * d * 0.5]} scale={[p.s * (1 + tt * 0.4), p.s * (1 + tt * 0.4), 1]}>
+          <spriteMaterial map={tex} transparent opacity={0.85 * fade} depthWrite={false} toneMapped={false} />
+        </sprite>;
+      })}
+      {lite ? null : <pointLight position={[-3, 1, 1]} intensity={10 * fade} distance={16} color="#ffb860" />}
+    </group>
+  );
+};
+
+export const Gate: React.FC<{ t: number; lite?: boolean; doorAt?: number }> = ({ t, lite, doorAt = 999 }) => {
+  const close = Math.min(1, Math.max(0, (t - doorAt) / 1.2));
+  return (
+    <group>
+      <Shell lite={lite} wall="#303945" />
+      <Sign text="B52   FLIGHT 1 — HOME" pos={[0, 5.4, -9.9]} w={6} />
+      <group position={[0, 0, -9.0]}>
+        <mesh position={[0, 1.6, -0.3]}><boxGeometry args={[3.2, 3.2, 0.3]} /><meshBasicMaterial color="#05060a" /></mesh>
+        <mesh position={[-0.8 + -0.0 * close, 1.6, 0]}><boxGeometry args={[1.6 * close, 3.2, 0.1]} /><meshStandardMaterial color="#c9ced8" metalness={0.6} roughness={0.3} /></mesh>
+        {lite ? null : <pointLight position={[0, 2.5, 1]} intensity={5} distance={6} color="#bfe0ff" />}
+      </group>
+      <group position={[-3.5, 0, -6.8]}>
+        <mesh position={[0, 0.55, 0]}><boxGeometry args={[2.4, 1.1, 0.8]} /><meshStandardMaterial color="#1b3d66" roughness={0.5} /></mesh>
+      </group>
+    </group>
+  );
+};
+
+export const Cabin: React.FC<{ t: number; lite?: boolean }> = ({ t, lite }) => {
+  const shake = Math.sin(t * 17) * 0.004;
+  return (
+    <group position={[0, shake, 0]}>
+      <color attach="background" args={["#0a0c12"]} />
+      <hemisphereLight args={["#cfd8ff", "#3a3030", lite ? 1.4 : 0.8]} />
+      <ambientLight intensity={0.25} />
+      <directionalLight position={[2, 6, 5]} intensity={1.2} color="#fff1dc" castShadow={!lite} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[30, 8]} /><meshStandardMaterial color="#3d4a6a" roughness={0.9} /></mesh>
+      <mesh position={[0, 2.4, -2.6]} rotation={[0, 0, 0]}><cylinderGeometry args={[3.2, 3.2, 30, 48, 1, true, Math.PI * 0.55, Math.PI * 0.9]} /><meshStandardMaterial color="#e6e3dc" side={THREE.BackSide} roughness={0.7} /></mesh>
+      {/* rows of seats facing the camera */}
+      {Array.from({ length: 5 }).map((_, r) => [-2.2, -1.3, 1.3, 2.2].map((x) => (
+        <group key={`${r}${x}`} position={[x, 0, -1 - r * 1.3]}>
+          <mesh position={[0, 0.45, 0]} castShadow><boxGeometry args={[0.8, 0.12, 0.7]} /><meshStandardMaterial color="#2b4c8f" roughness={0.6} /></mesh>
+          <mesh position={[0, 0.95, -0.32]} castShadow><boxGeometry args={[0.8, 1.0, 0.12]} /><meshStandardMaterial color="#2b4c8f" roughness={0.6} /></mesh>
+        </group>
+      )))}
+      {/* windows with night outside */}
+      {Array.from({ length: 8 }).map((_, i) => [-1, 1].map((s) => (
+        <mesh key={`${i}${s}`} position={[s * 2.95, 1.35, 1 - i * 1.3]} rotation={[0, -s * Math.PI / 2, 0]}><planeGeometry args={[0.4, 0.55]} /><meshBasicMaterial color="#0d1430" /></mesh>
+      )))}
+    </group>
+  );
+};

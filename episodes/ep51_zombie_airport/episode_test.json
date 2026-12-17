@@ -1,0 +1,564 @@
+{
+ "id": "ep51_zombie_airport",
+ "title": "Zombie Airport: The Last Flight Home",
+ "format": "landscape",
+ "fps": 60,
+ "seed": 5101,
+ "music_db": -16,
+ "voice_takes": 2,
+ "captions": true,
+ "cast": {
+  "usa": {
+   "flag": "us",
+   "r": 0.55,
+   "voice": {
+    "kokoro": "am_fenrir",
+    "lang": "a"
+   }
+  },
+  "mexico": {
+   "flag": "mx",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "em_alex",
+    "lang": "a",
+    "expressive": 0.15
+   }
+  },
+  "germany": {
+   "flag": "de",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "am_onyx",
+    "lang": "a"
+   }
+  },
+  "france": {
+   "flag": "fr",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "bm_fable",
+    "lang": "a",
+    "expressive": 0.1
+   }
+  },
+  "uk": {
+   "flag": "gb",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "bm_george",
+    "lang": "a"
+   }
+  },
+  "canada": {
+   "flag": "ca",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "am_liam",
+    "lang": "a"
+   }
+  },
+  "italy": {
+   "flag": "it",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "im_nicola",
+    "lang": "a"
+   }
+  },
+  "brazil": {
+   "flag": "br",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "pm_alex",
+    "lang": "a",
+    "expressive": 0.1
+   }
+  },
+  "japan": {
+   "flag": "jp",
+   "r": 0.48,
+   "voice": {
+    "kokoro": "jm_kumo",
+    "lang": "a"
+   }
+  },
+  "australia": {
+   "flag": "au",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "am_puck",
+    "lang": "a"
+   }
+  },
+  "zombies": {
+   "flag": "es",
+   "r": 0.5,
+   "zombie": true,
+   "extra": true,
+   "voice": {
+    "kokoro": "am_michael",
+    "lang": "a",
+    "expressive": -0.1
+   }
+  },
+  "zombie2": {
+   "flag": "nl",
+   "r": 0.5,
+   "zombie": true,
+   "extra": true,
+   "voice": {
+    "kokoro": "am_eric",
+    "lang": "a"
+   }
+  },
+  "captain": {
+   "flag": "us",
+   "r": 0.5,
+   "extra": true,
+   "voice": {
+    "kokoro": "am_santa",
+    "lang": "a",
+    "expressive": -0.1
+   }
+  },
+  "alarm": {
+   "flag": "us",
+   "r": 0.5,
+   "extra": true,
+   "voice": {
+    "kokoro": "am_adam",
+    "lang": "a"
+   }
+  },
+  "z1": {
+   "flag": "es",
+   "r": 0.5,
+   "zombie": true,
+   "extra": true,
+   "voice": {
+    "kokoro": "am_michael",
+    "lang": "a",
+    "expressive": -0.1
+   }
+  },
+  "z2": {
+   "flag": "nl",
+   "r": 0.5,
+   "zombie": true,
+   "extra": true,
+   "voice": {
+    "kokoro": "am_michael",
+    "lang": "a",
+    "expressive": -0.1
+   }
+  },
+  "z3": {
+   "flag": "se",
+   "r": 0.5,
+   "zombie": true,
+   "extra": true,
+   "voice": {
+    "kokoro": "am_michael",
+    "lang": "a",
+    "expressive": -0.1
+   }
+  },
+  "z4": {
+   "flag": "ch",
+   "r": 0.5,
+   "zombie": true,
+   "extra": true,
+   "voice": {
+    "kokoro": "am_michael",
+    "lang": "a",
+    "expressive": -0.1
+   }
+  },
+  "z5": {
+   "flag": "pt",
+   "r": 0.5,
+   "zombie": true,
+   "extra": true,
+   "voice": {
+    "kokoro": "am_michael",
+    "lang": "a",
+    "expressive": -0.1
+   }
+  },
+  "z6": {
+   "flag": "kr",
+   "r": 0.5,
+   "zombie": true,
+   "extra": true,
+   "voice": {
+    "kokoro": "am_michael",
+    "lang": "a",
+    "expressive": -0.1
+   }
+  },
+  "z7": {
+   "flag": "pl",
+   "r": 0.5,
+   "zombie": true,
+   "extra": true,
+   "voice": {
+    "kokoro": "am_michael",
+    "lang": "a",
+    "expressive": -0.1
+   }
+  },
+  "z8": {
+   "flag": "gr",
+   "r": 0.5,
+   "zombie": true,
+   "extra": true,
+   "voice": {
+    "kokoro": "am_michael",
+    "lang": "a",
+    "expressive": -0.1
+   }
+  },
+  "z9": {
+   "flag": "ie",
+   "r": 0.5,
+   "zombie": true,
+   "extra": true,
+   "voice": {
+    "kokoro": "am_michael",
+    "lang": "a",
+    "expressive": -0.1
+   }
+  },
+  "z10": {
+   "flag": "no",
+   "r": 0.5,
+   "zombie": true,
+   "extra": true,
+   "voice": {
+    "kokoro": "am_michael",
+    "lang": "a",
+    "expressive": -0.1
+   }
+  },
+  "z11": {
+   "flag": "dk",
+   "r": 0.5,
+   "zombie": true,
+   "extra": true,
+   "voice": {
+    "kokoro": "am_michael",
+    "lang": "a",
+    "expressive": -0.1
+   }
+  },
+  "z12": {
+   "flag": "at",
+   "r": 0.5,
+   "zombie": true,
+   "extra": true,
+   "voice": {
+    "kokoro": "am_michael",
+    "lang": "a",
+    "expressive": -0.1
+   }
+  }
+ },
+ "script": [
+  {
+   "scene": "hall",
+   "opts": {
+    "flipAt": 1.2,
+    "clock": "19:30"
+   },
+   "place": {
+    "usa": [
+     0,
+     0
+    ],
+    "mexico": [
+     -1.3,
+     0.3
+    ],
+    "germany": [
+     1.3,
+     0.2
+    ],
+    "france": [
+     2.5,
+     -0.3
+    ],
+    "uk": [
+     -2.5,
+     -0.4
+    ],
+    "canada": [
+     -3.7,
+     -0.2
+    ],
+    "italy": [
+     3.7,
+     0.1
+    ],
+    "brazil": [
+     -1.0,
+     -1.5
+    ],
+    "japan": [
+     1.1,
+     -1.6
+    ],
+    "australia": [
+     4.8,
+     -0.9
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     -1.2,
+     2.0,
+     3.5
+    ],
+    "look": [
+     -1.2,
+     3.3,
+     -9.6
+    ],
+    "to_pos": [
+     -1.2,
+     2.5,
+     -1.5
+    ],
+    "to_look": [
+     -1.2,
+     3.5,
+     -9.6
+    ],
+    "fov": 44,
+    "hold": 4.6
+   }
+  },
+  {
+   "music": "dread",
+   "vol": 0.9
+  },
+  {
+   "amb": "terminal_night"
+  },
+  {
+   "sfx": "flip",
+   "at": 1.2,
+   "vol": 0.8
+  },
+  {
+   "sfx": "flip",
+   "at": 2.0,
+   "vol": 0.6
+  },
+  {
+   "sfx": "chime",
+   "at": 3.6,
+   "vol": 0.5
+  },
+  {
+   "emo": {
+    "usa": "worried",
+    "mexico": "worried",
+    "germany": "worried",
+    "france": "worried",
+    "uk": "worried",
+    "canada": "worried",
+    "italy": "worried",
+    "brazil": "worried",
+    "japan": "worried",
+    "australia": "worried"
+   }
+  },
+  {
+   "wait": 4.6
+  },
+  {
+   "say": "usa",
+   "text": "Okay. Nobody panic.",
+   "emo": "scared",
+   "to": "mexico",
+   "delivery": "whisper",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "say": "mexico",
+     "text": "EVERYBODY PANIC!",
+     "emo": "shock",
+     "to": "usa",
+     "delivery": "shout"
+    },
+    {
+     "hop": "mexico",
+     "dur": 0.5,
+     "h": 0.45
+    }
+   ]
+  },
+  {
+   "emo": {
+    "usa": "angry"
+   }
+  },
+  {
+   "say": "germany",
+   "text": "Thirty minutes. One plane. Ten countries.",
+   "emo": "determined",
+   "to": "usa",
+   "cam": "two"
+  },
+  {
+   "together": [
+    {
+     "look": {
+      "usa": "z1",
+      "mexico": "z1",
+      "germany": "z1",
+      "france": "z1",
+      "uk": "z1",
+      "canada": "z1",
+      "italy": "z1",
+      "brazil": "z1",
+      "japan": "z1",
+      "australia": "z1"
+     }
+    },
+    {
+     "say": "france",
+     "text": "And something in that hallway is moaning!",
+     "emo": "scared",
+     "to": "germany",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     -7.6,
+     0.9,
+     -0.4
+    ],
+    "look": [
+     -10.8,
+     0.6,
+     -4.6
+    ],
+    "to_pos": [
+     -8.3,
+     0.8,
+     -1.4
+    ],
+    "to_look": [
+     -10.2,
+     0.55,
+     -4.2
+    ],
+    "fov": 34,
+    "hold": 3.7
+   }
+  },
+  {
+   "together": [
+    {
+     "enter": "z1",
+     "from": [
+      -12.5,
+      -6.5
+     ],
+     "at": [
+      -9.0,
+      -3.5
+     ],
+     "style": "shuffle",
+     "dur": 4.5,
+     "block": false
+    },
+    {
+     "enter": "z2",
+     "from": [
+      -13.2,
+      -7.2
+     ],
+     "at": [
+      -10.2,
+      -4.6
+     ],
+     "style": "shuffle",
+     "dur": 4.8,
+     "block": false
+    },
+    {
+     "enter": "z3",
+     "from": [
+      -11.8,
+      -7.4
+     ],
+     "at": [
+      -8.2,
+      -5.0
+     ],
+     "style": "shuffle",
+     "dur": 4.6,
+     "block": false
+    },
+    {
+     "enter": "z4",
+     "from": [
+      -13.6,
+      -6.0
+     ],
+     "at": [
+      -10.8,
+      -3.0
+     ],
+     "style": "shuffle",
+     "dur": 5.0,
+     "block": false
+    },
+    {
+     "sfx": "hit",
+     "vol": 0.55
+    },
+    {
+     "say": "zombies",
+     "text": "Boarding... pass...",
+     "emo": "sleepy",
+     "delivery": "slow",
+     "lead": 1.6,
+     "pan": -0.4,
+     "cam": "keep"
+    }
+   ]
+  },
+  {
+   "wait": 0.6
+  },
+  {
+   "say": "usa",
+   "text": "ZOMBIES. At the AIRPORT.",
+   "emo": "shock",
+   "to": "france",
+   "delivery": "shout",
+   "cam": "cu"
+  },
+  {
+   "say": "australia",
+   "text": "Mate, I've seen worse at a barbecue.",
+   "emo": "smug",
+   "to": "usa",
+   "cam": "low"
+  },
+  {
+   "wait": 0.8
+  }
+ ]
+}

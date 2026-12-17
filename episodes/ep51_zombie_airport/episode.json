@@ -102,6 +102,35 @@
     "expressive": -0.1
    }
   },
+  "zombie2": {
+   "flag": "nl",
+   "r": 0.5,
+   "zombie": true,
+   "extra": true,
+   "voice": {
+    "kokoro": "am_eric",
+    "lang": "a"
+   }
+  },
+  "captain": {
+   "flag": "us",
+   "r": 0.5,
+   "extra": true,
+   "voice": {
+    "kokoro": "am_santa",
+    "lang": "a",
+    "expressive": -0.1
+   }
+  },
+  "alarm": {
+   "flag": "us",
+   "r": 0.5,
+   "extra": true,
+   "voice": {
+    "kokoro": "am_adam",
+    "lang": "a"
+   }
+  },
   "z1": {
    "flag": "es",
    "r": 0.5,
@@ -159,6 +188,72 @@
   },
   "z6": {
    "flag": "kr",
+   "r": 0.5,
+   "zombie": true,
+   "extra": true,
+   "voice": {
+    "kokoro": "am_michael",
+    "lang": "a",
+    "expressive": -0.1
+   }
+  },
+  "z7": {
+   "flag": "pl",
+   "r": 0.5,
+   "zombie": true,
+   "extra": true,
+   "voice": {
+    "kokoro": "am_michael",
+    "lang": "a",
+    "expressive": -0.1
+   }
+  },
+  "z8": {
+   "flag": "gr",
+   "r": 0.5,
+   "zombie": true,
+   "extra": true,
+   "voice": {
+    "kokoro": "am_michael",
+    "lang": "a",
+    "expressive": -0.1
+   }
+  },
+  "z9": {
+   "flag": "ie",
+   "r": 0.5,
+   "zombie": true,
+   "extra": true,
+   "voice": {
+    "kokoro": "am_michael",
+    "lang": "a",
+    "expressive": -0.1
+   }
+  },
+  "z10": {
+   "flag": "no",
+   "r": 0.5,
+   "zombie": true,
+   "extra": true,
+   "voice": {
+    "kokoro": "am_michael",
+    "lang": "a",
+    "expressive": -0.1
+   }
+  },
+  "z11": {
+   "flag": "dk",
+   "r": 0.5,
+   "zombie": true,
+   "extra": true,
+   "voice": {
+    "kokoro": "am_michael",
+    "lang": "a",
+    "expressive": -0.1
+   }
+  },
+  "z12": {
+   "flag": "at",
    "r": 0.5,
    "zombie": true,
    "extra": true,
@@ -464,6 +559,3336 @@
   },
   {
    "wait": 0.8
+  },
+  {
+   "music": "tension",
+   "vol": 0.9
+  },
+  {
+   "together": [
+    {
+     "say": "brazil",
+     "text": "Run! RUN!",
+     "emo": "scared",
+     "to": "usa",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "brazil",
+     "dur": 0.4,
+     "h": 0.3
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "brazil",
+     "to": [
+      -7.0,
+      -1.0
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 1.6
+    },
+    {
+     "look": {
+      "z1": "brazil",
+      "z2": "brazil",
+      "z3": "brazil",
+      "z4": "brazil"
+     }
+    },
+    {
+     "move": "z1",
+     "to": [
+      -7.6,
+      -2.2
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 2.0
+    },
+    {
+     "move": "z2",
+     "to": [
+      -8.4,
+      -2.8
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 2.2
+    },
+    {
+     "move": "z3",
+     "to": [
+      -7.0,
+      -3.2
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 2.1
+    },
+    {
+     "emo": {
+      "z1": "angry",
+      "z2": "angry",
+      "z3": "angry"
+     }
+    },
+    {
+     "cam": {
+      "shot": "wide",
+      "hold": 2.0
+     }
+    },
+    {
+     "wait": 2.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "brazil",
+     "to": [
+      -2.0,
+      -1.4
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 1.3
+    },
+    {
+     "move": "z1",
+     "to": [
+      -5.0,
+      -1.8
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 1.6
+    },
+    {
+     "move": "z2",
+     "to": [
+      -6.0,
+      -2.4
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 1.7
+    },
+    {
+     "wait": 1.4
+    }
+   ]
+  },
+  {
+   "say": "japan",
+   "text": "Wait. They only chase the one who runs.",
+   "emo": "surprised",
+   "to": "usa",
+   "cam": "cu"
+  },
+  {
+   "say": "brazil",
+   "text": "THAT INFORMATION IS LATE!",
+   "emo": "angry",
+   "to": "japan",
+   "delivery": "shout"
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "brazil": "scared"
+     }
+    },
+    {
+     "emo": {
+      "z1": "sleepy",
+      "z2": "sleepy",
+      "z3": "sleepy"
+     }
+    },
+    {
+     "look": {
+      "z1": null,
+      "z2": null,
+      "z3": null,
+      "z4": null
+     }
+    },
+    {
+     "move": "z1",
+     "to": [
+      -8.5,
+      -3.5
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "z2",
+     "to": [
+      -9.5,
+      -4.2
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "z3",
+     "to": [
+      -8.0,
+      -4.8
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -3.5,
+       1.0,
+       2.2
+      ],
+      "look": [
+       -6.5,
+       0.6,
+       -2.5
+      ],
+      "to_pos": [
+       -3.8,
+       1.0,
+       1.6
+      ],
+      "to_look": [
+       -7.0,
+       0.55,
+       -3.0
+      ],
+      "fov": 36,
+      "hold": 2.6
+     }
+    },
+    {
+     "wait": 2.6
+    }
+   ]
+  },
+  {
+   "say": "germany",
+   "text": "Rule number one. Walk. Do not run.",
+   "emo": "determined",
+   "to": "brazil"
+  },
+  {
+   "say": "italy",
+   "text": "Rule number two: snacks?",
+   "emo": "happy",
+   "to": "germany"
+  },
+  {
+   "say": "germany",
+   "text": "There is no rule two.",
+   "emo": "normal",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "say": "italy",
+   "text": "Then this is a terrible airport.",
+   "emo": "sad",
+   "to": "germany"
+  },
+  {
+   "say": "usa",
+   "text": "Fine. We walk. Slow. Like a Sunday at the mall.",
+   "emo": "determined",
+   "to": "germany",
+   "cam": "low"
+  },
+  {
+   "music": "quirk",
+   "vol": 0.8
+  },
+  {
+   "together": [
+    {
+     "move_by": "usa",
+     "dx": 5.0,
+     "style": "walk",
+     "dur": 7.0
+    },
+    {
+     "move_by": "mexico",
+     "dx": 5.0,
+     "style": "walk",
+     "dur": 7.0
+    },
+    {
+     "move_by": "germany",
+     "dx": 5.0,
+     "style": "walk",
+     "dur": 7.0
+    },
+    {
+     "move_by": "france",
+     "dx": 5.0,
+     "style": "walk",
+     "dur": 7.0
+    },
+    {
+     "move_by": "uk",
+     "dx": 5.0,
+     "style": "walk",
+     "dur": 7.0
+    },
+    {
+     "move_by": "canada",
+     "dx": 5.0,
+     "style": "walk",
+     "dur": 7.0
+    },
+    {
+     "move_by": "italy",
+     "dx": 5.0,
+     "style": "walk",
+     "dur": 7.0
+    },
+    {
+     "move_by": "brazil",
+     "dx": 5.0,
+     "style": "walk",
+     "dur": 7.0
+    },
+    {
+     "move_by": "japan",
+     "dx": 5.0,
+     "style": "walk",
+     "dur": 7.0
+    },
+    {
+     "move_by": "australia",
+     "dx": 5.0,
+     "style": "walk",
+     "dur": 7.0
+    },
+    {
+     "move": "z1",
+     "to": [
+      -3.0,
+      -2.4
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 7.0
+    },
+    {
+     "move": "z2",
+     "to": [
+      -1.5,
+      -3.2
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 7.0
+    },
+    {
+     "move": "z4",
+     "to": [
+      0.5,
+      -2.6
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 7.0
+    },
+    {
+     "emo": {
+      "usa": "worried",
+      "mexico": "worried",
+      "germany": "worried",
+      "france": "worried",
+      "uk": "worried",
+      "canada": "worried",
+      "italy": "worried",
+      "brazil": "worried",
+      "japan": "worried",
+      "australia": "worried"
+     }
+    },
+    {
+     "say": "canada",
+     "text": "Sorry. Excuse me. Sorry. Pardon.",
+     "emo": "worried",
+     "to": "z1",
+     "lead": 1.2,
+     "cam": "two"
+    },
+    {
+     "say": "uk",
+     "text": "Lovely manners. Wrong audience.",
+     "emo": "smug",
+     "to": "canada",
+     "lead": 4.2,
+     "cam": "keep"
+    },
+    {
+     "wait": 7.0
+    }
+   ]
+  },
+  {
+   "say": "japan",
+   "text": "Fun fact. Atlanta's airport is the busiest on Earth.",
+   "emo": "happy",
+   "to": "mexico",
+   "cam": "cu"
+  },
+  {
+   "say": "mexico",
+   "text": "Great. More zombies per square foot.",
+   "emo": "smug",
+   "to": "japan"
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "scene": "security",
+   "opts": {
+    "xrayAt": 999
+   },
+   "place": {
+    "usa": [
+     -1.5,
+     0.6
+    ],
+    "mexico": [
+     -2.6,
+     0.9
+    ],
+    "germany": [
+     -0.4,
+     0.8
+    ],
+    "france": [
+     0.6,
+     0.5
+    ],
+    "uk": [
+     -3.7,
+     0.5
+    ],
+    "canada": [
+     -4.8,
+     0.9
+    ],
+    "italy": [
+     1.7,
+     0.9
+    ],
+    "brazil": [
+     -2.0,
+     -0.6
+    ],
+    "japan": [
+     0.2,
+     -0.6
+    ],
+    "australia": [
+     2.8,
+     0.2
+    ],
+    "z5": [
+     -8.5,
+     0.2
+    ],
+    "z6": [
+     -7.4,
+     0.2
+    ],
+    "z7": [
+     -6.3,
+     0.2
+    ],
+    "z8": [
+     -5.2,
+     -0.9
+    ],
+    "z9": [
+     -6.3,
+     -0.9
+    ],
+    "z10": [
+     -7.4,
+     -0.9
+    ]
+   },
+   "remove": [
+    "z1",
+    "z2",
+    "z3",
+    "z4"
+   ]
+  },
+  {
+   "music": "comedy",
+   "vol": 0.8
+  },
+  {
+   "emo": {
+    "usa": "worried",
+    "mexico": "worried",
+    "germany": "worried",
+    "france": "worried",
+    "uk": "worried",
+    "canada": "worried",
+    "italy": "worried",
+    "brazil": "worried",
+    "japan": "worried",
+    "australia": "worried"
+   }
+  },
+  {
+   "look": {
+    "usa": "z7",
+    "mexico": "z7",
+    "germany": "z7",
+    "france": "z7",
+    "uk": "z7",
+    "canada": "z7",
+    "italy": "z7",
+    "brazil": "z7",
+    "japan": "z7",
+    "australia": "z7"
+   }
+  },
+  {
+   "say": "france",
+   "text": "A queue. With zombies. This is my nightmare.",
+   "emo": "sad",
+   "to": "uk",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "say": "uk",
+     "text": "This is my DREAM.",
+     "emo": "love",
+     "to": "france",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "uk",
+     "dur": 0.4,
+     "h": 0.25
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "uk",
+     "to": [
+      -4.1,
+      -0.9
+     ],
+     "style": "walk",
+     "block": false,
+     "dur": 1.4
+    },
+    {
+     "emo": {
+      "uk": "happy"
+     }
+    },
+    {
+     "wait": 1.5
+    }
+   ]
+  },
+  {
+   "say": "uk",
+   "text": "One never runs in a queue. One simply... waits.",
+   "emo": "smug",
+   "to": "germany",
+   "cam": "two"
+  },
+  {
+   "say": "germany",
+   "text": "He is right. The queue keeps them calm.",
+   "emo": "surprised",
+   "to": "usa"
+  },
+  {
+   "enter": "z11",
+   "from": [
+    6.5,
+    -2.0
+   ],
+   "at": [
+    4.2,
+    -1.2
+   ],
+   "style": "shuffle",
+   "dur": 1.2
+  },
+  {
+   "together": [
+    {
+     "look": {
+      "usa": "z11",
+      "mexico": "z11",
+      "germany": "z11",
+      "france": "z11",
+      "uk": "z11",
+      "canada": "z11",
+      "italy": "z11",
+      "brazil": "z11",
+      "japan": "z11",
+      "australia": "z11"
+     }
+    },
+    {
+     "say": "zombies",
+     "text": "Liquidsss...",
+     "emo": "sleepy",
+     "to": "usa",
+     "delivery": "slow",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "coffee",
+      "kind": "coffee",
+      "on": "usa",
+      "size": 0.7
+     }
+    },
+    {
+     "say": "usa",
+     "text": "Not my coffee. Anything but my coffee.",
+     "emo": "scared",
+     "to": "z11",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "slurp",
+     "vol": 0.8
+    },
+    {
+     "hop": "usa",
+     "dur": 0.5,
+     "h": 0.15
+    },
+    {
+     "wait": 1.1
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop_off": "coffee"
+    },
+    {
+     "emo": {
+      "usa": "shock"
+     }
+    },
+    {
+     "shake": 0.03,
+     "dur": 0.5
+    },
+    {
+     "sfx": "boing",
+     "vol": 0.5
+    },
+    {
+     "wait": 0.6
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "I can see SOUNDS.",
+   "emo": "shock",
+   "to": "germany",
+   "delivery": "shout",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "baguette",
+      "kind": "baguette",
+      "on": "france",
+      "size": 0.9,
+      "off": [
+       0.9,
+       0.1
+      ]
+     }
+    },
+    {
+     "say": "zombies",
+     "text": "Breaaad...",
+     "emo": "sleepy",
+     "to": "france",
+     "delivery": "slow",
+     "cam": "two"
+    }
+   ]
+  },
+  {
+   "say": "france",
+   "text": "It is not bread. It is a baguette. Show respect.",
+   "emo": "angry",
+   "to": "z11",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "prop_off": "baguette"
+    },
+    {
+     "prop": {
+      "id": "baguette2",
+      "kind": "baguette",
+      "at": [
+       3.6,
+       1.05,
+       -2.3
+      ],
+      "size": 0.8
+     },
+     "dur": 1.6
+    },
+    {
+     "sfx": "scanner",
+     "vol": 0.7
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       3.2,
+       1.9,
+       0.4
+      ],
+      "look": [
+       3.4,
+       1.9,
+       -2.4
+      ],
+      "to_pos": [
+       3.3,
+       2.0,
+       -0.2
+      ],
+      "to_look": [
+       3.4,
+       2.05,
+       -2.4
+      ],
+      "fov": 34,
+      "hold": 2.4
+     }
+    },
+    {
+     "scene_opt": {
+      "xrayAt": 0.8
+     }
+    },
+    {
+     "wait": 2.4
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "say": "brazil",
+     "text": "We're through!",
+     "emo": "happy",
+     "to": "usa",
+     "cam": "wide"
+    },
+    {
+     "move_by": "usa",
+     "dx": 4.5,
+     "style": "walk",
+     "dur": 2.6
+    },
+    {
+     "move_by": "mexico",
+     "dx": 4.5,
+     "style": "walk",
+     "dur": 2.6
+    },
+    {
+     "move_by": "germany",
+     "dx": 4.5,
+     "style": "walk",
+     "dur": 2.6
+    },
+    {
+     "move_by": "france",
+     "dx": 4.5,
+     "style": "walk",
+     "dur": 2.6
+    },
+    {
+     "move_by": "uk",
+     "dx": 4.5,
+     "style": "walk",
+     "dur": 2.6
+    },
+    {
+     "move_by": "canada",
+     "dx": 4.5,
+     "style": "walk",
+     "dur": 2.6
+    },
+    {
+     "move_by": "italy",
+     "dx": 4.5,
+     "style": "walk",
+     "dur": 2.6
+    },
+    {
+     "move_by": "brazil",
+     "dx": 4.5,
+     "style": "walk",
+     "dur": 2.6
+    },
+    {
+     "move_by": "japan",
+     "dx": 4.5,
+     "style": "walk",
+     "dur": 2.6
+    },
+    {
+     "move_by": "australia",
+     "dx": 4.5,
+     "style": "walk",
+     "dur": 2.6
+    }
+   ]
+  },
+  {
+   "say": "zombies",
+   "text": "Boarding... pass...",
+   "emo": "sleepy",
+   "delivery": "slow",
+   "pan": -0.5
+  },
+  {
+   "say": "germany",
+   "text": "Twenty minutes. Gate B fifty-two. Far end.",
+   "emo": "determined",
+   "to": "usa",
+   "cam": "cu"
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "scene": "walkway",
+   "opts": {
+    "speed": 1.2
+   },
+   "place": {
+    "usa": [
+     -6,
+     -0.6
+    ],
+    "mexico": [
+     -7.2,
+     -0.3
+    ],
+    "germany": [
+     -4.8,
+     -0.4
+    ],
+    "france": [
+     -3.6,
+     -0.7
+    ],
+    "uk": [
+     -8.4,
+     -0.6
+    ],
+    "canada": [
+     -2.4,
+     -0.5
+    ],
+    "italy": [
+     -9.6,
+     -0.4
+    ],
+    "brazil": [
+     -10.8,
+     -0.7
+    ],
+    "japan": [
+     -12.0,
+     -0.5
+    ],
+    "australia": [
+     -13.2,
+     -0.6
+    ],
+    "z5": [
+     3.0,
+     -0.6
+    ],
+    "z6": [
+     5.5,
+     -0.5
+    ],
+    "z7": [
+     8.0,
+     -0.7
+    ]
+   },
+   "remove": [
+    "z8",
+    "z9",
+    "z10",
+    "z11"
+   ]
+  },
+  {
+   "music": "wonder",
+   "vol": 0.8
+  },
+  {
+   "say": "mexico",
+   "text": "A moving walkway! We can go fast without running!",
+   "emo": "happy",
+   "to": "usa",
+   "cam": "cu"
+  },
+  {
+   "say": "japan",
+   "text": "Loophole.",
+   "emo": "smug",
+   "to": "mexico",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "move_by": "usa",
+     "dx": 26.0,
+     "style": "slide",
+     "dur": 15.6
+    },
+    {
+     "move_by": "mexico",
+     "dx": 26.0,
+     "style": "slide",
+     "dur": 15.6
+    },
+    {
+     "move_by": "germany",
+     "dx": 26.0,
+     "style": "slide",
+     "dur": 15.6
+    },
+    {
+     "move_by": "france",
+     "dx": 26.0,
+     "style": "slide",
+     "dur": 15.6
+    },
+    {
+     "move_by": "uk",
+     "dx": 26.0,
+     "style": "slide",
+     "dur": 15.6
+    },
+    {
+     "move_by": "canada",
+     "dx": 26.0,
+     "style": "slide",
+     "dur": 15.6
+    },
+    {
+     "move_by": "italy",
+     "dx": 26.0,
+     "style": "slide",
+     "dur": 15.6
+    },
+    {
+     "move_by": "brazil",
+     "dx": 26.0,
+     "style": "slide",
+     "dur": 15.6
+    },
+    {
+     "move_by": "japan",
+     "dx": 26.0,
+     "style": "slide",
+     "dur": 15.6
+    },
+    {
+     "move_by": "australia",
+     "dx": 26.0,
+     "style": "slide",
+     "dur": 15.6
+    },
+    {
+     "move_by": "z5",
+     "dx": 6.0,
+     "style": "slide",
+     "dur": 15.6
+    },
+    {
+     "move_by": "z6",
+     "dx": 6.0,
+     "style": "slide",
+     "dur": 15.6
+    },
+    {
+     "move_by": "z7",
+     "dx": 6.0,
+     "style": "slide",
+     "dur": 15.6
+    },
+    {
+     "music": "tension",
+     "vol": 0.9,
+     "at": 0
+    },
+    {
+     "look": {
+      "z5": "canada",
+      "z6": "canada",
+      "z7": "canada"
+     }
+    },
+    {
+     "emo": {
+      "z5": "sleepy"
+     }
+    },
+    {
+     "say": "australia",
+     "text": "Uh, the zombies are also on the walkway.",
+     "emo": "normal",
+     "to": "usa",
+     "lead": 1.0,
+     "cam": "wide"
+    },
+    {
+     "say": "italy",
+     "text": "Why is everybody so calm? I'm screaming inside!",
+     "emo": "scared",
+     "to": "uk",
+     "lead": 5.0,
+     "cam": "cu"
+    },
+    {
+     "together": [
+      {
+       "emo": {
+        "z5": "yawn"
+       }
+      },
+      {
+       "move_by": "z5",
+       "dx": -1.0,
+       "style": "shuffle",
+       "dur": 2.0
+      }
+     ]
+    },
+    {
+     "wait": 9.5
+    }
+   ]
+  },
+  {
+   "say": "zombies",
+   "text": "Hhhaaaaaawwwn...",
+   "emo": "yawn",
+   "to": "canada",
+   "delivery": "slow",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "zombify": "canada",
+     "dur": 1.6
+    },
+    {
+     "emo": {
+      "usa": "shock",
+      "mexico": "shock",
+      "germany": "shock",
+      "france": "shock",
+      "uk": "shock",
+      "italy": "shock",
+      "brazil": "shock",
+      "japan": "shock",
+      "australia": "shock"
+     }
+    },
+    {
+     "cam": {
+      "shot": "cu",
+      "on": "canada",
+      "hold": 4.0
+     }
+    },
+    {
+     "say": "canada",
+     "text": "Oh... oh no... I'm so sorry... I feel... sleepy...",
+     "emo": "sleepy",
+     "to": "usa",
+     "lead": 0.4,
+     "cam": "keep"
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "CANADA!",
+   "emo": "shock",
+   "to": "canada",
+   "delivery": "shout",
+   "cam": "cu"
+  },
+  {
+   "say": "canada",
+   "text": "Sorry... boarding... pass... please...",
+   "emo": "sleepy",
+   "to": "usa"
+  },
+  {
+   "music": "heart",
+   "vol": 0.85
+  },
+  {
+   "say": "france",
+   "text": "We have lost him!",
+   "emo": "crying",
+   "to": "germany",
+   "cam": "cu"
+  },
+  {
+   "say": "germany",
+   "text": "Rules are rules. Infected stay behind.",
+   "emo": "determined",
+   "to": "usa",
+   "cam": "two"
+  },
+  {
+   "say": "usa",
+   "text": "No. We don't leave a neighbor behind. Not him.",
+   "emo": "determined",
+   "to": "germany",
+   "cam": "low"
+  },
+  {
+   "together": [
+    {
+     "move_by": "canada",
+     "dx": -1.1,
+     "style": "walk",
+     "dur": 1.6
+    },
+    {
+     "look": {
+      "canada": "usa"
+     }
+    },
+    {
+     "wait": 1.8
+    }
+   ]
+  },
+  {
+   "say": "canada",
+   "text": "You'd... really carry me?",
+   "emo": "sleepy",
+   "to": "usa",
+   "cam": "two"
+  },
+  {
+   "say": "usa",
+   "text": "You shovel my snow every winter. I owe you.",
+   "emo": "happy",
+   "to": "canada",
+   "cam": "cu"
+  },
+  {
+   "say": "mexico",
+   "text": "Okay that one got me.",
+   "emo": "crying",
+   "to": "usa",
+   "cam": "cu"
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "scene": "food",
+   "place": {
+    "usa": [
+     0,
+     0.4
+    ],
+    "canada": [
+     -1.1,
+     0.5
+    ],
+    "mexico": [
+     1.2,
+     0.6
+    ],
+    "germany": [
+     2.4,
+     0.2
+    ],
+    "france": [
+     -2.3,
+     0.2
+    ],
+    "uk": [
+     -3.4,
+     0.6
+    ],
+    "italy": [
+     3.5,
+     0.6
+    ],
+    "brazil": [
+     -0.6,
+     -0.9
+    ],
+    "japan": [
+     0.9,
+     -1.0
+    ],
+    "australia": [
+     4.6,
+     -0.2
+    ],
+    "z5": [
+     -5.0,
+     -3.0
+    ],
+    "z6": [
+     -1.5,
+     -3.5
+    ],
+    "z7": [
+     2.0,
+     -3.0
+    ],
+    "z8": [
+     5.5,
+     -3.4
+    ],
+    "z9": [
+     -7.5,
+     -6.3
+    ],
+    "z12": [
+     -3.5,
+     -5.2
+    ]
+   }
+  },
+  {
+   "music": "comedy",
+   "vol": 0.8
+  },
+  {
+   "together": [
+    {
+     "say": "italy",
+     "text": "Pizza. Real pizza.",
+     "emo": "love",
+     "to": "germany",
+     "cam": "cu"
+    },
+    {
+     "hop": "italy",
+     "dur": 0.4,
+     "h": 0.2
+    }
+   ]
+  },
+  {
+   "say": "germany",
+   "text": "No time. Seventeen minutes.",
+   "emo": "angry",
+   "to": "italy",
+   "cam": "two"
+  },
+  {
+   "say": "italy",
+   "text": "Seventeen minutes is a full lunch in Italy.",
+   "emo": "smug",
+   "to": "germany",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "move": "italy",
+     "to": [
+      -7.0,
+      -5.8
+     ],
+     "style": "walk",
+     "block": false,
+     "dur": 3.5
+    },
+    {
+     "prop": {
+      "id": "pizza",
+      "kind": "pizza",
+      "at": [
+       -7.5,
+       1.4,
+       -5.4
+      ],
+      "size": 0.7
+     },
+     "dur": 6
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -5.6,
+       1.3,
+       -2.2
+      ],
+      "look": [
+       -7.5,
+       1.0,
+       -6.3
+      ],
+      "to_pos": [
+       -6.0,
+       1.2,
+       -3.0
+      ],
+      "to_look": [
+       -7.5,
+       1.0,
+       -6.3
+      ],
+      "fov": 36,
+      "hold": 3.6
+     }
+    },
+    {
+     "wait": 3.6
+    }
+   ]
+  },
+  {
+   "say": "japan",
+   "text": "Look. That zombie... is serving food.",
+   "emo": "surprised",
+   "to": "uk",
+   "cam": "cu"
+  },
+  {
+   "say": "japan",
+   "text": "And that one is checking his phone. And that one is... snoring.",
+   "emo": "surprised",
+   "to": "uk",
+   "cam": "keep"
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "zzz",
+      "kind": "zzz",
+      "on": "z6",
+      "size": 0.6,
+      "off": [
+       0.6,
+       0.4
+      ]
+     },
+     "dur": 4
+    },
+    {
+     "say": "uk",
+     "text": "Rather polite for the undead.",
+     "emo": "smug",
+     "to": "japan",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "japan",
+     "to": [
+      -1.0,
+      -2.6
+     ],
+     "style": "walk",
+     "block": false,
+     "dur": 1.5
+    },
+    {
+     "prop": {
+      "id": "gadget",
+      "kind": "gadget",
+      "on": "japan",
+      "size": 0.8,
+      "off": [
+       0.9,
+       0.3
+      ]
+     },
+     "dur": 6
+    },
+    {
+     "sfx": "scanner",
+     "vol": 0.5,
+     "at": 1.5
+    },
+    {
+     "wait": 2.4
+    }
+   ]
+  },
+  {
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     -0.1,
+     1.2,
+     -1.3
+    ],
+    "look": [
+     -0.1,
+     1.15,
+     -2.3
+    ],
+    "to_pos": [
+     -0.1,
+     1.2,
+     -1.6
+    ],
+    "to_look": [
+     -0.1,
+     1.15,
+     -2.3
+    ],
+    "fov": 30,
+    "hold": 1.8
+   }
+  },
+  {
+   "wait": 1.8
+  },
+  {
+   "say": "japan",
+   "text": "They are not zombies. They are just... tired!",
+   "emo": "shock",
+   "to": "usa",
+   "delivery": "shout",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "say": "usa",
+     "text": "TIRED?!",
+     "emo": "shock",
+     "to": "japan",
+     "delivery": "shout",
+     "cam": "wide"
+    },
+    {
+     "emo": {
+      "usa": "shock",
+      "mexico": "shock",
+      "germany": "shock",
+      "france": "shock",
+      "uk": "shock",
+      "italy": "shock",
+      "brazil": "shock",
+      "japan": "shock",
+      "australia": "shock"
+     }
+    },
+    {
+     "hop": [
+      "usa",
+      "mexico",
+      "germany",
+      "france",
+      "uk",
+      "italy",
+      "brazil",
+      "japan",
+      "australia"
+     ],
+     "dur": 0.4,
+     "h": 0.25
+    }
+   ]
+  },
+  {
+   "music": "wonder",
+   "vol": 0.8
+  },
+  {
+   "say": "japan",
+   "text": "Flight 404. Forty hours. Seven time zones. Three cancelled connections.",
+   "emo": "normal",
+   "to": "usa",
+   "cam": "cu"
+  },
+  {
+   "say": "australia",
+   "text": "Ha. I fly twenty hours every holiday. That's just a Tuesday for me.",
+   "emo": "smug",
+   "to": "japan",
+   "cam": "low"
+  },
+  {
+   "say": "germany",
+   "text": "Jet lag. Your body clock moves about one hour a day.",
+   "emo": "determined",
+   "to": "mexico",
+   "delivery": "fast",
+   "cam": "cu"
+  },
+  {
+   "say": "mexico",
+   "text": "So seven time zones is...",
+   "emo": "worried",
+   "to": "germany"
+  },
+  {
+   "together": [
+    {
+     "say": "germany",
+     "text": "About a week of feeling like THAT.",
+     "emo": "smug",
+     "to": "mexico",
+     "cam": "two"
+    },
+    {
+     "look": {
+      "germany": "z7",
+      "mexico": "z7"
+     }
+    }
+   ]
+  },
+  {
+   "say": "zombies",
+   "text": "Whaaat... time... is it...",
+   "emo": "sleepy",
+   "to": "germany",
+   "delivery": "slow",
+   "cam": "cu"
+  },
+  {
+   "say": "brazil",
+   "text": "And when they yawn at you... you yawn too.",
+   "emo": "scared",
+   "to": "japan",
+   "delivery": "whisper",
+   "cam": "cu"
+  },
+  {
+   "say": "japan",
+   "text": "Yes. Yawning is contagious. Science says so.",
+   "emo": "normal",
+   "to": "brazil"
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "brazil": "yawn"
+     }
+    },
+    {
+     "wait": 0.8
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "mexico": "yawn",
+      "brazil": "normal"
+     }
+    },
+    {
+     "wait": 0.8
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "france": "yawn",
+      "mexico": "normal"
+     }
+    },
+    {
+     "wait": 0.7
+    }
+   ]
+  },
+  {
+   "say": "france",
+   "text": "Stop... talking... about it!",
+   "emo": "angry",
+   "to": "japan",
+   "cam": "cu"
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "scene": "food",
+   "place": {
+    "usa": [
+     0,
+     0.5
+    ],
+    "canada": [
+     -1.1,
+     0.6
+    ],
+    "mexico": [
+     1.2,
+     0.6
+    ],
+    "germany": [
+     2.1,
+     -0.2
+    ],
+    "france": [
+     -2.1,
+     -0.1
+    ],
+    "uk": [
+     -1.6,
+     -1.2
+    ],
+    "italy": [
+     1.4,
+     -1.3
+    ],
+    "brazil": [
+     -0.4,
+     -1.6
+    ],
+    "japan": [
+     0.7,
+     -1.7
+    ],
+    "australia": [
+     3.2,
+     0.4
+    ]
+   },
+   "keep": [
+    "z5",
+    "z6",
+    "z7",
+    "z8",
+    "z9",
+    "z12"
+   ]
+  },
+  {
+   "music": "comedy",
+   "vol": 0.8
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "watch",
+      "kind": "watch",
+      "at": [
+       0.1,
+       2.0,
+       -0.4
+      ],
+      "size": 0.7
+     },
+     "dur": 2.2
+    },
+    {
+     "sfx": "pop",
+     "vol": 0.5
+    },
+    {
+     "wait": 2.2
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "I know how to fix tired people.",
+   "emo": "determined",
+   "to": "germany",
+   "cam": "cu"
+  },
+  {
+   "say": "mexico",
+   "text": "...How?",
+   "emo": "worried",
+   "to": "usa"
+  },
+  {
+   "say": "usa",
+   "text": "Coffee.",
+   "emo": "determined",
+   "to": "mexico",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "tea",
+      "kind": "tea",
+      "on": "uk",
+      "size": 0.6
+     },
+     "dur": 3
+    },
+    {
+     "say": "uk",
+     "text": "Or tea.",
+     "emo": "smug",
+     "to": "usa",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "COFFEE.",
+   "emo": "angry",
+   "to": "uk",
+   "delivery": "shout",
+   "cam": "cu"
+  },
+  {
+   "say": "germany",
+   "text": "The coffee cart is at the baggage hall. Then the runway. Then the gate.",
+   "emo": "determined",
+   "to": "usa",
+   "cam": "two"
+  },
+  {
+   "together": [
+    {
+     "say": "mexico",
+     "text": "A coffee heist! I've waited my whole life for this!",
+     "emo": "happy",
+     "to": "germany",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "mexico",
+     "dur": 0.45,
+     "h": 0.35
+    }
+   ]
+  },
+  {
+   "say": "canada",
+   "text": "Can I... come too... sorry...",
+   "emo": "sleepy",
+   "to": "usa",
+   "cam": "cu"
+  },
+  {
+   "say": "usa",
+   "text": "You're coming first, buddy.",
+   "emo": "happy",
+   "to": "canada",
+   "cam": "two"
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "scene": "baggage",
+   "opts": {
+    "alarmAt": 999,
+    "sprayAt": 999
+   },
+   "place": {
+    "usa": [
+     -8.0,
+     1.0
+    ],
+    "canada": [
+     -9.0,
+     1.2
+    ],
+    "mexico": [
+     -7.0,
+     1.3
+    ],
+    "germany": [
+     -6.0,
+     0.9
+    ],
+    "france": [
+     -10.0,
+     0.9
+    ],
+    "uk": [
+     -11.0,
+     1.3
+    ],
+    "italy": [
+     -5.0,
+     1.2
+    ],
+    "brazil": [
+     -8.5,
+     0.0
+    ],
+    "japan": [
+     -7.4,
+     -0.1
+    ],
+    "australia": [
+     -6.2,
+     -0.2
+    ],
+    "z1": [
+     -3.5,
+     -0.2
+    ],
+    "z2": [
+     -2.0,
+     0.6
+    ],
+    "z3": [
+     -0.5,
+     -0.3
+    ],
+    "z4": [
+     1.0,
+     0.5
+    ],
+    "z5": [
+     2.5,
+     -0.4
+    ],
+    "z6": [
+     4.0,
+     0.4
+    ],
+    "z7": [
+     5.5,
+     -0.3
+    ],
+    "z8": [
+     -1.2,
+     -1.4
+    ],
+    "z9": [
+     0.3,
+     1.4
+    ],
+    "z10": [
+     3.2,
+     1.3
+    ]
+   },
+   "remove": [
+    "z12"
+   ]
+  },
+  {
+   "music": "dread",
+   "vol": 0.9
+  },
+  {
+   "emo": {
+    "z1": "sleepy",
+    "z2": "sleepy",
+    "z3": "sleepy",
+    "z4": "sleepy",
+    "z5": "sleepy",
+    "z6": "sleepy",
+    "z7": "sleepy",
+    "z8": "sleepy",
+    "z9": "sleepy",
+    "z10": "sleepy"
+   }
+  },
+  {
+   "say": "brazil",
+   "text": "I want to run so bad.",
+   "emo": "worried",
+   "to": "germany",
+   "cam": "cu"
+  },
+  {
+   "say": "germany",
+   "text": "Walk. Slowly. Like a museum.",
+   "emo": "determined",
+   "to": "brazil",
+   "cam": "two"
+  },
+  {
+   "together": [
+    {
+     "move_by": "usa",
+     "dx": 4.0,
+     "dz": -0.8,
+     "style": "walk",
+     "dur": 4.0,
+     "speed": 0.5
+    },
+    {
+     "move_by": "mexico",
+     "dx": 4.0,
+     "dz": -0.8,
+     "style": "walk",
+     "dur": 4.0,
+     "speed": 0.5
+    },
+    {
+     "move_by": "germany",
+     "dx": 4.0,
+     "dz": -0.8,
+     "style": "walk",
+     "dur": 4.0,
+     "speed": 0.5
+    },
+    {
+     "move_by": "france",
+     "dx": 4.0,
+     "dz": -0.8,
+     "style": "walk",
+     "dur": 4.0,
+     "speed": 0.5
+    },
+    {
+     "move_by": "uk",
+     "dx": 4.0,
+     "dz": -0.8,
+     "style": "walk",
+     "dur": 4.0,
+     "speed": 0.5
+    },
+    {
+     "move_by": "canada",
+     "dx": 4.0,
+     "dz": -0.8,
+     "style": "walk",
+     "dur": 4.0,
+     "speed": 0.5
+    },
+    {
+     "move_by": "italy",
+     "dx": 4.0,
+     "dz": -0.8,
+     "style": "walk",
+     "dur": 4.0,
+     "speed": 0.5
+    },
+    {
+     "move_by": "brazil",
+     "dx": 4.0,
+     "dz": -0.8,
+     "style": "walk",
+     "dur": 4.0,
+     "speed": 0.5
+    },
+    {
+     "move_by": "japan",
+     "dx": 4.0,
+     "dz": -0.8,
+     "style": "walk",
+     "dur": 4.0,
+     "speed": 0.5
+    },
+    {
+     "move_by": "australia",
+     "dx": 4.0,
+     "dz": -0.8,
+     "style": "walk",
+     "dur": 4.0,
+     "speed": 0.5
+    },
+    {
+     "cam": {
+      "shot": "wide",
+      "hold": 4.0
+     }
+    },
+    {
+     "wait": 4.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "scene_opt": {
+      "alarmAt": 0
+     }
+    },
+    {
+     "prop": {
+      "id": "alarm",
+      "kind": "alarm",
+      "at": [
+       1.5,
+       1.4,
+       -1.0
+      ],
+      "size": 0.7
+     },
+     "dur": 4
+    },
+    {
+     "sfx": "alarm",
+     "vol": 0.8
+    },
+    {
+     "sfx": "alarm",
+     "vol": 0.7,
+     "at": 1.9
+    },
+    {
+     "shake": 0.02,
+     "dur": 3.5
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       1.5,
+       1.5,
+       1.2
+      ],
+      "look": [
+       1.5,
+       1.3,
+       -1.0
+      ],
+      "to_pos": [
+       1.5,
+       1.45,
+       0.5
+      ],
+      "to_look": [
+       1.5,
+       1.35,
+       -1.0
+      ],
+      "fov": 34,
+      "hold": 2.2
+     }
+    },
+    {
+     "wait": 2.2
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "z1": "angry",
+      "z2": "angry",
+      "z3": "angry",
+      "z4": "angry",
+      "z5": "angry",
+      "z6": "angry",
+      "z7": "angry",
+      "z8": "angry",
+      "z9": "angry",
+      "z10": "angry"
+     }
+    },
+    {
+     "look": {
+      "z1": "usa",
+      "z2": "usa",
+      "z3": "usa",
+      "z4": "usa",
+      "z5": "usa",
+      "z6": "usa",
+      "z7": "usa",
+      "z8": "usa",
+      "z9": "usa",
+      "z10": "usa"
+     }
+    },
+    {
+     "music": "tension",
+     "vol": 1.0
+    },
+    {
+     "say": "zombies",
+     "text": "FIVE... MORE... MINUTES!",
+     "emo": "angry",
+     "to": "usa",
+     "delivery": "shout",
+     "cam": "wide"
+    },
+    {
+     "sfx": "hit",
+     "vol": 0.7
+    }
+   ]
+  },
+  {
+   "say": "france",
+   "text": "They are not scary when sleepy. They are TERRIFYING when grumpy!",
+   "emo": "scared",
+   "to": "usa",
+   "cam": "cu"
+  },
+  {
+   "say": "australia",
+   "text": "Okay. Now I'm a bit worried.",
+   "emo": "worried",
+   "to": "france",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "move": "z1",
+     "to": [
+      -6.5,
+      0.39999999999999997
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "z2",
+     "to": [
+      -5.0,
+      1.2
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "z3",
+     "to": [
+      -3.5,
+      0.3
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "z4",
+     "to": [
+      -2.0,
+      1.1
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "z5",
+     "to": [
+      -0.5,
+      0.19999999999999996
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "z6",
+     "to": [
+      1.0,
+      1.0
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "z7",
+     "to": [
+      2.5,
+      0.3
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "z8",
+     "to": [
+      -4.2,
+      -0.7999999999999999
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "z9",
+     "to": [
+      -2.7,
+      2.0
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "z10",
+     "to": [
+      0.20000000000000018,
+      1.9
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move_by": "usa",
+     "dx": -1.5,
+     "dz": -1.3,
+     "style": "walk",
+     "dur": 1.5
+    },
+    {
+     "move_by": "mexico",
+     "dx": -1.5,
+     "dz": -1.3,
+     "style": "walk",
+     "dur": 1.5
+    },
+    {
+     "move_by": "germany",
+     "dx": -1.5,
+     "dz": -1.3,
+     "style": "walk",
+     "dur": 1.5
+    },
+    {
+     "move_by": "france",
+     "dx": -1.5,
+     "dz": -1.3,
+     "style": "walk",
+     "dur": 1.5
+    },
+    {
+     "move_by": "uk",
+     "dx": -1.5,
+     "dz": -1.3,
+     "style": "walk",
+     "dur": 1.5
+    },
+    {
+     "move_by": "canada",
+     "dx": -1.5,
+     "dz": -1.3,
+     "style": "walk",
+     "dur": 1.5
+    },
+    {
+     "move_by": "italy",
+     "dx": -1.5,
+     "dz": -1.3,
+     "style": "walk",
+     "dur": 1.5
+    },
+    {
+     "move_by": "brazil",
+     "dx": -1.5,
+     "dz": -1.3,
+     "style": "walk",
+     "dur": 1.5
+    },
+    {
+     "move_by": "japan",
+     "dx": -1.5,
+     "dz": -1.3,
+     "style": "walk",
+     "dur": 1.5
+    },
+    {
+     "move_by": "australia",
+     "dx": -1.5,
+     "dz": -1.3,
+     "style": "walk",
+     "dur": 1.5
+    },
+    {
+     "wait": 1.6
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move_by": "usa",
+     "dx": 3.5,
+     "dz": -1.0,
+     "style": "slide",
+     "dur": 3.0
+    },
+    {
+     "move_by": "mexico",
+     "dx": 3.5,
+     "dz": -1.0,
+     "style": "slide",
+     "dur": 3.0
+    },
+    {
+     "move_by": "germany",
+     "dx": 3.5,
+     "dz": -1.0,
+     "style": "slide",
+     "dur": 3.0
+    },
+    {
+     "move_by": "france",
+     "dx": 3.5,
+     "dz": -1.0,
+     "style": "slide",
+     "dur": 3.0
+    },
+    {
+     "move_by": "uk",
+     "dx": 3.5,
+     "dz": -1.0,
+     "style": "slide",
+     "dur": 3.0
+    },
+    {
+     "move_by": "canada",
+     "dx": 3.5,
+     "dz": -1.0,
+     "style": "slide",
+     "dur": 3.0
+    },
+    {
+     "move_by": "italy",
+     "dx": 3.5,
+     "dz": -1.0,
+     "style": "slide",
+     "dur": 3.0
+    },
+    {
+     "move_by": "brazil",
+     "dx": 3.5,
+     "dz": -1.0,
+     "style": "slide",
+     "dur": 3.0
+    },
+    {
+     "move_by": "japan",
+     "dx": 3.5,
+     "dz": -1.0,
+     "style": "slide",
+     "dur": 3.0
+    },
+    {
+     "move_by": "australia",
+     "dx": 3.5,
+     "dz": -1.0,
+     "style": "slide",
+     "dur": 3.0
+    },
+    {
+     "say": "italy",
+     "text": "We are luggage now!",
+     "emo": "shock",
+     "to": "uk",
+     "cam": "cu",
+     "lead": 0.3
+    },
+    {
+     "wait": 3.0
+    }
+   ]
+  },
+  {
+   "say": "uk",
+   "text": "I've been lost luggage before. Character-building.",
+   "emo": "smug",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "say": "japan",
+   "text": "The cart! Three o'clock!",
+   "emo": "surprised",
+   "to": "usa",
+   "delivery": "shout",
+   "cam": "cu"
+  },
+  {
+   "say": "usa",
+   "text": "Mexico, Brazil, distraction. The rest, with me.",
+   "emo": "determined",
+   "to": "mexico",
+   "cam": "low"
+  },
+  {
+   "together": [
+    {
+     "say": "mexico",
+     "text": "Finally!",
+     "emo": "happy",
+     "to": "brazil",
+     "delivery": "shout",
+     "cam": "two"
+    },
+    {
+     "say": "brazil",
+     "text": "Finally!",
+     "emo": "happy",
+     "to": "mexico",
+     "delivery": "shout",
+     "gain": 0.8,
+     "cam": "keep"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "mexico",
+     "to": [
+      -6.0,
+      1.5
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 1.5
+    },
+    {
+     "move": "brazil",
+     "to": [
+      -5.0,
+      0.5
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 1.5
+    },
+    {
+     "look": {
+      "z1": "mexico",
+      "z2": "mexico",
+      "z3": "mexico",
+      "z4": "mexico",
+      "z5": "mexico",
+      "z6": "mexico",
+      "z7": "mexico",
+      "z8": "mexico",
+      "z9": "mexico",
+      "z10": "mexico"
+     }
+    },
+    {
+     "move": "z1",
+     "to": [
+      -4.5,
+      1.0
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "z2",
+     "to": [
+      -4.2,
+      0.4
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "z3",
+     "to": [
+      -3.9,
+      -0.19999999999999996
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "z4",
+     "to": [
+      -3.6,
+      1.0
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "z5",
+     "to": [
+      -3.3,
+      0.4
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "z6",
+     "to": [
+      -3.0,
+      -0.19999999999999996
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "z7",
+     "to": [
+      -2.7,
+      1.0
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "z8",
+     "to": [
+      -2.4,
+      0.4
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "z9",
+     "to": [
+      -2.1,
+      -0.19999999999999996
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "z10",
+     "to": [
+      -1.8000000000000003,
+      1.0
+     ],
+     "style": "shuffle",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "cam": {
+      "shot": "wide",
+      "hold": 3.0
+     }
+    },
+    {
+     "wait": 3.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      7.6,
+      -1.0
+     ],
+     "style": "walk",
+     "block": false,
+     "dur": 2.0
+    },
+    {
+     "move": "germany",
+     "to": [
+      7.0,
+      -0.19999999999999996
+     ],
+     "style": "walk",
+     "block": false,
+     "dur": 2.0
+    },
+    {
+     "move": "france",
+     "to": [
+      6.3999999999999995,
+      -1.0
+     ],
+     "style": "walk",
+     "block": false,
+     "dur": 2.0
+    },
+    {
+     "move": "uk",
+     "to": [
+      5.8,
+      -0.19999999999999996
+     ],
+     "style": "walk",
+     "block": false,
+     "dur": 2.0
+    },
+    {
+     "move": "canada",
+     "to": [
+      5.199999999999999,
+      -1.0
+     ],
+     "style": "walk",
+     "block": false,
+     "dur": 2.0
+    },
+    {
+     "move": "italy",
+     "to": [
+      4.6,
+      -0.19999999999999996
+     ],
+     "style": "walk",
+     "block": false,
+     "dur": 2.0
+    },
+    {
+     "move": "japan",
+     "to": [
+      4.0,
+      -1.0
+     ],
+     "style": "walk",
+     "block": false,
+     "dur": 2.0
+    },
+    {
+     "move": "australia",
+     "to": [
+      3.3999999999999995,
+      -0.19999999999999996
+     ],
+     "style": "walk",
+     "block": false,
+     "dur": 2.0
+    },
+    {
+     "wait": 2.0
+    }
+   ]
+  },
+  {
+   "music": "joy",
+   "vol": 1.0
+  },
+  {
+   "say": "usa",
+   "text": "This is for every red-eye flight in history!",
+   "emo": "determined",
+   "to": "z1",
+   "delivery": "shout",
+   "cam": "low"
+  },
+  {
+   "together": [
+    {
+     "scene_opt": {
+      "sprayAt": 0
+     }
+    },
+    {
+     "sfx": "hit",
+     "vol": 0.5
+    },
+    {
+     "flash": 0.25
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       3.0,
+       2.2,
+       3.0
+      ],
+      "look": [
+       1.0,
+       1.2,
+       -1.5
+      ],
+      "to_pos": [
+       -1.0,
+       2.6,
+       3.5
+      ],
+      "to_look": [
+       -1.0,
+       1.0,
+       -1.0
+      ],
+      "fov": 44,
+      "hold": 4.5
+     }
+    },
+    {
+     "wake": [
+      "z1",
+      "z2",
+      "z3",
+      "z4",
+      "z5",
+      "z6",
+      "z7",
+      "z8",
+      "z9",
+      "z10"
+     ],
+     "dur": 2.5,
+     "emo_to": "surprised",
+     "at": 1.5
+    },
+    {
+     "wait": 4.5
+    }
+   ]
+  },
+  {
+   "say": "zombies",
+   "text": "Where... am I? Is this Atlanta?",
+   "emo": "surprised",
+   "to": "usa",
+   "cam": "cu"
+  },
+  {
+   "say": "zombie2",
+   "text": "I feel AMAZING. Who are you guys?",
+   "emo": "happy",
+   "to": "usa",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "wake": "canada",
+     "dur": 1.0,
+     "emo_to": "happy"
+    },
+    {
+     "hop": "canada",
+     "dur": 0.5,
+     "h": 0.4
+    },
+    {
+     "wait": 0.6
+    }
+   ]
+  },
+  {
+   "say": "canada",
+   "text": "I'm back! Sorry for being a zombie!",
+   "emo": "happy",
+   "to": "usa",
+   "cam": "cu"
+  },
+  {
+   "say": "usa",
+   "text": "Never apologize for that, buddy.",
+   "emo": "happy",
+   "to": "canada",
+   "cam": "two"
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "watch2",
+      "kind": "watch",
+      "text": "19:58",
+      "on": "germany",
+      "size": 0.6
+     },
+     "dur": 3
+    },
+    {
+     "say": "germany",
+     "text": "Nineteen fifty-eight. TWO MINUTES.",
+     "emo": "shock",
+     "to": "usa",
+     "delivery": "shout",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "say": "usa",
+     "text": "RUN!!!",
+     "emo": "shock",
+     "delivery": "shout",
+     "gain": 0.55,
+     "cam": "wide"
+    },
+    {
+     "say": "germany",
+     "text": "RUN!!!",
+     "emo": "shock",
+     "delivery": "shout",
+     "gain": 0.55,
+     "cam": "keep"
+    },
+    {
+     "say": "france",
+     "text": "RUN!!!",
+     "emo": "shock",
+     "delivery": "shout",
+     "gain": 0.55,
+     "cam": "keep"
+    }
+   ]
+  },
+  {
+   "say": "brazil",
+   "text": "NOW you say run?!",
+   "emo": "happy",
+   "to": "germany",
+   "delivery": "shout",
+   "cam": "cu"
+  },
+  {
+   "scene": "gate",
+   "opts": {
+    "doorAt": 999
+   },
+   "place": {
+    "usa": [
+     -14.0,
+     0.4
+    ],
+    "mexico": [
+     -15.2,
+     -0.5
+    ],
+    "germany": [
+     -16.4,
+     0.4
+    ],
+    "france": [
+     -17.6,
+     -0.5
+    ],
+    "uk": [
+     -18.8,
+     0.4
+    ],
+    "canada": [
+     -20.0,
+     -0.5
+    ],
+    "italy": [
+     -21.2,
+     0.4
+    ],
+    "brazil": [
+     -22.4,
+     -0.5
+    ],
+    "japan": [
+     -23.6,
+     0.4
+    ],
+    "australia": [
+     -24.799999999999997,
+     -0.5
+    ]
+   },
+   "remove": [
+    "z1",
+    "z2",
+    "z3",
+    "z4",
+    "z5",
+    "z6",
+    "z7",
+    "z8",
+    "z9",
+    "z10"
+   ]
+  },
+  {
+   "music": "joy",
+   "vol": 1.0
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      -0.6,
+      -8.6
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "mexico",
+     "to": [
+      -0.3,
+      -8.6
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "germany",
+     "to": [
+      0.0,
+      -8.6
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "france",
+     "to": [
+      0.29999999999999993,
+      -8.6
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "uk",
+     "to": [
+      0.6,
+      -8.6
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "canada",
+     "to": [
+      -0.6,
+      -8.299999999999999
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "italy",
+     "to": [
+      -0.3,
+      -8.299999999999999
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "brazil",
+     "to": [
+      0.0,
+      -8.299999999999999
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.29999999999999993,
+      -8.299999999999999
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "move": "australia",
+     "to": [
+      0.6,
+      -8.299999999999999
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       2.5,
+       1.5,
+       3.0
+      ],
+      "look": [
+       -4,
+       0.8,
+       -4
+      ],
+      "to_pos": [
+       0.5,
+       1.8,
+       1.5
+      ],
+      "to_look": [
+       0,
+       1.2,
+       -8.5
+      ],
+      "fov": 44,
+      "hold": 3.2
+     }
+    },
+    {
+     "wait": 3.2
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "scene_opt": {
+      "doorAt": 0
+     }
+    },
+    {
+     "sfx": "hit",
+     "vol": 0.6
+    },
+    {
+     "wait": 1.4
+    }
+   ]
+  },
+  {
+   "black": 0.4
+  },
+  {
+   "scene": "cabin",
+   "place": {
+    "france": [
+     -2.2,
+     -1.0
+    ],
+    "italy": [
+     -1.3,
+     -1.0
+    ],
+    "uk": [
+     1.3,
+     -1.0
+    ],
+    "usa": [
+     2.2,
+     -1.0
+    ],
+    "germany": [
+     -2.2,
+     -2.3
+    ],
+    "canada": [
+     -1.3,
+     -2.3
+    ],
+    "mexico": [
+     1.3,
+     -2.3
+    ],
+    "brazil": [
+     2.2,
+     -2.3
+    ],
+    "japan": [
+     -2.2,
+     -3.6
+    ],
+    "australia": [
+     -1.3,
+     -3.6
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     0,
+     1.6,
+     2.6
+    ],
+    "look": [
+     0,
+     0.8,
+     -2.0
+    ],
+    "to_pos": [
+     0,
+     1.4,
+     1.6
+    ],
+    "to_look": [
+     0,
+     0.8,
+     -2.0
+    ],
+    "fov": 46,
+    "hold": 2.0
+   }
+  },
+  {
+   "music": "heart",
+   "vol": 0.7
+  },
+  {
+   "emo": {
+    "usa": "happy",
+    "mexico": "happy",
+    "germany": "happy",
+    "france": "happy",
+    "uk": "happy",
+    "canada": "happy",
+    "italy": "happy",
+    "brazil": "happy",
+    "japan": "happy",
+    "australia": "happy"
+   }
+  },
+  {
+   "say": "france",
+   "text": "We made it. I need a croissant and a month of sleep.",
+   "emo": "happy",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "say": "italy",
+   "text": "I left my pizza.",
+   "emo": "sad",
+   "to": "uk",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "tea2",
+      "kind": "tea",
+      "on": "uk",
+      "size": 0.55,
+      "off": [
+       -0.8,
+       0.1
+      ]
+     },
+     "dur": 3
+    },
+    {
+     "say": "uk",
+     "text": "There, there.",
+     "emo": "happy",
+     "to": "italy",
+     "cam": "two"
+    }
+   ]
+  },
+  {
+   "music": "dread",
+   "vol": 0.8
+  },
+  {
+   "sfx": "chime",
+   "vol": 0.6
+  },
+  {
+   "say": "captain",
+   "text": "Good evening... this is your captain... I've been awake for... forty-one hours...",
+   "emo": "sleepy",
+   "delivery": "slow",
+   "pan": 0.0,
+   "cam": "wide"
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "usa": "shock",
+      "mexico": "shock",
+      "germany": "shock",
+      "france": "shock",
+      "uk": "shock",
+      "canada": "shock",
+      "italy": "shock",
+      "brazil": "shock",
+      "japan": "shock",
+      "australia": "shock"
+     }
+    },
+    {
+     "say": "captain",
+     "text": "Boarding... completed...",
+     "emo": "sleepy",
+     "delivery": "slow",
+     "pan": 0.0,
+     "cam": "keep"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "look": {
+      "mexico": "usa",
+      "germany": "usa",
+      "france": "usa",
+      "uk": "usa",
+      "canada": "usa",
+      "italy": "usa",
+      "brazil": "usa",
+      "japan": "usa",
+      "australia": "usa"
+     }
+    },
+    {
+     "wait": 0.8
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "Who has the coffee?",
+   "emo": "scared",
+   "to": "germany",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "look": {
+      "usa": "italy",
+      "mexico": "italy",
+      "germany": "italy",
+      "france": "italy",
+      "uk": "italy",
+      "canada": "italy",
+      "brazil": "italy",
+      "japan": "italy",
+      "australia": "italy"
+     }
+    },
+    {
+     "prop": {
+      "id": "urn",
+      "kind": "coffee",
+      "on": "italy",
+      "size": 0.75
+     },
+     "dur": 4
+    },
+    {
+     "cam": {
+      "shot": "cu",
+      "on": "italy",
+      "hold": 2.0
+     }
+    },
+    {
+     "wait": 1.0
+    }
+   ]
+  },
+  {
+   "say": "italy",
+   "text": "...It went very well with the pizza.",
+   "emo": "smug",
+   "to": "usa",
+   "cam": "keep",
+   "delivery": "whisper"
+  },
+  {
+   "wait": 0.6
+  },
+  {
+   "black": 0.2
+  },
+  {
+   "sfx": "hit",
+   "vol": 0.9
+  },
+  {
+   "music": "off"
+  },
+  {
+   "black": 2.5
   }
  ]
 }
