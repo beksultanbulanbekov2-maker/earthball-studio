@@ -20,3 +20,16 @@
 - Close-ups must look into the face: the camera azimuth follows the ball's own head turn; a ball in front of the face or hogging the frame moves the camera (occlusion check).
 - Occlusion fix must never turn a close-up into a profile: swinging the camera 0.35-0.6 rad around the subject showed Australia's face from the side. Now: come closer / rise first, small swings (<= 0.25 rad) only, fallback = come in close (a ball at the frame edge is OK, a profile face is not).
 - Test spec lives in episodes/<id>/episode_test.json (built by build_spec.py) so the full episode never changes the test timing.
+
+## 2026-12-17: EP51 full-episode frame QA (dry-run timeline, lite stills)
+- **Transparent glass must use `depthWrite={false}`.** The walkway glass wrote depth and hid every face decal behind it (balls looked faceless). Rule: every transparent set material gets depthWrite false.
+- **Off-screen speakers (captain on the PA, alarm) have no position.** The camera director crashed. Now an off-screen voice shows the listener (CU), otherwise a wide shot.
+- **Check the camera angle across the WHOLE shot, not only at its middle.** Balls walk into the line of sight (Brazil filled the screen in the food court). `clear_swing` now tests start, middle and end, and refuses positions inside or grazing a ball (`too_close`).
+- **When a group stands between the camera and the speaker, use a high over-the-heads angle** (rise 1.0–1.8 m and look down) before any sideways swing. Rising only a little left a huge ball back in the foreground.
+- **Hard camera safety per frame:** if the camera is within r + 0.8 m of a ball, it rises in 0.5 m steps.
+- **Raised floors:** scene option `raised: [[cx, cz, rx, rz, h]]` (soft 0.25 m edge) lets balls ride the baggage carousel instead of sinking into it.
+- **Props must not intersect balls:** food-court tables went through the dozing zombies (Saturn ring look). Tables now stand next to them.
+- **Set dressing:** plain dark walls read as empty black in every shot. Shell walls are now a painted self-lit texture (window bays with night apron, runway lights, a parked airliner, posters). Texture aspect must match the wall size (20 m x 7.6 m per repeat), or shapes stretch (the plane looked like a speech bubble).
+- **Insert shots need a clear line to the object.** The X-ray monitor sat behind the metal-detector pillar from every front angle, so the monitor was moved, not the camera.
+- **Whisper false alarms:** "queue" heard as "a cue", numbers written as digits, a dropped "Uh" are fine. A stretched zombie word ("Breaaad" heard as "briod") is not; write such words plainly ("Bread... bread...").
+- **Fast still checks:** `npx remotion bundle` once, then `npx remotion still build EB <out> --frame=N`; contact sheet with `out/sheet.sh`.

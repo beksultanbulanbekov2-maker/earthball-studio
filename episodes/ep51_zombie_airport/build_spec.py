@@ -125,10 +125,10 @@ s += [
     tog({"prop_off": "coffee"}, emo(usa="shock"), {"shake": 0.03, "dur": 0.5}, {"sfx": "boing", "vol": 0.5}, wait(0.6)),
     say("usa", "I can see SOUNDS.", "shock", "germany", delivery="shout", cam="cu"),
     tog({"prop": {"id": "baguette", "kind": "baguette", "on": "france", "size": 0.9, "off": [0.9, 0.1]}},
-        say("zombies", "Breaaad...", "sleepy", "france", delivery="slow", cam="two")),
+        say("zombies", "Bread... bread...", "sleepy", "france", delivery="slow", cam="two")),
     say("france", "It is not bread. It is a baguette. Show respect.", "angry", "z11", cam="cu"),
-    tog({"prop_off": "baguette"}, {"prop": {"id": "baguette2", "kind": "baguette", "at": [3.6, 1.05, -2.3], "size": 0.8}, "dur": 1.6},
-        {"sfx": "scanner", "vol": 0.7}, cam(shot="custom", pos=[3.2, 1.9, 0.4], look=[3.4, 1.9, -2.4], to_pos=[3.3, 2.0, -0.2], to_look=[3.4, 2.05, -2.4], fov=34, hold=2.4),
+    tog({"prop_off": "baguette"}, {"prop": {"id": "baguette2", "kind": "baguette", "at": [5.6, 1.15, -2.1], "size": 0.8}, "dur": 1.6},
+        {"sfx": "scanner", "vol": 0.7}, cam(shot="custom", pos=[5.85, 2.0, -0.2], look=[6.6, 2.05, -2.4], to_pos=[6.05, 2.05, -0.75], to_look=[6.6, 2.08, -2.4], fov=34, hold=2.4),
         {"scene_opt": {"xrayAt": 0.8}}, wait(2.4)),
     tog(say("brazil", "We're through!", "happy", "usa", cam="wide"), *[{"move_by": n, "dx": 4.5, "style": "walk", "dur": 2.6} for n in MAIN]),
     say("zombies", "Boarding... pass...", "sleepy", delivery="slow", pan=-0.5),
@@ -185,7 +185,7 @@ s += [
     tog({"prop": {"id": "zzz", "kind": "zzz", "on": "z6", "size": 0.6, "off": [0.6, 0.4]}, "dur": 4}, say("uk", "Rather polite for the undead.", "smug", "japan", cam="cu")),
     tog(mv("japan", [-1.0, -2.6], "walk", 1.5), {"prop": {"id": "gadget", "kind": "gadget", "on": "japan", "size": 0.8, "off": [0.9, 0.3]}, "dur": 6},
         {"sfx": "scanner", "vol": 0.5, "at": 1.5}, wait(2.4)),
-    cam(shot="custom", pos=[-0.1, 1.2, -1.3], look=[-0.1, 1.15, -2.3], to_pos=[-0.1, 1.2, -1.6], to_look=[-0.1, 1.15, -2.3], fov=30, hold=1.8), wait(1.8),
+    cam(shot="custom", pos=[0.3, 1.95, -0.9], look=[-0.25, 1.2, -2.25], to_pos=[0.2, 1.8, -1.15], to_look=[-0.25, 1.2, -2.25], fov=40, hold=1.8), wait(1.8),
     say("japan", "They are not zombies. They are just... tired!", "shock", "usa", delivery="shout", cam="cu"),
     tog(say("usa", "TIRED?!", "shock", "japan", delivery="shout", cam="wide"), emo(**{n: "shock" for n in MAIN if n not in ("canada",)}),
         {"hop": [n for n in MAIN if n != "canada"], "dur": 0.4, "h": 0.25}),
@@ -224,17 +224,17 @@ s += [
 P7 = {"usa": [-8.0, 1.0], "canada": [-9.0, 1.2], "mexico": [-7.0, 1.3], "germany": [-6.0, 0.9], "france": [-10.0, 0.9], "uk": [-11.0, 1.3],
       "italy": [-5.0, 1.2], "brazil": [-8.5, 0.0], "japan": [-7.4, -0.1], "australia": [-6.2, -0.2]}
 ZB = {"z1": [-3.5, -0.2], "z2": [-2.0, 0.6], "z3": [-0.5, -0.3], "z4": [1.0, 0.5], "z5": [2.5, -0.4], "z6": [4.0, 0.4], "z7": [5.5, -0.3],
-      "z8": [-1.2, -1.4], "z9": [0.3, 1.4], "z10": [3.2, 1.3]}
+      "z8": [-2.2, 1.6], "z9": [0.3, 1.4], "z10": [3.2, 1.3]}
 GRUMPY = list(ZB)
 s += [
-    {"scene": "baggage", "opts": {"alarmAt": 999, "sprayAt": 999}, "place": {**P7, **ZB}, "remove": ["z12"]},
+    {"scene": "baggage", "opts": {"alarmAt": 999, "sprayAt": 999, "raised": [[1.5, -4.0, 6.08, 3.2, 0.55]]}, "place": {**P7, **ZB}, "remove": ["z12"]},
     {"music": "dread", "vol": 0.9}, emo(**{z: "sleepy" for z in ZB}),
     say("brazil", "I want to run so bad.", "worried", "germany", cam="cu"),
     say("germany", "Walk. Slowly. Like a museum.", "determined", "brazil", cam="two"),
     tog(*[{"move_by": n, "dx": 4.0, "dz": -0.8, "style": "walk", "dur": 4.0, "speed": 0.5} for n in MAIN], cam(shot="wide", hold=4.0), wait(4.0)),
-    tog({"scene_opt": {"alarmAt": 0}}, {"prop": {"id": "alarm", "kind": "alarm", "at": [1.5, 1.4, -1.0], "size": 0.7}, "dur": 4},
+    tog({"scene_opt": {"alarmAt": 0}}, {"prop": {"id": "alarm", "kind": "alarm", "at": [1.5, 0.95, -1.05], "size": 0.55}, "dur": 4},
         {"sfx": "alarm", "vol": 0.8}, {"sfx": "alarm", "vol": 0.7, "at": 1.9}, {"shake": 0.02, "dur": 3.5},
-        cam(shot="custom", pos=[1.5, 1.5, 1.2], look=[1.5, 1.3, -1.0], to_pos=[1.5, 1.45, 0.5], to_look=[1.5, 1.35, -1.0], fov=34, hold=2.2), wait(2.2)),
+        cam(shot="custom", pos=[2.3, 1.45, 1.4], look=[1.4, 0.85, -1.4], to_pos=[1.9, 1.3, 0.6], to_look=[1.5, 0.9, -1.2], fov=36, hold=2.2), wait(2.2)),
     tog(emo(**{z: "angry" for z in GRUMPY}), look(GRUMPY, "usa"), {"music": "tension", "vol": 1.0},
         say("zombies", "FIVE... MORE... MINUTES!", "angry", "usa", delivery="shout", cam="wide"),
         {"sfx": "hit", "vol": 0.7}),
@@ -254,12 +254,12 @@ s += [
 ]
 # ---------------- SCENE 8: coffee cart win
 s += [
-    tog(*[mv(n, [7.6 - i * 0.6, -1.0 + (i % 2) * 0.8], "walk", 2.0) for i, n in enumerate(["usa", "germany", "france", "uk", "canada", "italy", "japan", "australia"])], wait(2.0)),
+    tog(*[mv(n, [7.6 - i * 0.6, -0.6 + (i % 2) * 0.8], "walk", 2.0) for i, n in enumerate(["usa", "germany", "france", "uk", "canada", "italy", "japan", "australia"])], wait(2.0)),
     {"music": "joy", "vol": 1.0},
     say("usa", "This is for every red-eye flight in history!", "determined", "z1", delivery="shout", cam="low"),
     tog({"scene_opt": {"sprayAt": 0}}, {"sfx": "hit", "vol": 0.5}, {"flash": 0.25},
-        cam(shot="custom", pos=[3.0, 2.2, 3.0], look=[1.0, 1.2, -1.5], to_pos=[-1.0, 2.6, 3.5], to_look=[-1.0, 1.0, -1.0], fov=44, hold=4.5),
-        {"wake": GRUMPY, "dur": 2.5, "emo_to": "surprised", "at": 1.5}, wait(4.5)),
+        cam(shot="custom", pos=[4.0, 2.0, 4.6], look=[-2.6, 0.6, 0.3], to_pos=[1.2, 2.3, 5.2], to_look=[-3.0, 0.6, 0.4], fov=46, hold=4.5),
+        {"wake": GRUMPY, "dur": 2.5, "emo_to": "surprised", "at": 1.5}, look(GRUMPY, "usa"), wait(4.5)),
     say("zombies", "Where... am I? Is this Atlanta?", "surprised", "usa", cam="cu"),
     say("zombie2", "I feel AMAZING. Who are you guys?", "happy", "usa", cam="cu"),
     tog({"wake": "canada", "dur": 1.0, "emo_to": "happy"}, {"hop": "canada", "dur": 0.5, "h": 0.4}, wait(0.6)),
@@ -275,14 +275,15 @@ P9 = {n: [-14 - i * 1.2, 0.4 - (i % 2) * 0.9] for i, n in enumerate(MAIN)}
 s += [
     {"scene": "gate", "opts": {"doorAt": 999}, "place": P9, "remove": GRUMPY},
     {"music": "triumph" if False else "joy", "vol": 1.0},
-    tog(*[mv(n, [-0.6 + (i % 5) * 0.3, -8.6 + (i // 5) * 0.3], "run", 3.0) for i, n in enumerate(MAIN)],
+    tog(*[mv(n, [-1.0 + (i % 5) * 0.5, -9.9 + (i // 5) * 0.2], "run", 3.0 + 0.08 * i) for i, n in enumerate(MAIN)],
         cam(shot="custom", pos=[2.5, 1.5, 3.0], look=[-4, 0.8, -4], to_pos=[0.5, 1.8, 1.5], to_look=[0, 1.2, -8.5], fov=44, hold=3.2), wait(3.2)),
     tog({"scene_opt": {"doorAt": 0}}, {"sfx": "hit", "vol": 0.6}, wait(1.4)),
     {"black": 0.4},
 ]
 # ---------------- SCENE 10: cabin + cliffhanger
-P10 = {"france": [-2.2, -1.0], "italy": [-1.3, -1.0], "uk": [1.3, -1.0], "usa": [2.2, -1.0], "germany": [-2.2, -2.3], "canada": [-1.3, -2.3],
-       "mexico": [1.3, -2.3], "brazil": [2.2, -2.3], "japan": [-2.2, -3.6], "australia": [-1.3, -3.6]}
+# seats match Sets2 Cabin: x = -1.95, -0.85, 0.85, 1.95; rows z = -1.0, -2.4, -3.8
+P10 = {"france": [-1.95, -1.0], "italy": [-0.85, -1.0], "uk": [0.85, -1.0], "usa": [1.95, -1.0], "germany": [-1.95, -2.4], "canada": [-0.85, -2.4],
+       "mexico": [0.85, -2.4], "brazil": [1.95, -2.4], "japan": [-1.95, -3.8], "australia": [-0.85, -3.8]}
 s += [
     {"scene": "cabin", "place": P10, "cam": {"shot": "custom", "pos": [0, 1.6, 2.6], "look": [0, 0.8, -2.0], "to_pos": [0, 1.4, 1.6], "to_look": [0, 0.8, -2.0], "fov": 46, "hold": 2.0}},
     {"music": "heart", "vol": 0.7}, emo(**{n: "happy" for n in MAIN}),

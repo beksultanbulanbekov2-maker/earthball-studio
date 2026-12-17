@@ -10,3 +10,4 @@ public/gen/
 npm*.log
 remotion3d/public/v4/
 episodes/*/music/
+remotion3d/build/

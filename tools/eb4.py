@@ -99,6 +99,21 @@ class Episode:
             else: break
         return p
 
+    def ground(self, x, z, t):
+        """floor height at (x, z): scene option raised = [[cx, cz, rx, rz, h], ...] ovals (carousel, stage);
+        a soft 0.25 m edge so a ball sliding on rises smoothly instead of popping."""
+        sc = None
+        for s in self.scenes:
+            if s["t"] <= t: sc = s
+        if not sc: return 0.0
+        g = 0.0
+        for (cx, cz, rx, rz, h) in sc["opts"].get("raised", []):
+            d = math.sqrt(((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2)
+            edge = 0.25 / min(rx, rz)
+            k = min(1.0, max(0.0, (1 + edge - d) / (2 * edge))); k = k * k * (3 - 2 * k)
+            g = max(g, h * k)
+        return g
+
     def moving(self, name, t):
         for (t0, t1, a, b, style) in self.chars[name]["moves"]:
             if t0 <= t < t1: return style, (t - t0), (t1 - t0), (b[0] - a[0])
@@ -292,7 +307,8 @@ def char_frame(ep, name, t, prev):
         elif style == "run": ph = el / 0.17 * math.pi; y = abs(math.sin(ph)) * 0.16 * r * 2; sq *= 1 - 0.09 * abs(math.cos(ph)); tilt = -0.2 * np.sign(dx)
         elif style == "hop": ph = el / 0.42 * math.pi; y = abs(math.sin(ph)) * 0.35 * r * 2; sq *= 1 + 0.08 * math.sin(ph * 2)
         elif style == "shuffle": tilt = 0.16 * math.sin(el * 2.6 + sd)
-    if zom > 0.5 and not mv: tilt += 0.09 * math.sin(t * 1.3 + sd) * zom; y += 0.0
+    if zom > 0.5 and not mv: tilt += 0.09 * math.sin(t * 1.3 + sd) * zom
+    y += ep.ground(x, z, t)
     for (t0, du, h) in c["hops"]:
         if t0 <= t < t0 + du: k = (t - t0) / du; y += 4 * k * (1 - k) * h; sq *= 1 + 0.1 * math.sin(k * math.pi * 2)
     for (t0, a) in c["impulses"]:
@@ -340,11 +356,14 @@ SHOTS = ["two", "cu", "ots", "wide", "cu", "low", "react", "two", "cu", "ots"]
 
 def cam_pose(ep, shot, t, subj, other, k, rnd, turn_of=lambda n: 0.0):
     """returns (pos, target, fov). Countryball scale: r ~0.5 m, eyes at ~0.55 m. Camera stays in front (+z)."""
-    def P(n): x, z = ep.pos(n, t); return np.array([x, ep.chars[n]["r"] * 1.05, z])
+    def P(n): x, z = ep.pos(n, t); return np.array([x, ep.chars[n]["r"] * 1.05 + ep.ground(x, z, t), z])
     present = [n for n in ep.chars if ep.chars[n]["present"].at(t) and ep.chars[n]["pos0"] is not None and not ep.chars[n]["cfg"].get("extra")]
     if not present: return np.array([0, 1.6, 7.0]), np.array([0, 0.8, 0]), 40
     if shot == "custom":
         return None
+    if subj is not None and subj not in present:          # off-screen voice (radio, speaker): show the listener, else wide
+        if other in present: return cam_pose(ep, "cu" if shot != "wide" else "wide", t, other, None, k, rnd, turn_of)
+        subj = None
     if shot == "wide" or subj is None:
         pts = np.array([P(n) for n in present]); c = pts.mean(axis=0)
         span = max(2.5, pts[:, 0].max() - pts[:, 0].min() + 2.2)
@@ -393,8 +412,10 @@ def occluded(ep, t, cam, subj, fov=34.0):
 
 # planned angle first; then come closer / rise a little (face stays frontal); sideways swings only as the last resort
 # (a profile face is worse than a ball at the frame edge, so no big sideways swings: fallback = come in close)
-SWINGS = ((0, 0, 1), (0, 0.15, 0.78), (0.18, 0.1, 0.8), (-0.18, 0.1, 0.8), (0, 0.45, 0.7), (0.25, 0.2, 0.75), (-0.25, 0.2, 0.75))
-FALLBACK = (0, 0.2, 0.68)
+# high over-the-heads angles (looking down past the front balls) come before sideways swings
+SWINGS = ((0, 0, 1), (0, 0.15, 0.78), (0.18, 0.1, 0.8), (-0.18, 0.1, 0.8), (0, 0.45, 0.7), (0, 1.0, 0.9), (0, 1.6, 1.05),
+          (0.25, 0.2, 0.75), (-0.25, 0.2, 0.75), (0.25, 1.4, 1.0), (-0.25, 1.4, 1.0))
+FALLBACK = (0, 1.8, 1.15)
 
 
 def swing(base, sw):
@@ -405,15 +426,31 @@ def swing(base, sw):
     return s + np.array([math.sin(a) * R, v[1] + dy, math.cos(a) * R]), base[1], base[2]
 
 
-def clear_swing(ep, shot, t, subj, other, k, rnd, turn_of):
-    """close shots: the first swing (planned angle first) whose view of the face is not covered."""
+def too_close(ep, t, cam, margin=0.35):
+    """camera inside or grazing a ball"""
+    for n, c in ep.chars.items():
+        if c["pos0"] is None or not c["present"].at(t): continue
+        x, z = ep.pos(n, t); o = np.array([x, c["r"] + ep.ground(x, z, t), z])
+        if np.linalg.norm(o - cam) < c["r"] + margin: return True
+    return False
+
+
+def clear_swing(ep, shot, ts, subj, other, k, rnd, turn_of):
+    """close shots: the first swing (planned angle first) whose view of the face is clear for the WHOLE shot
+    (checked at start, middle and end, because balls walk into the line of sight)."""
     if shot not in ("cu", "low", "react") or subj is None: return SWINGS[0]
-    base = cam_pose(ep, shot, t, subj, other, k, rnd, turn_of)
+    vis = lambda n, t: n in ep.chars and ep.chars[n]["pos0"] is not None and ep.chars[n]["present"].at(t)
+    if not all(vis(subj, t) for t in ts) or (shot == "react" and other and not all(vis(other, t) for t in ts)): return SWINGS[0]
     who = other if shot == "react" and other else subj
+    best, best_bad = FALLBACK, 99
     for sw in SWINGS:
-        p = swing(base, sw)
-        if not occluded(ep, t, p[0], who, p[2]): return sw
-    return FALLBACK
+        bad = 0
+        for t in ts:
+            p = swing(cam_pose(ep, shot, t, subj, other, k, rnd, turn_of), sw)
+            bad += occluded(ep, t, p[0], who, p[2]) + 2 * too_close(ep, t, p[0])
+        if bad == 0: return sw
+        if bad < best_bad: best, best_bad = sw, bad
+    return best if best_bad < 2 else FALLBACK
 
 
 def build_shots(ep):
@@ -457,9 +494,14 @@ def camera_track(ep, n, t0, st=None):
                 v = (st or {}).get(nm, [None] * n)[f]
                 return v[3] if v else 0.0
             if "fix" not in s:              # decide the clear angle once per shot (at its middle) so it never jumps
-                tm = s["t"] + 0.5 * max(0.5, te - s["t"])
-                s["fix"] = list(clear_swing(ep, s["shot"], tm, s["subj"], s["other"], 0.5, rnd, turn_of))
+                dur = max(0.5, te - s["t"])
+                ts = [s["t"] + 0.1, s["t"] + 0.5 * dur, s["t"] + dur - 0.1]
+                s["fix"] = list(clear_swing(ep, s["shot"], ts, s["subj"], s["other"], 0.5, rnd, turn_of))
             pos, tgt, fov = swing(cam_pose(ep, s["shot"], t, s["subj"], s["other"], k, rnd, turn_of), s["fix"])
+        if s["shot"] != "custom":         # hard safety: never inside / grazing a ball -> rise over it
+            for _ in range(6):
+                if not too_close(ep, t, pos, margin=0.8): break
+                pos = pos + np.array([0, 0.5, 0])
         if s.get("fov"): fov = s["fov"]
         if s.get("loud") and t - s["t"] < 0.35: fov *= 1 + 0.25 * (1 - ease((t - s["t"]) / 0.35, "out"))   # crash-in on a loud line
         hh = 0.012                                                                               # handheld float
@@ -566,7 +608,7 @@ def main():
                         b = st[p["on"]][f]; off = p.get("off", [0.75, 0.2])
                         v = [round(b[0] + off[0] * b[6] * 2, 3), round(b[1] + b[6] * b[5] + off[1], 3), round(b[2] + 0.35, 3), round(sz, 3)]
                     elif p.get("at"):
-                        a = p["at"]; v = [a[0], a[1], a[2], round(sz, 3)]
+                        pa = p["at"]; v = [pa[0], pa[1], pa[2], round(sz, 3)]
             tr.append(v)
         if any(tr): props.append({"id": pid, "kind": lst[0]["kind"], "text": lst[0].get("text"), "tr": tr})
     W, Hh = (1920, 1080) if ep.land else (1080, 1920)
