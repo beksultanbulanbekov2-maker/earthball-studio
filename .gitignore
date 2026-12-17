@@ -8,3 +8,5 @@ npm_install.log
 cache/
 public/gen/
 npm*.log
+remotion3d/public/v4/
+episodes/*/music/
