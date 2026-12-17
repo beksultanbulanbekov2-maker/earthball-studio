@@ -74,14 +74,14 @@ const Caption: React.FC<{ tl: TL; f: number }> = ({ tl, f }) => {
   const land = tl.w > tl.h;
   return (
     <div style={{ position: "absolute", left: 0, right: 0, bottom: land ? 70 : 380, display: "flex", justifyContent: "center", padding: "0 80px" }}>
-      <div style={{ maxWidth: land ? 1500 : 940, display: "flex", flexWrap: "wrap", justifyContent: "center", columnGap: land ? 20 : 24, lineHeight: 1.12 }}>
+      <div style={{ maxWidth: land ? 1500 : 940, display: "flex", flexWrap: "wrap", justifyContent: "center", columnGap: land ? 30 : 34, lineHeight: 1.12 }}>
         {cap.words.map(([w, a], i) => {
           const on = f >= a;
           return (
             <span key={i} style={{
               fontFamily: "Inter, Arial, sans-serif", fontWeight: 900, fontSize: land ? 64 : 74,
               color: on ? "#ffd23a" : "#ffffff", WebkitTextStroke: "11px #000", paintOrder: "stroke fill",
-              textShadow: "0 6px 0 rgba(0,0,0,0.55)", display: "inline-block", transform: on && f - a < 4 ? "scale(1.12)" : "scale(1)",
+              textShadow: "0 6px 0 rgba(0,0,0,0.55)", display: "inline-block", transform: on && f - a < 4 ? "scale(1.06)" : "scale(1)",
             }}>{w}</span>
           );
         })}

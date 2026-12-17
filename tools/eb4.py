@@ -290,7 +290,7 @@ def char_frame(ep, name, t, prev):
     elif tgt and tgt in ep.chars and ep.chars[tgt]["present"].at(t) and ep.chars[tgt]["pos0"] is not None:
         tgt_dx = ep.pos(tgt, t)[0] - x
     else: tgt_dx = 0.0
-    if tgt_dx: lx = max(-0.85, min(0.85, tgt_dx * 0.6)); turn = max(-0.55, min(0.55, tgt_dx * 0.35))
+    if tgt_dx: lx = max(-0.85, min(0.85, tgt_dx * 0.6)); turn = max(-0.4, min(0.4, tgt_dx * 0.3))
     if zom > 0.5: ly = 0.6; lx *= 0.4
     if prev is not None:                       # springy smoothing (no snapping heads)
         turn = prev[3] + (turn - prev[3]) * 0.16; lx = prev[10] + (lx - prev[10]) * 0.25
@@ -310,7 +310,7 @@ def char_frame(ep, name, t, prev):
 SHOTS = ["two", "cu", "ots", "wide", "cu", "low", "react", "two", "cu", "ots"]
 
 
-def cam_pose(ep, shot, t, subj, other, k, rnd):
+def cam_pose(ep, shot, t, subj, other, k, rnd, turn_of=lambda n: 0.0):
     """returns (pos, target, fov). Countryball scale: r ~0.5 m, eyes at ~0.55 m. Camera stays in front (+z)."""
     def P(n): x, z = ep.pos(n, t); return np.array([x, ep.chars[n]["r"] * 1.05, z])
     present = [n for n in ep.chars if ep.chars[n]["present"].at(t) and ep.chars[n]["pos0"] is not None and not ep.chars[n]["cfg"].get("extra")]
@@ -327,12 +327,12 @@ def cam_pose(ep, shot, t, subj, other, k, rnd):
     o = P(other) if other and other in present else None
     side = 1.0 if (o is None or o[0] < s[0]) else -1.0          # camera sits on the listener's side of the line
     if shot == "cu":
-        d = r * (5.0 - 0.9 * k); az = math.radians(side * (12 + rnd[1] * 10))
+        d = r * (5.2 - 0.9 * k); az = turn_of(subj) + math.radians(side * (5 + rnd[1] * 4))
         return s + np.array([math.sin(az) * d, 0.08 + 0.1 * rnd[2], math.cos(az) * d]), s + np.array([0, 0.05, 0]), 32
     if shot == "react":
-        return cam_pose(ep, "cu", t, other or subj, subj, k, rnd)
+        return cam_pose(ep, "cu", t, other or subj, subj, k, rnd, turn_of)
     if shot == "low":
-        d = r * (6.0 - 1.0 * k); az = math.radians(side * (18 + rnd[1] * 8))
+        d = r * (6.0 - 1.0 * k); az = turn_of(subj) + math.radians(side * (7 + rnd[1] * 5))
         return s + np.array([math.sin(az) * d, -0.32 * r, math.cos(az) * d]), s + np.array([0, 0.25 * r, 0]), 38
     if shot == "ots" and o is not None:
         # behind-and-beside the listener, looking at the speaker; listener blurred in the foreground
@@ -340,12 +340,41 @@ def cam_pose(ep, shot, t, subj, other, k, rnd):
         back = o - u * (r * 2.4) + np.array([0, 0.35, 0]) + np.array([0, 0, 1.4 + 0.4 * (1 - k)])
         return back, s + np.array([0, 0.05, 0]), 34
     if shot in ("two", "ots"):
-        if o is None: return cam_pose(ep, "cu", t, subj, None, k, rnd)
+        if o is None: return cam_pose(ep, "cu", t, subj, None, k, rnd, turn_of)
         c = (s + o) / 2; span = abs(s[0] - o[0]) + 2.4 * r * 2
         d = span / (2 * math.tan(math.radians(36 / 2))) / (16 / 9) * 1.25 * (1.04 - 0.06 * k)
         az = math.radians(side * (8 + 10 * rnd[1]))
         return c + np.array([math.sin(az) * d, 0.55 + 0.1 * d * 0.1, math.cos(az) * d]), c + np.array([0, 0.05, 0]), 36
-    return cam_pose(ep, "wide", t, None, None, k, rnd)
+    return cam_pose(ep, "wide", t, None, None, k, rnd, turn_of)
+
+
+def occluded(ep, t, cam, subj, fov=34.0):
+    """True if another ball sits between the camera and the subject (would cover the face)."""
+    x, z = ep.pos(subj, t); s = np.array([x, ep.chars[subj]["r"], z]); d = s - cam; L = np.linalg.norm(d)
+    for n, c in ep.chars.items():
+        if n == subj or c["pos0"] is None or not c["present"].at(t): continue
+        ox, oz = ep.pos(n, t); o = np.array([ox, c["r"], oz])
+        k = np.dot(o - cam, d) / (L * L)
+        perp = np.linalg.norm(cam + d * k - o)
+        if 0.02 < k < 0.97 and perp < c["r"] * 1.15 + ep.chars[subj]["r"] * 0.55 * k: return True
+        # a big foreground ball hogging the frame (closer than 75% of the subject distance, inside the frame, huge)
+        hh = max(0.05, L * k * math.tan(math.radians(fov / 2)))
+        if 0.02 < k < 0.75 and perp < hh * 1.78 + c["r"] and c["r"] / hh > 0.42: return True
+    return False
+
+
+def clear_pose(ep, shot, t, subj, other, k, rnd, turn_of):
+    """close shots: try the planned angle, then swing left/right / rise until the face is not covered."""
+    base = cam_pose(ep, shot, t, subj, other, k, rnd, turn_of)
+    if shot not in ("cu", "low", "react") or subj is None: return base
+    who = other if shot == "react" and other else subj
+    if not occluded(ep, t, base[0], who, base[2]): return base
+    s = base[1]
+    for da, dy, dd in ((0.35, 0, 1), (-0.35, 0, 1), (0.6, 0.3, 0.9), (-0.6, 0.3, 0.9), (0, 0.9, 0.85)):
+        v = base[0] - s; a = math.atan2(v[0], v[2]) + da; R = math.hypot(v[0], v[2]) * dd
+        cam = s + np.array([math.sin(a) * R, v[1] + dy, math.cos(a) * R])
+        if not occluded(ep, t, cam, who, base[2]): return cam, base[1], base[2]
+    return base
 
 
 def build_shots(ep):
@@ -372,7 +401,7 @@ def build_shots(ep):
     return out
 
 
-def camera_track(ep, n, t0):
+def camera_track(ep, n, t0, st=None):
     shots = build_shots(ep); cam = []
     for f in range(n):
         t = t0 + f / ep.fps
@@ -385,7 +414,16 @@ def camera_track(ep, n, t0):
             p1 = np.array(s.get("to_pos", s["pos"]), float); l1 = np.array(s.get("to_look", s["look"]), float)
             pos, tgt, fov = p0 + (p1 - p0) * k, l0 + (l1 - l0) * k, float(s.get("fov") or 40)
         else:
-            pos, tgt, fov = cam_pose(ep, s["shot"], t, s["subj"], s["other"], k, rnd)
+            def turn_of(nm, f=f):
+                v = (st or {}).get(nm, [None] * n)[f]
+                return v[3] if v else 0.0
+            if "fix" not in s:              # decide the clear angle once per shot (at its middle) so it never jumps
+                tm = s["t"] + 0.5 * max(0.5, te - s["t"])
+                p_mid = cam_pose(ep, s["shot"], tm, s["subj"], s["other"], 0.5, rnd, turn_of)
+                p_ok = clear_pose(ep, s["shot"], tm, s["subj"], s["other"], 0.5, rnd, turn_of)
+                s["fix"] = (p_ok[0] - p_mid[0]).tolist()
+            pos, tgt, fov = cam_pose(ep, s["shot"], t, s["subj"], s["other"], k, rnd, turn_of)
+            pos = pos + np.array(s["fix"])
         if s.get("fov"): fov = s["fov"]
         if s.get("loud") and t - s["t"] < 0.35: fov *= 1 + 0.25 * (1 - ease((t - s["t"]) / 0.35, "out"))   # crash-in on a loud line
         hh = 0.012                                                                               # handheld float
@@ -464,7 +502,7 @@ def main():
         for f in range(n):
             v = char_frame(ep, name, t0 + f / ep.fps, prev); arr.append(v); prev = v
         if any(v is not None for v in arr): st[name] = arr
-    cam, shots = camera_track(ep, n, t0)
+    cam, shots = camera_track(ep, n, t0, st)
     scenes = []
     for i, s in enumerate(ep.scenes):
         te = ep.scenes[i + 1]["t"] if i + 1 < len(ep.scenes) else ep.duration

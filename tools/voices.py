@@ -57,23 +57,50 @@ def main():
             write(j["out"], w, 24000)
         return
     from chatterbox.tts import ChatterboxTTS
+    from faster_whisper import WhisperModel
     model = ChatterboxTTS.from_pretrained(device=DEV)
+    asr = WhisperModel("base.en", device=DEV, compute_type="float16" if DEV == "cuda" else "int8")
     for j in todo:
         ex, cfg = EMO.get(j.get("emo", "normal"), EMO["normal"])
         dx, dc = DELIV.get(j.get("delivery", ""), (0, 0))
         ex = float(np.clip(ex + dx + float(j["voice"].get("expressive", 0.0)), 0.25, 1.2)); cfg = float(np.clip(cfg + dc, 0.2, 0.7))
         best = None
-        for take in range(int(j.get("takes", 2))):     # best of N takes: closest to the expected length, no runaway tail
+        want = norm_words(j["text"])
+        for take in range(int(j.get("takes", 2)) + 2):  # best of N takes: every word heard right, then natural length
+            if take >= int(j.get("takes", 2)) and best and best[0] < 0.05: break   # extra takes only if no clean take yet
             seed = int(hashlib.md5((j["id"] + str(take)).encode()).hexdigest()[:6], 16)
             torch.manual_seed(seed)
             w = model.generate(clean(j["text"]), audio_prompt_path=j["ref"], exaggeration=ex, cfg_weight=cfg, temperature=0.8)
             w = w.squeeze(0).cpu().numpy().astype(np.float32)
-            words = max(1, len(clean(j["text"]).split()))
-            exp = words / 2.6 + 0.4
-            score = abs(len(w) / model.sr - exp) / exp
-            if best is None or score < best[0]: best = (score, w)
+            exp = max(1, len(want)) / 2.6 + 0.4
+            heard = norm_words(" ".join(sg.text for sg in asr.transcribe(resample16(w, model.sr), language="en")[0]))
+            wer = word_error(want, heard)
+            score = wer + 0.25 * abs(len(w) / model.sr - exp) / exp
+            print(f"  take {take}: wer {wer:.2f} heard '{' '.join(heard)}'", flush=True)
+            if best is None or score < best[0]: best = (score, w, wer)
         write(j["out"], best[1], model.sr)
-        print("voice", j["id"], f"{len(best[1]) / model.sr:.2f}s", flush=True)
+        print("voice", j["id"], f"{len(best[1]) / model.sr:.2f}s", f"wer {best[2]:.2f}", "CHECK BY EAR" if best[2] > 0.0 else "", flush=True)
+
+
+NUM = {"thirty": "30", "ten": "10", "twenty": "20", "one": "1", "two": "2", "fifty-two": "52", "fifty": "50", "forty": "40"}
+def norm_words(t):
+    t = re.sub(r"\*[^*]*\*", "", t).lower().replace("—", " ").replace("-", " ")
+    return [NUM.get(w, w) for w in re.findall(r"[a-z0-9']+", t)]
+
+
+def word_error(a, b):
+    """word error rate (Levenshtein on words)"""
+    d = list(range(len(b) + 1))
+    for i in range(1, len(a) + 1):
+        p, d[0] = d[0], i
+        for k in range(1, len(b) + 1):
+            p, d[k] = d[k], min(d[k] + 1, d[k - 1] + 1, p + (a[i - 1] != b[k - 1]))
+    return d[len(b)] / max(1, len(a))
+
+
+def resample16(w, sr):
+    import scipy.signal as ss
+    return ss.resample_poly(w, 16000, sr).astype(np.float32)
 
 
 def write(out, w, sr):
