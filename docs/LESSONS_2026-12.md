@@ -18,3 +18,5 @@
 - Remotion render needs `--timeout=300000` in the cloud: first frame compiles shaders slowly; the 30 s default timed out.
 - Voices: Chatterbox can mispronounce ("one plane" -> "one playing"). voices.py now transcribes every take with faster-whisper and keeps the take with all words right (WER 0); lines that still have WER > 0 print "CHECK BY EAR".
 - Close-ups must look into the face: the camera azimuth follows the ball's own head turn; a ball in front of the face or hogging the frame moves the camera (occlusion check).
+- Occlusion fix must never turn a close-up into a profile: swinging the camera 0.35-0.6 rad around the subject showed Australia's face from the side. Now: come closer / rise first, small swings (<= 0.25 rad) only, fallback = come in close (a ball at the frame edge is OK, a profile face is not).
+- Test spec lives in episodes/<id>/episode_test.json (built by build_spec.py) so the full episode never changes the test timing.

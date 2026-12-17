@@ -138,7 +138,7 @@ class Episode:
             w = self.wav(lid); dur = len(w) / SR
             lead = float(st.get("lead", 0.0))
             c = self.chars[name]
-            if st.get("emo"): self.set_emo(name, t, st["emo"])
+            if st.get("emo"): self.set_emo(name, max(0.0, t - 0.1), st["emo"])     # face is ready on the cut (cut = line - 0.05 s)
             if st.get("to"): c["look"].set(t, st["to"]);
             if st.get("to") and st["to"] in self.chars and not st.get("no_listen"):
                 self.chars[st["to"]]["look"].set(t, name)
@@ -391,7 +391,10 @@ def occluded(ep, t, cam, subj, fov=34.0):
     return False
 
 
-SWINGS = ((0, 0, 1), (0.35, 0, 1), (-0.35, 0, 1), (0.6, 0.3, 0.9), (-0.6, 0.3, 0.9), (0, 0.9, 0.85))
+# planned angle first; then come closer / rise a little (face stays frontal); sideways swings only as the last resort
+# (a profile face is worse than a ball at the frame edge, so no big sideways swings: fallback = come in close)
+SWINGS = ((0, 0, 1), (0, 0.15, 0.78), (0.18, 0.1, 0.8), (-0.18, 0.1, 0.8), (0, 0.45, 0.7), (0.25, 0.2, 0.75), (-0.25, 0.2, 0.75))
+FALLBACK = (0, 0.2, 0.68)
 
 
 def swing(base, sw):
@@ -410,7 +413,7 @@ def clear_swing(ep, shot, t, subj, other, k, rnd, turn_of):
     for sw in SWINGS:
         p = swing(base, sw)
         if not occluded(ep, t, p[0], who, p[2]): return sw
-    return SWINGS[0]
+    return FALLBACK
 
 
 def build_shots(ep):
