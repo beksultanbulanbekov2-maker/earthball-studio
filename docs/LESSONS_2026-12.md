@@ -33,3 +33,17 @@
 - **Insert shots need a clear line to the object.** The X-ray monitor sat behind the metal-detector pillar from every front angle, so the monitor was moved, not the camera.
 - **Whisper false alarms:** "queue" heard as "a cue", numbers written as digits, a dropped "Uh" are fine. A stretched zombie word ("Breaaad" heard as "briod") is not; write such words plainly ("Bread... bread...").
 - **Fast still checks:** `npx remotion bundle` once, then `npx remotion still build EB <out> --frame=N`; contact sheet with `out/sheet.sh`.
+
+## 2026-12-18: EP51 voicing lessons
+- **The idle cloud container is reclaimed about 10 minutes after a turn ends**, killing background jobs. Long voicing must run while the session stays active (foreground wait loops), and `out/voice_loop.sh` resumes per line.
+- **The dry-run length estimate (2.4 words/s) was 12 % too long:** estimate 5:38, real 5:01. Plan length from real voices; for a 7:00 target, write about 15 % more than the estimate says.
+- **Chatterbox and very short lines:**
+  - It repeats them ("How?" became "how how", "Bread..." came out three times).
+  - It spells ALL-CAPS words letter by letter (TWO → T-W-O).
+  - With large exaggeration, a one-word shout turns into mush.
+- **Fixes now in `voices.py`:**
+  - caps are sent to TTS in normal case; "!!!" and "?!" are collapsed;
+  - ≤ 3-word lines get 5+ takes, exaggeration ≤ 0.75, and a small.en check on 0.5 s-padded audio;
+  - a Kokoro fallback if no clean Chatterbox take exists;
+  - as a last resort, a duplicated word is trimmed using Whisper word timestamps.
+- **Whisper false alarms:** numbers written as digits (1958, 2) and spellings like "tyred" are fine. Always map flagged ids back to the script text before re-voicing.

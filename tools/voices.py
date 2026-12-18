@@ -38,6 +38,8 @@ def kokoro_ref(voice, lang):
 def clean(text):
     t = re.sub(r"\*[^*]*\*", "", text)               # stage directions
     t = t.replace("—", ", ").replace("…", "...")
+    t = re.sub(r"\b([A-Z]{3,})\b", lambda m: m.group(1).capitalize(), t)   # TTS spells ALL-CAPS words (T-W-O); caps stay in captions
+    t = re.sub(r"!{2,}", "!", t); t = re.sub(r"\?!+", "?", t)      # "RUN!!!" / "TIRED?!" read cleaner as one mark
     return re.sub(r"\s+", " ", t).strip()
 
 
@@ -60,24 +62,44 @@ def main():
     from faster_whisper import WhisperModel
     model = ChatterboxTTS.from_pretrained(device=DEV)
     asr = WhisperModel("base.en", device=DEV, compute_type="float16" if DEV == "cuda" else "int8")
+    asr_s = None                                       # stronger check for 1-3 word lines (base.en mishears short shouts)
     for j in todo:
         ex, cfg = EMO.get(j.get("emo", "normal"), EMO["normal"])
         dx, dc = DELIV.get(j.get("delivery", ""), (0, 0))
         ex = float(np.clip(ex + dx + float(j["voice"].get("expressive", 0.0)), 0.25, 1.2)); cfg = float(np.clip(cfg + dc, 0.2, 0.7))
         best = None
         want = norm_words(j["text"])
-        for take in range(int(j.get("takes", 2)) + 2):  # best of N takes: every word heard right, then natural length
-            if take >= int(j.get("takes", 2)) and best and best[0] < 0.05: break   # extra takes only if no clean take yet
+        short = len(want) <= 3
+        ntakes = max(5, int(j.get("takes", 2))) if short else int(j.get("takes", 2))
+        if short:                                       # one-word shouts blur with big exaggeration: keep them clear
+            ex = min(ex, 0.75)
+            if asr_s is None: asr_s = WhisperModel("small.en", device=DEV, compute_type="float16" if DEV == "cuda" else "int8")
+        for take in range(ntakes + 2):  # best of N takes: every word heard right, then natural length
+            if take >= ntakes and best and best[0] < 0.05: break   # extra takes only if no clean take yet
             seed = int(hashlib.md5((j["id"] + str(take)).encode()).hexdigest()[:6], 16)
             torch.manual_seed(seed)
             w = model.generate(clean(j["text"]), audio_prompt_path=j["ref"], exaggeration=ex, cfg_weight=cfg, temperature=0.8)
             w = w.squeeze(0).cpu().numpy().astype(np.float32)
             exp = max(1, len(want)) / 2.6 + 0.4
-            heard = norm_words(" ".join(sg.text for sg in asr.transcribe(resample16(w, model.sr), language="en")[0]))
+            a16 = resample16(w, model.sr)
+            if short: a16 = np.concatenate([np.zeros(8000, np.float32), a16, np.zeros(8000, np.float32)])
+            heard = norm_words(" ".join(sg.text for sg in (asr_s if short else asr).transcribe(a16, language="en", beam_size=5)[0]))
             wer = word_error(want, heard)
             score = wer + 0.25 * abs(len(w) / model.sr - exp) / exp
             print(f"  take {take}: wer {wer:.2f} heard '{' '.join(heard)}'", flush=True)
             if best is None or score < best[0]: best = (score, w, wer)
+        if short and best[2] > 0:                      # Chatterbox repeats very short texts ("how how"): try Kokoro, same timbre base
+            from kokoro import KPipeline
+            lang = j["voice"].get("lang", "a")
+            if lang not in _kok: _kok[lang] = KPipeline(lang_code=lang, repo_id="hexgrad/Kokoro-82M")
+            kw = np.concatenate([np.asarray(a, dtype=np.float32) for (_, _, a) in _kok[lang](clean(j["text"]), voice=j["voice"]["kokoro"], speed=0.95)])
+            a16 = np.concatenate([np.zeros(8000, np.float32), resample16(kw, 24000), np.zeros(8000, np.float32)])
+            kh = norm_words(" ".join(sg.text for sg in asr_s.transcribe(a16, language="en", beam_size=5)[0]))
+            kwer = word_error(want, kh); print(f"  kokoro: wer {kwer:.2f} heard '{' '.join(kh)}'", flush=True)
+            if kwer < best[2]:
+                write(j["out"], kw, 24000)
+                print("voice", j["id"], f"{len(kw) / 24000:.2f}s", f"wer {kwer:.2f} (kokoro)", "CHECK BY EAR" if kwer > 0.0 else "", flush=True)
+                continue
         write(j["out"], best[1], model.sr)
         print("voice", j["id"], f"{len(best[1]) / model.sr:.2f}s", f"wer {best[2]:.2f}", "CHECK BY EAR" if best[2] > 0.0 else "", flush=True)
 

@@ -320,8 +320,8 @@
   "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/usa_87904506.wav"
  },
  {
-  "id": "zombies_81799850",
-  "text": "Breaaad...",
+  "id": "zombies_24303694",
+  "text": "Bread... bread...",
   "voice": {
    "kokoro": "am_michael",
    "lang": "a",
@@ -330,7 +330,7 @@
   "emo": "sleepy",
   "delivery": "slow",
   "takes": 2,
-  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/zombies_81799850.wav"
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/zombies_24303694.wav"
  },
  {
   "id": "france_48473536",
