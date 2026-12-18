@@ -332,6 +332,13 @@ s += [
     # added beat (owner approved 2026-12-18); fact: SITA Baggage IT Insights 2025 (over 66 % of mishandled bags closed within 48 h)
     say("japan", "Fun fact. Most lost bags get home in about two days.", "normal", "italy", cam="cu"),
     say("italy", "I don't HAVE two days!", "shock", "japan", delivery="shout", cam="cu"),
+    # added beat (owner: finish automatically, 2026-12-18): the belt heads into the flap tunnel
+    tog(*[{"move_by": n, "dx": 1.6, "style": "slide", "dur": 2.4} for n in MAIN],
+        say("brazil", "Guys... where does the belt go?", "worried", "japan", cam="wide")),
+    say("japan", "Into the wall.", "normal", "brazil", cam="cu"),
+    tog(say("france", "I refuse to be checked luggage!", "angry", "usa", delivery="shout", cam="wide"),
+        *[{"move_by": n, "dx": 0.6, "dz": 2.2, "style": "slide", "dur": 0.7} for n in MAIN],
+        {"hop": MAIN, "dur": 0.7, "h": 0.6}, {"sfx": "boing", "vol": 0.4}),
     say("japan", "The cart! Three o'clock!", "surprised", "usa", delivery="shout", cam="cu"),
     say("usa", "Mexico, Brazil, distraction. The rest, with me.", "determined", "mexico", cam="low"),
     tog(say("mexico", "Finally!", "happy", "brazil", delivery="shout", cam="two"), say("brazil", "Finally!", "happy", "mexico", delivery="shout", gain=0.8, cam="keep")),
@@ -359,7 +366,28 @@ s += [
     tog(*[say(n, "RUN!!!", "shock", None, delivery="shout", gain=0.55, cam="wide" if n == "usa" else "keep") for n in ["usa", "germany", "france"]]),
     say("brazil", "NOW you say run?!", "happy", "germany", delivery="shout", cam="cu"),
 ]
-# ---------------- SCENE 9: gate B52
+# ---------------- SCENE 8b: runway crossing (added beat, owner: finish automatically, 2026-12-18)
+PR = {n: [-10.0 + i * 1.05, 0.0] for i, n in enumerate(["japan", "australia", "brazil", "italy", "canada", "uk", "france", "germany", "usa", "mexico"])}
+s += [
+    {"scene": "runway", "opts": {"trainAt": 999, "trainX0": 26.0, "trainV": -4.0, "raised": [[26.0, 0.0, 4.0, 0.75, 0.62, -4.0, "trainAt"]]},
+     "place": {**PR, "z3": [23.2, 0.0]}, "remove": [z for z in Z if z != "z3"],
+     "cam": {"shot": "custom", "pos": [-5.5, 3.4, 11.0], "look": [-4.5, 0.5, 0.0], "to_pos": [-2.0, 3.0, 10.0], "to_look": [-1.5, 0.5, 0.0], "fov": 50, "hold": 3.6}},
+    {"music": "tension", "vol": 0.9}, emo(z3="sleepy"),
+    tog(*[{"move_by": n, "dx": 4.0, "style": "walk", "dur": 3.4} for n in MAIN],
+        say("germany", "The runway. Stay on the yellow line.", "determined", "usa", lead=0.4, cam="keep"), wait(3.6)),
+    tog({"scene_opt": {"trainAt": 0}}, mv("z3", [23.2 - 4.0 * 13.0, 0.0], "slide", 13.0), look(MAIN, "z3"),
+        say("italy", "Why is the line moving?", "worried", "germany", cam="cu")),
+    say("australia", "Bag train! Coming right at us!", "shock", "usa", delivery="shout", cam="wide"),
+    tog(say("usa", "Everybody, ROLL!", "shock", None, delivery="shout", cam="cu"),
+        *[{"move_by": n, "dz": 2.4, "dx": 0.0, "style": "slide", "dur": 0.7} for n in MAIN if n != "mexico"],
+        {"hop": [n for n in MAIN if n != "mexico"], "dur": 0.5, "h": 0.2}),
+    {"ride": "mexico", "x0": 26.0, "v": -4.0, "start_opt": "trainAt", "front": -4.0, "hop": 1.0, "dur": 6.5},
+    say("mexico", "I'm on the train! I'm ON the train!", "happy", "brazil", delivery="shout", cam="cu"),
+    say("brazil", "Get off the train, Mexico!", "angry", "mexico", delivery="shout", cam="cu"),
+    say("mexico", "Never! ...Okay, getting off.", "smug", "brazil", cam="cu"),
+    {"ride_off": "mexico", "dz": 2.4}, {"sfx": "boing", "vol": 0.4}, wait(1.0),
+]
+
 P9 = {n: [-14 - i * 1.2, 0.4 - (i % 2) * 0.9] for i, n in enumerate(MAIN)}
 s += [
     {"scene": "gate", "opts": {"doorAt": 999, "doorDur": 4.2}, "place": {**P9, "z12": [-3.2, -5.6]}, "remove": GRUMPY},
@@ -400,7 +428,21 @@ s += [
     tog(look([n for n in MAIN if n != "italy"], "italy"), {"prop": {"id": "urn", "kind": "coffee", "on": "italy", "size": 0.75}, "dur": 4},
         cam(shot="cu", on="italy", hold=2.0), wait(1.0)),
     say("italy", "...It went very well with the pizza.", "smug", "usa", cam="keep", delivery="whisper"),
+    # added beat (owner: finish automatically, 2026-12-18): engines start, the captain dozes off on the PA
+    tog({"shake": 0.012, "dur": 4.0}, {"sfx": "dun", "vol": 0.6}, {"music": "dread", "vol": 0.9}, wait(0.6)),
+    say("captain", "Mmm... five... more... minutes...", "sleepy", delivery="slow", pan=0.0, cam="wide"),
+    tog(emo(**{n: "shock" for n in MAIN}), *[say(n, "CAPTAIN!", "shock", None, delivery="shout", gain=0.55, cam="wide" if n == "usa" else "keep") for n in ["usa", "germany", "france"]],
+        {"hop": MAIN, "dur": 0.4, "h": 0.15}),
     wait(0.6), {"black": 0.2}, {"sfx": "hit", "vol": 0.9}, {"music": "off"}, {"black": 2.5},
+    # closing tag + end-screen space (owner: finish automatically, 2026-12-18); fact: FAA 14 CFR 117.17 in-flight rest for augmented crews
+    {"scene": "cabin", "place": P10},
+    {"music": "wonder", "vol": 0.7}, emo(**{n: "worried" for n in MAIN}), look([n for n in MAIN if n != "japan"], "japan"),
+    say("japan", "Fun fact. On long flights, pilots take turns to sleep.", "normal", "usa", delivery="whisper", cam="cu"),
+    say("japan", "So... who's flying?", "scared", None, delivery="whisper", cam="cu"),
+    tog(emo(**{n: "shock" for n in MAIN}), {"hop": MAIN, "dur": 0.4, "h": 0.12}, {"sfx": "dun", "vol": 0.5}, wait(1.6)),
+    {"music": "joy", "vol": 0.8}, emo(**{n: "happy" for n in MAIN}), look(MAIN, "usa"),
+    {"cam": {"shot": "custom", "pos": [0, 1.9, 3.2], "look": [0, 0.8, -2.2], "to_pos": [0, 1.6, 2.2], "to_look": [0, 0.8, -2.2], "fov": 50, "hold": 20.0}},
+    wait(20.0), {"music": "off"},
 ]
 
 spec = {"id": "ep51_zombie_airport", "title": "Zombie Airport: The Last Flight Home", "format": "landscape", "fps": 60, "seed": 5101,

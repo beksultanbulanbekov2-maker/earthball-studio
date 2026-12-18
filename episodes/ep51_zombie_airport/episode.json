@@ -3880,6 +3880,186 @@
    "cam": "cu"
   },
   {
+   "together": [
+    {
+     "move_by": "usa",
+     "dx": 1.6,
+     "style": "slide",
+     "dur": 2.4
+    },
+    {
+     "move_by": "mexico",
+     "dx": 1.6,
+     "style": "slide",
+     "dur": 2.4
+    },
+    {
+     "move_by": "germany",
+     "dx": 1.6,
+     "style": "slide",
+     "dur": 2.4
+    },
+    {
+     "move_by": "france",
+     "dx": 1.6,
+     "style": "slide",
+     "dur": 2.4
+    },
+    {
+     "move_by": "uk",
+     "dx": 1.6,
+     "style": "slide",
+     "dur": 2.4
+    },
+    {
+     "move_by": "canada",
+     "dx": 1.6,
+     "style": "slide",
+     "dur": 2.4
+    },
+    {
+     "move_by": "italy",
+     "dx": 1.6,
+     "style": "slide",
+     "dur": 2.4
+    },
+    {
+     "move_by": "brazil",
+     "dx": 1.6,
+     "style": "slide",
+     "dur": 2.4
+    },
+    {
+     "move_by": "japan",
+     "dx": 1.6,
+     "style": "slide",
+     "dur": 2.4
+    },
+    {
+     "move_by": "australia",
+     "dx": 1.6,
+     "style": "slide",
+     "dur": 2.4
+    },
+    {
+     "say": "brazil",
+     "text": "Guys... where does the belt go?",
+     "emo": "worried",
+     "to": "japan",
+     "cam": "wide"
+    }
+   ]
+  },
+  {
+   "say": "japan",
+   "text": "Into the wall.",
+   "emo": "normal",
+   "to": "brazil",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "say": "france",
+     "text": "I refuse to be checked luggage!",
+     "emo": "angry",
+     "to": "usa",
+     "delivery": "shout",
+     "cam": "wide"
+    },
+    {
+     "move_by": "usa",
+     "dx": 0.6,
+     "dz": 2.2,
+     "style": "slide",
+     "dur": 0.7
+    },
+    {
+     "move_by": "mexico",
+     "dx": 0.6,
+     "dz": 2.2,
+     "style": "slide",
+     "dur": 0.7
+    },
+    {
+     "move_by": "germany",
+     "dx": 0.6,
+     "dz": 2.2,
+     "style": "slide",
+     "dur": 0.7
+    },
+    {
+     "move_by": "france",
+     "dx": 0.6,
+     "dz": 2.2,
+     "style": "slide",
+     "dur": 0.7
+    },
+    {
+     "move_by": "uk",
+     "dx": 0.6,
+     "dz": 2.2,
+     "style": "slide",
+     "dur": 0.7
+    },
+    {
+     "move_by": "canada",
+     "dx": 0.6,
+     "dz": 2.2,
+     "style": "slide",
+     "dur": 0.7
+    },
+    {
+     "move_by": "italy",
+     "dx": 0.6,
+     "dz": 2.2,
+     "style": "slide",
+     "dur": 0.7
+    },
+    {
+     "move_by": "brazil",
+     "dx": 0.6,
+     "dz": 2.2,
+     "style": "slide",
+     "dur": 0.7
+    },
+    {
+     "move_by": "japan",
+     "dx": 0.6,
+     "dz": 2.2,
+     "style": "slide",
+     "dur": 0.7
+    },
+    {
+     "move_by": "australia",
+     "dx": 0.6,
+     "dz": 2.2,
+     "style": "slide",
+     "dur": 0.7
+    },
+    {
+     "hop": [
+      "usa",
+      "mexico",
+      "germany",
+      "france",
+      "uk",
+      "canada",
+      "italy",
+      "brazil",
+      "japan",
+      "australia"
+     ],
+     "dur": 0.7,
+     "h": 0.6
+    },
+    {
+     "sfx": "boing",
+     "vol": 0.4
+    }
+   ]
+  },
+  {
    "say": "japan",
    "text": "The cart! Three o'clock!",
    "emo": "surprised",
@@ -4355,6 +4535,373 @@
    "to": "germany",
    "delivery": "shout",
    "cam": "cu"
+  },
+  {
+   "scene": "runway",
+   "opts": {
+    "trainAt": 999,
+    "trainX0": 26.0,
+    "trainV": -4.0,
+    "raised": [
+     [
+      26.0,
+      0.0,
+      4.0,
+      0.75,
+      0.62,
+      -4.0,
+      "trainAt"
+     ]
+    ]
+   },
+   "place": {
+    "japan": [
+     -10.0,
+     0.0
+    ],
+    "australia": [
+     -8.95,
+     0.0
+    ],
+    "brazil": [
+     -7.9,
+     0.0
+    ],
+    "italy": [
+     -6.85,
+     0.0
+    ],
+    "canada": [
+     -5.8,
+     0.0
+    ],
+    "uk": [
+     -4.75,
+     0.0
+    ],
+    "france": [
+     -3.6999999999999993,
+     0.0
+    ],
+    "germany": [
+     -2.6499999999999995,
+     0.0
+    ],
+    "usa": [
+     -1.5999999999999996,
+     0.0
+    ],
+    "mexico": [
+     -0.5499999999999989,
+     0.0
+    ],
+    "z3": [
+     23.2,
+     0.0
+    ]
+   },
+   "remove": [
+    "z1",
+    "z2",
+    "z4",
+    "z5",
+    "z6",
+    "z7",
+    "z8",
+    "z9",
+    "z10",
+    "z11",
+    "z12"
+   ],
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     -5.5,
+     3.4,
+     11.0
+    ],
+    "look": [
+     -4.5,
+     0.5,
+     0.0
+    ],
+    "to_pos": [
+     -2.0,
+     3.0,
+     10.0
+    ],
+    "to_look": [
+     -1.5,
+     0.5,
+     0.0
+    ],
+    "fov": 50,
+    "hold": 3.6
+   }
+  },
+  {
+   "music": "tension",
+   "vol": 0.9
+  },
+  {
+   "emo": {
+    "z3": "sleepy"
+   }
+  },
+  {
+   "together": [
+    {
+     "move_by": "usa",
+     "dx": 4.0,
+     "style": "walk",
+     "dur": 3.4
+    },
+    {
+     "move_by": "mexico",
+     "dx": 4.0,
+     "style": "walk",
+     "dur": 3.4
+    },
+    {
+     "move_by": "germany",
+     "dx": 4.0,
+     "style": "walk",
+     "dur": 3.4
+    },
+    {
+     "move_by": "france",
+     "dx": 4.0,
+     "style": "walk",
+     "dur": 3.4
+    },
+    {
+     "move_by": "uk",
+     "dx": 4.0,
+     "style": "walk",
+     "dur": 3.4
+    },
+    {
+     "move_by": "canada",
+     "dx": 4.0,
+     "style": "walk",
+     "dur": 3.4
+    },
+    {
+     "move_by": "italy",
+     "dx": 4.0,
+     "style": "walk",
+     "dur": 3.4
+    },
+    {
+     "move_by": "brazil",
+     "dx": 4.0,
+     "style": "walk",
+     "dur": 3.4
+    },
+    {
+     "move_by": "japan",
+     "dx": 4.0,
+     "style": "walk",
+     "dur": 3.4
+    },
+    {
+     "move_by": "australia",
+     "dx": 4.0,
+     "style": "walk",
+     "dur": 3.4
+    },
+    {
+     "say": "germany",
+     "text": "The runway. Stay on the yellow line.",
+     "emo": "determined",
+     "to": "usa",
+     "lead": 0.4,
+     "cam": "keep"
+    },
+    {
+     "wait": 3.6
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "scene_opt": {
+      "trainAt": 0
+     }
+    },
+    {
+     "move": "z3",
+     "to": [
+      -28.8,
+      0.0
+     ],
+     "style": "slide",
+     "block": false,
+     "dur": 13.0
+    },
+    {
+     "look": {
+      "usa": "z3",
+      "mexico": "z3",
+      "germany": "z3",
+      "france": "z3",
+      "uk": "z3",
+      "canada": "z3",
+      "italy": "z3",
+      "brazil": "z3",
+      "japan": "z3",
+      "australia": "z3"
+     }
+    },
+    {
+     "say": "italy",
+     "text": "Why is the line moving?",
+     "emo": "worried",
+     "to": "germany",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "say": "australia",
+   "text": "Bag train! Coming right at us!",
+   "emo": "shock",
+   "to": "usa",
+   "delivery": "shout",
+   "cam": "wide"
+  },
+  {
+   "together": [
+    {
+     "say": "usa",
+     "text": "Everybody, ROLL!",
+     "emo": "shock",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "move_by": "usa",
+     "dz": 2.4,
+     "dx": 0.0,
+     "style": "slide",
+     "dur": 0.7
+    },
+    {
+     "move_by": "germany",
+     "dz": 2.4,
+     "dx": 0.0,
+     "style": "slide",
+     "dur": 0.7
+    },
+    {
+     "move_by": "france",
+     "dz": 2.4,
+     "dx": 0.0,
+     "style": "slide",
+     "dur": 0.7
+    },
+    {
+     "move_by": "uk",
+     "dz": 2.4,
+     "dx": 0.0,
+     "style": "slide",
+     "dur": 0.7
+    },
+    {
+     "move_by": "canada",
+     "dz": 2.4,
+     "dx": 0.0,
+     "style": "slide",
+     "dur": 0.7
+    },
+    {
+     "move_by": "italy",
+     "dz": 2.4,
+     "dx": 0.0,
+     "style": "slide",
+     "dur": 0.7
+    },
+    {
+     "move_by": "brazil",
+     "dz": 2.4,
+     "dx": 0.0,
+     "style": "slide",
+     "dur": 0.7
+    },
+    {
+     "move_by": "japan",
+     "dz": 2.4,
+     "dx": 0.0,
+     "style": "slide",
+     "dur": 0.7
+    },
+    {
+     "move_by": "australia",
+     "dz": 2.4,
+     "dx": 0.0,
+     "style": "slide",
+     "dur": 0.7
+    },
+    {
+     "hop": [
+      "usa",
+      "germany",
+      "france",
+      "uk",
+      "canada",
+      "italy",
+      "brazil",
+      "japan",
+      "australia"
+     ],
+     "dur": 0.5,
+     "h": 0.2
+    }
+   ]
+  },
+  {
+   "ride": "mexico",
+   "x0": 26.0,
+   "v": -4.0,
+   "start_opt": "trainAt",
+   "front": -4.0,
+   "hop": 1.0,
+   "dur": 6.5
+  },
+  {
+   "say": "mexico",
+   "text": "I'm on the train! I'm ON the train!",
+   "emo": "happy",
+   "to": "brazil",
+   "delivery": "shout",
+   "cam": "cu"
+  },
+  {
+   "say": "brazil",
+   "text": "Get off the train, Mexico!",
+   "emo": "angry",
+   "to": "mexico",
+   "delivery": "shout",
+   "cam": "cu"
+  },
+  {
+   "say": "mexico",
+   "text": "Never! ...Okay, getting off.",
+   "emo": "smug",
+   "to": "brazil",
+   "cam": "cu"
+  },
+  {
+   "ride_off": "mexico",
+   "dz": 2.4
+  },
+  {
+   "sfx": "boing",
+   "vol": 0.4
+  },
+  {
+   "wait": 1.0
   },
   {
    "scene": "gate",
@@ -5081,6 +5628,91 @@
    "delivery": "whisper"
   },
   {
+   "together": [
+    {
+     "shake": 0.012,
+     "dur": 4.0
+    },
+    {
+     "sfx": "dun",
+     "vol": 0.6
+    },
+    {
+     "music": "dread",
+     "vol": 0.9
+    },
+    {
+     "wait": 0.6
+    }
+   ]
+  },
+  {
+   "say": "captain",
+   "text": "Mmm... five... more... minutes...",
+   "emo": "sleepy",
+   "delivery": "slow",
+   "pan": 0.0,
+   "cam": "wide"
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "usa": "shock",
+      "mexico": "shock",
+      "germany": "shock",
+      "france": "shock",
+      "uk": "shock",
+      "canada": "shock",
+      "italy": "shock",
+      "brazil": "shock",
+      "japan": "shock",
+      "australia": "shock"
+     }
+    },
+    {
+     "say": "usa",
+     "text": "CAPTAIN!",
+     "emo": "shock",
+     "delivery": "shout",
+     "gain": 0.55,
+     "cam": "wide"
+    },
+    {
+     "say": "germany",
+     "text": "CAPTAIN!",
+     "emo": "shock",
+     "delivery": "shout",
+     "gain": 0.55,
+     "cam": "keep"
+    },
+    {
+     "say": "france",
+     "text": "CAPTAIN!",
+     "emo": "shock",
+     "delivery": "shout",
+     "gain": 0.55,
+     "cam": "keep"
+    },
+    {
+     "hop": [
+      "usa",
+      "mexico",
+      "germany",
+      "france",
+      "uk",
+      "canada",
+      "italy",
+      "brazil",
+      "japan",
+      "australia"
+     ],
+     "dur": 0.4,
+     "h": 0.15
+    }
+   ]
+  },
+  {
    "wait": 0.6
   },
   {
@@ -5095,6 +5727,203 @@
   },
   {
    "black": 2.5
+  },
+  {
+   "scene": "cabin",
+   "place": {
+    "france": [
+     -1.95,
+     -1.0
+    ],
+    "italy": [
+     -0.85,
+     -1.0
+    ],
+    "uk": [
+     0.85,
+     -1.0
+    ],
+    "usa": [
+     1.95,
+     -1.0
+    ],
+    "germany": [
+     -1.95,
+     -2.4
+    ],
+    "canada": [
+     -0.85,
+     -2.4
+    ],
+    "mexico": [
+     0.85,
+     -2.4
+    ],
+    "brazil": [
+     1.95,
+     -2.4
+    ],
+    "japan": [
+     -1.95,
+     -3.8
+    ],
+    "australia": [
+     -0.85,
+     -3.8
+    ]
+   }
+  },
+  {
+   "music": "wonder",
+   "vol": 0.7
+  },
+  {
+   "emo": {
+    "usa": "worried",
+    "mexico": "worried",
+    "germany": "worried",
+    "france": "worried",
+    "uk": "worried",
+    "canada": "worried",
+    "italy": "worried",
+    "brazil": "worried",
+    "japan": "worried",
+    "australia": "worried"
+   }
+  },
+  {
+   "look": {
+    "usa": "japan",
+    "mexico": "japan",
+    "germany": "japan",
+    "france": "japan",
+    "uk": "japan",
+    "canada": "japan",
+    "italy": "japan",
+    "brazil": "japan",
+    "australia": "japan"
+   }
+  },
+  {
+   "say": "japan",
+   "text": "Fun fact. On long flights, pilots take turns to sleep.",
+   "emo": "normal",
+   "to": "usa",
+   "delivery": "whisper",
+   "cam": "cu"
+  },
+  {
+   "say": "japan",
+   "text": "So... who's flying?",
+   "emo": "scared",
+   "delivery": "whisper",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "usa": "shock",
+      "mexico": "shock",
+      "germany": "shock",
+      "france": "shock",
+      "uk": "shock",
+      "canada": "shock",
+      "italy": "shock",
+      "brazil": "shock",
+      "japan": "shock",
+      "australia": "shock"
+     }
+    },
+    {
+     "hop": [
+      "usa",
+      "mexico",
+      "germany",
+      "france",
+      "uk",
+      "canada",
+      "italy",
+      "brazil",
+      "japan",
+      "australia"
+     ],
+     "dur": 0.4,
+     "h": 0.12
+    },
+    {
+     "sfx": "dun",
+     "vol": 0.5
+    },
+    {
+     "wait": 1.6
+    }
+   ]
+  },
+  {
+   "music": "joy",
+   "vol": 0.8
+  },
+  {
+   "emo": {
+    "usa": "happy",
+    "mexico": "happy",
+    "germany": "happy",
+    "france": "happy",
+    "uk": "happy",
+    "canada": "happy",
+    "italy": "happy",
+    "brazil": "happy",
+    "japan": "happy",
+    "australia": "happy"
+   }
+  },
+  {
+   "look": {
+    "usa": "usa",
+    "mexico": "usa",
+    "germany": "usa",
+    "france": "usa",
+    "uk": "usa",
+    "canada": "usa",
+    "italy": "usa",
+    "brazil": "usa",
+    "japan": "usa",
+    "australia": "usa"
+   }
+  },
+  {
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     0,
+     1.9,
+     3.2
+    ],
+    "look": [
+     0,
+     0.8,
+     -2.2
+    ],
+    "to_pos": [
+     0,
+     1.6,
+     2.2
+    ],
+    "to_look": [
+     0,
+     0.8,
+     -2.2
+    ],
+    "fov": 50,
+    "hold": 20.0
+   }
+  },
+  {
+   "wait": 20.0
+  },
+  {
+   "music": "off"
   }
  ]
 }

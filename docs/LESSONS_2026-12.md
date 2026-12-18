@@ -47,3 +47,12 @@
   - a Kokoro fallback if no clean Chatterbox take exists;
   - as a last resort, a duplicated word is trimmed using Whisper word timestamps.
 - **Whisper false alarms:** numbers written as digits (1958, 2) and spellings like "tyred" are fine. Always map flagged ids back to the script text before re-voicing.
+
+## 2026-12-18 OWNER RULE (permanent): finish automatically, do not ask again and again
+- The owner (verbatim, Kyrgyz): «сурабай эле бутуро берчи кайра кайра сурабай батыраак бутур автоматтык турдо», meaning "finish it without asking, don't ask again and again, finish faster, automatically".
+- Once a script and its direction are approved, make every follow-up production decision yourself: length top-ups within the approved story, fixes, staging, retakes, render, QC and packaging. Report results, do not ask.
+- This permission does NOT cover:
+  - uploading to YouTube (still only with the owner's approval);
+  - paid tools or credits.
+- Length rule reminder: write about 15 % more than the dry estimate on the first pass, so no second or third top-up round is needed (EP51 needed three rounds: 5:01, then 6:06, then 7:00+).
+- **Engine bug fixed (2026-12-18):** a move that started at the same instant as a scene-change cut read the pre-cut position (the balls walked on from the previous scene's spot and the new scene's placement was ignored). A cut is now instant in `Episode.pos`. Scenes that start with a move must be checked in stills.

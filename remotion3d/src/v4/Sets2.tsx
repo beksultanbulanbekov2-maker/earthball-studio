@@ -226,6 +226,13 @@ export const Baggage: React.FC<{ t: number; lite?: boolean; alarmAt?: number; sp
             <boxGeometry args={[c.w, c.h, 0.3]} /><meshStandardMaterial color={c.c} roughness={0.5} /></mesh>;
         })}
       </group>
+      {/* rubber-flap tunnel where the belt disappears into the wall (front-right of the carousel) */}
+      <group position={[6.6, 0, -1.9]}>
+        <mesh position={[0, 1.1, 0]}><boxGeometry args={[1.4, 2.2, 1.8]} /><meshStandardMaterial color="#3a4250" roughness={0.6} /></mesh>
+        <mesh position={[-0.71, 0.85, 0]}><planeGeometry args={[1.0, 0.7]} /><meshBasicMaterial color="#05060a" side={THREE.DoubleSide} /></mesh>
+        {Array.from({ length: 6 }).map((_, i) => <mesh key={i} position={[-0.72, 0.85 + Math.sin(t * 3 + i) * 0.01, -0.42 + i * 0.17]} rotation={[0, Math.PI / 2, 0]}><planeGeometry args={[0.15, 0.68]} /><meshStandardMaterial color="#14161a" side={THREE.DoubleSide} /></mesh>)}
+        <mesh position={[-0.71, 1.6, 0]} rotation={[0, -Math.PI / 2, 0]}><planeGeometry args={[1.2, 0.3]} /><meshBasicMaterial color="#ffd23a" toneMapped={false} side={THREE.DoubleSide} /></mesh>
+      </group>
       {/* warning beacons (yellow) flash when the alarm clock rings */}
       {[-6, 9].map((x) => (
         <group key={x} position={[x, 4.2, -8]}>
@@ -336,6 +343,82 @@ export const Cabin: React.FC<{ t: number; lite?: boolean }> = ({ t, lite }) => {
       {Array.from({ length: 10 }).map((_, i) => [-1, 1].map((sd) => (
         <mesh key={`${i}${sd}`} position={[sd * 2.92, 1.45, 1 - i * 1.4]} rotation={[0, -sd * Math.PI / 2, 0]}><planeGeometry args={[0.42, 0.58]} /><meshBasicMaterial color="#1b2a5a" toneMapped={false} /></mesh>
       )))}
+    </group>
+  );
+};
+
+// night apron / runway crossing: dashed yellow taxi line along x (z = 0), blue edge lights, a parked airliner,
+// the glowing terminal behind, and a baggage train (tractor + 3 carts) driving along the line.
+// Train centre C(t) = trainX0 + trainV * max(0, t - trainAt); it matches the director's moving "raised" deck.
+export const Runway: React.FC<{ t: number; lite?: boolean; trainAt?: number; trainX0?: number; trainV?: number }> = (
+  { t, lite, trainAt = 999, trainX0 = 26, trainV = -4 }) => {
+  const C = trainX0 + trainV * Math.max(0, t - trainAt);
+  const asphalt = useMemo(() => canvasTex(512, 512, (g, w, h) => {
+    const r = rng(5); g.fillStyle = "#4a4f58"; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 2500; i++) { const v = 62 + r() * 30; g.fillStyle = `rgb(${v},${v + 2},${v + 6})`; g.fillRect(r() * w, r() * h, 2, 2); }
+  }, [30, 10]), []);
+  const sky = useMemo(() => canvasTex(2048, 512, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#050a1c"); gr.addColorStop(1, "#1c2550");
+    g.fillStyle = gr; g.fillRect(0, 0, w, h); const r = rng(77);
+    for (let i = 0; i < 400; i++) { g.fillStyle = `rgba(255,255,255,${0.3 + r() * 0.7})`; g.fillRect(r() * w, r() * h * 0.8, 2, 2); }
+  }), []);
+  const term = useMemo(() => canvasTex(2048, 256, (g, w, h) => {
+    g.fillStyle = "#151a26"; g.fillRect(0, 0, w, h); const r = rng(9);
+    for (let i = 0; i < 60; i++) { g.fillStyle = r() > 0.3 ? "#ffd98a" : "#9ad0ff"; g.fillRect(20 + i * 33, h * 0.35, 22, h * 0.3); }
+    g.fillStyle = "#ffd23a"; g.font = "900 70px Inter, Arial, sans-serif"; g.fillText("GATES B", 60, 80);
+  }), []);
+  const cart = (x: number, k: number) => (
+    <group key={k} position={[x, 0, 0]}>
+      <mesh position={[0, 0.45, 0]} castShadow><boxGeometry args={[1.8, 0.2, 1.1]} /><meshStandardMaterial color="#9aa2b0" metalness={0.4} roughness={0.5} /></mesh>
+      <mesh position={[0, 0.36, 0.56]}><planeGeometry args={[1.7, 0.08]} /><meshBasicMaterial color="#ff8a2a" toneMapped={false} /></mesh>
+      {[-0.6, 0.6].map((wx) => [-0.45, 0.45].map((wz) => <mesh key={`${wx}${wz}`} position={[wx, 0.18, wz]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.18, 0.18, 0.1, 14]} /><meshStandardMaterial color="#111" /></mesh>))}
+      <mesh position={[-0.55, 0.68, -0.25]}><boxGeometry args={[0.5, 0.28, 0.4]} /><meshStandardMaterial color={["#c0392b", "#2c7a7b", "#8e44ad"][k % 3]} /></mesh>
+      <mesh position={[0.6, 0.68, -0.3]}><boxGeometry args={[0.45, 0.3, 0.35]} /><meshStandardMaterial color={["#d35400", "#16a085", "#2c3e50"][k % 3]} /></mesh>
+    </group>);
+  return (
+    <group>
+      <color attach="background" args={["#060a18"]} />
+      <fog attach="fog" args={["#0a1024", 18, 60]} />
+      <hemisphereLight args={["#9fb4e8", "#3a3640", lite ? 2.2 : 1.0]} />
+      <ambientLight intensity={0.35} />
+      {/* apron floodlights (sodium orange key + cool fill), like a real night apron */}
+      <directionalLight position={[8, 14, 10]} intensity={lite ? 2.0 : 2.4} color="#ffd9a8" castShadow={!lite} shadow-mapSize-width={2048} shadow-mapSize-height={2048}
+        shadow-camera-left={-20} shadow-camera-right={20} shadow-camera-top={12} shadow-camera-bottom={-12} />
+      <directionalLight position={[-10, 8, 6]} intensity={lite ? 0.9 : 0.8} color="#bcd0ff" />
+      {[-24, -8, 8, 24].map((x) => (
+        <group key={x} position={[x, 0, -7]}>
+          <mesh position={[0, 4, 0]}><cylinderGeometry args={[0.12, 0.16, 8, 10]} /><meshStandardMaterial color="#555b66" /></mesh>
+          <mesh position={[0, 8.1, 0.2]}><boxGeometry args={[1.6, 0.5, 0.3]} /><meshBasicMaterial color="#fff0c8" toneMapped={false} /></mesh>
+          {lite ? null : <pointLight position={[0, 7.5, 2]} intensity={30} distance={26} color="#ffdca8" />}
+        </group>))}
+      <mesh position={[0, 9, -40]}><planeGeometry args={[200, 30]} /><meshBasicMaterial map={sky} toneMapped={false} /></mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[200, 80]} /><meshStandardMaterial map={asphalt} roughness={0.85} /></mesh>
+      {/* dashed yellow taxi line + white stop bars */}
+      {Array.from({ length: 50 }).map((_, i) => <mesh key={i} position={[-60 + i * 2.5, 0.01, 0]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[1.5, 0.16]} /><meshBasicMaterial color="#ffcc2e" toneMapped={false} /></mesh>)}
+      {/* blue edge lights */}
+      {Array.from({ length: 40 }).map((_, i) => [-3.2, 3.4].map((z) => <mesh key={`${i}${z}`} position={[-60 + i * 3, 0.12, z]}><sphereGeometry args={[0.07, 8, 6]} /><meshBasicMaterial color="#4f8dff" toneMapped={false} /></mesh>))}
+      {/* terminal far behind */}
+      <mesh position={[0, 3, -30]}><planeGeometry args={[90, 9]} /><meshBasicMaterial map={term} toneMapped={false} /></mesh>
+      {/* parked airliner (simple 3D), nose to the left */}
+      <group position={[-6, 0, -14]}>
+        <mesh position={[0, 3.0, 0]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[1.6, 1.6, 26, 32]} /><meshStandardMaterial color="#e6eaf0" roughness={0.4} /></mesh>
+        <mesh position={[-13, 3.0, 0]} scale={[2.2, 1, 1]}><sphereGeometry args={[1.6, 24, 16]} /><meshStandardMaterial color="#e6eaf0" roughness={0.4} /></mesh>
+        <mesh position={[2, 2.4, 0]}><boxGeometry args={[5, 0.3, 24]} /><meshStandardMaterial color="#c9ced8" /></mesh>
+        <mesh position={[12, 6.0, 0]}><boxGeometry args={[3.5, 5, 0.3]} /><meshStandardMaterial color="#c0392b" /></mesh>
+        <mesh position={[0, 3.3, 1.62]}><planeGeometry args={[22, 0.35]} /><meshBasicMaterial color="#ffd98a" toneMapped={false} /></mesh>
+        {[-1.2, 5].map((x) => <mesh key={x} position={[x, 1.2, 0]} rotation={[Math.PI / 2, 0, 0]}><cylinderGeometry args={[0.45, 0.45, 3.0, 14]} /><meshStandardMaterial color="#222" /></mesh>)}
+      </group>
+      {/* baggage train: tractor at the front (towards -x), 3 carts behind */}
+      <group position={[C, 0, 0]}>
+        <group position={[-3.2, 0, 0]}>
+          <mesh position={[0, 0.5, 0]} castShadow><boxGeometry args={[1.6, 0.6, 1.2]} /><meshStandardMaterial color="#f1c40f" emissive="#f1c40f" emissiveIntensity={0.35} roughness={0.4} /></mesh>
+          <mesh position={[0.45, 0.95, 0]}><boxGeometry args={[0.7, 0.3, 1.0]} /><meshStandardMaterial color="#333" /></mesh>
+          {[-0.5, 0.5].map((wz) => <mesh key={wz} position={[-0.86, 0.55, wz * 0.9]}><sphereGeometry args={[0.16, 10, 8]} /><meshBasicMaterial color="#fff6c8" toneMapped={false} /></mesh>)}
+          <mesh position={[0, 1.35, 0]}><sphereGeometry args={[0.1, 10, 8]} /><meshBasicMaterial color={Math.sin(t * 8) > 0 ? "#ffa020" : "#5a3a10"} toneMapped={false} /></mesh>
+          {lite ? null : <spotLight position={[-0.9, 0.6, 0]} target-position={[-8, 0, 0]} intensity={20} distance={18} angle={0.5} color="#fff3c0" />}
+        </group>
+        {[-1.0, 1.0, 3.0].map((x, k) => cart(x, k))}
+      </group>
     </group>
   );
 };

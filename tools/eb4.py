@@ -91,7 +91,7 @@ class Episode:
     def pos(self, name, t):
         c = self.chars[name]; p = c["pos0"]
         for (t0, t1, a, b, style) in c["moves"]:
-            if t >= t1: p = b
+            if t >= t1 or (style == "cut" and t >= t0): p = b      # a cut is instant (a move starting on the cut must start from the new spot)
             elif t >= t0:
                 k = (t - t0) / max(1e-6, t1 - t0)
                 k = ease(k, "linear" if style in ("run", "shuffle") else "inout")
@@ -107,7 +107,11 @@ class Episode:
             if s["t"] <= t: sc = s
         if not sc: return 0.0
         g = 0.0
-        for (cx, cz, rx, rz, h) in sc["opts"].get("raised", []):
+        for e in sc["opts"].get("raised", []):
+            cx, cz, rx, rz, h = e[:5]
+            if len(e) >= 7:                              # moving deck (baggage train): cx += v * (t - start), start is scene-relative
+                st0 = sc["opts"].get(e[6], e[6]) if isinstance(e[6], str) else e[6]
+                cx = cx + e[5] * max(0.0, t - sc["t"] - float(st0))
             d = math.sqrt(((x - cx) / rx) ** 2 + ((z - cz) / rz) ** 2)
             edge = 0.25 / min(rx, rz)
             k = min(1.0, max(0.0, (1 + edge - d) / (2 * edge))); k = k * k * (3 - 2 * k)
@@ -220,6 +224,22 @@ class Episode:
                 self.chars[name]["zombie"].append((t, 0.0, float(st.get("dur", 0.6))))
                 self.set_emo(name, t, st.get("emo_to", "surprised"))
             return 0.0
+        if "ride" in st:                                   # jump onto a moving deck (train) when its front reaches you, then ride with it
+            name = st["ride"]; sc = self.scenes[-1]
+            ts = sc["t"] + float(sc["opts"][st["start_opt"]]); v = float(st["v"]); xm, zm = self.pos(name, t)
+            t_arr = ts + (xm - float(st["x0"]) - float(st.get("front", -4.0))) / v
+            t_arr = max(t, t_arr - 0.1)
+            self.chars[name]["hops"].append((t_arr, 0.6, float(st.get("hop", 0.9))))
+            dur = float(st.get("dur", 6.0))
+            self.step({"move": name, "to": [xm + v * dur, zm], "style": "slide", "dur": dur, "block": False}, t_arr + 0.6)
+            self.ride_end = getattr(self, "ride_end", {}); self.ride_end[name] = (t_arr + 0.6 + dur, v)
+            return t_arr + 0.6 - t
+        if "ride_off" in st:                               # hop off the deck sideways (after the ride ends)
+            name = st["ride_off"]; te, v = self.ride_end[name]; t_off = max(t, te)
+            x, z = self.pos(name, t_off)
+            self.chars[name]["hops"].append((t_off, 0.6, float(st.get("hop", 0.6))))
+            self.step({"move": name, "to": [x + v * 0.3, z + float(st.get("dz", 2.4))], "style": "slide", "dur": 0.6, "block": False}, t_off)
+            return t_off + 0.6 - t
         if "hop" in st:
             for name in (st["hop"] if isinstance(st["hop"], list) else [st["hop"]]):
                 self.chars[name]["hops"].append((t, float(st.get("dur", 0.45)), float(st.get("h", 0.35))))

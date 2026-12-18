@@ -8,7 +8,7 @@ import { useThree } from "@react-three/fiber";
 import { EffectComposer, Bloom, Vignette, DepthOfField } from "@react-three/postprocessing";
 import { Ball, BallState } from "./Ball";
 import { AirportHall } from "./Airport";
-import { Security, Walkway, FoodCourt, Baggage, Gate, Cabin } from "./Sets2";
+import { Security, Walkway, FoodCourt, Baggage, Gate, Cabin, Runway } from "./Sets2";
 import { Prop } from "./Props";
 
 const IP = getInputProps() as any;
@@ -76,6 +76,7 @@ const World: React.FC<{ name: string; t: number; opts: any }> = ({ name, t, opts
   if (name === "baggage") return <Baggage t={t} lite={LITE} {...o} />;
   if (name === "gate") return <Gate t={t} lite={LITE} {...o} />;
   if (name === "cabin") return <Cabin t={t} lite={LITE} {...o} />;
+  if (name === "runway") return <Runway t={t} lite={LITE} {...o} />;
   return <AirportHall t={t} lite={LITE} {...o} />;
 };
 
