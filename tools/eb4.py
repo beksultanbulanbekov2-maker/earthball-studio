@@ -361,6 +361,10 @@ def cam_pose(ep, shot, t, subj, other, k, rnd, turn_of=lambda n: 0.0):
     if not present: return np.array([0, 1.6, 7.0]), np.array([0, 0.8, 0]), 40
     if shot == "custom":
         return None
+    onstage = lambda n: n in ep.chars and ep.chars[n]["pos0"] is not None and ep.chars[n]["present"].at(t)
+    if subj is not None and subj not in present and onstage(subj) and shot != "wide":   # a speaking extra (gate agent) gets its close-up
+        present = present + [subj]
+    if other is not None and other not in present and onstage(other): present = present + [other]
     if subj is not None and subj not in present:          # off-screen voice (radio, speaker): show the listener, else wide
         if other in present: return cam_pose(ep, "cu" if shot != "wide" else "wide", t, other, None, k, rnd, turn_of)
         subj = None

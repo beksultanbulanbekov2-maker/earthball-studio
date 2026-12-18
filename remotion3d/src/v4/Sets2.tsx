@@ -55,10 +55,10 @@ function wallTexture(seed: number, wall: string, plane: boolean) {
   }, [3, 1]);
 }
 
-const Shell: React.FC<{ lite?: boolean; floor?: [string, string]; wall?: string; fog?: string; amb?: number; lights?: number[]; seed?: number; plane?: boolean }> = (
-  { lite, floor = ["#c9ccd2", "#9aa0aa"], wall = "#39424f", fog = "#0a0f1a", amb = 0.55, lights = [-12, -6, 0, 6, 12], seed = 1, plane = true }) => {
+const Shell: React.FC<{ lite?: boolean; floor?: [string, string]; wall?: string; fog?: string; amb?: number; lights?: number[]; seed?: number; plane?: boolean; width?: number }> = (
+  { lite, floor = ["#c9ccd2", "#9aa0aa"], wall = "#39424f", fog = "#0a0f1a", amb = 0.55, lights = [-12, -6, 0, 6, 12], seed = 1, plane = true, width = 60 }) => {
   const floorTex = useMemo(() => { const t = tiles(floor[0], floor[1], 4, 7); t.repeat.set(14, 9); return t; }, [floor[0]]);
-  const wallTex = useMemo(() => wallTexture(seed, wall, plane), [seed, wall, plane]);
+  const wallTex = useMemo(() => { const t = wallTexture(seed, wall, plane); t.repeat.set(width / 20, 1); return t; }, [seed, wall, plane, width]);
   return (
     <group>
       <color attach="background" args={["#05070c"]} />
@@ -69,10 +69,10 @@ const Shell: React.FC<{ lite?: boolean; floor?: [string, string]; wall?: string;
       <directionalLight position={[4, 9, 6]} intensity={1.6} color="#ffe3bf" castShadow={!lite}
         shadow-mapSize-width={2048} shadow-mapSize-height={2048} shadow-camera-left={-12} shadow-camera-right={12}
         shadow-camera-top={10} shadow-camera-bottom={-10} shadow-bias={-0.0004} />
-      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[60, 34]} /><meshStandardMaterial map={floorTex} roughness={0.22} metalness={0.15} /></mesh>
-      <mesh position={[0, 3.8, -10.4]}><planeGeometry args={[60, 7.6]} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[width, 34]} /><meshStandardMaterial map={floorTex} roughness={0.22} metalness={0.15} /></mesh>
+      <mesh position={[0, 3.8, -10.4]}><planeGeometry args={[width, 7.6]} />
         <meshStandardMaterial map={wallTex} emissiveMap={wallTex} emissive="#ffffff" emissiveIntensity={0.55} roughness={0.8} /></mesh>
-      <mesh position={[0, 7.6, 0]} rotation={[Math.PI / 2, 0, 0]}><planeGeometry args={[60, 34]} /><meshStandardMaterial color="#1a1e26" roughness={0.9} /></mesh>
+      <mesh position={[0, 7.6, 0]} rotation={[Math.PI / 2, 0, 0]}><planeGeometry args={[width, 34]} /><meshStandardMaterial color="#1a1e26" roughness={0.9} /></mesh>
       {lights.map((x) => (
         <group key={x}>
           <mesh position={[x, 7.5, -2]}><boxGeometry args={[0.35, 0.08, 18]} /><meshBasicMaterial color="#fff3dc" toneMapped={false} /></mesh>
@@ -122,7 +122,8 @@ export const Security: React.FC<{ t: number; lite?: boolean; xrayAt?: number }> 
       <Shell lite={lite} wall="#3a3f4a" seed={11} />
       <Sign text="SECURITY CHECK" pos={[0, 5.6, -9.9]} w={5.2} />
       <Sign text="GATES B  →" pos={[7.5, 5.6, -9.9]} w={3.6} />
-      <Stanchions rows={4} x0={-9.5} x1={-3.0} z0={0.2} dz={1.1} />
+      {/* rope rows sit BETWEEN the queue lanes (lanes z = 0.2 / -0.9), never through a ball */}
+      <Stanchions rows={4} x0={-9.5} x1={-3.0} z0={0.75} dz={1.1} />
       {/* walk-through metal detector arch */}
       <group position={[2.2, 0, -2.0]}>
         {[-0.85, 0.85].map((x) => <mesh key={x} position={[x, 1.25, 0]} castShadow><boxGeometry args={[0.22, 2.5, 0.55]} /><meshStandardMaterial color="#d9dce2" roughness={0.35} /></mesh>)}
@@ -156,7 +157,7 @@ export const Walkway: React.FC<{ t: number; lite?: boolean; speed?: number }> = 
   const glass = <meshStandardMaterial color="#9fc3e6" transparent opacity={0.18} depthWrite={false} roughness={0.05} metalness={0.3} />;
   return (
     <group>
-      <Shell lite={lite} wall="#2f3844" lights={[-24, -12, 0, 12, 24]} seed={12} />
+      <Shell lite={lite} wall="#2f3844" lights={[-36, -24, -12, 0, 12, 24, 36]} seed={12} width={100} />
       <mesh position={[0, 0.06, -0.6]} receiveShadow><boxGeometry args={[80, 0.12, 2.6]} /><meshStandardMaterial map={beltTex} roughness={0.7} /></mesh>
       {[-1.95, 0.75].map((z) => (
         <group key={z}>
@@ -265,8 +266,8 @@ export const CoffeeMist: React.FC<{ t: number; lite?: boolean }> = ({ t, lite })
   );
 };
 
-export const Gate: React.FC<{ t: number; lite?: boolean; doorAt?: number }> = ({ t, lite, doorAt = 999 }) => {
-  const close = Math.min(1, Math.max(0, (t - doorAt) / 1.2));
+export const Gate: React.FC<{ t: number; lite?: boolean; doorAt?: number; doorDur?: number }> = ({ t, lite, doorAt = 999, doorDur = 1.2 }) => {
+  const close = Math.min(1, Math.max(0, (t - doorAt) / doorDur));
   const seat = <meshStandardMaterial color="#2f62c9" roughness={0.5} />;
   return (
     <group>

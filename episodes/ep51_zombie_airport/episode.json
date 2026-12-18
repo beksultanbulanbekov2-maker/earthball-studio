@@ -1133,6 +1133,120 @@
    "to": "usa"
   },
   {
+   "together": [
+    {
+     "enter": "z12",
+     "from": [
+      -11.0,
+      1.95
+     ],
+     "at": [
+      -6.0,
+      1.95
+     ],
+     "style": "shuffle",
+     "dur": 1.6,
+     "block": false
+    },
+    {
+     "emo": {
+      "z12": "sleepy"
+     }
+    },
+    {
+     "move": "canada",
+     "to": [
+      -4.8,
+      1.95
+     ],
+     "style": "walk",
+     "block": false,
+     "dur": 1.0
+    },
+    {
+     "look": {
+      "z12": "canada"
+     }
+    },
+    {
+     "look": {
+      "canada": "z12"
+     }
+    },
+    {
+     "wait": 1.7
+    }
+   ]
+  },
+  {
+   "say": "canada",
+   "text": "After you.",
+   "emo": "happy",
+   "to": "z12",
+   "cam": "two"
+  },
+  {
+   "say": "z12",
+   "text": "...No... after you...",
+   "emo": "sleepy",
+   "to": "canada",
+   "delivery": "slow",
+   "cam": "cu"
+  },
+  {
+   "say": "canada",
+   "text": "No, after YOU!",
+   "emo": "happy",
+   "to": "z12",
+   "cam": "cu"
+  },
+  {
+   "say": "z12",
+   "text": "...After... you...",
+   "emo": "sleepy",
+   "to": "canada",
+   "delivery": "slow"
+  },
+  {
+   "together": [
+    {
+     "say": "usa",
+     "text": "Canada, we don't have time for this!",
+     "emo": "angry",
+     "to": "canada",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "usa",
+     "dur": 0.35,
+     "h": 0.15
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "canada",
+     "to": [
+      -4.8,
+      0.9
+     ],
+     "style": "walk",
+     "block": false,
+     "dur": 1.0
+    },
+    {
+     "look": {
+      "canada": "usa"
+     }
+    },
+    {
+     "wait": 0.8
+    }
+   ]
+  },
+  {
    "enter": "z11",
    "from": [
     6.5,
@@ -1758,6 +1872,637 @@
    "wait": 0.5
   },
   {
+   "together": [
+    {
+     "enter": "z9",
+     "from": [
+      25.0,
+      -0.55
+     ],
+     "at": [
+      25.0,
+      -0.55
+     ],
+     "style": "shuffle",
+     "dur": 0.1,
+     "block": false
+    },
+    {
+     "emo": {
+      "z9": "sleepy"
+     }
+    },
+    {
+     "prop": {
+      "id": "zzz2",
+      "kind": "zzz",
+      "on": "z9",
+      "size": 0.5,
+      "off": [
+       0.5,
+       0.5
+      ]
+     },
+     "dur": 14
+    },
+    {
+     "look": {
+      "usa": "z9",
+      "mexico": "z9",
+      "germany": "z9",
+      "france": "z9",
+      "uk": "z9",
+      "canada": "z9",
+      "italy": "z9",
+      "brazil": "z9",
+      "japan": "z9",
+      "australia": "z9"
+     }
+    },
+    {
+     "wait": 0.3
+    }
+   ]
+  },
+  {
+   "say": "australia",
+   "text": "Mate. Speed bump.",
+   "emo": "smug",
+   "to": "usa",
+   "cam": "cu"
+  },
+  {
+   "say": "germany",
+   "text": "Nobody wake him. We jump.",
+   "emo": "determined",
+   "to": "usa",
+   "cam": "two"
+  },
+  {
+   "together": [
+    {
+     "say": "mexico",
+     "text": "Jump? I was BORN to jump!",
+     "emo": "happy",
+     "to": "germany",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "mexico",
+     "dur": 0.4,
+     "h": 0.3
+    }
+   ]
+  },
+  {
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     25.3,
+     2.7,
+     4.6
+    ],
+    "look": [
+     25.3,
+     0.7,
+     -0.6
+    ],
+    "to_pos": [
+     26.2,
+     2.5,
+     4.2
+    ],
+    "to_look": [
+     26.2,
+     0.7,
+     -0.6
+    ],
+    "fov": 50,
+    "hold": 9.2
+   }
+  },
+  {
+   "move": "mexico",
+   "to": [
+    23.9,
+    -0.55
+   ],
+   "style": "slide",
+   "block": false,
+   "dur": 0.45
+  },
+  {
+   "wait": 0.45
+  },
+  {
+   "together": [
+    {
+     "move": "mexico",
+     "to": [
+      26.1,
+      -0.55
+     ],
+     "style": "slide",
+     "block": false,
+     "dur": 0.6
+    },
+    {
+     "hop": "mexico",
+     "dur": 0.6,
+     "h": 1.6
+    },
+    {
+     "sfx": "boing",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "wait": 0.35
+  },
+  {
+   "move": "canada",
+   "to": [
+    23.9,
+    -0.55
+   ],
+   "style": "slide",
+   "block": false,
+   "dur": 0.45
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "move": "mexico",
+   "to": [
+    27.4,
+    -0.2
+   ],
+   "style": "walk",
+   "block": false,
+   "dur": 0.9
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "together": [
+    {
+     "move": "canada",
+     "to": [
+      26.1,
+      -0.55
+     ],
+     "style": "slide",
+     "block": false,
+     "dur": 0.6
+    },
+    {
+     "hop": "canada",
+     "dur": 0.6,
+     "h": 1.25
+    },
+    {
+     "sfx": "boing",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "wait": 0.35
+  },
+  {
+   "move": "france",
+   "to": [
+    23.9,
+    -0.55
+   ],
+   "style": "slide",
+   "block": false,
+   "dur": 0.45
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "move": "canada",
+   "to": [
+    28.5,
+    -0.2
+   ],
+   "style": "walk",
+   "block": false,
+   "dur": 0.9
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "together": [
+    {
+     "move": "france",
+     "to": [
+      26.1,
+      -0.55
+     ],
+     "style": "slide",
+     "block": false,
+     "dur": 0.6
+    },
+    {
+     "hop": "france",
+     "dur": 0.6,
+     "h": 1.25
+    },
+    {
+     "sfx": "boing",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "wait": 0.35
+  },
+  {
+   "move": "germany",
+   "to": [
+    23.9,
+    -0.55
+   ],
+   "style": "slide",
+   "block": false,
+   "dur": 0.45
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "move": "france",
+   "to": [
+    29.6,
+    -0.2
+   ],
+   "style": "walk",
+   "block": false,
+   "dur": 0.9
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "together": [
+    {
+     "move": "germany",
+     "to": [
+      26.1,
+      -0.55
+     ],
+     "style": "slide",
+     "block": false,
+     "dur": 0.6
+    },
+    {
+     "hop": "germany",
+     "dur": 0.6,
+     "h": 1.25
+    },
+    {
+     "sfx": "boing",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "wait": 0.35
+  },
+  {
+   "move": "usa",
+   "to": [
+    23.9,
+    -0.55
+   ],
+   "style": "slide",
+   "block": false,
+   "dur": 0.45
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "move": "germany",
+   "to": [
+    30.7,
+    -0.2
+   ],
+   "style": "walk",
+   "block": false,
+   "dur": 0.9
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      26.1,
+      -0.55
+     ],
+     "style": "slide",
+     "block": false,
+     "dur": 0.6
+    },
+    {
+     "hop": "usa",
+     "dur": 0.6,
+     "h": 1.25
+    },
+    {
+     "sfx": "boing",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "wait": 0.35
+  },
+  {
+   "move": "uk",
+   "to": [
+    23.9,
+    -0.55
+   ],
+   "style": "slide",
+   "block": false,
+   "dur": 0.45
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "move": "usa",
+   "to": [
+    31.8,
+    -0.2
+   ],
+   "style": "walk",
+   "block": false,
+   "dur": 0.9
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "together": [
+    {
+     "move": "uk",
+     "to": [
+      26.1,
+      -0.55
+     ],
+     "style": "slide",
+     "block": false,
+     "dur": 0.6
+    },
+    {
+     "hop": "uk",
+     "dur": 0.6,
+     "h": 1.25
+    },
+    {
+     "sfx": "boing",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "wait": 0.35
+  },
+  {
+   "move": "italy",
+   "to": [
+    23.9,
+    -0.55
+   ],
+   "style": "slide",
+   "block": false,
+   "dur": 0.45
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "move": "uk",
+   "to": [
+    27.4,
+    -0.95
+   ],
+   "style": "walk",
+   "block": false,
+   "dur": 0.9
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "together": [
+    {
+     "move": "italy",
+     "to": [
+      26.1,
+      -0.55
+     ],
+     "style": "slide",
+     "block": false,
+     "dur": 0.6
+    },
+    {
+     "hop": "italy",
+     "dur": 0.6,
+     "h": 1.25
+    },
+    {
+     "sfx": "boing",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "wait": 0.35
+  },
+  {
+   "move": "brazil",
+   "to": [
+    23.9,
+    -0.55
+   ],
+   "style": "slide",
+   "block": false,
+   "dur": 0.45
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "move": "italy",
+   "to": [
+    28.5,
+    -0.95
+   ],
+   "style": "walk",
+   "block": false,
+   "dur": 0.9
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "together": [
+    {
+     "move": "brazil",
+     "to": [
+      26.1,
+      -0.55
+     ],
+     "style": "slide",
+     "block": false,
+     "dur": 0.6
+    },
+    {
+     "hop": "brazil",
+     "dur": 0.6,
+     "h": 1.25
+    },
+    {
+     "sfx": "boing",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "wait": 0.35
+  },
+  {
+   "move": "japan",
+   "to": [
+    23.9,
+    -0.55
+   ],
+   "style": "slide",
+   "block": false,
+   "dur": 0.45
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "move": "brazil",
+   "to": [
+    29.6,
+    -0.95
+   ],
+   "style": "walk",
+   "block": false,
+   "dur": 0.9
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "together": [
+    {
+     "move": "japan",
+     "to": [
+      26.1,
+      -0.55
+     ],
+     "style": "slide",
+     "block": false,
+     "dur": 0.6
+    },
+    {
+     "hop": "japan",
+     "dur": 0.6,
+     "h": 1.25
+    },
+    {
+     "sfx": "boing",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "wait": 0.35
+  },
+  {
+   "move": "australia",
+   "to": [
+    23.9,
+    -0.55
+   ],
+   "style": "slide",
+   "block": false,
+   "dur": 0.45
+  },
+  {
+   "wait": 0.25
+  },
+  {
+   "move": "japan",
+   "to": [
+    30.7,
+    -0.95
+   ],
+   "style": "walk",
+   "block": false,
+   "dur": 0.9
+  },
+  {
+   "wait": 0.2
+  },
+  {
+   "together": [
+    {
+     "move": "australia",
+     "to": [
+      26.1,
+      -0.55
+     ],
+     "style": "slide",
+     "block": false,
+     "dur": 0.6
+    },
+    {
+     "hop": "australia",
+     "dur": 0.6,
+     "h": 1.25
+    },
+    {
+     "sfx": "boing",
+     "vol": 0.35
+    }
+   ]
+  },
+  {
+   "wait": 0.6
+  },
+  {
+   "move": "australia",
+   "to": [
+    31.8,
+    -0.95
+   ],
+   "style": "walk",
+   "block": false,
+   "dur": 0.9
+  },
+  {
+   "wait": 1.0
+  },
+  {
    "scene": "food",
    "place": {
     "usa": [
@@ -2182,6 +2927,146 @@
    "text": "Stop... talking... about it!",
    "emo": "angry",
    "to": "japan",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "z7": "yawn"
+     }
+    },
+    {
+     "look": {
+      "usa": "z7",
+      "mexico": "z7",
+      "germany": "z7",
+      "france": "z7",
+      "uk": "z7",
+      "canada": "z7",
+      "italy": "z7",
+      "brazil": "z7",
+      "japan": "z7",
+      "australia": "z7"
+     }
+    },
+    {
+     "wait": 1.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "germany": "yawn"
+     }
+    },
+    {
+     "wait": 0.9
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "say": "usa",
+     "text": "Then NOBODY look at the zombies!",
+     "emo": "angry",
+     "to": "germany",
+     "delivery": "shout",
+     "cam": "wide"
+    },
+    {
+     "emo": {
+      "germany": "normal",
+      "z7": "sleepy"
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "look": {
+      "usa": "usa",
+      "mexico": "usa",
+      "germany": "usa",
+      "france": "usa",
+      "uk": "usa",
+      "canada": "usa",
+      "italy": "usa",
+      "brazil": "usa",
+      "japan": "usa",
+      "australia": "usa"
+     }
+    },
+    {
+     "emo": {
+      "usa": "worried",
+      "mexico": "worried",
+      "germany": "worried",
+      "france": "worried",
+      "uk": "worried",
+      "italy": "worried",
+      "brazil": "worried",
+      "japan": "worried",
+      "australia": "worried"
+     }
+    },
+    {
+     "wait": 0.6
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "italy",
+     "to": [
+      3.5,
+      0.9
+     ],
+     "style": "walk",
+     "block": false,
+     "dur": 2.0
+    },
+    {
+     "prop": {
+      "id": "pizza2",
+      "kind": "pizza",
+      "on": "italy",
+      "size": 0.55
+     },
+     "dur": 6
+    },
+    {
+     "look": {
+      "italy": "z7"
+     }
+    },
+    {
+     "wait": 2.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "italy": "yawn"
+     }
+    },
+    {
+     "wait": 1.0
+    }
+   ]
+  },
+  {
+   "say": "italy",
+   "text": "I looked.",
+   "emo": "sad",
+   "to": "usa",
    "cam": "cu"
   },
   {
@@ -2981,6 +3866,21 @@
   },
   {
    "say": "japan",
+   "text": "Fun fact. Most lost bags get home in about two days.",
+   "emo": "normal",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "say": "italy",
+   "text": "I don't HAVE two days!",
+   "emo": "shock",
+   "to": "japan",
+   "delivery": "shout",
+   "cam": "cu"
+  },
+  {
+   "say": "japan",
    "text": "The cart! Three o'clock!",
    "emo": "surprised",
    "to": "usa",
@@ -3254,6 +4154,21 @@
    "vol": 1.0
   },
   {
+   "say": "germany",
+   "text": "Fun fact. Coffee takes about ten minutes to kick in.",
+   "emo": "determined",
+   "to": "usa",
+   "cam": "cu"
+  },
+  {
+   "say": "brazil",
+   "text": "We don't HAVE ten minutes!",
+   "emo": "shock",
+   "to": "germany",
+   "delivery": "shout",
+   "cam": "cu"
+  },
+  {
    "say": "usa",
    "text": "This is for every red-eye flight in history!",
    "emo": "determined",
@@ -3444,7 +4359,8 @@
   {
    "scene": "gate",
    "opts": {
-    "doorAt": 999
+    "doorAt": 999,
+    "doorDur": 4.2
    },
    "place": {
     "usa": [
@@ -3486,6 +4402,10 @@
     "australia": [
      -24.799999999999997,
      -0.5
+    ],
+    "z12": [
+     -3.2,
+     -5.6
     ]
    },
    "remove": [
@@ -3506,106 +4426,125 @@
    "vol": 1.0
   },
   {
+   "emo": {
+    "z12": "sleepy"
+   }
+  },
+  {
    "together": [
     {
      "move": "usa",
      "to": [
-      -1.0,
-      -9.9
+      -7.6,
+      -3.6
      ],
      "style": "run",
      "block": false,
-     "dur": 3.0
+     "dur": 2.6
     },
     {
      "move": "mexico",
      "to": [
-      -0.5,
-      -9.9
+      -6.55,
+      -3.6
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 2.66
+    },
+    {
+     "move": "germany",
+     "to": [
+      -5.5,
+      -3.6
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 2.72
+    },
+    {
+     "move": "france",
+     "to": [
+      -4.449999999999999,
+      -3.6
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 2.7800000000000002
+    },
+    {
+     "move": "uk",
+     "to": [
+      -3.3999999999999995,
+      -3.6
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 2.84
+    },
+    {
+     "move": "canada",
+     "to": [
+      -7.6,
+      -2.5
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 2.9
+    },
+    {
+     "move": "italy",
+     "to": [
+      -6.55,
+      -2.5
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 2.96
+    },
+    {
+     "move": "brazil",
+     "to": [
+      -5.5,
+      -2.5
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 3.02
+    },
+    {
+     "move": "japan",
+     "to": [
+      -4.449999999999999,
+      -2.5
      ],
      "style": "run",
      "block": false,
      "dur": 3.08
     },
     {
-     "move": "germany",
-     "to": [
-      0.0,
-      -9.9
-     ],
-     "style": "run",
-     "block": false,
-     "dur": 3.16
-    },
-    {
-     "move": "france",
-     "to": [
-      0.5,
-      -9.9
-     ],
-     "style": "run",
-     "block": false,
-     "dur": 3.24
-    },
-    {
-     "move": "uk",
-     "to": [
-      1.0,
-      -9.9
-     ],
-     "style": "run",
-     "block": false,
-     "dur": 3.32
-    },
-    {
-     "move": "canada",
-     "to": [
-      -1.0,
-      -9.700000000000001
-     ],
-     "style": "run",
-     "block": false,
-     "dur": 3.4
-    },
-    {
-     "move": "italy",
-     "to": [
-      -0.5,
-      -9.700000000000001
-     ],
-     "style": "run",
-     "block": false,
-     "dur": 3.48
-    },
-    {
-     "move": "brazil",
-     "to": [
-      0.0,
-      -9.700000000000001
-     ],
-     "style": "run",
-     "block": false,
-     "dur": 3.56
-    },
-    {
-     "move": "japan",
-     "to": [
-      0.5,
-      -9.700000000000001
-     ],
-     "style": "run",
-     "block": false,
-     "dur": 3.64
-    },
-    {
      "move": "australia",
      "to": [
-      1.0,
-      -9.700000000000001
+      -3.3999999999999995,
+      -2.5
      ],
      "style": "run",
      "block": false,
-     "dur": 3.7199999999999998
+     "dur": 3.14
+    },
+    {
+     "look": {
+      "usa": "z12",
+      "mexico": "z12",
+      "germany": "z12",
+      "france": "z12",
+      "uk": "z12",
+      "canada": "z12",
+      "italy": "z12",
+      "brazil": "z12",
+      "japan": "z12",
+      "australia": "z12"
+     }
     },
     {
      "cam": {
@@ -3622,22 +4561,86 @@
       ],
       "to_pos": [
        0.5,
-       1.8,
-       1.5
+       1.6,
+       1.0
       ],
       "to_look": [
-       0,
-       1.2,
-       -8.5
+       -4.0,
+       0.8,
+       -4.5
       ],
       "fov": 44,
-      "hold": 3.2
+      "hold": 3.0
      }
     },
     {
-     "wait": 3.2
+     "wait": 3.0
     }
    ]
+  },
+  {
+   "say": "z12",
+   "text": "Boarding... pass...",
+   "emo": "sleepy",
+   "to": "usa",
+   "delivery": "slow",
+   "cam": "cu"
+  },
+  {
+   "say": "usa",
+   "text": "Japan! The passes!",
+   "emo": "shock",
+   "to": "japan",
+   "delivery": "shout",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "pass",
+      "kind": "gadget",
+      "text": "BOARDING PASS|FLIGHT 1  HOME|SEAT 31B",
+      "on": "japan",
+      "size": 0.8,
+      "off": [
+       0.9,
+       0.3
+      ]
+     },
+     "dur": 5
+    },
+    {
+     "say": "japan",
+     "text": "I printed them. And laminated them. Twice.",
+     "emo": "smug",
+     "to": "usa",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "scanner",
+     "vol": 0.6
+    },
+    {
+     "say": "z12",
+     "text": "Seat... thirty-one... B...",
+     "emo": "sleepy",
+     "to": "japan",
+     "delivery": "slow",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "say": "uk",
+   "text": "Lovely. A window seat for the apocalypse.",
+   "emo": "smug",
+   "to": "japan",
+   "cam": "cu"
   },
   {
    "together": [
@@ -3647,11 +4650,175 @@
      }
     },
     {
+     "sfx": "alarm",
+     "vol": 0.5
+    },
+    {
+     "emo": {
+      "usa": "shock",
+      "mexico": "shock",
+      "germany": "shock",
+      "france": "shock",
+      "uk": "shock",
+      "canada": "shock",
+      "italy": "shock",
+      "brazil": "shock",
+      "japan": "shock",
+      "australia": "shock"
+     }
+    },
+    {
+     "say": "brazil",
+     "text": "The door! It's closing!",
+     "emo": "shock",
+     "to": "usa",
+     "delivery": "shout",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      -1.0,
+      -9.9
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 1.6
+    },
+    {
+     "move": "mexico",
+     "to": [
+      -0.5,
+      -9.9
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 1.6700000000000002
+    },
+    {
+     "move": "germany",
+     "to": [
+      0.0,
+      -9.9
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 1.7400000000000002
+    },
+    {
+     "move": "france",
+     "to": [
+      0.5,
+      -9.9
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 1.81
+    },
+    {
+     "move": "uk",
+     "to": [
+      1.0,
+      -9.9
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 1.8800000000000001
+    },
+    {
+     "move": "canada",
+     "to": [
+      -1.0,
+      -9.700000000000001
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 1.9500000000000002
+    },
+    {
+     "move": "italy",
+     "to": [
+      -0.5,
+      -9.700000000000001
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 2.02
+    },
+    {
+     "move": "brazil",
+     "to": [
+      0.0,
+      -9.700000000000001
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 2.0900000000000003
+    },
+    {
+     "move": "japan",
+     "to": [
+      0.5,
+      -9.700000000000001
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 2.16
+    },
+    {
+     "move": "australia",
+     "to": [
+      1.0,
+      -9.700000000000001
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 2.2300000000000004
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       1.8,
+       1.5,
+       2.0
+      ],
+      "look": [
+       -2.0,
+       0.8,
+       -6.0
+      ],
+      "to_pos": [
+       0.6,
+       1.6,
+       0.5
+      ],
+      "to_look": [
+       0,
+       1.3,
+       -9.0
+      ],
+      "fov": 44,
+      "hold": 2.4
+     }
+    },
+    {
+     "wait": 2.4
+    }
+   ]
+  },
+  {
+   "together": [
+    {
      "sfx": "hit",
      "vol": 0.6
     },
     {
-     "wait": 1.4
+     "wait": 0.8
     }
    ]
   },
@@ -3825,6 +4992,22 @@
      "cam": "keep"
     }
    ]
+  },
+  {
+   "say": "captain",
+   "text": "Next stop... home... probably...",
+   "emo": "sleepy",
+   "delivery": "slow",
+   "pan": 0.0,
+   "cam": "keep"
+  },
+  {
+   "say": "japan",
+   "text": "Probably?!",
+   "emo": "shock",
+   "to": "usa",
+   "delivery": "shout",
+   "cam": "cu"
   },
   {
    "together": [

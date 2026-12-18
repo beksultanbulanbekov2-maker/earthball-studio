@@ -283,6 +283,68 @@
   "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/germany_99376978.wav"
  },
  {
+  "id": "canada_87088440",
+  "text": "After you.",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/canada_87088440.wav"
+ },
+ {
+  "id": "z12_67033621",
+  "text": "...No... after you...",
+  "voice": {
+   "kokoro": "am_michael",
+   "lang": "a",
+   "expressive": -0.1
+  },
+  "emo": "sleepy",
+  "delivery": "slow",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/z12_67033621.wav"
+ },
+ {
+  "id": "canada_59949577",
+  "text": "No, after YOU!",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/canada_59949577.wav"
+ },
+ {
+  "id": "z12_87583035",
+  "text": "...After... you...",
+  "voice": {
+   "kokoro": "am_michael",
+   "lang": "a",
+   "expressive": -0.1
+  },
+  "emo": "sleepy",
+  "delivery": "slow",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/z12_87583035.wav"
+ },
+ {
+  "id": "usa_92906944",
+  "text": "Canada, we don't have time for this!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "angry",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/usa_92906944.wav"
+ },
+ {
   "id": "zombies_45596106",
   "text": "Liquidsss...",
   "voice": {
@@ -543,6 +605,43 @@
   "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/mexico_38333711.wav"
  },
  {
+  "id": "australia_71327997",
+  "text": "Mate. Speed bump.",
+  "voice": {
+   "kokoro": "am_puck",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/australia_71327997.wav"
+ },
+ {
+  "id": "germany_52781874",
+  "text": "Nobody wake him. We jump.",
+  "voice": {
+   "kokoro": "am_onyx",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/germany_52781874.wav"
+ },
+ {
+  "id": "mexico_13802630",
+  "text": "Jump? I was BORN to jump!",
+  "voice": {
+   "kokoro": "em_alex",
+   "lang": "a",
+   "expressive": 0.15
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/mexico_13802630.wav"
+ },
+ {
   "id": "italy_80481756",
   "text": "Pizza. Real pizza.",
   "voice": {
@@ -751,6 +850,30 @@
   "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/france_94369626.wav"
  },
  {
+  "id": "usa_96471514",
+  "text": "Then NOBODY look at the zombies!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "angry",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/usa_96471514.wav"
+ },
+ {
+  "id": "italy_18665293",
+  "text": "I looked.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "sad",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/italy_18665293.wav"
+ },
+ {
   "id": "usa_76307323",
   "text": "I know how to fix tired people.",
   "voice": {
@@ -948,6 +1071,30 @@
   "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/uk_18334481.wav"
  },
  {
+  "id": "japan_34325113",
+  "text": "Fun fact. Most lost bags get home in about two days.",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "normal",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/japan_34325113.wav"
+ },
+ {
+  "id": "italy_93861381",
+  "text": "I don't HAVE two days!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/italy_93861381.wav"
+ },
+ {
   "id": "japan_47287603",
   "text": "The cart! Three o'clock!",
   "voice": {
@@ -996,6 +1143,31 @@
   "delivery": "shout",
   "takes": 2,
   "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/brazil_62306644.wav"
+ },
+ {
+  "id": "germany_55560792",
+  "text": "Fun fact. Coffee takes about ten minutes to kick in.",
+  "voice": {
+   "kokoro": "am_onyx",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/germany_55560792.wav"
+ },
+ {
+  "id": "brazil_39780494",
+  "text": "We don't HAVE ten minutes!",
+  "voice": {
+   "kokoro": "pm_alex",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/brazil_39780494.wav"
  },
  {
   "id": "usa_35963127",
@@ -1121,6 +1293,81 @@
   "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/brazil_37926839.wav"
  },
  {
+  "id": "z12_74725864",
+  "text": "Boarding... pass...",
+  "voice": {
+   "kokoro": "am_michael",
+   "lang": "a",
+   "expressive": -0.1
+  },
+  "emo": "sleepy",
+  "delivery": "slow",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/z12_74725864.wav"
+ },
+ {
+  "id": "usa_30366549",
+  "text": "Japan! The passes!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/usa_30366549.wav"
+ },
+ {
+  "id": "japan_68943738",
+  "text": "I printed them. And laminated them. Twice.",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/japan_68943738.wav"
+ },
+ {
+  "id": "z12_55264035",
+  "text": "Seat... thirty-one... B...",
+  "voice": {
+   "kokoro": "am_michael",
+   "lang": "a",
+   "expressive": -0.1
+  },
+  "emo": "sleepy",
+  "delivery": "slow",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/z12_55264035.wav"
+ },
+ {
+  "id": "uk_19261888",
+  "text": "Lovely. A window seat for the apocalypse.",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/uk_19261888.wav"
+ },
+ {
+  "id": "brazil_03996663",
+  "text": "The door! It's closing!",
+  "voice": {
+   "kokoro": "pm_alex",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/brazil_03996663.wav"
+ },
+ {
   "id": "france_19015925",
   "text": "We made it. I need a croissant and a month of sleep.",
   "voice": {
@@ -1182,6 +1429,31 @@
   "delivery": "slow",
   "takes": 2,
   "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/captain_68897975.wav"
+ },
+ {
+  "id": "captain_98344883",
+  "text": "Next stop... home... probably...",
+  "voice": {
+   "kokoro": "am_santa",
+   "lang": "a",
+   "expressive": -0.1
+  },
+  "emo": "sleepy",
+  "delivery": "slow",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/captain_98344883.wav"
+ },
+ {
+  "id": "japan_89043892",
+  "text": "Probably?!",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/japan_89043892.wav"
  },
  {
   "id": "usa_71663232",
