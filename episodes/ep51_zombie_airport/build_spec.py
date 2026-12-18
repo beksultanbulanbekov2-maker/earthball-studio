@@ -416,7 +416,7 @@ s += [
 # ---------------- SCENE 10: cabin + cliffhanger
 # seats match Sets2 Cabin: x = -1.95, -0.85, 0.85, 1.95; rows z = -1.0, -2.4, -3.8
 P10 = {"france": [-1.95, -1.0], "italy": [-0.85, -1.0], "uk": [0.85, -1.0], "usa": [1.95, -1.0], "germany": [-1.95, -2.4], "canada": [-0.85, -2.4],
-       "mexico": [0.85, -2.4], "brazil": [1.95, -2.4], "japan": [-1.95, -3.8], "australia": [-0.85, -3.8]}
+       "mexico": [0.85, -2.4], "brazil": [1.95, -2.4], "japan": [-0.85, -3.8], "australia": [-1.95, -3.8]}
 s += [
     {"scene": "cabin", "place": P10, "cam": {"shot": "custom", "pos": [0, 1.6, 2.6], "look": [0, 0.8, -2.0], "to_pos": [0, 1.4, 1.6], "to_look": [0, 0.8, -2.0], "fov": 46, "hold": 2.0}},
     {"music": "heart", "vol": 0.7}, emo(**{n: "happy" for n in MAIN}),
@@ -427,7 +427,8 @@ s += [
     say("captain", "Good evening... this is your captain... I've been awake for... forty-one hours...", "sleepy", delivery="slow", pan=0.0, cam="wide"),
     tog(emo(**{n: "shock" for n in MAIN}), say("captain", "Boarding... completed...", "sleepy", delivery="slow", pan=0.0, cam="keep")),
     say("captain", "Next stop... home... probably...", "sleepy", delivery="slow", pan=0.0, cam="keep"),
-    say("japan", "Probably?!", "shock", "usa", delivery="shout", cam="cu"),
+    cam(shot="custom", pos=[0.4, 1.2, -2.4], look=[-0.85, 0.72, -3.8], to_pos=[0.3, 1.15, -2.6], to_look=[-0.85, 0.72, -3.8], fov=40, hold=1.4),
+    say("japan", "Probably?!", "shock", "usa", delivery="shout", cam="keep"),
     tog(look([n for n in MAIN if n != "usa"], "usa"), wait(0.8)),
     say("usa", "Who has the coffee?", "scared", "germany", cam="cu"),
     tog(look([n for n in MAIN if n != "italy"], "italy"), {"prop": {"id": "urn", "kind": "coffee", "on": "italy", "size": 0.75}, "dur": 4},
@@ -440,7 +441,7 @@ s += [
         {"hop": MAIN, "dur": 0.4, "h": 0.15}),
     wait(0.6), {"black": 0.2}, {"sfx": "hit", "vol": 0.9}, {"music": "off"}, {"black": 1.0},
     # closing tag + end-screen space (owner: finish automatically, 2026-12-18); fact: FAA 14 CFR 117.17 in-flight rest for augmented crews
-    {"scene": "cabin", "place": {**P10, "japan": [-0.85, -3.8], "australia": [-1.95, -3.8]}},
+    {"scene": "cabin", "place": P10},
     {"music": "wonder", "vol": 0.7}, emo(**{n: "worried" for n in MAIN}), look([n for n in MAIN if n != "japan"], "japan"),
     cam(shot="custom", pos=[0.4, 1.2, -2.4], look=[-0.85, 0.72, -3.8], to_pos=[0.25, 1.15, -2.7], to_look=[-0.85, 0.75, -3.8], fov=40, hold=6.5),
     say("japan", "Fun fact. On long flights, pilots take turns to sleep.", "normal", "usa", delivery="whisper", cam="keep"),

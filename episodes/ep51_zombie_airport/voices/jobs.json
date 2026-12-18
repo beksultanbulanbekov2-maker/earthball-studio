@@ -1095,6 +1095,44 @@
   "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/italy_93861381.wav"
  },
  {
+  "id": "brazil_18267136",
+  "text": "Guys... where does the belt go?",
+  "voice": {
+   "kokoro": "pm_alex",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "worried",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/brazil_18267136.wav"
+ },
+ {
+  "id": "japan_46617758",
+  "text": "Into the wall.",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "normal",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/japan_46617758.wav"
+ },
+ {
+  "id": "france_19687130",
+  "text": "I refuse to be checked luggage!",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "angry",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/france_19687130.wav"
+ },
+ {
   "id": "japan_47287603",
   "text": "The cart! Three o'clock!",
   "voice": {
@@ -1293,6 +1331,93 @@
   "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/brazil_37926839.wav"
  },
  {
+  "id": "germany_37870274",
+  "text": "The runway. Stay on the yellow line.",
+  "voice": {
+   "kokoro": "am_onyx",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/germany_37870274.wav"
+ },
+ {
+  "id": "italy_66388509",
+  "text": "Why is the line moving?",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/italy_66388509.wav"
+ },
+ {
+  "id": "australia_99059683",
+  "text": "Bag train! Coming right at us!",
+  "voice": {
+   "kokoro": "am_puck",
+   "lang": "a"
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/australia_99059683.wav"
+ },
+ {
+  "id": "usa_69245302",
+  "text": "Everybody, ROLL!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/usa_69245302.wav"
+ },
+ {
+  "id": "mexico_00091813",
+  "text": "I'm on the train! I'm ON the train!",
+  "voice": {
+   "kokoro": "em_alex",
+   "lang": "a",
+   "expressive": 0.15
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/mexico_00091813.wav"
+ },
+ {
+  "id": "brazil_61293266",
+  "text": "Get off the train, Mexico!",
+  "voice": {
+   "kokoro": "pm_alex",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "angry",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/brazil_61293266.wav"
+ },
+ {
+  "id": "mexico_77239698",
+  "text": "Never! ...Okay, getting off.",
+  "voice": {
+   "kokoro": "em_alex",
+   "lang": "a",
+   "expressive": 0.15
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/mexico_77239698.wav"
+ },
+ {
   "id": "z12_74725864",
   "text": "Boarding... pass...",
   "voice": {
@@ -1478,5 +1603,79 @@
   "delivery": "whisper",
   "takes": 2,
   "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/italy_85479364.wav"
+ },
+ {
+  "id": "captain_71669026",
+  "text": "Mmm... five... more... minutes...",
+  "voice": {
+   "kokoro": "am_santa",
+   "lang": "a",
+   "expressive": -0.1
+  },
+  "emo": "sleepy",
+  "delivery": "slow",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/captain_71669026.wav"
+ },
+ {
+  "id": "usa_43235079",
+  "text": "CAPTAIN!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/usa_43235079.wav"
+ },
+ {
+  "id": "germany_33662071",
+  "text": "CAPTAIN!",
+  "voice": {
+   "kokoro": "am_onyx",
+   "lang": "a"
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/germany_33662071.wav"
+ },
+ {
+  "id": "france_31216828",
+  "text": "CAPTAIN!",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/france_31216828.wav"
+ },
+ {
+  "id": "japan_38866906",
+  "text": "Fun fact. On long flights, pilots take turns to sleep.",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "normal",
+  "delivery": "whisper",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/japan_38866906.wav"
+ },
+ {
+  "id": "japan_16114599",
+  "text": "So... who's flying?",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "scared",
+  "delivery": "whisper",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/ep51_zombie_airport/voices/japan_16114599.wav"
  }
 ]

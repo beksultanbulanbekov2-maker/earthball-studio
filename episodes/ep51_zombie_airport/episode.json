@@ -5533,11 +5533,11 @@
      -2.4
     ],
     "japan": [
-     -1.95,
+     -0.85,
      -3.8
     ],
     "australia": [
-     -0.85,
+     -1.95,
      -3.8
     ]
    },
@@ -5674,12 +5674,39 @@
    "cam": "keep"
   },
   {
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     0.4,
+     1.2,
+     -2.4
+    ],
+    "look": [
+     -0.85,
+     0.72,
+     -3.8
+    ],
+    "to_pos": [
+     0.3,
+     1.15,
+     -2.6
+    ],
+    "to_look": [
+     -0.85,
+     0.72,
+     -3.8
+    ],
+    "fov": 40,
+    "hold": 1.4
+   }
+  },
+  {
    "say": "japan",
    "text": "Probably?!",
    "emo": "shock",
    "to": "usa",
    "delivery": "shout",
-   "cam": "cu"
+   "cam": "keep"
   },
   {
    "together": [
