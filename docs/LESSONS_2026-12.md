@@ -68,3 +68,7 @@
   dir (`build_th`) while a render runs, never rebundle `build/` under a running render.
 - `nocaps` input prop renders frames without captions (thumbnails).
 - Cloud lite render speed: ~1.65 frames/s on 4 CPUs (EP51 7:02 = 25.3k frames ~ 4.3 h); stills in parallel slow it ~3x.
+- Engine: balls used to pass through each other (walking lanes crossing, groups landing among zombies, crowds after a wake):
+  ~100 pairs in EP51. eb4 now runs a separation pass on every rendered frame (`Episode.separate`, planning moves stay raw).
+  Check after every build: no pair on the same floor closer than 0.8 x (rA + rB).
+- Baggage carousel: back-row speakers are hidden by the front row from normal CU heights; use high custom cameras.

@@ -89,6 +89,31 @@ class Episode:
         return w
 
     def pos(self, name, t):
+        """final position: planned path + separation (balls on the same floor never sit inside each other)."""
+        if not getattr(self, "sep_on", False): return self.raw_pos(name, t)
+        key = round(t, 4)
+        if getattr(self, "_sep_t", None) != key: self._sep = self.separate(t); self._sep_t = key
+        return self._sep.get(name) or self.raw_pos(name, t)
+
+    def separate(self, t):
+        names = [n for n, c in self.chars.items() if c["pos0"] is not None and c["present"].at(t)]
+        P = {n: list(self.raw_pos(n, t)) for n in names}
+        G = {n: self.ground(P[n][0], P[n][1], t) for n in names}
+        for _ in range(6):
+            moved = False
+            for i, a in enumerate(names):
+                for b in names[i + 1:]:
+                    if abs(G[a] - G[b]) > 0.3: continue
+                    dx = P[b][0] - P[a][0]; dz = P[b][1] - P[a][1]; d = math.hypot(dx, dz)
+                    need = self.chars[a]["r"] + self.chars[b]["r"] + 0.04
+                    if d >= need: continue
+                    if d < 1e-4: dx, dz, d = 1.0, 0.0, 1.0
+                    push = (need - d) / 2; ux, uz = dx / d, dz / d
+                    P[a][0] -= ux * push; P[a][1] -= uz * push; P[b][0] += ux * push; P[b][1] += uz * push; moved = True
+            if not moved: break
+        return {n: (P[n][0], P[n][1]) for n in names}
+
+    def raw_pos(self, name, t):
         c = self.chars[name]; p = c["pos0"]
         for (t0, t1, a, b, style) in c["moves"]:
             if t >= t1 or (style == "cut" and t >= t0): p = b      # a cut is instant (a move starting on the cut must start from the new spot)
@@ -598,6 +623,7 @@ def main():
     a = ap.parse_args()
     spec = json.load(open(a.spec, encoding="utf-8"))
     ep = Episode(spec, os.path.dirname(os.path.abspath(a.spec)))
+    ep.sep_on = True                                     # separation applies to the rendered frames, not to planning moves
     t0 = a.start; t1 = min(a.end or ep.duration, ep.duration)
     n = int(round((t1 - t0) * ep.fps))
     os.makedirs(a.out, exist_ok=True)
