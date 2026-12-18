@@ -139,7 +139,7 @@ export const EBVideo: React.FC = () => {
       </ThreeCanvas>
       {flash > 0 ? <AbsoluteFill style={{ background: "#fff", opacity: flash * 0.85 }} /> : null}
       {(tl.black || []).some(([a, b]) => f >= a && f < b) ? <AbsoluteFill style={{ background: "#000" }} /> : null}
-      <Caption tl={tl} f={f} />
+      {IP.nocaps ? null : <Caption tl={tl} f={f} />}
       <Audio src={staticFile("v4/mix.wav")} />
     </AbsoluteFill>
   );

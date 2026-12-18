@@ -56,3 +56,15 @@
   - paid tools or credits.
 - Length rule reminder: write about 15 % more than the dry estimate on the first pass, so no second or third top-up round is needed (EP51 needed three rounds: 5:01, then 6:06, then 7:00+).
 - **Engine bug fixed (2026-12-18):** a move that started at the same instant as a scene-change cut read the pre-cut position (the balls walked on from the previous scene's spot and the new scene's placement was ignored). A cut is now instant in `Episode.pos`. Scenes that start with a move must be checked in stills.
+
+## EP51 final pass lessons (2026-12-18)
+- A thumbnail-candidate still render found a bad shot (USA hidden behind Germany on the hero line): always look at hero lines
+  through the camera before the long render, and prefer re-staging (the speaker steps forward) over hunting camera angles.
+- Faces sit on the -turn side of the ball, low; check `st[name][f][3]` (turn) in timeline.json before placing a custom camera.
+- Wide shots down a long hall showed a black void past the hall end: `Shell` now has end walls at x = ±width/2.
+- Riding a moving prop: a CU hides the vehicle; use the new `mid` shot (subject + what it stands on).
+- Back-row seats in the cabin hide balls from every angle: move the speaker to the aisle seat for that scene.
+- Full render goes through `out/render_chunks.sh` (900-frame chunks, resumable, own bundle). Bundle stills to a separate
+  dir (`build_th`) while a render runs, never rebundle `build/` under a running render.
+- `nocaps` input prop renders frames without captions (thumbnails).
+- Cloud lite render speed: ~1.65 frames/s on 4 CPUs (EP51 7:02 = 25.3k frames ~ 4.3 h); stills in parallel slow it ~3x.
