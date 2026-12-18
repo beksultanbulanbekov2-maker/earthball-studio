@@ -310,7 +310,14 @@ class Episode:
         c["emo"].set(t, e)
 
     def sfx(self, t, name, vol, who=None):
-        self.audio.append({"t": t, "sfx": name, "gain": vol, "who": who, "kind": "sfx"})
+        """one sound per sound-name per 70 ms: a group of 10 balls running or hopping together used to stack 10 copies
+        of the same step (+10 dB peaks, EP51). Extra copies only thicken the first one a little (max +3 dB)."""
+        self._sfx_slot = getattr(self, "_sfx_slot", {})
+        key = (name, int(round(t / 0.07)))
+        if key in self._sfx_slot:
+            ev = self._sfx_slot[key]; ev["gain"] = min(ev["base"] * 1.41, ev["gain"] * 1.12); return
+        ev = {"t": t, "sfx": name, "gain": vol, "base": vol, "who": who, "kind": "sfx"}
+        self._sfx_slot[key] = ev; self.audio.append(ev)
 
     @staticmethod
     def fake_words(text, dur):

@@ -57,6 +57,22 @@ def voice_jobs(spec, base):
 
 
 def loudnorm(src, dst, I=-14.0, TP=-1.5):
+    """two-pass linear loudnorm. If the peaks would not allow the gain (linear mode would silently fall back or stay quiet,
+    EP51 came out at -15.5 LUFS), first lift by the missing gain through our own true-peak limiter (tools/peak_limit.py)."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", src, "-af", f"loudnorm=I={I}:TP={TP}:LRA=11:print_format=json", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    m = json.loads(r.stderr[r.stderr.rfind("{"):])
+    need = I - float(m["input_i"])
+    if float(m["input_tp"]) + need > TP - 0.2:
+        import soundfile as sf
+        w, sr = sf.read(src, dtype="float32"); w = w * (10 ** ((need + 0.6) / 20))
+        pre = dst + ".pre.wav"; lim = dst + ".lim.wav"; sf.write(pre, w, sr, subtype="FLOAT")
+        run([sys.executable, os.path.join(ROOT, "tools", "peak_limit.py"), pre, lim, str(TP - 0.5)])
+        os.remove(pre); _loudnorm2(lim, dst, I, TP); os.remove(lim); return
+    _loudnorm2(src, dst, I, TP)
+
+
+def _loudnorm2(src, dst, I, TP):
     r = subprocess.run(["ffmpeg", "-hide_banner", "-i", src, "-af", f"loudnorm=I={I}:TP={TP}:LRA=11:print_format=json", "-f", "null", "-"],
                        capture_output=True, text=True)
     m = json.loads(r.stderr[r.stderr.rfind("{"):])

@@ -411,7 +411,7 @@ s += [
     tog(*[mv(n, [-1.0 + (i % 5) * 0.5, -9.9 + (i // 5) * 0.2], "run", 1.6 + 0.07 * i) for i, n in enumerate(MAIN)],
         cam(shot="custom", pos=[1.8, 1.5, 2.0], look=[-2.0, 0.8, -6.0], to_pos=[0.6, 1.6, 0.5], to_look=[0, 1.3, -9.0], fov=44, hold=2.4), wait(2.4)),
     tog({"sfx": "hit", "vol": 0.6}, wait(0.8)),
-    {"black": 0.4},
+    {"black": 0.3},
 ]
 # ---------------- SCENE 10: cabin + cliffhanger
 # seats match Sets2 Cabin: x = -1.95, -0.85, 0.85, 1.95; rows z = -1.0, -2.4, -3.8
@@ -438,7 +438,7 @@ s += [
     say("captain", "Mmm... five... more... minutes...", "sleepy", delivery="slow", pan=0.0, cam="wide"),
     tog(emo(**{n: "shock" for n in MAIN}), *[say(n, "CAPTAIN!", "shock", None, delivery="shout", gain=0.55, cam="wide" if n == "usa" else "keep") for n in ["usa", "germany", "france"]],
         {"hop": MAIN, "dur": 0.4, "h": 0.15}),
-    wait(0.6), {"black": 0.2}, {"sfx": "hit", "vol": 0.9}, {"music": "off"}, {"black": 2.5},
+    wait(0.6), {"black": 0.2}, {"sfx": "hit", "vol": 0.9}, {"music": "off"}, {"black": 1.0},
     # closing tag + end-screen space (owner: finish automatically, 2026-12-18); fact: FAA 14 CFR 117.17 in-flight rest for augmented crews
     {"scene": "cabin", "place": {**P10, "japan": [-0.85, -3.8], "australia": [-1.95, -3.8]}},
     {"music": "wonder", "vol": 0.7}, emo(**{n: "worried" for n in MAIN}), look([n for n in MAIN if n != "japan"], "japan"),

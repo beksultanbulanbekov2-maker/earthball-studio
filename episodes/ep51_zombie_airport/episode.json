@@ -5495,7 +5495,7 @@
    ]
   },
   {
-   "black": 0.4
+   "black": 0.3
   },
   {
    "scene": "cabin",
@@ -5851,7 +5851,7 @@
    "music": "off"
   },
   {
-   "black": 2.5
+   "black": 1.0
   },
   {
    "scene": "cabin",

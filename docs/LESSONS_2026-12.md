@@ -72,3 +72,7 @@
   ~100 pairs in EP51. eb4 now runs a separation pass on every rendered frame (`Episode.separate`, planning moves stay raw).
   Check after every build: no pair on the same floor closer than 0.8 x (rA + rB).
 - Baggage carousel: back-row speakers are hidden by the front row from normal CU heights; use high custom cameras.
+- AUTO QC FAIL on EP51 first master: (1) group runs/hops stacked one step/boing per ball (+11.8 dBTP peaks) -> eb4 `sfx()` keeps
+  one copy per sound per 70 ms (+ max 3 dB thickening); (2) linear loudnorm could not lift the mix (-15.5 LUFS) -> make_ep
+  `loudnorm()` now pre-gains through tools/peak_limit.py when peaks block the gain; (3) a 2.5 s smash-to-black and a 0.4 s dip
+  tripped black/freeze detection -> keep blackouts <= 1.0 s and dips < 0.4 s.
