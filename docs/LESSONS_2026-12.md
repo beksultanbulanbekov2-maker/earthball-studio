@@ -76,3 +76,7 @@
   one copy per sound per 70 ms (+ max 3 dB thickening); (2) linear loudnorm could not lift the mix (-15.5 LUFS) -> make_ep
   `loudnorm()` now pre-gains through tools/peak_limit.py when peaks block the gain; (3) a 2.5 s smash-to-black and a 0.4 s dip
   tripped black/freeze detection -> keep blackouts <= 1.0 s and dips < 0.4 s.
+- QC now separates blackouts written in the script (timeline "black", <= 1.5 s) from render failures; everything else unchanged.
+- Container restarts kill foreground waits: final encode/QC must run detached (setsid nohup) with a DONE marker in its log.
+- Adding a camera shot shifts every later automatic shot (seeded by shot index): fix a late problem by changing an existing
+  shot's move (e.g. crane pull-back) so only one chunk needs a re-render.

@@ -105,6 +105,14 @@ def qc(path, report):
     sil = re.findall(r"silence_start: ([\d.]+)", ff(["-af", "silencedetect=n=-50dB:d=2.0", "-vn"]))
     eb = ff(["-af", "ebur128=peak=true", "-vn"])
     I = re.findall(r"I:\s+(-?[\d.]+) LUFS", eb); TP = re.findall(r"Peak:\s+(-?[\d.]+) dBFS", eb)
+    # blackouts written in the script (timeline "black", <= 1.5 s) are story cuts, not render failures
+    try:
+        tl = json.load(open(os.path.join(R3, "public", "v4", "timeline.json"))); fps = tl["fps"]
+        planned = [(a / fps, b / fps) for a, b in tl.get("black", [])]
+    except Exception: planned = []
+    intended = [b for b in blk if any(abs(float(b[0]) - a) < 0.25 and float(b[1]) <= e + 0.25 and e - a <= 1.5 for a, e in planned)]
+    if intended: lines.append(f"planned blackouts (script, not errors): {intended}")
+    blk = [b for b in blk if b not in intended]
     ok = not blk and not frz and not sil and I and abs(float(I[-1]) + 14) <= 1.0 and TP and float(TP[-1]) <= -1.0 and a is not None
     lines += [f"black segments: {blk or 'none'}", f"frozen >2.5s: {frz or 'none'}", f"silence >2s: {sil or 'none'}",
               f"loudness: {I[-1] if I else '?'} LUFS (target -14 +/-1), true peak {TP[-1] if TP else '?'} dBFS (max -1.0)",
