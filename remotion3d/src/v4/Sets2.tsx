@@ -72,6 +72,9 @@ const Shell: React.FC<{ lite?: boolean; floor?: [string, string]; wall?: string;
       <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow><planeGeometry args={[width, 34]} /><meshStandardMaterial map={floorTex} roughness={0.22} metalness={0.15} /></mesh>
       <mesh position={[0, 3.8, -10.4]}><planeGeometry args={[width, 7.6]} />
         <meshStandardMaterial map={wallTex} emissiveMap={wallTex} emissive="#ffffff" emissiveIntensity={0.55} roughness={0.8} /></mesh>
+      {[-1, 1].map((sd) => (   /* end walls: no black void when a wide shot looks down the hall */
+        <mesh key={sd} position={[sd * width / 2, 3.8, 6.6]} rotation={[0, -sd * Math.PI / 2, 0]}><planeGeometry args={[34, 7.6]} />
+          <meshStandardMaterial map={wallTex} emissiveMap={wallTex} emissive="#ffffff" emissiveIntensity={0.55} roughness={0.8} /></mesh>))}
       <mesh position={[0, 7.6, 0]} rotation={[Math.PI / 2, 0, 0]}><planeGeometry args={[width, 34]} /><meshStandardMaterial color="#1a1e26" roughness={0.9} /></mesh>
       {lights.map((x) => (
         <group key={x}>

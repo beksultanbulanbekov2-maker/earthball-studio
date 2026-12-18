@@ -400,6 +400,9 @@ def cam_pose(ep, shot, t, subj, other, k, rnd, turn_of=lambda n: 0.0):
     if shot == "cu":
         d = r * (5.2 - 0.9 * k); az = turn_of(subj) + math.radians(side * (5 + rnd[1] * 4))
         return s + np.array([math.sin(az) * d, 0.08 + 0.1 * rnd[2], math.cos(az) * d]), s + np.array([0, 0.05, 0]), 32
+    if shot == "mid":      # medium shot: subject plus what it stands on (a moving cart, a deck)
+        d = r * (10.5 - 1.2 * k); az = turn_of(subj) + math.radians(side * (10 + rnd[1] * 5))
+        return s + np.array([math.sin(az) * d, 0.55 + 0.1 * rnd[2], math.cos(az) * d]), s + np.array([0, -0.35 * r, 0]), 36
     if shot == "react":
         return cam_pose(ep, "cu", t, other or subj, subj, k, rnd, turn_of)
     if shot == "low":
