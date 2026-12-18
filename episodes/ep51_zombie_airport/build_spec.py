@@ -335,7 +335,7 @@ s += [
     # added beat (owner: finish automatically, 2026-12-18): the belt heads into the flap tunnel
     tog(*[{"move_by": n, "dx": 1.6, "style": "slide", "dur": 2.4} for n in MAIN],
         say("brazil", "Guys... where does the belt go?", "worried", "japan", cam="wide")),
-    cam(shot="custom", pos=[0.3, 3.0, -1.5], look=[0.15, 1.0, -3.2], to_pos=[0.35, 2.9, -1.7], to_look=[0.2, 1.0, -3.2], fov=38, hold=1.6),
+    cam(shot="custom", pos=[0.3, 3.0, -1.5], look=[0.15, 1.0, -3.2], to_pos=[1.2, 3.3, 6.2], to_look=[0.9, 0.6, -1.6], fov=40, hold=3.2),
     say("japan", "Into the wall.", "normal", "brazil", cam="keep"),
     tog(say("france", "I refuse to be checked luggage!", "angry", "usa", delivery="shout", cam="wide"),
         *[{"move_by": n, "dx": 0.6, "dz": 2.2, "style": "slide", "dur": 0.7} for n in MAIN],
