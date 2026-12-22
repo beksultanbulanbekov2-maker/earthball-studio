@@ -1,0 +1,100 @@
+<!DOCTYPE html><html><head><style>
+body{margin:0;background:radial-gradient(ellipse at 50% 40%,#1b1e33,#07080f 75%);width:1920px;height:1080px;font-family:Inter;color:#fff;overflow:hidden}
+h1{position:absolute;top:26px;width:100%;text-align:center;font:900 54px Inter;letter-spacing:2px;margin:0}
+.cap{position:absolute;bottom:60px;font:800 30px Inter;text-align:center;width:560px}
+.sub{font:500 22px Inter;color:#b8bccf;margin-top:6px}
+</style></head><body>
+<h1>EP52 · EVIL USA <span style="color:#ff4a4a">(mirror universe)</span> · design v2</h1>
+<svg width="1920" height="1080" style="position:absolute;top:0;left:0">
+<defs>
+ <!-- normal USA flag -->
+ <pattern id="usa" width="400" height="400" patternUnits="userSpaceOnUse" x="-200" y="-200">
+  <rect width="400" height="400" fill="#fff"/>
+  <g fill="#b22234"><rect y="0" width="400" height="30.8"/><rect y="61.5" width="400" height="30.8"/><rect y="123" width="400" height="30.8"/><rect y="184.6" width="400" height="30.8"/><rect y="246" width="400" height="30.8"/><rect y="307.7" width="400" height="30.8"/><rect y="369" width="400" height="30.8"/></g>
+  <rect width="190" height="215" fill="#3c3b6e"/>
+  <g fill="#fff" id="stars"></g>
+ </pattern>
+ <!-- evil flag: same layout, dark metal tones -->
+ <pattern id="evil" width="400" height="400" patternUnits="userSpaceOnUse" x="-200" y="-15">
+  <rect width="400" height="400" fill="#2a2a33"/>
+  <g fill="#5a0d16"><rect y="0" width="400" height="30.8"/><rect y="61.5" width="400" height="30.8"/><rect y="123" width="400" height="30.8"/><rect y="184.6" width="400" height="30.8"/><rect y="246" width="400" height="30.8"/><rect y="307.7" width="400" height="30.8"/><rect y="369" width="400" height="30.8"/></g>
+  <rect width="190" height="215" fill="#0d0d18"/>
+  <g fill="#ff3b3b" id="stars2"></g>
+ </pattern>
+ <radialGradient id="shade" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9edf3"/><stop offset=".45" stop-color="#8d95a3"/><stop offset=".55" stop-color="#5d6472"/><stop offset="1" stop-color="#2b303a"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a3"/><stop offset=".5" stop-color="#d9a52b"/><stop offset="1" stop-color="#7a5208"/></linearGradient>
+ <linearGradient id="cape" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7a3a"/><stop offset="1" stop-color="#0b2610"/></linearGradient>
+ <radialGradient id="eyeglow"><stop offset="0" stop-color="#ff5a3a" stop-opacity=".9"/><stop offset="1" stop-color="#ff0000" stop-opacity="0"/></radialGradient>
+ <radialGradient id="aura"><stop offset=".55" stop-color="#ff2020" stop-opacity="0"/><stop offset=".8" stop-color="#ff2020" stop-opacity=".25"/><stop offset="1" stop-color="#ff2020" stop-opacity="0"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+
+<!-- 1: normal USA -->
+<g transform="translate(330,560)">
+ <ellipse cx="0" cy="215" rx="150" ry="22" fill="#000" opacity=".5"/>
+ <circle r="190" fill="url(#usa)"/><circle r="190" fill="url(#shade)"/>
+ <circle r="190" fill="none" stroke="#111" stroke-width="9"/>
+ <!-- sunglasses-free classic eyes -->
+ <ellipse cx="-62" cy="-20" rx="34" ry="44" fill="#fff" stroke="#111" stroke-width="7"/><circle cx="-56" cy="-14" r="12" fill="#111"/>
+ <ellipse cx="62" cy="-20" rx="34" ry="44" fill="#fff" stroke="#111" stroke-width="7"/><circle cx="68" cy="-14" r="12" fill="#111"/>
+ <path d="M-40 70 Q0 100 40 70" stroke="#111" stroke-width="8" fill="none" stroke-linecap="round"/>
+</g>
+
+<!-- 2: EVIL USA front -->
+<g transform="translate(960,590)">
+ <circle r="330" fill="url(#aura)"/>
+ <ellipse cx="0" cy="235" rx="230" ry="28" fill="#000" opacity=".6"/>
+ <!-- cape behind -->
+ <path d="M-210 -40 Q-300 150 -250 250 L250 250 Q300 150 210 -40 Z" fill="url(#cape)" stroke="#0a0208" stroke-width="8"/>
+ <!-- high collar -->
+ <path d="M-215 -10 L-250 -150 L-150 -70 Z" fill="#3d8f49" stroke="#0a0208" stroke-width="7"/>
+ <path d="M215 -10 L250 -150 L150 -70 Z" fill="#3d8f49" stroke="#0a0208" stroke-width="7"/>
+ <circle r="200" fill="url(#evil)"/><circle r="200" fill="url(#shade)"/>
+ <!-- strap around the ball shows it is a worn mask -->
+ <path d="M-198 -30 Q0 -70 198 -30" stroke="#3a2a1a" stroke-width="22" fill="none"/>
+ <path d="M-198 -30 Q0 -70 198 -30" stroke="#6b4a2a" stroke-width="10" fill="none"/>
+ <!-- full steel mask: oval plate on the face -->
+ <path d="M0 -150 Q105 -150 118 -40 Q128 70 60 130 Q0 160 -60 130 Q-128 70 -118 -40 Q-105 -150 0 -150 Z" fill="url(#steel)" stroke="#111" stroke-width="8"/>
+ <path d="M0 -140 L0 140" stroke="#5d6472" stroke-width="4" opacity=".6"/>
+ <circle cx="-70" cy="-30" r="50" fill="url(#eyeglow)"/><circle cx="70" cy="-30" r="50" fill="url(#eyeglow)"/>
+ <path d="M-95 -50 L-22 -30 L-30 -12 L-92 -24 Z" fill="#ff3b2a" stroke="#111" stroke-width="5" filter="url(#glow)"/>
+ <path d="M95 -50 L22 -30 L30 -12 L92 -24 Z" fill="#ff3b2a" stroke="#111" stroke-width="5" filter="url(#glow)"/>
+ <path d="M-100 -75 L0 -45 L100 -75" fill="none" stroke="#2b303a" stroke-width="9" stroke-linejoin="round"/>
+ <path d="M-40 75 L40 75" stroke="#1a1d24" stroke-width="9" stroke-linecap="round"/>
+ <g fill="#3a404c"><circle cx="-105" cy="-35" r="7"/><circle cx="105" cy="-35" r="7"/><circle cx="-80" cy="95" r="6"/><circle cx="80" cy="95" r="6"/></g>
+ <!-- crown on top of helmet -->
+ <path d="M-120 -175 L-140 -265 L-80 -205 L-45 -285 L0 -215 L45 -285 L80 -205 L140 -265 L120 -175 Q0 -200 -120 -175 Z" fill="url(#gold)" stroke="#2a1a00" stroke-width="7" stroke-linejoin="round"/>
+ <circle cx="0" cy="-200" r="13" fill="#ff2a2a" stroke="#2a1a00" stroke-width="4" filter="url(#glow)"/>
+  <circle r="200" fill="none" stroke="#0b0b10" stroke-width="10"/>
+ <!-- gold clasp with star -->
+ <circle cx="0" cy="200" r="34" fill="url(#gold)" stroke="#2a1a00" stroke-width="6"/>
+ <path d="M0 178 L7 194 L24 195 L11 206 L15 223 L0 214 L-15 223 L-11 206 L-24 195 L-7 194 Z" fill="#5a0d16"/>
+</g>
+
+<!-- 3: Evil USA powering the machine (3/4, energy) -->
+<g transform="translate(1590,560)">
+ <g opacity=".9" filter="url(#glow)">
+  <circle r="250" fill="none" stroke="#ff3030" stroke-width="5" stroke-dasharray="30 18"/>
+  <circle r="285" fill="none" stroke="#ff7a3a" stroke-width="2" stroke-dasharray="6 14"/>
+ </g>
+ <!-- two small earths being pulled -->
+ <g transform="translate(-170,-250)"><circle r="48" fill="#2f6fd0"/><path d="M-30 -10 Q-10 -30 10 -15 Q25 0 5 15 Q-20 25 -30 -10Z" fill="#3c9a4a"/><circle r="48" fill="url(#shade)"/></g>
+ <g transform="translate(170,-250)"><circle r="48" fill="#7a3fb0"/><path d="M-25 5 Q0 -30 25 -5 Q20 25 -10 20Z" fill="#b0693c"/><circle r="48" fill="url(#shade)"/></g>
+ <path d="M-120 -235 Q0 -170 120 -235" stroke="#ff3030" stroke-width="6" fill="none" filter="url(#glow)" stroke-dasharray="12 8"/>
+ <ellipse cx="0" cy="215" rx="150" ry="22" fill="#000" opacity=".6"/>
+ <path d="M-160 -20 Q-240 130 -190 210 L190 210 Q240 130 160 -20 Z" fill="url(#cape)" stroke="#0a0208" stroke-width="7"/>
+ <circle r="165" fill="url(#evil)"/><circle r="165" fill="url(#shade)"/>
+ <path d="M-163 -25 Q0 -58 163 -25" stroke="#3a2a1a" stroke-width="18" fill="none"/><path d="M-163 -25 Q0 -58 163 -25" stroke="#6b4a2a" stroke-width="8" fill="none"/>
+ <path d="M0 -125 Q88 -125 98 -33 Q106 58 50 108 Q0 132 -50 108 Q-106 58 -98 -33 Q-88 -125 0 -125 Z" fill="url(#steel)" stroke="#111" stroke-width="7"/>
+ <path d="M-80 -42 L-18 -25 L-25 -10 L-77 -20Z" fill="#ff3b2a" stroke="#111" stroke-width="4" filter="url(#glow)"/>
+ <path d="M80 -42 L18 -25 L25 -10 L77 -20Z" fill="#ff3b2a" stroke="#111" stroke-width="4" filter="url(#glow)"/>
+ <path d="M-35 62 Q0 78 35 62" stroke="#1a1d24" stroke-width="8" fill="none" stroke-linecap="round"/>
+ <path d="M-100 -145 L-115 -220 L-65 -170 L-35 -235 L0 -178 L35 -235 L65 -170 L115 -220 L100 -145 Q0 -165 -100 -145Z" fill="url(#gold)" stroke="#2a1a00" stroke-width="6"/>
+ <circle r="165" fill="none" stroke="#0b0b10" stroke-width="9"/>
+</g>
+</svg>
+<div class="cap" style="left:50px">USA (our world)<div class="sub">hero · bright flag · normal eyes</div></div>
+<div class="cap" style="left:680px">EVIL USA "The Collider"<div class="sub">full steel mask (strapped on) · gold crown · green cape · red eyes · dark flag</div></div>
+<div class="cap" style="left:1310px">pulling two Earths together<div class="sub">red energy rings · mask on</div></div>
+</body></html>
