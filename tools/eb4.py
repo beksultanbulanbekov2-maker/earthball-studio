@@ -63,10 +63,11 @@ class Episode:
             self.chars[name] = {"cfg": c, "r": float(c.get("r", 0.5)), "moves": [], "pos0": None,
                                 "present": Track(False), "emo": Track(c.get("emo", "sleepy" if c.get("zombie") else "normal")),
                                 "look": Track(None), "zombie": [(-1e9, 1.0 if c.get("zombie") else 0.0, 0.0)],
-                                "talks": [], "hops": [], "impulses": []}
+                                "talks": [], "hops": [], "impulses": [], "lift": [(-1e9, 0.0, 0.0)], "faint": [(-1e9, 0.0, 0.0)],
+                                "lookup": Track(None)}
         self.scenes = []; self.audio = []; self.music = []; self.amb = []; self.cams = []; self.shots = []
         self.lines = []; self.shakes = []; self.flashes = []; self.t = 0.0
-        self.props = {}; self.blacks = []
+        self.props = {}; self.blacks = []; self.cards = []
         self.voice_dir = os.path.join(base, "voices")
         self.words = json.load(open(os.path.join(self.voice_dir, "words.json"))) if os.path.exists(os.path.join(self.voice_dir, "words.json")) else {}
         self.compile(spec["script"])
@@ -147,6 +148,13 @@ class Episode:
         for (t0, t1, a, b, style) in self.chars[name]["moves"]:
             if t0 <= t < t1: return style, (t - t0), (t1 - t0), (b[0] - a[0])
         return None
+
+    def ramp_at(self, name, key, t):
+        v = 0.0
+        for (t0, val, dur) in self.chars[name][key]:
+            if t >= t0:
+                prev = v; v = val if dur <= 0 or t >= t0 + dur else prev + (val - prev) * ease((t - t0) / dur)
+        return v
 
     def zombie_at(self, name, t):
         z = self.chars[name]["zombie"]; v = 0.0
@@ -265,6 +273,23 @@ class Episode:
             self.chars[name]["hops"].append((t_off, 0.6, float(st.get("hop", 0.6))))
             self.step({"move": name, "to": [x + v * 0.3, z + float(st.get("dz", 2.4))], "style": "slide", "dur": 0.6, "block": False}, t_off)
             return t_off + 0.6 - t
+        if "lift" in st:          # EP52: rise into the air (Canada), {"lift": name, "h": metres, "dur": s}
+            self.chars[st["lift"]]["lift"].append((t, float(st["h"]), float(st.get("dur", 1.5))))
+            return float(st.get("block", 0.0))
+        if "faint" in st or "unfaint" in st:     # fall over on the side (France) and get back up
+            name = st.get("faint") or st.get("unfaint")
+            self.chars[name]["faint"].append((t, 1.0 if "faint" in st else 0.0, float(st.get("dur", 0.45))))
+            return float(st.get("block", 0.0))
+        if "lookup" in st:        # eyes up to the sky until the next lookup reset ({"lookup": name, "off": true})
+            self.chars[st["lookup"]]["lookup"].set(t, None if st.get("off") else -0.6)
+            return 0.0
+        if "hide" in st or "show" in st:
+            name = st.get("hide") or st.get("show")
+            self.chars[name]["present"].set(t + float(st.get("at", 0.0)), "show" in st)
+            return 0.0
+        if "card" in st:          # end title over black
+            d = float(st.get("dur", 3.0)); self.cards.append((t, t + d, st["card"])); self.blacks.append((t, t + d))
+            return d
         if "hop" in st:
             for name in (st["hop"] if isinstance(st["hop"], list) else [st["hop"]]):
                 self.chars[name]["hops"].append((t, float(st.get("dur", 0.45)), float(st.get("h", 0.35))))
@@ -360,7 +385,10 @@ def char_frame(ep, name, t, prev):
         elif style == "hop": ph = el / 0.42 * math.pi; y = abs(math.sin(ph)) * 0.35 * r * 2; sq *= 1 + 0.08 * math.sin(ph * 2)
         elif style == "shuffle": tilt = 0.16 * math.sin(el * 2.6 + sd)
     if zom > 0.5 and not mv: tilt += 0.09 * math.sin(t * 1.3 + sd) * zom
-    y += ep.ground(x, z, t) + float(c["cfg"].get("fly", 0.0))
+    lift = ep.ramp_at(name, "lift", t); fnt = ep.ramp_at(name, "faint", t)
+    y += ep.ground(x, z, t) + float(c["cfg"].get("fly", 0.0)) + lift - 0.22 * r * fnt
+    if lift > 0.05: y += 0.05 * math.sin(t * 1.7 + sd)
+    tilt += 1.25 * fnt
     if c["cfg"].get("fly"): y += 0.06 * r * math.sin(t * 1.1 + sd)          # flying/hologram: slow float
     for (t0, du, h) in c["hops"]:
         if t0 <= t < t0 + du: k = (t - t0) / du; y += 4 * k * (1 - k) * h; sq *= 1 + 0.1 * math.sin(k * math.pi * 2)
@@ -389,6 +417,7 @@ def char_frame(ep, name, t, prev):
     else: tgt_dx = 0.0
     if tgt_dx: lx = max(-0.85, min(0.85, tgt_dx * 0.6)); turn = max(-0.4, min(0.4, tgt_dx * 0.3))
     if zom > 0.5: ly = 0.6; lx *= 0.4
+    if c["lookup"].at(t) is not None: ly = c["lookup"].at(t); lx *= 0.3
     if prev is not None:                       # springy smoothing (no snapping heads)
         turn = prev[3] + (turn - prev[3]) * 0.16; lx = prev[10] + (lx - prev[10]) * 0.25
     # blinks: seeded every 2.2-5 s, 0.16 s long; zombies blink slowly
@@ -672,7 +701,12 @@ def main():
                         b = st[p["on"]][f]; off = p.get("off", [0.75, 0.2])
                         v = [round(b[0] + off[0] * b[6] * 2, 3), round(b[1] + b[6] * b[5] + off[1], 3), round(b[2] + 0.35, 3), round(sz, 3)]
                     elif p.get("at"):
-                        pa = p["at"]; v = [pa[0], pa[1], pa[2], round(sz, 3)]
+                        pa = p["at"]
+                        if p.get("to"):            # drift from at to to (a falling leaf sways side to side)
+                            k = min(1.0, (t - p["t0"]) / float(p.get("move_dur", 2.0))); e = ease(k)
+                            sway = 0.25 * math.sin(k * math.pi * 3) * (1 - k)
+                            pa = [pa[i] + (p["to"][i] - pa[i]) * e for i in range(3)]; pa[0] += sway
+                        v = [round(pa[0], 3), round(pa[1], 3), round(pa[2], 3), round(sz, 3)]
             tr.append(v)
         if any(tr): props.append({"id": pid, "kind": lst[0]["kind"], "text": lst[0].get("text"), "tr": tr})
     W, Hh = (1920, 1080) if ep.land else (1080, 1920)
@@ -680,9 +714,10 @@ def main():
           "emos": EMOS, "vis": VIS, "scenes": scenes, "cam": cam, "st": st, "caps": caps if spec.get("captions", True) else [],
           "shakes": [[int((s0 - t0) * ep.fps), int((s1 - t0) * ep.fps), amp] for (s0, s1, amp) in ep.shakes if s1 > t0 and s0 < t1],
           "flashes": [[int((s0 - t0) * ep.fps), int((s1 - t0) * ep.fps)] for (s0, s1) in ep.flashes if s1 > t0 and s0 < t1],
+          "cards": [[int((s0 - t0) * ep.fps), int((s1 - t0) * ep.fps), txt] for (s0, s1, txt) in ep.cards if s1 > t0 and s0 < t1],
           "props": props, "black": [[int((s0 - t0) * ep.fps), int((s1 - t0) * ep.fps)] for (s0, s1) in ep.blacks if s1 > t0 and s0 < t1]}
     json.dump(tl, open(os.path.join(a.out, "timeline.json"), "w"), separators=(",", ":"))
-    build_mix(ep, t0, t1, os.path.join(a.out, "mix.wav"))
+    if not os.environ.get("EB_NOMIX"): build_mix(ep, t0, t1, os.path.join(a.out, "mix.wav"))
     json.dump({"duration": ep.duration, "shots": [{k: v for k, v in s.items()} for s in shots],
                "lines": [{k: v for k, v in ln.items() if k != "words"} for ln in ep.lines]},
               open(os.path.join(a.out, "director.json"), "w"), indent=1, default=float)

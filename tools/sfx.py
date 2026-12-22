@@ -138,6 +138,109 @@ def holo(R):
 GEN.update({"surge": surge, "holo": holo})
 
 
+# ---------------- EP52 set: rocket, splash, energy, cage, thunder, boom, mask crack/shatter, portal, rise, sparkle
+def _noise(R, n): return R.standard_normal(n).astype(np.float32)
+
+
+def launch(R):
+    """rocket lift-off: deep roar that swells then thins out as it climbs (no whoosh)"""
+    n = int(3.6 * SR); tt = np.arange(n) / SR; x = _noise(R, n)
+    env = np.minimum(1, tt / 0.35) * np.exp(-np.maximum(0, tt - 1.4) * 0.9)
+    roar = _lp(x, 260) * 1.4 + _bp(x, 300, 1400) * 0.5 * np.exp(-tt * 0.6)
+    crackle = _hp(x, 2000) * (R.random(n) < 0.004) * 6.0
+    return _norm(((roar + crackle) * env).astype(np.float32), 0.75)
+
+
+def splash(R):
+    """something huge falls into the sea: low boom + water body + falling droplets"""
+    n = int(2.6 * SR); tt = np.arange(n) / SR; x = _noise(R, n)
+    boom = np.sin(2 * np.pi * (52 * tt - 6 * tt * tt)) * np.exp(-tt * 3.0)
+    body = _bp(x, 200, 3000) * np.exp(-tt * 2.2)
+    drops = np.zeros(n, np.float32)
+    for _ in range(60):
+        i = int(R.uniform(0.25, 2.3) * SR); m = 900
+        if i + m < n: drops[i:i + m] += np.sin(2 * np.pi * R.uniform(700, 1800) * np.arange(m) / SR) * _env(m, 0.0005, 0.01) * R.uniform(0.05, 0.2)
+    return _norm((boom + body * 0.7 + drops).astype(np.float32), 0.75)
+
+
+def zap(R):
+    """green energy beam: bright electric buzz with a fast sweep"""
+    n = int(1.2 * SR); tt = np.arange(n) / SR
+    f = 220 + 900 * np.exp(-tt * 5)
+    buzz = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.3 + _bp(_noise(R, n), 2000, 6000) * 0.3
+    return _norm(_lp((buzz * _env(n, 0.005, 1.0, 2.0)).astype(np.float32), 7000), 0.55)
+
+
+def cage(R):
+    """energy cage slams shut: metallic clang + hum"""
+    n = int(1.8 * SR); tt = np.arange(n) / SR
+    clang = sum(np.sin(2 * np.pi * f * tt) * np.exp(-tt * d) for f, d in ((310, 3), (787, 5), (1253, 7), (2210, 9)))
+    hum = 0.2 * np.sin(2 * np.pi * 110 * tt) * np.minimum(1, tt / 0.2) * np.exp(-tt * 0.8)
+    return _norm((clang * 0.6 + hum).astype(np.float32), 0.6)
+
+
+def thunder(R):
+    """two planets' clouds touching: crack then long rolling rumble"""
+    n = int(3.5 * SR); tt = np.arange(n) / SR; x = _noise(R, n)
+    crack = _hp(x, 1500) * np.exp(-tt * 18) * 1.2
+    roll = _lp(x, 180) * (0.5 + 0.5 * np.sin(2 * np.pi * 1.3 * tt) ** 2) * np.exp(-tt * 0.7) * 3.0
+    return _norm((crack + roll).astype(np.float32), 0.75)
+
+
+def boom(R):
+    """shockwave: sub drop + wide body (no gore, no guns)"""
+    n = int(2.4 * SR); tt = np.arange(n) / SR; x = _noise(R, n)
+    sub = np.sin(2 * np.pi * (46 * tt - 7 * tt * tt)) * np.exp(-tt * 1.6)
+    body = _lp(x, 500) * np.exp(-tt * 4) * 1.2
+    return _norm((sub + body).astype(np.float32), 0.8)
+
+
+def crack(R):
+    """a mask cracks: sharp glassy tick + creak"""
+    n = int(0.7 * SR); tt = np.arange(n) / SR; x = _noise(R, n)
+    tick = _hp(x, 3000) * np.exp(-tt * 60)
+    creak = np.sin(2 * np.pi * np.cumsum(400 + 300 * np.sin(2 * np.pi * 7 * tt)) / SR) * np.exp(-tt * 5) * 0.4
+    return _norm((tick + creak).astype(np.float32), 0.6)
+
+
+def shatter(R):
+    """the mask breaks: hit + bright debris tinkles"""
+    n = int(1.8 * SR); tt = np.arange(n) / SR; x = _noise(R, n)
+    w = _bp(x, 1500, 8000) * np.exp(-tt * 7) + np.sin(2 * np.pi * (70 * tt)) * np.exp(-tt * 6)
+    for _ in range(30):
+        i = int(R.uniform(0.05, 1.4) * SR); m = 1500
+        if i + m < n: w[i:i + m] += np.sin(2 * np.pi * R.uniform(2500, 6000) * np.arange(m) / SR) * _env(m, 0.0005, 0.02) * R.uniform(0.05, 0.25)
+    return _norm(w.astype(np.float32), 0.7)
+
+
+def portal(R):
+    """green portal opening: low swirl that rises in pitch, with a soft hum"""
+    n = int(2.0 * SR); tt = np.arange(n) / SR
+    f = 60 + 140 * tt / tt[-1]
+    w = np.sin(2 * np.pi * np.cumsum(f) / SR) * (0.6 + 0.4 * np.sin(2 * np.pi * 6 * tt)) + _bp(_noise(R, n), 300, 1200) * 0.3
+    return _norm((w * np.sin(np.linspace(0, np.pi, n)) ** 0.7).astype(np.float32), 0.55)
+
+
+def rise(R):
+    """Canada rises: warm swelling major chord"""
+    n = int(3.0 * SR); tt = np.arange(n) / SR
+    w = sum(np.sin(2 * np.pi * f * tt) for f in (196.0, 246.9, 293.7, 392.0)) * np.minimum(1, tt / 2.2) * np.exp(-np.maximum(0, tt - 2.4) * 4)
+    return _norm(w.astype(np.float32), 0.5)
+
+
+def sparkle(R):
+    """light dissolving into particles: soft high bell tinkles"""
+    n = int(3.0 * SR); w = np.zeros(n, np.float32)
+    for _ in range(40):
+        i = int(R.uniform(0, 2.4) * SR); m = int(0.5 * SR); f = R.choice([1568, 1760, 2093, 2349, 2637, 3136])
+        if i + m < n: w[i:i + m] += np.sin(2 * np.pi * f * np.arange(m) / SR) * _env(m, 0.002, 0.25) * R.uniform(0.1, 0.3)
+    return _norm(w, 0.45)
+
+
+GEN.update({"launch": launch, "splash": splash, "zap": zap, "cage": cage, "thunder": thunder, "boom": boom, "crack": crack,
+            "shatter": shatter, "portal": portal, "rise": rise, "sparkle": sparkle})
+
+
 def get(name, seed=0):
     if name not in GEN: raise SystemExit(f"unknown sfx '{name}' (known: {', '.join(sorted(GEN))})")
     R = np.random.default_rng(seed)
@@ -176,6 +279,13 @@ def ambience(name, dur, seed=0):
             k += int(R.uniform(0.03, 0.35) * SR); a = R.uniform(0.2, 1.0)
             c = R.standard_normal(300).astype(np.float32) * _env(300, 0.0005, 0.006) * a * 3.0
             j = min(n, k + 300); bed[:, k:j] += c[: j - k]
+    elif name == "moon":                 # EP52: no air on the Moon, so a low eerie drone + far planet rumble (cinematic, not literal)
+        tt = np.arange(n) / SR; bed = []
+        for ch in range(2):
+            b = np.cumsum(R.standard_normal(n).astype(np.float32)); b -= _lp(b, 0.5); b = _lp(b, 90) / max(1e-6, np.abs(b).max())
+            drone = sum(0.05 * np.sin(2 * np.pi * (f + ch * 0.3) * tt + R.uniform(0, 6)) for f in (55.0, 82.4, 110.0))
+            bed.append(b + drone.astype(np.float32) * (0.7 + 0.3 * np.sin(2 * np.pi * tt / 9.0)))
+        bed = np.array(bed, np.float32)
     else:
         raise SystemExit(f"unknown ambience '{name}'")
     bed *= 0.0316 / max(1e-6, np.sqrt(np.mean(bed ** 2)))

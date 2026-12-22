@@ -4,7 +4,7 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 import { DecalGeometry } from "three/examples/jsm/geometries/DecalGeometry.js";
 import { faceTexture } from "./face";
-import { EvilGear } from "./Evil";
+import { EvilGear, EVFX, MaskHalf } from "./Evil";
 
 export type BallState = {
   x: number; y: number; z: number; turn: number; tilt: number; sq: number; r: number;
@@ -42,6 +42,7 @@ export const Ball: React.FC<{ flag: HTMLCanvasElement | null; s: BallState; floo
   const face = faceTexture(s.emo, s.blink, s.vis, s.lx, s.ly, s.zombie > 0.5);
   const fmat = useMemo(() => new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -4, depthWrite: false }), []);
   fmat.map = face; fmat.needsUpdate = true;
+  const broken = evil && !holo && EVFX.ts >= EVFX.breakAt, bt = EVFX.ts - EVFX.breakAt;
   const sx = s.r / Math.sqrt(s.sq), sy = s.r * s.sq;
   const lift = s.y;
   return (
@@ -53,7 +54,10 @@ export const Ball: React.FC<{ flag: HTMLCanvasElement | null; s: BallState; floo
       <group position={[s.x, floorY + sy + lift, s.z]} rotation={[0, s.turn, s.tilt]} scale={[sx, sy, sx]}>
         <mesh geometry={SPHERE} material={mat} castShadow />
         <mesh geometry={SPHERE} material={OUTLINE_MAT} scale={1.05} />
-        {evil ? <EvilGear t={t} talk={s.vis === "rest" ? 0 : 1} holo={holo} /> : <mesh geometry={FACE_GEO} material={fmat} renderOrder={2} />}
+        {evil && !broken ? <EvilGear t={t} talk={s.vis === "rest" ? 0 : 1} holo={holo} /> : <mesh geometry={FACE_GEO} material={fmat} renderOrder={2} />}
+        {broken && bt < 1.6 ? [-1, 1].map((sd) => (                 // the two halves fly off and fall away
+          <group key={sd} position={[sd * (0.25 + bt * 1.1), 0.1 + bt * 0.9 - 2.4 * bt * bt, 0.9 + bt * 0.8]} rotation={[bt * 2.0, sd * bt * 1.4, sd * bt * 3.0]}>
+            <group position={[0, 0, 0.85]}><MaskHalf side={sd} eye={Math.max(0, 1 - bt * 2)} opacity={Math.max(0, 1 - Math.max(0, bt - 0.9) / 0.7)} /></group></group>)) : null}
       </group>
     </group>
   );

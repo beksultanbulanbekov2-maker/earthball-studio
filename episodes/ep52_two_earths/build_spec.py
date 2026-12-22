@@ -17,6 +17,13 @@ cast = {
     "evil": {"flag": "us_evil", "r": 2.6, "fly": 2.2, "kind": "evil_holo", "extra": True,
              "voice": V("am_fenrir", pitch=-2.5, speed=0.9, expressive=-0.15)},
 }
+    # on the Moon Evil USA is there in person (not a hologram); same voice
+cast["evilm"] = {"flag": "us_evil", "r": 0.8, "kind": "evil", "extra": True, "voice": cast["evil"]["voice"]}
+# the mirror team: same countries from the mirror Earth, grey-green flags, calmer voices
+cast["mjapan"] = {"flag": "jp_mirror", "r": 0.48, "extra": True, "voice": V("jm_kumo", pitch=-1.0, expressive=-0.15)}
+cast["mgermany"] = {"flag": "de_mirror", "r": 0.5, "extra": True, "voice": V("am_onyx", pitch=-1.0, expressive=-0.15)}
+cast["mbrazil"] = {"flag": "br_mirror", "r": 0.5, "extra": True, "voice": V("pm_alex", pitch=-1.0, expressive=-0.2)}
+MIRROR = ["mjapan", "mgermany", "mbrazil"]
 MAIN = ["usa", "canada", "japan", "brazil", "france", "uk", "germany"]
 
 
@@ -82,8 +89,12 @@ s += [
     tog({"sfx": "hit", "vol": 0.8}, {"shake": 0.05, "dur": 0.8}),
     cam(shot="custom", pos=[0.4, 1.0, 6.5], look=[0.4, 3.0, -9.0], to_pos=[0.4, 1.4, 8.0], fov=50, hold=2.6), wait(2.6),
 ]
+N_TEST = len(s)
+exec(open(os.path.join(HERE, "spec_rest.py"), encoding="utf-8").read())
 
 spec_common = {"id": "ep52_two_earths", "title": "Two Earths", "format": "landscape", "fps": 60, "seed": 5201,
                "music_db": -16, "voice_takes": 2, "captions": True, "cast": cast}
-json.dump({**spec_common, "tail": 0.6, "script": s}, open(os.path.join(HERE, "episode_test.json"), "w", encoding="utf-8"), indent=1)
+json.dump({**spec_common, "tail": 0.6, "script": s[:N_TEST]}, open(os.path.join(HERE, "episode_test.json"), "w", encoding="utf-8"), indent=1)
 print("wrote episode_test.json:", len(s), "steps")
+json.dump({**spec_common, "tail": 1.0, "script": s}, open(os.path.join(HERE, "episode.json"), "w", encoding="utf-8"), indent=1)
+print("wrote episode.json:", len(s), "steps,", sum(1 for x in json.dumps(s).split('"say"')) - 1, "lines")

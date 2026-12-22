@@ -79,6 +79,52 @@
     "speed": 0.9,
     "expressive": -0.15
    }
+  },
+  "evilm": {
+   "flag": "us_evil",
+   "r": 0.8,
+   "kind": "evil",
+   "extra": true,
+   "voice": {
+    "kokoro": "am_fenrir",
+    "lang": "a",
+    "pitch": -2.5,
+    "speed": 0.9,
+    "expressive": -0.15
+   }
+  },
+  "mjapan": {
+   "flag": "jp_mirror",
+   "r": 0.48,
+   "extra": true,
+   "voice": {
+    "kokoro": "jm_kumo",
+    "lang": "a",
+    "pitch": -1.0,
+    "expressive": -0.15
+   }
+  },
+  "mgermany": {
+   "flag": "de_mirror",
+   "r": 0.5,
+   "extra": true,
+   "voice": {
+    "kokoro": "am_onyx",
+    "lang": "a",
+    "pitch": -1.0,
+    "expressive": -0.15
+   }
+  },
+  "mbrazil": {
+   "flag": "br_mirror",
+   "r": 0.5,
+   "extra": true,
+   "voice": {
+    "kokoro": "pm_alex",
+    "lang": "a",
+    "pitch": -1.0,
+    "expressive": -0.2
+   }
   }
  },
  "tail": 0.6,

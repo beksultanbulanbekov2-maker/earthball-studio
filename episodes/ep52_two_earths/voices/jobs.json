@@ -19,7 +19,7 @@
    "kokoro": "bm_george",
    "lang": "a"
   },
-  "emo": "worried",
+  "emo": "surprised",
   "delivery": "",
   "takes": 2,
   "out": "episodes/ep52_two_earths/voices/uk_78870129.wav"
@@ -68,7 +68,7 @@
    "kokoro": "am_liam",
    "lang": "a"
   },
-  "emo": "worried",
+  "emo": "sad",
   "delivery": "",
   "takes": 2,
   "out": "episodes/ep52_two_earths/voices/canada_84964325.wav"
@@ -144,5 +144,993 @@
   "delivery": "",
   "takes": 2,
   "out": "episodes/ep52_two_earths/voices/evil_09464224.wav"
+ },
+ {
+  "id": "usa_04387071",
+  "text": "Okay, first: why the bucket on your face?",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "angry",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/usa_04387071.wav"
+ },
+ {
+  "id": "evil_98118534",
+  "text": "It's a mask. You'd need one too, if you saw what you become.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a",
+   "pitch": -2.5,
+   "speed": 0.9,
+   "expressive": -0.15
+  },
+  "emo": "smug",
+  "delivery": "slow",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/evil_98118534.wav"
+ },
+ {
+  "id": "germany_33785483",
+  "text": "One hour. Two planets. Zero plan.",
+  "voice": {
+   "kokoro": "am_onyx",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/germany_33785483.wav"
+ },
+ {
+  "id": "brazil_20761658",
+  "text": "I vote we run!",
+  "voice": {
+   "kokoro": "pm_alex",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "scared",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/brazil_20761658.wav"
+ },
+ {
+  "id": "uk_40417282",
+  "text": "Run where? There's two of everything now.",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "normal",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/uk_40417282.wav"
+ },
+ {
+  "id": "japan_59904702",
+  "text": "This happened before. Long ago.",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/japan_59904702.wav"
+ },
+ {
+  "id": "japan_08877503",
+  "text": "A planet called Theia hit the young Earth.",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "normal",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/japan_08877503.wav"
+ },
+ {
+  "id": "japan_72033204",
+  "text": "The pieces made our Moon.",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/japan_72033204.wav"
+ },
+ {
+  "id": "france_30591392",
+  "text": "So if two Earths hit... we become a MOON?!",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/france_30591392.wav"
+ },
+ {
+  "id": "japan_82634133",
+  "text": "We become dust. Then maybe a moon.",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "normal",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/japan_82634133.wav"
+ },
+ {
+  "id": "france_82594992",
+  "text": "I am too beautiful to be dust.",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "crying",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/france_82594992.wav"
+ },
+ {
+  "id": "canada_37112903",
+  "text": "Sorry, sorry, are you okay?",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/canada_37112903.wav"
+ },
+ {
+  "id": "usa_41681656",
+  "text": "Relax. I talk to him. Me to me. Easy.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/usa_41681656.wav"
+ },
+ {
+  "id": "usa_62229573",
+  "text": "Hey, buddy. Me. Handsome guy. Let's talk.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/usa_62229573.wav"
+ },
+ {
+  "id": "evil_37203019",
+  "text": "I know every trick you have. I invented them.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a",
+   "pitch": -2.5,
+   "speed": 0.9,
+   "expressive": -0.15
+  },
+  "emo": "smug",
+  "delivery": "slow",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/evil_37203019.wav"
+ },
+ {
+  "id": "usa_14827340",
+  "text": "Okay... free burgers?",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/usa_14827340.wav"
+ },
+ {
+  "id": "evil_43409086",
+  "text": "Already ate.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a",
+   "pitch": -2.5,
+   "speed": 0.9,
+   "expressive": -0.15
+  },
+  "emo": "normal",
+  "delivery": "slow",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/evil_43409086.wav"
+ },
+ {
+  "id": "usa_05617218",
+  "text": "Fireworks show?",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/usa_05617218.wav"
+ },
+ {
+  "id": "evil_07130199",
+  "text": "Boring.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a",
+   "pitch": -2.5,
+   "speed": 0.9,
+   "expressive": -0.15
+  },
+  "emo": "normal",
+  "delivery": "slow",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/evil_07130199.wav"
+ },
+ {
+  "id": "usa_05204478",
+  "text": "Then SAY SORRY and go home!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "angry",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/usa_05204478.wav"
+ },
+ {
+  "id": "evil_33533728",
+  "text": "\"Sorry\"? We never say sorry. You know that.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a",
+   "pitch": -2.5,
+   "speed": 0.9,
+   "expressive": -0.15
+  },
+  "emo": "smug",
+  "delivery": "slow",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/evil_33533728.wav"
+ },
+ {
+  "id": "uk_12939883",
+  "text": "He has a point. You've never said it once.",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "normal",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/uk_12939883.wav"
+ },
+ {
+  "id": "usa_00464066",
+  "text": "Because I'm never wrong!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "angry",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/usa_00464066.wav"
+ },
+ {
+  "id": "canada_28024815",
+  "text": "Sorry... but everybody is wrong sometimes.",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "sad",
+  "delivery": "whisper",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/canada_28024815.wav"
+ },
+ {
+  "id": "germany_35479091",
+  "text": "The Planet Pusher. Very German. Very big.",
+  "voice": {
+   "kokoro": "am_onyx",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/germany_35479091.wav"
+ },
+ {
+  "id": "brazil_58361068",
+  "text": "Does it have a name?",
+  "voice": {
+   "kokoro": "pm_alex",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/brazil_58361068.wav"
+ },
+ {
+  "id": "germany_74965892",
+  "text": "I just said the name.",
+  "voice": {
+   "kokoro": "am_onyx",
+   "lang": "a"
+  },
+  "emo": "normal",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/germany_74965892.wav"
+ },
+ {
+  "id": "japan_06045890",
+  "text": "Earth flies around the Sun at about sixty-seven thousand miles per hour.",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/japan_06045890.wav"
+ },
+ {
+  "id": "japan_70764281",
+  "text": "To push a planet, you need more than a rocket.",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/japan_70764281.wav"
+ },
+ {
+  "id": "germany_54600532",
+  "text": "Then we need... two rockets.",
+  "voice": {
+   "kokoro": "am_onyx",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/germany_54600532.wav"
+ },
+ {
+  "id": "france_72168304",
+  "text": "My hair! My planet! My HAIR!",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "crying",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/france_72168304.wav"
+ },
+ {
+  "id": "japan_83319964",
+  "text": "Forty minutes left.",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "scared",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/japan_83319964.wav"
+ },
+ {
+  "id": "mbrazil_46608291",
+  "text": "Don't be scared. We are not with him.",
+  "voice": {
+   "kokoro": "pm_alex",
+   "lang": "a",
+   "pitch": -1.0,
+   "expressive": -0.2
+  },
+  "emo": "normal",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/mbrazil_46608291.wav"
+ },
+ {
+  "id": "brazil_49553722",
+  "text": "Why are you so... calm?",
+  "voice": {
+   "kokoro": "pm_alex",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "surprised",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/brazil_49553722.wav"
+ },
+ {
+  "id": "mbrazil_17165179",
+  "text": "In our world, running is against the law.",
+  "voice": {
+   "kokoro": "pm_alex",
+   "lang": "a",
+   "pitch": -1.0,
+   "expressive": -0.2
+  },
+  "emo": "normal",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/mbrazil_17165179.wav"
+ },
+ {
+  "id": "brazil_51333407",
+  "text": "That's the worst thing I ever heard.",
+  "voice": {
+   "kokoro": "pm_alex",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "shock",
+  "delivery": "whisper",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/brazil_51333407.wav"
+ },
+ {
+  "id": "mgermany_01871003",
+  "text": "The machine is on the Moon. Between our worlds.",
+  "voice": {
+   "kokoro": "am_onyx",
+   "lang": "a",
+   "pitch": -1.0,
+   "expressive": -0.15
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/mgermany_01871003.wav"
+ },
+ {
+  "id": "mjapan_08241628",
+  "text": "Its power comes from his mask. Break the mask, stop the machine.",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a",
+   "pitch": -1.0,
+   "expressive": -0.15
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/mjapan_08241628.wav"
+ },
+ {
+  "id": "usa_37158882",
+  "text": "Then we go to the Moon. All of us.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/usa_37158882.wav"
+ },
+ {
+  "id": "canada_52417497",
+  "text": "Sorry... can I come too?",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "whisper",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/canada_52417497.wav"
+ },
+ {
+  "id": "usa_08699085",
+  "text": "Buddy, you're the first name on the list.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/usa_08699085.wav"
+ },
+ {
+  "id": "evilm_11935021",
+  "text": "You came. Good. Watch your world end with me.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a",
+   "pitch": -2.5,
+   "speed": 0.9,
+   "expressive": -0.15
+  },
+  "emo": "smug",
+  "delivery": "slow",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/evilm_11935021.wav"
+ },
+ {
+  "id": "mgermany_04064004",
+  "text": "Now! Together!",
+  "voice": {
+   "kokoro": "am_onyx",
+   "lang": "a",
+   "pitch": -1.0,
+   "expressive": -0.15
+  },
+  "emo": "angry",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/mgermany_04064004.wav"
+ },
+ {
+  "id": "mjapan_71287157",
+  "text": "We can't get out!",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a",
+   "pitch": -1.0,
+   "expressive": -0.15
+  },
+  "emo": "scared",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/mjapan_71287157.wav"
+ },
+ {
+  "id": "mbrazil_71229536",
+  "text": "We came to help you... and we can't!",
+  "voice": {
+   "kokoro": "pm_alex",
+   "lang": "a",
+   "pitch": -1.0,
+   "expressive": -0.2
+  },
+  "emo": "crying",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/mbrazil_71229536.wav"
+ },
+ {
+  "id": "evilm_50929445",
+  "text": "Mirror friends. Always one step slow.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a",
+   "pitch": -2.5,
+   "speed": 0.9,
+   "expressive": -0.15
+  },
+  "emo": "smug",
+  "delivery": "slow",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/evilm_50929445.wav"
+ },
+ {
+  "id": "japan_58727796",
+  "text": "Their air is touching ours! The magnetic shields are breaking!",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/japan_58727796.wav"
+ },
+ {
+  "id": "japan_86924188",
+  "text": "Earth's magnetic field is our invisible shield from the Sun's wind.",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "scared",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/japan_86924188.wav"
+ },
+ {
+  "id": "japan_14993029",
+  "text": "Without it... everything burns.",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "scared",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/japan_14993029.wav"
+ },
+ {
+  "id": "uk_48030331",
+  "text": "Ten minutes. Perhaps less.",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "whisper",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/uk_48030331.wav"
+ },
+ {
+  "id": "usa_61150660",
+  "text": "You're not me!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "angry",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/usa_61150660.wav"
+ },
+ {
+  "id": "evilm_67792714",
+  "text": "I'm you, if you never listen. Never say sorry. Never stop.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a",
+   "pitch": -2.5,
+   "speed": 0.9,
+   "expressive": -0.15
+  },
+  "emo": "smug",
+  "delivery": "slow",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/evilm_67792714.wav"
+ },
+ {
+  "id": "evilm_26905589",
+  "text": "Look at you. You came alone again.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a",
+   "pitch": -2.5,
+   "speed": 0.9,
+   "expressive": -0.15
+  },
+  "emo": "smug",
+  "delivery": "slow",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/evilm_26905589.wav"
+ },
+ {
+  "id": "usa_00421297",
+  "text": "No. Not this time.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/usa_00421297.wav"
+ },
+ {
+  "id": "germany_17718297",
+  "text": "Team push! Very efficient!",
+  "voice": {
+   "kokoro": "am_onyx",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/germany_17718297.wav"
+ },
+ {
+  "id": "evilm_08993133",
+  "text": "ENOUGH!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a",
+   "pitch": -2.5,
+   "speed": 0.9,
+   "expressive": -0.15
+  },
+  "emo": "angry",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/evilm_08993133.wav"
+ },
+ {
+  "id": "japan_93108887",
+  "text": "They're touching! It's too late!",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "crying",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/japan_93108887.wav"
+ },
+ {
+  "id": "usa_48424610",
+  "text": "Canada? CANADA! What are you doing?!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/usa_48424610.wav"
+ },
+ {
+  "id": "canada_89404465",
+  "text": "Fun fact, eh. I have the longest coastline in the world.",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/canada_89404465.wav"
+ },
+ {
+  "id": "canada_95273979",
+  "text": "I'm very good at holding back water. And worlds.",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/canada_95273979.wav"
+ },
+ {
+  "id": "evilm_84756606",
+  "text": "Impossible! He's just... nice!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a",
+   "pitch": -2.5,
+   "speed": 0.9,
+   "expressive": -0.15
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/evilm_84756606.wav"
+ },
+ {
+  "id": "canada_86439888",
+  "text": "Nice... is strong... too!",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/canada_86439888.wav"
+ },
+ {
+  "id": "usa_43854453",
+  "text": "You want my secret?!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/usa_43854453.wav"
+ },
+ {
+  "id": "usa_99590134",
+  "text": "I'm sorry. I was wrong. I should have listened.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "sad",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/usa_99590134.wav"
+ },
+ {
+  "id": "evilm_46245019",
+  "text": "No... don't say that word...",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a",
+   "pitch": -2.5,
+   "speed": 0.9,
+   "expressive": -0.15
+  },
+  "emo": "scared",
+  "delivery": "whisper",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/evilm_46245019.wav"
+ },
+ {
+  "id": "usa_50314119",
+  "text": "Sorry. Sorry! SORRY!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/usa_50314119.wav"
+ },
+ {
+  "id": "mgermany_18078669",
+  "text": "The engine is off! Push him home!",
+  "voice": {
+   "kokoro": "am_onyx",
+   "lang": "a",
+   "pitch": -1.0,
+   "expressive": -0.15
+  },
+  "emo": "determined",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/mgermany_18078669.wav"
+ },
+ {
+  "id": "canada_50664270",
+  "text": "Sorry, guys... I think I used all of me.",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "whisper",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/canada_50664270.wav"
+ },
+ {
+  "id": "usa_47967843",
+  "text": "No. No, no, no...",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "crying",
+  "delivery": "whisper",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/usa_47967843.wav"
+ },
+ {
+  "id": "brazil_15341299",
+  "text": "He never even got a marshmallow.",
+  "voice": {
+   "kokoro": "pm_alex",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "sad",
+  "delivery": "whisper",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/brazil_15341299.wav"
+ },
+ {
+  "id": "france_73370203",
+  "text": "He saved two worlds. And he said sorry for it.",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "sad",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/france_73370203.wav"
+ },
+ {
+  "id": "uk_60405633",
+  "text": "Bravest ball I ever knew.",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "sad",
+  "delivery": "whisper",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/uk_60405633.wav"
+ },
+ {
+  "id": "germany_13548255",
+  "text": "The Moon is still here. Both Earths are safe.",
+  "voice": {
+   "kokoro": "am_onyx",
+   "lang": "a"
+  },
+  "emo": "sad",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/germany_13548255.wav"
+ },
+ {
+  "id": "japan_91896481",
+  "text": "And the tide is back to normal. The Moon's pull only.",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "sad",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/japan_91896481.wav"
+ },
+ {
+  "id": "usa_07343822",
+  "text": "Canada... I'm sorry. I'm really sorry.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "crying",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/usa_07343822.wav"
+ },
+ {
+  "id": "usa_57243747",
+  "text": "...Buddy?",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "surprised",
+  "delivery": "whisper",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/usa_57243747.wav"
+ },
+ {
+  "id": "evilm_40010103",
+  "text": "One Earth. Next time.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a",
+   "pitch": -2.5,
+   "speed": 0.9,
+   "expressive": -0.15
+  },
+  "emo": "smug",
+  "delivery": "slow",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/evilm_40010103.wav"
  }
 ]

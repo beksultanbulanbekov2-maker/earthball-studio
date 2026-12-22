@@ -3,6 +3,7 @@
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { useThree } from "@react-three/fiber";
+import { leafTex } from "./Ep52Fx";
 
 const INK = "#111";
 function ink(g: CanvasRenderingContext2D, w = 14) { g.lineWidth = w; g.strokeStyle = INK; g.lineJoin = "round"; g.lineCap = "round"; }
@@ -62,6 +63,7 @@ const texCache = new Map<string, THREE.CanvasTexture>();
 function propTex(kind: string, text?: string) {
   const key = kind + "|" + (text || "");
   let t = texCache.get(key);
+  if (!t && kind === "leaf") { t = leafTex(true); texCache.set(key, t); }
   if (!t) {
     const c = document.createElement("canvas"); c.width = c.height = 512; const g = c.getContext("2d")!;
     (DRAW[kind] || DRAW.coffee)(g, 512, text);
@@ -70,16 +72,17 @@ function propTex(kind: string, text?: string) {
   return t;
 }
 
-export type PropState = { id: string; kind: string; x: number; y: number; z: number; s: number; rot: number; text?: string };
+export type PropState = { id: string; kind: string; x: number; y: number; z: number; s: number; rot: number; text?: string; t?: number };
 
 export const Prop: React.FC<{ p: PropState }> = ({ p }) => {
   const { camera } = useThree();
   const tex = propTex(p.kind, p.text);
+  const pulse = p.kind === "leaf" ? 1 + 0.1 * Math.max(0, Math.sin((p.t ?? 0) * 5.2)) ** 3 : 1;     // the leaf beats like a heart
   const q = useMemo(() => new THREE.Quaternion(), []);
   q.copy(camera.quaternion);
   return (
     <mesh position={[p.x, p.y, p.z]} quaternion={q} renderOrder={3}>
-      <planeGeometry args={[p.s, p.s]} />
+      <planeGeometry args={[p.s * pulse, p.s * pulse]} />
       <meshBasicMaterial map={tex} transparent alphaTest={0.05} toneMapped={false} side={THREE.DoubleSide}
         onUpdate={(m) => { (m as any).map = tex; }} />
     </mesh>

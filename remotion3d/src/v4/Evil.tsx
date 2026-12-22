@@ -5,6 +5,9 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 import { canvasTex, rng } from "./tex";
 
+// EP52 mask damage, set every frame by EBVideo from the current scene: scene time + crackAt / breakAt (scene seconds)
+export const EVFX = { ts: 0, crackAt: 999, breakAt: 999 };
+
 const PH0 = Math.PI / 2 - 0.78, PHL = 1.56, TH0 = 0.5, THL = 1.62;   // mask patch on the sphere (phi around y, theta from top)
 
 function maskTex(eyes = false) {
@@ -140,9 +143,41 @@ const MASK_GEO = new THREE.SphereGeometry(1.018, 64, 48, PH0, PHL, TH0, THL);
 const CAPE_GEO = new THREE.CylinderGeometry(0.8, 1.12, 1.4, 64, 6, true, Math.PI * 0.56, Math.PI * 0.88);
 const PAUL_GEO = new THREE.SphereGeometry(1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2);
 
+
+function crackTex() {
+  return canvasTex(1024, 1024, (g, w, h) => {
+    g.clearRect(0, 0, w, h); g.strokeStyle = "#050505"; g.lineCap = "round"; g.lineJoin = "round"; const r = rng(77);
+    const main = [[512, 60], [540, 220], [488, 360], [530, 470], [500, 640], [545, 780], [512, 960]];
+    g.lineWidth = 14; g.beginPath(); main.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke();
+    g.lineWidth = 6;
+    for (const [x, y] of main.slice(1, -1)) for (let k = 0; k < 2; k++) {
+      g.beginPath(); g.moveTo(x, y); let px = x, py = y; const dx = (r() < 0.5 ? -1 : 1) * (40 + r() * 60);
+      for (let j = 0; j < 3; j++) { px += dx * (0.6 + r() * 0.5); py += (r() - 0.4) * 60; g.lineTo(px, py); } g.stroke();
+    }
+    g.strokeStyle = "rgba(255,255,255,0.55)"; g.lineWidth = 3; g.beginPath(); main.forEach(([x, y], i) => (i ? g.lineTo(x + 8, y) : g.moveTo(x + 8, y))); g.stroke();
+  });
+}
+const CRACK_MAT = (() => ({ m: null as any }))();
+function crackMat() { if (!CRACK_MAT.m) CRACK_MAT.m = new THREE.MeshBasicMaterial({ map: crackTex(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -8 }); return CRACK_MAT.m; }
+
+// one half of the mask (side -1 = left as seen from the front), used when it breaks and on the throne-room floor
+const HALF_GEO = { [-1]: new THREE.SphereGeometry(1.018, 32, 48, PH0, PHL / 2, TH0, THL), [1]: new THREE.SphereGeometry(1.018, 32, 48, PH0 + PHL / 2, PHL / 2, TH0, THL) } as any;
+// uv of a phi-half covers 0..1 of its own slice; remap so each half shows its half of the mask picture
+for (const s of [-1, 1]) { const uv = HALF_GEO[s].attributes.uv as THREE.BufferAttribute; for (let i = 0; i < uv.count; i++) uv.setX(i, 0.5 * uv.getX(i) + (s > 0 ? 0.5 : 0)); uv.needsUpdate = true; }
+const HALF_MATS: any = {};
+export const MaskHalf: React.FC<{ side: number; eye?: number; opacity?: number }> = ({ side, eye = 0, opacity = 1 }) => {
+  const k = side > 0 ? "r" : "l";
+  if (!HALF_MATS[k]) HALF_MATS[k] = new THREE.MeshStandardMaterial({ map: maskTex(), emissiveMap: eyeTex(), emissive: new THREE.Color("#7dff95"), metalness: 0.35, roughness: 0.38,
+    transparent: true, alphaTest: 0.5, side: THREE.DoubleSide });
+  const m = HALF_MATS[k]; m.emissiveIntensity = 2.6 * eye; m.opacity = opacity;
+  // centre the half on its own origin (the mask patch sits on the sphere front at z ~ 1)
+  return <group position={[0, 0, -0.85]}><mesh geometry={HALF_GEO[side]} material={m} /></group>;
+};
+
 export const EvilGear: React.FC<{ t: number; talk: number; holo?: boolean }> = ({ t, talk, holo = false }) => {
   const m = mats(holo);
-  if (!holo) m.mask.emissiveIntensity = 1.8 + 1.6 * Math.min(1, talk) + 0.25 * Math.sin(t * 3.1);
+  if (!holo) m.mask.emissiveIntensity = (1.8 + 1.6 * Math.min(1, talk) + 0.25 * Math.sin(t * 3.1)) * (EVFX.ts >= EVFX.crackAt ? 0.6 + 0.4 * (Math.sin(t * 40) > 0 ? 1 : 0) : 1);
+  if (!holo && crackMat()) crackMat().opacity = Math.min(1, Math.max(0, (EVFX.ts - EVFX.crackAt) / 0.5));
   else { const fl = 0.84 + 0.06 * Math.sin(t * 23) + 0.05 * Math.sin(t * 7.7); for (const key of ["cape", "leather"]) m[key].opacity = fl; }
   const sway = 0.035 * Math.sin(t * 1.3), flare = 1 + 0.02 * Math.sin(t * 1.7 + 1);
   return (
@@ -162,9 +197,12 @@ export const EvilGear: React.FC<{ t: number; talk: number; holo?: boolean }> = (
           {[-0.25, 0, 0.25].map((z) => <mesh key={z} position={[s * 0.02, 0.24, z]}><sphereGeometry args={[0.035, 10, 8]} /><primitive object={m.steelD} attach="material" /></mesh>)}
         </group>))}
       {/* strap around the head */}
-      <mesh position={[0, 0.2, 0]} rotation={[Math.PI / 2 + 0.12, 0, 0]} material={m.leather}><torusGeometry args={[0.985, 0.05, 10, 64]} /></mesh>
-      {/* the mask */}
+      {/* (only around the back: the front of a full ring poked through the mask as a brown line, EP52 QA) */}
+      <group position={[0, 0.2, 0]} rotation={[Math.PI / 2 + 0.12, 0, 0]}><group rotation={[0, 0, Math.PI / 2 + 0.95]}>
+        <mesh material={m.leather}><torusGeometry args={[0.985, 0.05, 10, 64, Math.PI * 2 - 1.9]} /></mesh></group></group>
+      {/* the mask (+ a crack that grows after crackAt) */}
       <mesh geometry={MASK_GEO} material={m.mask} />
+      {!holo && EVFX.ts >= EVFX.crackAt ? <mesh geometry={MASK_GEO} material={crackMat()} scale={1.003} /> : null}
       {/* clasps + chain */}
       {[-1, 1].map((s) => (
         <group key={s} position={[s * 0.46, -0.62, 0.78]} rotation={[Math.PI / 2 - 0.65, 0, 0]}>
