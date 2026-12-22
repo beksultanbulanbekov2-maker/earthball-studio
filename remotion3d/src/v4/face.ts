@@ -99,7 +99,11 @@ function mouth(g: CanvasRenderingContext2D, cx: number, cy: number, s: number, e
 export function faceTexture(emo: string, blink: number, vis: string, lx: number, ly: number, sleepy = false): THREE.CanvasTexture {
   const b = Math.round(blink * 4) / 4, qx = Math.round(lx * 4) / 4, qy = Math.round(ly * 2) / 2;
   const key = `${emo}|${b}|${vis}|${qx}|${qy}|${sleepy ? 1 : 0}`;
-  const hit = cache.get(key); if (hit) return hit;
+  const hit = cache.get(key);
+  if (hit) { cache.delete(key); cache.set(key, hit); return hit; }        // LRU touch
+  // EP52 fix: the cache grew without limit over a long render tab (hundreds of 512px GPU textures), and the GL
+  // texture memory ran out: random textures went black (the Moon) or wrong. Keep the newest 96, free the rest.
+  while (cache.size >= 96) { const k0 = cache.keys().next().value as string; cache.get(k0)?.dispose(); cache.delete(k0); }
   const c = document.createElement("canvas"); c.width = c.height = FACE_PX;
   const g = c.getContext("2d")!;
   const S = FACE_PX;
