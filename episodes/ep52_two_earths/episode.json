@@ -128,7 +128,7 @@
   }
  },
  "tail": 1.0,
- "line_gap": 0.45,
+ "line_gap": 0.75,
  "script": [
   {
    "scene": "beach",
@@ -990,6 +990,50 @@
   {
    "together": [
     {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       3.7,
+       1.45,
+       -0.4
+      ],
+      "look": [
+       2.4,
+       1.45,
+       -1.7
+      ],
+      "to_pos": [
+       1.1,
+       1.5,
+       -0.4
+      ],
+      "fov": 44,
+      "hold": 2.6
+     }
+    },
+    {
+     "sfx": "boom",
+     "vol": 0.5
+    },
+    {
+     "look": {
+      "usa": null,
+      "canada": null,
+      "japan": null,
+      "brazil": null,
+      "france": null,
+      "uk": null,
+      "germany": null
+     }
+    },
+    {
+     "wait": 2.6
+    }
+   ]
+  },
+  {
+   "together": [
+    {
      "scene_opt": {
       "moonAt": 0.0
      }
@@ -1660,6 +1704,55 @@
   {
    "together": [
     {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -2.6,
+       3.4,
+       2.6
+      ],
+      "look": [
+       -5.0,
+       1.3,
+       -3.2
+      ],
+      "to_pos": [
+       -3.0,
+       3.1,
+       1.8
+      ],
+      "fov": 46,
+      "hold": 2.8
+     }
+    },
+    {
+     "sfx": "rise",
+     "vol": 0.7
+    },
+    {
+     "shake": 0.012,
+     "at": 0.8,
+     "dur": 2.0
+    },
+    {
+     "look": {
+      "usa": null,
+      "canada": null,
+      "japan": null,
+      "brazil": null,
+      "france": null,
+      "uk": null,
+      "germany": null
+     }
+    },
+    {
+     "wait": 2.8
+    }
+   ]
+  },
+  {
+   "together": [
+    {
      "scene_opt": {
       "launchAt": 0.2
      }
@@ -1890,6 +1983,40 @@
     },
     {
      "wait": 3.4
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -1.5,
+       0.35,
+       5.6
+      ],
+      "look": [
+       6.0,
+       12.0,
+       -70.0
+      ],
+      "to_pos": [
+       1.5,
+       0.4,
+       5.0
+      ],
+      "fov": 62,
+      "hold": 3.0
+     }
+    },
+    {
+     "sfx": "thunder",
+     "at": 0.6,
+     "vol": 0.5
+    },
+    {
+     "wait": 3.0
     }
    ]
   },
@@ -2314,6 +2441,39 @@
   {
    "together": [
     {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -2.6,
+       1.0,
+       2.0
+      ],
+      "look": [
+       -4.4,
+       1.0,
+       -1.6
+      ],
+      "to_pos": [
+       -3.9,
+       1.0,
+       -0.4
+      ],
+      "fov": 56,
+      "hold": 2.4
+     }
+    },
+    {
+     "sfx": "portal",
+     "vol": 0.6
+    },
+    {
+     "wait": 2.4
+    }
+   ]
+  },
+  {
+   "together": [
+    {
      "flash": 0.3
     },
     {
@@ -2497,6 +2657,39 @@
     },
     {
      "wait": 4.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       2.2,
+       0.35,
+       4.8
+      ],
+      "look": [
+       0.4,
+       3.4,
+       -7.4
+      ],
+      "to_pos": [
+       1.3,
+       0.4,
+       3.6
+      ],
+      "fov": 54,
+      "hold": 3.0
+     }
+    },
+    {
+     "sfx": "dun",
+     "vol": 0.5
+    },
+    {
+     "wait": 3.0
     }
    ]
   },
@@ -3588,6 +3781,60 @@
    ]
   },
   {
+   "together": [
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -4.6,
+       0.7,
+       3.4
+      ],
+      "look": [
+       -2.8,
+       1.2,
+       0.6
+      ],
+      "to_pos": [
+       -1.6,
+       0.7,
+       3.2
+      ],
+      "to_look": [
+       -0.6,
+       1.5,
+       0.2
+      ],
+      "fov": 50,
+      "hold": 3.0
+     }
+    },
+    {
+     "emo": {
+      "usa": "surprised",
+      "japan": "surprised",
+      "brazil": "surprised",
+      "france": "surprised",
+      "uk": "surprised",
+      "germany": "surprised"
+     }
+    },
+    {
+     "look": {
+      "usa": "canada",
+      "japan": "canada",
+      "brazil": "canada",
+      "france": "canada",
+      "uk": "canada",
+      "germany": "canada"
+     }
+    },
+    {
+     "wait": 3.0
+    }
+   ]
+  },
+  {
    "music": "tension",
    "vol": 0.9
   },
@@ -4110,6 +4357,39 @@
   },
   {
    "wait": 5.0
+  },
+  {
+   "together": [
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0.0,
+       0.8,
+       3.6
+      ],
+      "look": [
+       0.0,
+       3.0,
+       -30.0
+      ],
+      "to_pos": [
+       0.0,
+       0.85,
+       3.0
+      ],
+      "fov": 60,
+      "hold": 3.4
+     }
+    },
+    {
+     "sfx": "chime",
+     "vol": 0.25
+    },
+    {
+     "wait": 3.4
+    }
+   ]
   },
   {
    "say": "brazil",
