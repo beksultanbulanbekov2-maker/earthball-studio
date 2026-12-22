@@ -94,7 +94,7 @@ function eyeTex() {   // emissive map: only the eye slits
 
 function capeTex() {
   return canvasTex(1024, 512, (g, w, h) => {
-    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#2f8a42"); gr.addColorStop(0.6, "#1c5a2a"); gr.addColorStop(1, "#0d2a14");
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#3fbf5a"); gr.addColorStop(0.6, "#24803a"); gr.addColorStop(1, "#12451f");
     g.fillStyle = gr; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 14; i++) {                         // vertical folds: dark valley + light crest
       const x = (i + 0.5) * w / 14;
@@ -130,7 +130,7 @@ function mats(holo: boolean) {
       steel: new THREE.MeshStandardMaterial({ color: "#c3cad3", metalness: 0.45, roughness: 0.32 }),
       steelD: new THREE.MeshStandardMaterial({ color: "#7d8590", metalness: 0.45, roughness: 0.36 }),
       cape: new THREE.MeshStandardMaterial({ map: capeTex(), roughness: 0.85, side: THREE.DoubleSide }),
-      lining: new THREE.MeshStandardMaterial({ color: "#0b1d10", roughness: 0.9, side: THREE.BackSide }),
+      lining: new THREE.MeshStandardMaterial({ map: capeTex(), color: "#9fe0ad", emissive: new THREE.Color("#0d3a18"), roughness: 0.8, side: THREE.BackSide }),   // inside of the cape is green too (seen from the front)
       leather: new THREE.MeshStandardMaterial({ color: "#5a3a20", roughness: 0.7 }),
       gem: new THREE.MeshBasicMaterial({ color: "#5dff7a", toneMapped: false }),
       ink: new THREE.MeshBasicMaterial({ color: "#0b0b0b", side: THREE.BackSide }),
@@ -140,7 +140,8 @@ function mats(holo: boolean) {
 }
 
 const MASK_GEO = new THREE.SphereGeometry(1.018, 64, 48, PH0, PHL, TH0, THL);
-const CAPE_GEO = new THREE.CylinderGeometry(0.8, 1.12, 1.4, 64, 6, true, Math.PI * 0.56, Math.PI * 0.88);
+// wider + taller so the green cape reads from the front (owner 2026-12-22: green cape, no hood)
+const CAPE_GEO = new THREE.CylinderGeometry(0.86, 1.55, 1.75, 64, 6, true, Math.PI * 0.4, Math.PI * 1.2);
 const PAUL_GEO = new THREE.SphereGeometry(1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2);
 
 
@@ -183,7 +184,7 @@ export const EvilGear: React.FC<{ t: number; talk: number; holo?: boolean }> = (
   return (
     <group>
       {/* cape (behind), with dark lining and ink outline */}
-      <group position={[0, -0.3, -0.12]} rotation={[sway - 0.08, 0, 0]} scale={[flare, 1, flare]}>
+      <group position={[0, -0.28, -0.18]} rotation={[sway - 0.1, 0, 0]} scale={[flare, 1, flare]}>
         <mesh geometry={CAPE_GEO} material={m.cape} />
         <mesh geometry={CAPE_GEO} material={m.lining} scale={[0.985, 1, 0.985]} />
         <mesh geometry={CAPE_GEO} material={m.ink} scale={[1.03, 1.01, 1.03]} />
