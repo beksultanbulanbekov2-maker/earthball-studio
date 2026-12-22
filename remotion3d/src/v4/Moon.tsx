@@ -9,7 +9,7 @@ import { sm, glowTex, earthTex, leafTex, EngineRing, Portal, Motes } from "./Ep5
 import { MaskHalf } from "./Evil";
 
 const R01 = (i: number, k: number) => { const x = Math.sin(i * 91.7 + k * 271.3) * 43758.5453; return x - Math.floor(x); };
-const ER = 11, EY = 24, EZ = -70;                       // Earth radius / height / distance in the sky
+const ER = 11, EY = 31, EZ = -70;                       // Earth radius / height / distance in the sky
 
 type MO = { t: number; lite?: boolean; earthGap?: number; gapAt?: number; gap2?: number; touchAt?: number; apartAt?: number; fadeAt?: number;
   beamAt?: number; cageAt?: number; cageOff?: number; cagePos?: number[]; sparkAt?: number; shockAt?: number; engineOff?: number;
