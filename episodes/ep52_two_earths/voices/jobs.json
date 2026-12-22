@@ -1,0 +1,148 @@
+[
+ {
+  "id": "brazil_14907472",
+  "text": "Best night ever!",
+  "voice": {
+   "kokoro": "pm_alex",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/brazil_14907472.wav"
+ },
+ {
+  "id": "uk_78870129",
+  "text": "The sea is climbing. That's not normal.",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/uk_78870129.wav"
+ },
+ {
+  "id": "japan_51140679",
+  "text": "The tide is rising... in five seconds?!",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "scared",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/japan_51140679.wav"
+ },
+ {
+  "id": "france_00233802",
+  "text": "LOOK! THE SKY HAS TWO EARTHS!",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/france_00233802.wav"
+ },
+ {
+  "id": "usa_63592985",
+  "text": "That's... our planet. But grey. And sad.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "scared",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/usa_63592985.wav"
+ },
+ {
+  "id": "canada_84964325",
+  "text": "Sorry, but... it's getting closer.",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/canada_84964325.wav"
+ },
+ {
+  "id": "evil_03967179",
+  "text": "Hello, other world.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a",
+   "pitch": -2.5,
+   "speed": 0.9,
+   "expressive": -0.15
+  },
+  "emo": "smug",
+  "delivery": "slow",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/evil_03967179.wav"
+ },
+ {
+  "id": "usa_90259055",
+  "text": "Why does he have MY voice?!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/usa_90259055.wav"
+ },
+ {
+  "id": "evil_33532613",
+  "text": "I am USA. From the mirror Earth.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a",
+   "pitch": -2.5,
+   "speed": 0.9,
+   "expressive": -0.15
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/evil_33532613.wav"
+ },
+ {
+  "id": "evil_25152507",
+  "text": "Two Earths is one Earth too many.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a",
+   "pitch": -2.5,
+   "speed": 0.9,
+   "expressive": -0.15
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/evil_25152507.wav"
+ },
+ {
+  "id": "evil_09464224",
+  "text": "In one hour, I push them together. One world. Mine.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a",
+   "pitch": -2.5,
+   "speed": 0.9,
+   "expressive": -0.15
+  },
+  "emo": "angry",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep52_two_earths/voices/evil_09464224.wav"
+ }
+]

@@ -82,3 +82,9 @@
   shot's move (e.g. crane pull-back) so only one chunk needs a re-render.
 
 - EP51 delivered 2026-12-18 (GATE PASS, lite render). Owner (2026-12-22): "Өзүм жүктөйм", uploads EP51 himself.
+
+## EP52 (2026-12-22)
+- face.ts lid tilt sign was inverted: "sad"/"worried"/"scared" brows drew inner-low (= angry look). Fixed for EP52 on (tilt = -L.tilt*side). Frame QA caught it on Canada's sad line.
+- Countryballs keep their faces toward +z: never put a reaction camera on the sea/-z side (shows the backs). Reaction shots of a group looking at something behind them: low camera in front, looking up past them.
+- Hologram characters: unlit (MeshBasic) tinted materials + emissive flag, otherwise they render as black shapes in a night set.
+- Bundled `build_th` copies public/ at bundle time: re-bundle after changing timeline.json before rendering stills.

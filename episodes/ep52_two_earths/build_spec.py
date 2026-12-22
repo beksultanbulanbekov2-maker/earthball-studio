@@ -35,7 +35,7 @@ def cam(**k): return {"cam": k}
 
 s = []
 # ---------------- SCENE 1: cold open, night beach
-P1 = {"usa": [-1.0, 0.5], "canada": [-2.2, 0.0], "brazil": [-1.0, -1.7], "france": [1.9, -1.7], "japan": [1.8, 0.4],
+P1 = {"usa": [-1.0, 0.5], "canada": [-2.2, 0.0], "brazil": [-0.2, -1.3], "france": [1.9, -1.7], "japan": [1.8, 0.4],
       "uk": [3.0, -0.6], "germany": [-3.2, -1.1]}
 SEA = [0.4, -9.0]                       # where the hologram hangs over the water
 s += [
@@ -47,7 +47,7 @@ s += [
     {"scene_opt": {"riseAt": 0.2}}, {"sfx": "surge", "at": 0.2, "vol": 0.8},
     say("uk", "The sea is climbing. That's not normal.", "surprised", "usa", cam="two"),
     # cutaway: the water creeping up the sand toward the fire
-    cam(shot="custom", pos=[2.6, 0.55, -2.4], look=[0.0, -0.3, -9.5], to_pos=[2.2, 0.5, -3.0], to_look=[0.0, -0.25, -9.0], fov=40, hold=2.2),
+    cam(shot="custom", pos=[1.6, 0.45, -3.0], look=[0.6, -0.2, -7.5], to_pos=[1.4, 0.4, -3.6], to_look=[0.6, -0.15, -7.2], fov=46, hold=2.2),
     {"music": "tension", "vol": 0.85}, {"sfx": "surge", "at": 0.3, "vol": 0.7},
     emo(**{n: "scared" for n in P1}), look(MAIN, None), wait(2.2),
     say("japan", "The tide is rising... in five seconds?!", "scared", "uk", cam="cu"),
@@ -74,7 +74,7 @@ s += [
     say("usa", "Why does he have MY voice?!", "shock", "evil", delivery="shout", cam="cu"),
     say("evil", "I am USA. From the mirror Earth.", "smug", "usa",
         cam={"shot": "custom", "pos": [0.4, 4.6, -1.2], "look": [0.4, 4.7, -9.0], "to_pos": [0.4, 4.7, -2.2], "fov": 40}),
-    tog(cam(shot="custom", pos=[0.3, 0.8, -4.2], look=[-0.6, 0.55, 0.0], to_pos=[0.2, 0.75, -3.5], fov=40, hold=2.4),
+    tog(cam(shot="custom", pos=[-0.9, 0.45, 3.4], look=[0.0, 1.7, -6.0], to_pos=[-0.8, 0.5, 2.8], fov=48, hold=2.4),
         emo(canada="scared", brazil="shock", france="crying"),
         say("evil", "Two Earths is one Earth too many.", "smug", "usa", cam="keep")),
     say("evil", "In one hour, I push them together. One world. Mine.", "angry", "usa",

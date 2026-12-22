@@ -25,7 +25,7 @@ function eye(g: CanvasRenderingContext2D, cx: number, cy: number, w: number, h: 
   const ow = w * 0.13;
   // the eye area (ellipse) minus the lid (a tilted half-plane from the top)
   const lidY = cy - h + 2 * h * cut;                  // y of the lid edge at the eye centre
-  const tilt = L.tilt * side * h * 0.9;               // + : inner corner (towards nose) lower
+  const tilt = -L.tilt * side * h * 0.9;              // L.tilt + : inner corner (towards nose) lower = angry; - = sad (EP52 fix: sign was inverted)
   const clip = () => {
     g.beginPath();
     g.moveTo(cx - w * 1.6, lidY - tilt); g.lineTo(cx + w * 1.6, lidY + tilt);
