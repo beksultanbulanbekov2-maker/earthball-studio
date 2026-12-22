@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1920,height:1080}});await p.goto('file://'+process.argv[2]);
+await p.evaluate(()=>{for(const id of ['stars','stars2']){const g=document.getElementById(id);for(let r=0;r<9;r++)for(let c=0;c<(r%2?5:6);c++){const s=document.createElementNS('http://www.w3.org/2000/svg','circle');s.setAttribute('cx',(r%2?32:16)+c*32);s.setAttribute('cy',12+r*23);s.setAttribute('r',6);g.appendChild(s);}}});
+await p.waitForTimeout(300);await p.screenshot({path:process.argv[3]});await b.close();})();
