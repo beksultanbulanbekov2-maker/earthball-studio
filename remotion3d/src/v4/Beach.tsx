@@ -69,17 +69,17 @@ export const Beach: React.FC<{ t: number; lite?: boolean; riseAt?: number; riseD
       {lite ? <directionalLight position={[1, 2, 6]} intensity={1.3 * fl} color="#ffb070" /> : <pointLight position={[0.4, 0.8, -0.6]} intensity={14 * fl} distance={9} color="#ff9a4a" />}
       {lite ? null : <directionalLight position={[0, 3, 8]} intensity={0.45} color="#ffd0a0" />}
       {/* villain green */}
-      {gk > 0 ? <directionalLight position={[2, 9, -12]} intensity={0.35 * gk} color="#4dff7a" /> : null}
+      <directionalLight position={[2, 9, -12]} intensity={0.35 * gk} color="#4dff7a" />
       <mesh><sphereGeometry args={[100, 48, 24]} /><meshBasicMaterial map={sky} side={THREE.BackSide} toneMapped={false} fog={false} /></mesh>
       {/* Moon + the mirror Earth */}
       <mesh position={[-22, 20, -78]}><sphereGeometry args={[4.2, 48, 32]} /><meshBasicMaterial map={moonT} toneMapped={false} fog={false} /></mesh>
       <sprite position={[-22, 20, -78.5]} scale={[16, 16, 1]}><spriteMaterial map={glow} color="#bcd0ff" transparent opacity={0.45} depthWrite={false} fog={false} /></sprite>
-      {eScale > 0.001 ? (
-        <group position={[12, 18, -80]} scale={[eScale, eScale, eScale]}>
+      {(
+        <group position={[12, 18, -80]} scale={[Math.max(1e-3, eScale), Math.max(1e-3, eScale), Math.max(1e-3, eScale)]} visible={eScale > 0.001}>
           <mesh rotation={[0.3, t * 0.05, 0.15]}><sphereGeometry args={[9, 64, 40]} />
             <meshBasicMaterial map={e1} transparent opacity={ek > 0 ? Math.min(1, ek * 1.4) : 1} toneMapped={false} fog={false} /></mesh>
           <sprite scale={[30, 30, 1]}><spriteMaterial map={glow} transparent opacity={0.9 * Math.max(ek, earth0)} depthWrite={false} fog={false} /></sprite>
-        </group>) : null}
+        </group>)}
       {/* far headland silhouettes */}
       {[[-55, -92, 30, 3.2], [48, -95, 36, 4.2]].map(([x, z, w, hh], i) => (
         <mesh key={i} position={[x, -1.4, z]} scale={[w, hh, 3]}><sphereGeometry args={[0.5, 24, 12]} /><meshBasicMaterial color="#0b1430" fog={false} /></mesh>))}

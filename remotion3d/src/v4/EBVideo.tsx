@@ -117,10 +117,13 @@ export const EBVideo: React.FC = () => {
   const flash = (tl.flashes || []).reduce((a, [f0, f1]) => (f >= f0 && f < f1 ? Math.max(a, 1 - (f - f0) / (f1 - f0)) : a), 0);
   const balls: React.ReactNode[] = [];
   for (const [name, arr] of Object.entries(tl.st)) {
-    const v = arr[f]; if (!v) continue;
+    // EP52 fix: never unmount a ball between frames (Remotion tabs jump between frames; unmount/remount swapped a
+    // flag texture onto another ball). Off-stage balls stay mounted but invisible, posed at their first known state.
+    const cur = arr[f]; const v = cur ?? arr.find((x) => x);
+    if (!v) continue;
     const s: BallState = { x: v[0], y: v[1], z: v[2], turn: v[3], tilt: v[4], sq: v[5], r: v[6], emo: tl.emos[v[7]],
       blink: v[8], vis: tl.vis[v[9]], lx: v[10], ly: v[11], zombie: v[12] };
-    balls.push(<Ball key={name} flag={flags[tl.chars[name].flag]} s={s} floorY={0} kind={tl.chars[name].kind || ""} t={t} />);
+    balls.push(<group key={name} visible={!!cur}><Ball flag={flags[tl.chars[name].flag]} s={s} floorY={0} kind={tl.chars[name].kind || ""} t={t} /></group>);
   }
   const c = tl.cam[f];
   return (
