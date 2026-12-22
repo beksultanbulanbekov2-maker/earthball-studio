@@ -117,6 +117,27 @@ GEN = {"step": lambda R: step(R), "step_run": lambda R: step(R, True), "flip": f
        "hit": hit, "dun": hit, "pop": pop, "boing": boing, "slurp": slurp, "alarm": alarm, "scanner": scanner}
 
 
+def surge(R):
+    """EP52: the sea rushing up the sand: a long swelling wash of filtered noise with a low body"""
+    n = int(3.2 * SR); x = R.standard_normal(n).astype(np.float32)
+    env = np.sin(np.linspace(0, np.pi, n)) ** 1.5
+    w = _bp(x, 200, 2400) * env + 0.6 * _lp(x, 140) * env
+    return _norm(w, 0.6)
+
+
+def holo(R):
+    """EP52: villain hologram switching on: rising digital buzz + glitch ticks (no whoosh)"""
+    n = int(1.4 * SR); tt = np.arange(n) / SR
+    f = 90 + 260 * tt / tt[-1]
+    w = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.25 * _env(n, 0.05, 1.3, 1.5)
+    for k in range(9):
+        i = int(R.uniform(0, n - 900)); w[i:i + 900] += R.standard_normal(900) * 0.4 * _env(900, 0.001, 0.02)
+    return _norm(_lp(w.astype(np.float32), 5000), 0.55)
+
+
+GEN.update({"surge": surge, "holo": holo})
+
+
 def get(name, seed=0):
     if name not in GEN: raise SystemExit(f"unknown sfx '{name}' (known: {', '.join(sorted(GEN))})")
     R = np.random.default_rng(seed)
@@ -141,6 +162,20 @@ def ambience(name, dur, seed=0):
         while tt < dur - 2:
             c = _lp(chime(R), 3000) * 0.12; i = int(tt * SR); j = min(n, i + len(c)); bed[:, i:j] += c[: j - i]
             tt += R.uniform(14, 26)
+    elif name == "beach_night":          # EP52: slow waves (8-12 s swells), soft wind, campfire crackle
+        tt = np.arange(n) / SR; bed = []
+        for ch in range(2):
+            x = R.standard_normal(n).astype(np.float32)
+            sw = 0.35 + 0.65 * (0.5 + 0.5 * np.sin(2 * np.pi * tt / R.uniform(8, 12) + ch * 0.7)) ** 2
+            wav = _bp(x, 150, 1800) * sw
+            wind = _lp(np.cumsum(R.standard_normal(n).astype(np.float32)) * 0.02, 300)
+            bed.append(wav + 0.3 * wind / max(1e-6, np.abs(wind).max()))
+        bed = np.array(bed, np.float32)
+        k = 0
+        while k < n - 400:                                   # fire crackles
+            k += int(R.uniform(0.03, 0.35) * SR); a = R.uniform(0.2, 1.0)
+            c = R.standard_normal(300).astype(np.float32) * _env(300, 0.0005, 0.006) * a * 3.0
+            j = min(n, k + 300); bed[:, k:j] += c[: j - k]
     else:
         raise SystemExit(f"unknown ambience '{name}'")
     bed *= 0.0316 / max(1e-6, np.sqrt(np.mean(bed ** 2)))

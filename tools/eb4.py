@@ -360,7 +360,8 @@ def char_frame(ep, name, t, prev):
         elif style == "hop": ph = el / 0.42 * math.pi; y = abs(math.sin(ph)) * 0.35 * r * 2; sq *= 1 + 0.08 * math.sin(ph * 2)
         elif style == "shuffle": tilt = 0.16 * math.sin(el * 2.6 + sd)
     if zom > 0.5 and not mv: tilt += 0.09 * math.sin(t * 1.3 + sd) * zom
-    y += ep.ground(x, z, t)
+    y += ep.ground(x, z, t) + float(c["cfg"].get("fly", 0.0))
+    if c["cfg"].get("fly"): y += 0.06 * r * math.sin(t * 1.1 + sd)          # flying/hologram: slow float
     for (t0, du, h) in c["hops"]:
         if t0 <= t < t0 + du: k = (t - t0) / du; y += 4 * k * (1 - k) * h; sq *= 1 + 0.1 * math.sin(k * math.pi * 2)
     for (t0, a) in c["impulses"]:
@@ -520,6 +521,9 @@ def build_shots(ep):
     k = 0
     for ln in ep.lines:
         if ln.get("cam") == "keep": continue
+        if isinstance(ln.get("cam"), dict):       # a line with its own custom camera (EP52: hologram shots)
+            cuts.append({"t": ln["t0"] - 0.05, **ln["cam"], "shot": ln["cam"].get("shot", "custom"), "subj": ln["who"], "other": ln["to"],
+                         "forced": True, "fov": ln["cam"].get("fov")}); continue
         if any(c.get("forced") and c.get("hold") and c["t"] - 0.05 <= ln["t0"] < c["t"] + c["hold"] for c in cuts): continue
         shot = ln["cam"] if isinstance(ln.get("cam"), str) else SHOTS[(k + H(ep.seed)) % len(SHOTS)]
         if ln["loud"] and shot not in ("cu",): shot = "cu"
@@ -672,7 +676,7 @@ def main():
             tr.append(v)
         if any(tr): props.append({"id": pid, "kind": lst[0]["kind"], "text": lst[0].get("text"), "tr": tr})
     W, Hh = (1920, 1080) if ep.land else (1080, 1920)
-    tl = {"fps": ep.fps, "w": W, "h": Hh, "n": n, "chars": {k: {"flag": ep.chars[k]["cfg"]["flag"]} for k in st},
+    tl = {"fps": ep.fps, "w": W, "h": Hh, "n": n, "chars": {k: {"flag": ep.chars[k]["cfg"]["flag"], "kind": ep.chars[k]["cfg"].get("kind", "")} for k in st},
           "emos": EMOS, "vis": VIS, "scenes": scenes, "cam": cam, "st": st, "caps": caps if spec.get("captions", True) else [],
           "shakes": [[int((s0 - t0) * ep.fps), int((s1 - t0) * ep.fps), amp] for (s0, s1, amp) in ep.shakes if s1 > t0 and s0 < t1],
           "flashes": [[int((s0 - t0) * ep.fps), int((s1 - t0) * ep.fps)] for (s0, s1) in ep.flashes if s1 > t0 and s0 < t1],

@@ -43,6 +43,17 @@ def clean(text):
     return re.sub(r"\s+", " ", t).strip()
 
 
+def pitch_post(j):
+    """optional voice "pitch" in semitones (EP52 Evil USA = USA voice, darker): pitch shift, same length."""
+    st = float(j["voice"].get("pitch", 0.0))
+    if not st or not os.path.exists(j["out"]): return
+    import soundfile as sf, subprocess
+    sr = sf.info(j["out"]).samplerate; k = 2 ** (st / 12); tmp = j["out"] + ".p.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", j["out"], "-af", f"asetrate={sr * k:.0f},aresample={sr},atempo={1 / k:.5f}",
+                    "-c:a", "pcm_s16le", tmp], check=True)
+    os.replace(tmp, j["out"])
+
+
 def main():
     jobs = json.load(open(sys.argv[1], encoding="utf-8"))
     todo = [j for j in jobs if not os.path.exists(j["out"])]
@@ -56,7 +67,7 @@ def main():
             if lang not in _kok: _kok[lang] = KPipeline(lang_code=lang, repo_id="hexgrad/Kokoro-82M")
             sp = float(j["voice"].get("speed", 1.0)) * (1.12 if j.get("delivery") == "fast" else 0.9 if j.get("delivery") == "slow" else 1.0)
             w = np.concatenate([np.asarray(a, dtype=np.float32) for (_, _, a) in _kok[lang](clean(j["text"]), voice=j["voice"]["kokoro"], speed=sp)])
-            write(j["out"], w, 24000)
+            write(j["out"], w, 24000); pitch_post(j)
         return
     from chatterbox.tts import ChatterboxTTS
     from faster_whisper import WhisperModel
@@ -99,8 +110,8 @@ def main():
             if kwer < best[2]:
                 write(j["out"], kw, 24000)
                 print("voice", j["id"], f"{len(kw) / 24000:.2f}s", f"wer {kwer:.2f} (kokoro)", "CHECK BY EAR" if kwer > 0.0 else "", flush=True)
-                continue
-        write(j["out"], best[1], model.sr)
+                pitch_post(j); continue
+        write(j["out"], best[1], model.sr); pitch_post(j)
         print("voice", j["id"], f"{len(best[1]) / model.sr:.2f}s", f"wer {best[2]:.2f}", "CHECK BY EAR" if best[2] > 0.0 else "", flush=True)
 
 

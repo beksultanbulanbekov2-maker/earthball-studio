@@ -10,6 +10,7 @@ import { Ball, BallState } from "./Ball";
 import { AirportHall } from "./Airport";
 import { Security, Walkway, FoodCourt, Baggage, Gate, Cabin, Runway } from "./Sets2";
 import { Prop } from "./Props";
+import { Beach } from "./Beach";
 
 const IP = getInputProps() as any;
 const LITE = !!IP.lite;
@@ -17,7 +18,7 @@ const DBG: string = IP.dbg ?? "";
 
 export type TL = {
   fps: number; w: number; h: number; n: number;
-  chars: Record<string, { flag: string }>;
+  chars: Record<string, { flag: string; kind?: string }>;
   emos: string[]; vis: string[];
   scenes: { f0: number; f1: number; world: string; opts?: any }[];
   cam: number[][];                                   // per frame: px py pz tx ty tz fov focus
@@ -76,6 +77,7 @@ const World: React.FC<{ name: string; t: number; opts: any }> = ({ name, t, opts
   if (name === "baggage") return <Baggage t={t} lite={LITE} {...o} />;
   if (name === "gate") return <Gate t={t} lite={LITE} {...o} />;
   if (name === "cabin") return <Cabin t={t} lite={LITE} {...o} />;
+  if (name === "beach") return <Beach t={t} lite={LITE} {...o} />;
   if (name === "runway") return <Runway t={t} lite={LITE} {...o} />;
   return <AirportHall t={t} lite={LITE} {...o} />;
 };
@@ -118,7 +120,7 @@ export const EBVideo: React.FC = () => {
     const v = arr[f]; if (!v) continue;
     const s: BallState = { x: v[0], y: v[1], z: v[2], turn: v[3], tilt: v[4], sq: v[5], r: v[6], emo: tl.emos[v[7]],
       blink: v[8], vis: tl.vis[v[9]], lx: v[10], ly: v[11], zombie: v[12] };
-    balls.push(<Ball key={name} flag={flags[tl.chars[name].flag]} s={s} floorY={0} />);
+    balls.push(<Ball key={name} flag={flags[tl.chars[name].flag]} s={s} floorY={0} kind={tl.chars[name].kind || ""} t={t} />);
   }
   const c = tl.cam[f];
   return (

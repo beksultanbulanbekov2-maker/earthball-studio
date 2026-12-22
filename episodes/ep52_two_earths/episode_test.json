@@ -1,0 +1,619 @@
+{
+ "id": "ep52_two_earths",
+ "title": "Two Earths",
+ "format": "landscape",
+ "fps": 60,
+ "seed": 5201,
+ "music_db": -16,
+ "voice_takes": 2,
+ "captions": true,
+ "cast": {
+  "usa": {
+   "flag": "us",
+   "r": 0.55,
+   "voice": {
+    "kokoro": "am_fenrir",
+    "lang": "a"
+   }
+  },
+  "canada": {
+   "flag": "ca",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "am_liam",
+    "lang": "a"
+   }
+  },
+  "japan": {
+   "flag": "jp",
+   "r": 0.48,
+   "voice": {
+    "kokoro": "jm_kumo",
+    "lang": "a"
+   }
+  },
+  "brazil": {
+   "flag": "br",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "pm_alex",
+    "lang": "a",
+    "expressive": 0.1
+   }
+  },
+  "france": {
+   "flag": "fr",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "bm_fable",
+    "lang": "a",
+    "expressive": 0.1
+   }
+  },
+  "uk": {
+   "flag": "gb",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "bm_george",
+    "lang": "a"
+   }
+  },
+  "germany": {
+   "flag": "de",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "am_onyx",
+    "lang": "a"
+   }
+  },
+  "evil": {
+   "flag": "us_evil",
+   "r": 2.6,
+   "fly": 2.2,
+   "kind": "evil_holo",
+   "extra": true,
+   "voice": {
+    "kokoro": "am_fenrir",
+    "lang": "a",
+    "pitch": -2.5,
+    "speed": 0.9,
+    "expressive": -0.15
+   }
+  }
+ },
+ "tail": 0.6,
+ "script": [
+  {
+   "scene": "beach",
+   "opts": {
+    "riseDur": 7.0,
+    "rise": 0.75
+   },
+   "place": {
+    "usa": [
+     -1.0,
+     0.5
+    ],
+    "canada": [
+     -2.2,
+     0.0
+    ],
+    "brazil": [
+     -1.0,
+     -1.7
+    ],
+    "france": [
+     1.9,
+     -1.7
+    ],
+    "japan": [
+     1.8,
+     0.4
+    ],
+    "uk": [
+     3.0,
+     -0.6
+    ],
+    "germany": [
+     -3.2,
+     -1.1
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     0.4,
+     2.6,
+     7.5
+    ],
+    "look": [
+     0.4,
+     0.4,
+     -1.5
+    ],
+    "to_pos": [
+     0.2,
+     1.3,
+     4.2
+    ],
+    "to_look": [
+     0.4,
+     0.45,
+     -1.0
+    ],
+    "fov": 42,
+    "hold": 3.4
+   }
+  },
+  {
+   "music": "wonder",
+   "vol": 0.7
+  },
+  {
+   "amb": "beach_night",
+   "vol": 1.0
+  },
+  {
+   "emo": {
+    "usa": "happy",
+    "canada": "happy",
+    "brazil": "happy",
+    "france": "happy",
+    "japan": "happy",
+    "uk": "happy",
+    "germany": "happy"
+   }
+  },
+  {
+   "look": {
+    "usa": "brazil",
+    "canada": "brazil",
+    "japan": "brazil",
+    "uk": "brazil"
+   }
+  },
+  {
+   "wait": 3.4
+  },
+  {
+   "together": [
+    {
+     "say": "brazil",
+     "text": "Best night ever!",
+     "emo": "happy",
+     "to": "usa",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "brazil",
+     "dur": 0.5,
+     "h": 0.35
+    }
+   ]
+  },
+  {
+   "scene_opt": {
+    "riseAt": 0.2
+   }
+  },
+  {
+   "sfx": "surge",
+   "at": 0.2,
+   "vol": 0.8
+  },
+  {
+   "say": "uk",
+   "text": "The sea is climbing. That's not normal.",
+   "emo": "surprised",
+   "to": "usa",
+   "cam": "two"
+  },
+  {
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     2.6,
+     0.55,
+     -2.4
+    ],
+    "look": [
+     0.0,
+     -0.3,
+     -9.5
+    ],
+    "to_pos": [
+     2.2,
+     0.5,
+     -3.0
+    ],
+    "to_look": [
+     0.0,
+     -0.25,
+     -9.0
+    ],
+    "fov": 40,
+    "hold": 2.2
+   }
+  },
+  {
+   "music": "tension",
+   "vol": 0.85
+  },
+  {
+   "sfx": "surge",
+   "at": 0.3,
+   "vol": 0.7
+  },
+  {
+   "emo": {
+    "usa": "scared",
+    "canada": "scared",
+    "brazil": "scared",
+    "france": "scared",
+    "japan": "scared",
+    "uk": "scared",
+    "germany": "scared"
+   }
+  },
+  {
+   "look": {
+    "usa": null,
+    "canada": null,
+    "japan": null,
+    "brazil": null,
+    "france": null,
+    "uk": null,
+    "germany": null
+   }
+  },
+  {
+   "wait": 2.2
+  },
+  {
+   "say": "japan",
+   "text": "The tide is rising... in five seconds?!",
+   "emo": "scared",
+   "to": "uk",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "scene_opt": {
+      "earthAt": 0.4
+     }
+    },
+    {
+     "sfx": "hit",
+     "at": 0.5,
+     "vol": 0.75
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0.6,
+       0.9,
+       4.0
+      ],
+      "look": [
+       3.0,
+       6.0,
+       -40.0
+      ],
+      "to_pos": [
+       0.6,
+       1.1,
+       3.0
+      ],
+      "to_look": [
+       5.0,
+       10.0,
+       -60.0
+      ],
+      "fov": 52,
+      "hold": 4.4
+     }
+    },
+    {
+     "emo": {
+      "usa": "shock",
+      "canada": "shock",
+      "brazil": "shock",
+      "france": "shock",
+      "japan": "shock",
+      "uk": "shock",
+      "germany": "shock"
+     }
+    },
+    {
+     "say": "france",
+     "text": "LOOK! THE SKY HAS TWO EARTHS!",
+     "emo": "shock",
+     "to": "usa",
+     "delivery": "shout",
+     "lead": 1.2,
+     "cam": "keep"
+    }
+   ]
+  },
+  {
+   "wait": 1.0
+  },
+  {
+   "say": "usa",
+   "text": "That's... our planet. But grey. And sad.",
+   "emo": "scared",
+   "to": "france",
+   "cam": "cu"
+  },
+  {
+   "say": "canada",
+   "text": "Sorry, but... it's getting closer.",
+   "emo": "sad",
+   "to": "usa",
+   "cam": "cu"
+  },
+  {
+   "music": "dread",
+   "vol": 0.9
+  },
+  {
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     -3.5,
+     0.8,
+     7.0
+    ],
+    "look": [
+     2.0,
+     6.0,
+     -50.0
+    ],
+    "to_pos": [
+     -3.0,
+     1.2,
+     6.0
+    ],
+    "to_look": [
+     4.0,
+     8.0,
+     -55.0
+    ],
+    "fov": 58,
+    "hold": 3.0
+   }
+  },
+  {
+   "wait": 3.0
+  },
+  {
+   "together": [
+    {
+     "enter": "evil",
+     "from": [
+      0.4,
+      -9.0
+     ],
+     "at": [
+      0.4,
+      -9.01
+     ],
+     "style": "slide",
+     "dur": 0.05,
+     "block": false
+    },
+    {
+     "scene_opt": {
+      "greenAt": 0.0
+     }
+    },
+    {
+     "sfx": "holo",
+     "vol": 0.8
+    },
+    {
+     "flash": 0.25
+    },
+    {
+     "emo": {
+      "usa": "scared",
+      "canada": "scared",
+      "japan": "scared",
+      "brazil": "scared",
+      "france": "scared",
+      "uk": "scared",
+      "germany": "scared"
+     }
+    },
+    {
+     "look": {
+      "usa": "evil",
+      "canada": "evil",
+      "japan": "evil",
+      "brazil": "evil",
+      "france": "evil",
+      "uk": "evil",
+      "germany": "evil"
+     }
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0.2,
+       0.7,
+       2.8
+      ],
+      "look": [
+       0.4,
+       3.8,
+       -9.0
+      ],
+      "to_pos": [
+       0.3,
+       0.9,
+       1.9
+      ],
+      "to_look": [
+       0.4,
+       4.4,
+       -9.0
+      ],
+      "fov": 44,
+      "hold": 3.6
+     }
+    },
+    {
+     "say": "evil",
+     "text": "Hello, other world.",
+     "emo": "smug",
+     "to": "usa",
+     "delivery": "slow",
+     "lead": 1.0,
+     "cam": "keep"
+    }
+   ]
+  },
+  {
+   "wait": 0.3
+  },
+  {
+   "say": "usa",
+   "text": "Why does he have MY voice?!",
+   "emo": "shock",
+   "to": "evil",
+   "delivery": "shout",
+   "cam": "cu"
+  },
+  {
+   "say": "evil",
+   "text": "I am USA. From the mirror Earth.",
+   "emo": "smug",
+   "to": "usa",
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     0.4,
+     4.6,
+     -1.2
+    ],
+    "look": [
+     0.4,
+     4.7,
+     -9.0
+    ],
+    "to_pos": [
+     0.4,
+     4.7,
+     -2.2
+    ],
+    "fov": 40
+   }
+  },
+  {
+   "together": [
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0.3,
+       0.8,
+       -4.2
+      ],
+      "look": [
+       -0.6,
+       0.55,
+       0.0
+      ],
+      "to_pos": [
+       0.2,
+       0.75,
+       -3.5
+      ],
+      "fov": 40,
+      "hold": 2.4
+     }
+    },
+    {
+     "emo": {
+      "canada": "scared",
+      "brazil": "shock",
+      "france": "crying"
+     }
+    },
+    {
+     "say": "evil",
+     "text": "Two Earths is one Earth too many.",
+     "emo": "smug",
+     "to": "usa",
+     "cam": "keep"
+    }
+   ]
+  },
+  {
+   "say": "evil",
+   "text": "In one hour, I push them together. One world. Mine.",
+   "emo": "angry",
+   "to": "usa",
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     0.4,
+     3.4,
+     0.5
+    ],
+    "look": [
+     0.4,
+     4.9,
+     -9.0
+    ],
+    "to_pos": [
+     0.4,
+     3.9,
+     -1.8
+    ],
+    "fov": 46
+   }
+  },
+  {
+   "together": [
+    {
+     "sfx": "hit",
+     "vol": 0.8
+    },
+    {
+     "shake": 0.05,
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     0.4,
+     1.0,
+     6.5
+    ],
+    "look": [
+     0.4,
+     3.0,
+     -9.0
+    ],
+    "to_pos": [
+     0.4,
+     1.4,
+     8.0
+    ],
+    "fov": 50,
+    "hold": 2.6
+   }
+  },
+  {
+   "wait": 2.6
+  }
+ ]
+}
