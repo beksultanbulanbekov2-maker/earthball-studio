@@ -92,9 +92,10 @@ s += [
 N_TEST = len(s)
 exec(open(os.path.join(HERE, "spec_rest.py"), encoding="utf-8").read())
 
+LINE_GAP = float(os.environ.get("EP52_GAP", 0.45))      # tuned after voicing so the episode is >= 7:00 (rule #59)
 spec_common = {"id": "ep52_two_earths", "title": "Two Earths", "format": "landscape", "fps": 60, "seed": 5201,
                "music_db": -16, "voice_takes": 2, "captions": True, "cast": cast}
 json.dump({**spec_common, "tail": 0.6, "script": s[:N_TEST]}, open(os.path.join(HERE, "episode_test.json"), "w", encoding="utf-8"), indent=1)
 print("wrote episode_test.json:", len(s), "steps")
-json.dump({**spec_common, "tail": 1.0, "script": s}, open(os.path.join(HERE, "episode.json"), "w", encoding="utf-8"), indent=1)
+json.dump({**spec_common, "tail": 1.0, "line_gap": LINE_GAP, "script": s}, open(os.path.join(HERE, "episode.json"), "w", encoding="utf-8"), indent=1)
 print("wrote episode.json:", len(s), "steps,", sum(1 for x in json.dumps(s).split('"say"')) - 1, "lines")

@@ -128,6 +128,7 @@
   }
  },
  "tail": 1.0,
+ "line_gap": 0.45,
  "script": [
   {
    "scene": "beach",
@@ -1008,7 +1009,7 @@
    ]
   },
   {
-   "wait": 1.2
+   "wait": 2.4
   },
   {
    "together": [
@@ -2461,6 +2462,45 @@
    "wait": 4.0
   },
   {
+   "together": [
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       2.5,
+       0.4,
+       3.5
+      ],
+      "look": [
+       0.0,
+       14.0,
+       -50.0
+      ],
+      "to_pos": [
+       -2.5,
+       0.5,
+       3.0
+      ],
+      "to_look": [
+       0.0,
+       16.0,
+       -55.0
+      ],
+      "fov": 60,
+      "hold": 4.0
+     }
+    },
+    {
+     "sfx": "thunder",
+     "at": 1.5,
+     "vol": 0.4
+    },
+    {
+     "wait": 4.0
+    }
+   ]
+  },
+  {
    "say": "evilm",
    "text": "You came. Good. Watch your world end with me.",
    "emo": "smug",
@@ -2731,6 +2771,40 @@
    "cam": "cu"
   },
   {
+   "together": [
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0.0,
+       0.6,
+       4.5
+      ],
+      "look": [
+       0.0,
+       20.0,
+       -60.0
+      ],
+      "to_pos": [
+       0.0,
+       0.7,
+       3.6
+      ],
+      "fov": 52,
+      "hold": 3.0
+     }
+    },
+    {
+     "sfx": "thunder",
+     "at": 0.8,
+     "vol": 0.6
+    },
+    {
+     "wait": 3.0
+    }
+   ]
+  },
+  {
    "music": "tension",
    "vol": 1.0
   },
@@ -2769,8 +2843,42 @@
     },
     {
      "shake": 0.025,
-     "dur": 4.0
+     "dur": 6.0
     },
+    {
+     "emo": {
+      "evilm": "angry"
+     }
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       2.6,
+       0.5,
+       -1.4
+      ],
+      "look": [
+       0.05,
+       0.8,
+       -2.85
+      ],
+      "to_pos": [
+       2.2,
+       0.55,
+       -1.0
+      ],
+      "fov": 44,
+      "hold": 2.0
+     }
+    },
+    {
+     "wait": 2.0
+    }
+   ]
+  },
+  {
+   "together": [
     {
      "say": "usa",
      "text": "You're not me!",
@@ -3447,6 +3555,39 @@
    }
   },
   {
+   "together": [
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0.0,
+       0.5,
+       5.5
+      ],
+      "look": [
+       0.0,
+       12.0,
+       -40.0
+      ],
+      "to_pos": [
+       0.0,
+       0.6,
+       4.5
+      ],
+      "fov": 62,
+      "hold": 3.5
+     }
+    },
+    {
+     "sfx": "thunder",
+     "vol": 0.5
+    },
+    {
+     "wait": 3.5
+    }
+   ]
+  },
+  {
    "music": "tension",
    "vol": 0.9
   },
@@ -3875,11 +4016,11 @@
        4.0
       ],
       "fov": 60,
-      "hold": 4.6
+      "hold": 6.0
      }
     },
     {
-     "wait": 4.6
+     "wait": 6.0
     }
    ]
   },
@@ -3968,7 +4109,7 @@
    }
   },
   {
-   "wait": 3.4
+   "wait": 5.0
   },
   {
    "say": "brazil",
@@ -4051,6 +4192,35 @@
    "text": "Canada... I'm sorry. I'm really sorry.",
    "emo": "crying",
    "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0.0,
+       0.6,
+       6.0
+      ],
+      "look": [
+       0.0,
+       1.6,
+       -20.0
+      ],
+      "to_pos": [
+       0.0,
+       0.7,
+       5.0
+      ],
+      "fov": 50,
+      "hold": 2.4
+     }
+    },
+    {
+     "wait": 2.4
+    }
+   ]
   },
   {
    "together": [

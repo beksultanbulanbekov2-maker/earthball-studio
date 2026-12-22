@@ -35,7 +35,7 @@ s += [
     wait(1.4),
     tog({"scene_opt": {"moonAt": 0.0}}, {"sfx": "chime", "at": 1.2, "vol": 0.5},
         say("japan", "The pieces made our Moon.", "happy", "usa", cam="keep")),
-    wait(1.2),
+    wait(2.4),
     tog(emo(france="shock"), say("france", "So if two Earths hit... we become a MOON?!", "shock", "japan", delivery="shout", cam="cu")),
     say("japan", "We become dust. Then maybe a moon.", "normal", "france", cam="two"),
     {"music": "comedy", "vol": 0.7},
@@ -157,6 +157,8 @@ s += [
     {"music": "dread", "vol": 1.0}, {"amb": "moon", "vol": 1.0}, {"flash": 0.3}, {"sfx": "portal", "vol": 0.6},
     emo(**{n: "scared" for n in MAIN}), emo(**{n: "determined" for n in MIRROR}), emo(evilm="smug"),
     look(MAIN + MIRROR, "evilm"), wait(4.0),
+    tog(cam(shot="custom", pos=[2.5, 0.4, 3.5], look=[0.0, 14.0, -50.0], to_pos=[-2.5, 0.5, 3.0], to_look=[0.0, 16.0, -55.0], fov=60, hold=4.0),
+        {"sfx": "thunder", "at": 1.5, "vol": 0.4}, wait(4.0)),
     say("evilm", "You came. Good. Watch your world end with me.", "smug", "usa", delivery="slow", cam=MOONCAM),
     tog(say("mgermany", "Now! Together!", "angry", "mjapan", delivery="shout", cam="cu")),
     tog({"scene_opt": {"beamAt": 0.0}}, {"sfx": "zap", "vol": 0.8}, {"hop": MIRROR, "dur": 0.4, "h": 0.15},
@@ -174,13 +176,16 @@ s += [
     say("japan", "Earth's magnetic field is our invisible shield from the Sun's wind.", "scared", "usa", cam="keep"),
     say("japan", "Without it... everything burns.", "scared", "usa", cam="keep"),
     say("uk", "Ten minutes. Perhaps less.", "worried", "usa", delivery="whisper", cam="cu"),
+    tog(cam(shot="custom", pos=[0.0, 0.6, 4.5], look=[0.0, 20.0, -60.0], to_pos=[0.0, 0.7, 3.6], fov=52, hold=3.0), {"sfx": "thunder", "at": 0.8, "vol": 0.6}, wait(3.0)),
 ]
 
 # ---------------- SCENE 8: USA vs USA
 s += [
     {"music": "tension", "vol": 1.0},
     tog({"move": "usa", "to": [-0.3, -2.3], "style": "run"}, look(["usa"], "evilm"), emo(usa="angry")),
-    tog({"scene_opt": {"sparkAt": 0.0}}, {"sfx": "zap", "vol": 0.7}, {"shake": 0.025, "dur": 4.0},
+    tog({"scene_opt": {"sparkAt": 0.0}}, {"sfx": "zap", "vol": 0.7}, {"shake": 0.025, "dur": 6.0}, emo(evilm="angry"),
+        cam(shot="custom", pos=[2.6, 0.5, -1.4], look=[0.05, 0.8, -2.85], to_pos=[2.2, 0.55, -1.0], fov=44, hold=2.0), wait(2.0)),
+    tog(
         say("usa", "You're not me!", "angry", "evilm", delivery="shout",
             cam={"shot": "custom", "pos": [1.5, 0.9, 0.9], "look": [0.05, 0.8, -2.85], "to_pos": [1.3, 0.85, 0.3], "fov": 42})),
     say("evilm", "I'm you, if you never listen. Never say sorry. Never stop.", "smug", "usa", delivery="slow",
@@ -226,6 +231,7 @@ s += [
     say("evilm", "Impossible! He's just... nice!", "shock", "canada", delivery="shout", cam=MOONCAM),
     say("canada", "Nice... is strong... too!", "determined", "usa",
         cam={"shot": "custom", "pos": [0.6, 2.6, 2.6], "look": [0.0, 4.0, -0.9], "to_pos": [0.5, 2.8, 2.0], "fov": 46}),
+    tog(cam(shot="custom", pos=[0.0, 0.5, 5.5], look=[0.0, 12.0, -40.0], to_pos=[0.0, 0.6, 4.5], fov=62, hold=3.5), {"sfx": "thunder", "vol": 0.5}, wait(3.5)),
     {"music": "tension", "vol": 0.9},
     say("usa", "You want my secret?!", "determined", "evilm", delivery="shout", cam="cu"),
     tog(look(["usa"], "germany"), emo(usa="sad"), wait(0.6)),
@@ -253,7 +259,7 @@ s += [
         cam={"shot": "custom", "pos": [-0.5, 2.8, 2.2], "look": [0.0, 4.0, -0.9], "to_pos": [-0.4, 3.0, 1.6], "fov": 44}),
     say("usa", "No. No, no, no...", "crying", "canada", delivery="whisper", cam="cu"),
     tog({"scene_opt": {"dissolveAt": 0.0, "fadeAt": 1.2}}, {"hide": "canada", "at": 0.4}, {"sfx": "sparkle", "vol": 0.8}, {"music": "off"},
-        cam(shot="custom", pos=[0.0, 0.9, 4.6], look=[0.0, 6.0, -20.0], to_pos=[0.0, 1.0, 4.0], fov=60, hold=4.6), wait(4.6)),
+        cam(shot="custom", pos=[0.0, 0.9, 4.6], look=[0.0, 6.0, -20.0], to_pos=[0.0, 1.0, 4.0], fov=60, hold=6.0), wait(6.0)),
     {"black": 1.0},
 ]
 
@@ -262,7 +268,7 @@ P10 = {"usa": [0.0, 0.7], "brazil": [-1.3, 0.3], "france": [1.3, 0.2], "uk": [2.
 s += [
     {"scene": "beach", "opts": {"morning": True, "fireOut": True}, "place": P10,
      "cam": {"shot": "custom", "pos": [0.0, 1.8, 7.0], "look": [0.0, 0.7, -2.0], "to_pos": [0.0, 1.2, 4.6], "fov": 46, "hold": 4.0}},
-    {"music": "heart", "vol": 0.7}, {"amb": "beach_night", "vol": 0.7}, emo(**{n: "sad" for n in P10}), look(list(P10), None), wait(3.4),
+    {"music": "heart", "vol": 0.7}, {"amb": "beach_night", "vol": 0.7}, emo(**{n: "sad" for n in P10}), look(list(P10), None), wait(5.0),
     say("brazil", "He never even got a marshmallow.", "sad", "usa", delivery="whisper", cam="cu"),
     say("france", "He saved two worlds. And he said sorry for it.", "sad", "brazil", cam="cu"),
     say("uk", "Bravest ball I ever knew.", "sad", "france", delivery="whisper", cam="cu"),
@@ -270,6 +276,7 @@ s += [
     say("japan", "And the tide is back to normal. The Moon's pull only.", "sad", "usa", cam="cu"),
     tog(look(list(P10), None), cam(shot="custom", pos=[0.3, 0.5, 2.4], look=[0.0, 2.6, -10.0], to_pos=[0.3, 0.55, 2.0], fov=50, hold=1.6), wait(1.0)),
     say("usa", "Canada... I'm sorry. I'm really sorry.", "crying", None, cam="cu"),
+    tog(cam(shot="custom", pos=[0.0, 0.6, 6.0], look=[0.0, 1.6, -20.0], to_pos=[0.0, 0.7, 5.0], fov=50, hold=2.4), wait(2.4)),
     # a glowing maple leaf floats down in front of USA
     tog({"prop": {"id": "leaf", "kind": "leaf", "at": [0.6, 3.6, 0.9], "to": [0.5, 0.75, 1.35], "move_dur": 4.0, "size": 0.45}, "dur": 99},
         {"sfx": "sparkle", "vol": 0.5}, {"music": "wonder", "vol": 0.7}, look(list(P10), "usa"), emo(usa="surprised"),

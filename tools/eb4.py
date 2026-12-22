@@ -204,7 +204,7 @@ class Episode:
             if st.get("then"): self.set_emo(name, t + lead + dur, st["then"])
             if st.get("delivery") == "shout" or st.get("emo") in ("shock", "surprised"):
                 c["impulses"].append((t + lead, 0.14))
-            return lead + dur + float(st.get("gap", 0.22))
+            return lead + dur + float(st.get("gap", self.spec.get("line_gap", 0.22)))
         if "scene_opt" in st:     # change a set option at this moment, e.g. {"xrayAt": 0.8} (seconds from now)
             sc = self.scenes[-1]
             for k, v in st["scene_opt"].items(): sc["opts"][k] = round(t - sc["t"] + float(v), 3)
