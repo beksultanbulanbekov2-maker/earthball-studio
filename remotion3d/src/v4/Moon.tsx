@@ -17,7 +17,7 @@ type MO = { t: number; lite?: boolean; earthGap?: number; gapAt?: number; gap2?:
 
 export const Moon: React.FC<MO> = ({ t, lite, earthGap = 5, gapAt = 999, gap2 = 2, touchAt = 999, apartAt = 999, fadeAt = 999, beamAt = 999,
   cageAt = 999, cageOff = 999, cagePos = [2.9, 0.4], sparkAt = 999, shockAt = 999, engineOff = 999, shieldAt = 999, glowUp = 999,
-  dissolveAt = 999, portal2At = 999, portal2Off = 999 }) => {
+  dissolveAt = 999, portal2At = 999, portal2Off = 999, noEngine = false }) => {
   const sky = useMemo(() => canvasTex(2048, 1024, (g, w, h) => {
     g.fillStyle = "#010103"; g.fillRect(0, 0, w, h); const r = rng(91);
     for (let i = 0; i < 2600; i++) { const s = r() < 0.05 ? 3 : 1.5; g.fillStyle = `rgba(255,255,255,${0.2 + r() * 0.8})`; g.fillRect(r() * w, r() * h * 0.62, s, s); }
@@ -95,8 +95,8 @@ export const Moon: React.FC<MO> = ({ t, lite, earthGap = 5, gapAt = 999, gap2 = 
         if (Math.abs(x) < 6 && z > -8) return null;
         return <mesh key={i} position={[x, s * 0.3, z]} scale={[s * 1.3, s * 0.7, s]} castShadow={!lite}><dodecahedronGeometry args={[1, 1]} /><meshStandardMaterial color="#7b7d82" roughness={1} /></mesh>; })}
       {/* the Collider Engine + its beam into the sky between the planets */}
-      <EngineRing t={t} pos={[0.4, 4.0, -7.4]} R={3.0} on={1} power={eng} />
-      <mesh position={[0.2, EY / 2 + 2.5, (EZ - 7.4) / 2]} rotation={[Math.atan2(EZ + 7.4, EY - 4) + Math.PI / 2, 0, 0]} visible={eng > 0.02}>
+      <EngineRing t={t} pos={[0.4, 4.0, -7.4]} R={3.0} on={noEngine ? 0 : 1} power={eng} />
+      <mesh position={[0.2, EY / 2 + 2.5, (EZ - 7.4) / 2]} rotation={[Math.atan2(EZ + 7.4, EY - 4) + Math.PI / 2, 0, 0]} visible={eng > 0.02 && !noEngine}>
         <cylinderGeometry args={[0.12, 0.12, Math.hypot(EY - 4, EZ + 7.4), 12, 1, true]} /><meshBasicMaterial color="#7dff95" transparent opacity={0.75 * eng} toneMapped={false} depthWrite={false} fog={false} /></mesh>
       {/* mirror team beams to the machine */}
       {beamK > 0 ? [-0.9, 0, 0.9].map((dx, i) => {

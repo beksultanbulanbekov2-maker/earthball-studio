@@ -1,0 +1,95 @@
+{
+ "id": "ep52_thumb",
+ "title": "thumb",
+ "format": "landscape",
+ "fps": 60,
+ "seed": 5,
+ "captions": false,
+ "cast": {
+  "usa": {
+   "flag": "us",
+   "r": 0.62,
+   "voice": {
+    "kokoro": "am_fenrir",
+    "lang": "a"
+   }
+  },
+  "canada": {
+   "flag": "ca",
+   "r": 0.58,
+   "voice": {
+    "kokoro": "am_liam",
+    "lang": "a"
+   }
+  },
+  "evilm": {
+   "flag": "us_evil",
+   "r": 1.6,
+   "kind": "evil",
+   "extra": true,
+   "voice": {
+    "kokoro": "am_fenrir",
+    "lang": "a",
+    "pitch": -2.5,
+    "speed": 0.9,
+    "expressive": -0.15
+   }
+  }
+ },
+ "tail": 0.2,
+ "script": [
+  {
+   "scene": "moon",
+   "opts": {
+    "touchAt": -99,
+    "earthGap": -1.2,
+    "noEngine": true
+   },
+   "place": {
+    "evilm": [
+     0.4,
+     -2.2
+    ],
+    "usa": [
+     -1.55,
+     0.9
+    ],
+    "canada": [
+     2.35,
+     0.9
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     0.4,
+     0.95,
+     5.6
+    ],
+    "look": [
+     0.4,
+     2.6,
+     -8.0
+    ],
+    "fov": 44,
+    "hold": 3.0
+   }
+  },
+  {
+   "emo": {
+    "usa": "shock",
+    "canada": "determined",
+    "evilm": "angry"
+   }
+  },
+  {
+   "look": {
+    "usa": "evilm",
+    "canada": "evilm"
+   }
+  },
+  {
+   "wait": 3.0
+  }
+ ]
+}
