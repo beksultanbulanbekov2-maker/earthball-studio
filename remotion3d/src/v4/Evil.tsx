@@ -140,8 +140,20 @@ function mats(holo: boolean) {
 }
 
 const MASK_GEO = new THREE.SphereGeometry(1.018, 64, 48, PH0, PHL, TH0, THL);
-// wider + taller so the green cape reads from the front (owner 2026-12-22: green cape, no hood)
+// wider + taller so the green cape reads from the front (owner 2026-12-22: green cape + green hood)
 const CAPE_GEO = new THREE.CylinderGeometry(0.86, 1.55, 1.75, 64, 6, true, Math.PI * 0.4, Math.PI * 1.2);
+// green cloth hood (owner 2026-12-22: hood like the reference villain): shell around back/top/sides with a face opening,
+// plus a front brim over the forehead so the mask sits in a shadowed hood
+const HOOD_R = 1.17, HOOD_A = 0.74;
+const HOOD_GEO = new THREE.SphereGeometry(HOOD_R, 64, 40, Math.PI / 2 + HOOD_A, Math.PI * 2 - 2 * HOOD_A, 0, 2.15);
+const BRIM_GEO = new THREE.SphereGeometry(HOOD_R, 48, 16, Math.PI / 2 - HOOD_A, 2 * HOOD_A, 0, 0.72);
+const HOOD_IN: any = {};
+function hoodIn(holo: boolean) {
+  const k = holo ? "h" : "s";
+  if (!HOOD_IN[k]) HOOD_IN[k] = holo ? new THREE.MeshBasicMaterial({ color: "#0d3a1c", side: THREE.BackSide, transparent: true, opacity: 0.85 })
+    : new THREE.MeshStandardMaterial({ color: "#16502a", roughness: 0.95, side: THREE.BackSide });
+  return HOOD_IN[k];
+}
 const PAUL_GEO = new THREE.SphereGeometry(1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2);
 
 
@@ -188,6 +200,15 @@ export const EvilGear: React.FC<{ t: number; talk: number; holo?: boolean }> = (
         <mesh geometry={CAPE_GEO} material={m.cape} />
         <mesh geometry={CAPE_GEO} material={m.lining} scale={[0.985, 1, 0.985]} />
         <mesh geometry={CAPE_GEO} material={m.ink} scale={[1.03, 1.01, 1.03]} />
+      </group>
+      {/* hood: outer green cloth, dark inside, ink outline; slightly peaked */}
+      <group position={[0, 0.1, -0.06]} scale={[1, 1.12, 1]}>
+        <mesh geometry={HOOD_GEO} material={m.cape} />
+        <mesh geometry={HOOD_GEO} material={hoodIn(holo)} scale={0.985} />
+        <mesh geometry={HOOD_GEO} material={m.ink} scale={1.03} />
+        <mesh geometry={BRIM_GEO} material={m.cape} />
+        <mesh geometry={BRIM_GEO} material={hoodIn(holo)} scale={0.985} />
+        <mesh geometry={BRIM_GEO} material={m.ink} scale={1.03} />
       </group>
       {/* pauldrons: two layered steel shells per shoulder */}
       {[-1, 1].map((s) => (
