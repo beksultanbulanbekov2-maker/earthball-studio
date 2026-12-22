@@ -80,3 +80,5 @@
 - Container restarts kill foreground waits: final encode/QC must run detached (setsid nohup) with a DONE marker in its log.
 - Adding a camera shot shifts every later automatic shot (seeded by shot index): fix a late problem by changing an existing
   shot's move (e.g. crane pull-back) so only one chunk needs a re-render.
+
+- EP51 delivered 2026-12-18 (GATE PASS, lite render). Owner (2026-12-22): "Өзүм жүктөйм", uploads EP51 himself.
