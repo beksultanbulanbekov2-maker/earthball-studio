@@ -1,0 +1,166 @@
+<!DOCTYPE html><html><head><style>
+body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#05070a;font-family:Inter}
+.t{position:absolute;left:60px;top:44px;color:#fff;font:900 46px Inter}
+.t span{color:#5dff7a}
+.s{position:absolute;left:62px;top:104px;color:#9aa3ad;font:500 22px Inter;line-height:34px}
+</style></head><body>
+<svg width="1920" height="1080" style="position:absolute;left:0;top:0">
+<defs>
+ <radialGradient id="bg" cx="50%" cy="48%" r="70%"><stop offset="0" stop-color="#14241a"/><stop offset=".45" stop-color="#0a110d"/><stop offset="1" stop-color="#030405"/></radialGradient>
+ <radialGradient id="aura" cx="50%" cy="50%" r="50%"><stop offset=".35" stop-color="#2dff60" stop-opacity=".22"/><stop offset=".7" stop-color="#1a9a3a" stop-opacity=".07"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+ <filter id="fabric" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".9 .18" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .22 0" result="a"/><feComposite in="a" in2="SourceGraphic" operator="in" result="t"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge></filter>
+ <filter id="brushed" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".004 .9" numOctaves="2" seed="9" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .18 0" result="a"/><feComposite in="a" in2="SourceGraphic" operator="in" result="t"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="7"/></filter>
+ <filter id="soft3"><feGaussianBlur stdDeviation="3"/></filter>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="cape" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8a42"/><stop offset=".55" stop-color="#1c5a2a"/><stop offset="1" stop-color="#0b2511"/></linearGradient>
+ <linearGradient id="lining" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e2414"/><stop offset="1" stop-color="#040b06"/></linearGradient>
+ <linearGradient id="steel" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#f2f5f8"/><stop offset=".3" stop-color="#b7bec7"/><stop offset=".52" stop-color="#7d8692"/><stop offset=".56" stop-color="#5a626d"/><stop offset=".8" stop-color="#8a939e"/><stop offset="1" stop-color="#2e333b"/></linearGradient>
+ <linearGradient id="steelD" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa3ae"/><stop offset=".5" stop-color="#5b636e"/><stop offset="1" stop-color="#22262c"/></linearGradient>
+ <linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e4a2c"/><stop offset=".5" stop-color="#4a2f1a"/><stop offset="1" stop-color="#26170b"/></linearGradient>
+ <radialGradient id="sphere" cx="36%" cy="28%" r="80%"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".35" stop-color="#fff" stop-opacity=".05"/><stop offset=".7" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>
+ <radialGradient id="rim" cx="20%" cy="35%" r="85%"><stop offset=".86" stop-color="#5dff7a" stop-opacity="0"/><stop offset="1" stop-color="#5dff7a" stop-opacity=".55"/></radialGradient>
+ <radialGradient id="eyeg"><stop offset="0" stop-color="#b6ffc2" stop-opacity="1"/><stop offset=".35" stop-color="#3dff6a" stop-opacity=".8"/><stop offset="1" stop-color="#00ff40" stop-opacity="0"/></radialGradient>
+ <pattern id="flag" width="420" height="420" patternUnits="userSpaceOnUse" x="-210" y="-30">
+  <rect width="420" height="420" fill="#646a73"/>
+  <g fill="#1d4a28"><rect y="0" width="420" height="32"/><rect y="64.6" width="420" height="32"/><rect y="129" width="420" height="32"/><rect y="194" width="420" height="32"/><rect y="258" width="420" height="32"/><rect y="323" width="420" height="32"/><rect y="388" width="420" height="32"/></g>
+  <rect width="200" height="226" fill="#2b3036"/><g id="stars" fill="#aab2ba"></g>
+ </pattern>
+ <clipPath id="ballclip"><circle r="210"/></clipPath>
+ <clipPath id="maskclip"><path id="maskP" d="M0 -172 C78 -172 128 -128 134 -52 C140 20 124 82 92 124 C64 158 30 172 0 172 C-30 172 -64 158 -92 124 C-124 82 -140 20 -134 -52 C-128 -128 -78 -172 0 -172 Z"/></clipPath>
+</defs>
+<rect width="1920" height="1080" fill="url(#bg)"/>
+<!-- distant stars -->
+<g id="bgstars" fill="#cfe"></g>
+<g transform="translate(980,590)">
+ <circle r="520" fill="url(#aura)"/>
+ <ellipse cx="0" cy="372" rx="400" ry="40" fill="#000" opacity=".75" filter="url(#soft)"/>
+ <ellipse cx="0" cy="372" rx="300" ry="18" fill="#2dff60" opacity=".12" filter="url(#soft)"/>
+
+ <!-- ===== CAPE BACK ===== -->
+ <g filter="url(#fabric)">
+  <path d="M-190 -70 C-300 30 -370 190 -395 345 Q-345 372 -290 342 Q-238 378 -176 346 Q-112 380 -52 348 Q0 374 52 348 Q112 380 176 346 Q238 378 290 342 Q345 372 395 345 C370 190 300 30 190 -70 Z" fill="url(#cape)" stroke="#06140a" stroke-width="7"/>
+ </g>
+ <!-- fold valleys -->
+ <g stroke="#07180c" stroke-width="22" fill="none" opacity=".55" filter="url(#soft)" stroke-linecap="round">
+  <path d="M-205 40 C-250 160 -280 260 -290 342"/><path d="M-150 130 C-170 220 -178 290 -176 346"/>
+  <path d="M-80 200 C-70 260 -58 310 -52 348"/><path d="M80 200 C70 260 58 310 52 348"/>
+  <path d="M150 130 C170 220 178 290 176 346"/><path d="M205 40 C250 160 280 260 290 342"/>
+ </g>
+ <!-- fold highlights -->
+ <g stroke="#56c26a" stroke-width="10" fill="none" opacity=".35" filter="url(#soft3)" stroke-linecap="round">
+  <path d="M-245 70 C-300 180 -330 270 -345 350"/><path d="M-180 120 C-210 210 -228 290 -235 355"/>
+  <path d="M-110 210 C-110 270 -112 320 -112 362"/><path d="M0 220 C0 280 0 330 0 352"/>
+  <path d="M110 210 C110 270 112 320 112 362"/><path d="M180 120 C210 210 228 290 235 355"/><path d="M245 70 C300 180 330 270 345 350"/>
+ </g>
+ <!-- lining peeking at hem -->
+ <path d="M-395 345 Q-345 372 -290 342 Q-238 378 -176 346 Q-112 380 -52 348 Q0 374 52 348 Q112 380 176 346 Q238 378 290 342 Q345 372 395 345 L392 330 Q345 355 290 326 Q238 360 176 330 Q112 362 52 332 Q0 356 -52 332 Q-112 362 -176 330 Q-238 360 -290 326 Q-345 355 -392 330 Z" fill="url(#lining)"/>
+ <!-- silver trim + stitching -->
+ <path d="M-392 330 Q-345 355 -290 326 Q-238 360 -176 330 Q-112 362 -52 332 Q0 356 52 332 Q112 362 176 330 Q238 360 290 326 Q345 355 392 330" fill="none" stroke="#aeb6bf" stroke-width="7"/>
+ <path d="M-386 318 Q-345 343 -290 314 Q-238 348 -176 318 Q-112 350 -52 320 Q0 344 52 320 Q112 350 176 318 Q238 348 290 314 Q345 343 386 318" fill="none" stroke="#c9d1d8" stroke-width="2" stroke-dasharray="7 6" opacity=".7"/>
+ <!-- side edge trims -->
+ <path d="M-190 -70 C-300 30 -370 190 -395 345" fill="none" stroke="#aeb6bf" stroke-width="6"/>
+ <path d="M190 -70 C300 30 370 190 395 345" fill="none" stroke="#aeb6bf" stroke-width="6"/>
+
+ <!-- ===== PAULDRONS ===== -->
+ <g id="pl">
+  <path d="M-150 -20 C-230 -40 -300 0 -312 70 C-262 46 -205 44 -160 62 Z" fill="url(#steel)" stroke="#111" stroke-width="6" filter="url(#brushed)"/>
+  <path d="M-160 30 C-235 22 -290 60 -300 118 C-255 98 -205 98 -165 112 Z" fill="url(#steelD)" stroke="#111" stroke-width="6" filter="url(#brushed)"/>
+  <path d="M-168 86 C-232 84 -276 112 -284 160 C-246 146 -206 146 -172 156 Z" fill="url(#steelD)" stroke="#111" stroke-width="6"/>
+  <path d="M-160 -12 C-225 -28 -285 2 -300 56" fill="none" stroke="#fff" stroke-width="3" opacity=".55"/>
+  <g fill="#2a2f36" stroke="#c9d0d7" stroke-width="1.5"><circle cx="-282" cy="52" r="6"/><circle cx="-235" cy="40" r="6"/><circle cx="-274" cy="104" r="6"/><circle cx="-226" cy="95" r="6"/><circle cx="-262" cy="150" r="5"/></g>
+ </g>
+ <use href="#pl" transform="scale(-1,1)"/>
+
+ <!-- ===== BALL ===== -->
+ <g filter="url(#fabric)"><circle r="210" fill="url(#flag)"/></g>
+ <circle r="210" fill="url(#sphere)"/>
+ <circle r="210" fill="url(#rim)"/>
+
+ <!-- strap with buckles -->
+ <g clip-path="url(#ballclip)">
+  <path d="M-215 -58 Q0 -98 215 -58 L215 -26 Q0 -66 -215 -26 Z" fill="url(#leather)" stroke="#1a0f06" stroke-width="4"/>
+  <path d="M-215 -50 Q0 -90 215 -50" fill="none" stroke="#c9a37a" stroke-width="2" stroke-dasharray="6 5" opacity=".8"/>
+  <path d="M-215 -34 Q0 -74 215 -34" fill="none" stroke="#c9a37a" stroke-width="2" stroke-dasharray="6 5" opacity=".8"/>
+ </g>
+ <g id="bk"><rect x="-176" y="-80" width="30" height="44" rx="5" fill="none" stroke="url(#steel)" stroke-width="8"/><rect x="-176" y="-80" width="30" height="44" rx="5" fill="none" stroke="#111" stroke-width="2"/><rect x="-164" y="-76" width="6" height="36" fill="#9aa3ae"/></g>
+ <use href="#bk" transform="scale(-1,1)"/>
+
+ <!-- ===== MASK ===== -->
+ <ellipse cx="10" cy="14" rx="140" ry="178" fill="#000" opacity=".55" filter="url(#soft)"/>
+ <g>
+  <use href="#maskP" fill="url(#steel)" filter="url(#brushed)"/>
+  <g clip-path="url(#maskclip)">
+   <!-- forehead plate -->
+   <path d="M-140 -60 C-90 -86 -40 -96 0 -98 C40 -96 90 -86 140 -60 L140 -200 L-140 -200 Z" fill="#d9dee4" opacity=".35"/>
+   <path d="M-140 -60 C-90 -86 -40 -96 0 -98 C40 -96 90 -86 140 -60" fill="none" stroke="#3a4049" stroke-width="3"/>
+   <!-- engraved ornament on forehead -->
+   <g fill="none" stroke="#4a515b" stroke-width="2.2" opacity=".9">
+    <path d="M0 -160 L0 -110"/><path d="M0 -140 C-20 -150 -40 -140 -48 -122 C-40 -128 -24 -130 -10 -124"/><path d="M0 -140 C20 -150 40 -140 48 -122 C40 -128 24 -130 10 -124"/>
+    <path d="M-62 -118 C-80 -132 -100 -126 -108 -108"/><path d="M62 -118 C80 -132 100 -126 108 -108"/>
+    <circle cx="0" cy="-104" r="6" fill="#2fbf4f" stroke="#1d2a20" filter="url(#glow)"/>
+   </g>
+   <!-- cheek plates (darker sides) -->
+   <path d="M-140 -10 C-100 -2 -70 20 -56 60 C-48 90 -40 130 -30 180 L-160 180 Z" fill="#000" opacity=".22"/>
+   <path d="M140 -10 C100 -2 70 20 56 60 C48 90 40 130 30 180 L160 180 Z" fill="#000" opacity=".32"/>
+   <path d="M-140 -10 C-100 -2 -70 20 -56 60 C-48 90 -40 130 -30 180" fill="none" stroke="#2e333b" stroke-width="3"/>
+   <path d="M140 -10 C100 -2 70 20 56 60 C48 90 40 130 30 180" fill="none" stroke="#2e333b" stroke-width="3"/>
+   <path d="M-138 -6 C-98 2 -68 24 -54 64" fill="none" stroke="#fff" stroke-width="1.5" opacity=".5"/>
+   <!-- nose ridge -->
+   <path d="M0 -60 L14 50 L0 64 L-14 50 Z" fill="#000" opacity=".22"/>
+   <path d="M0 -60 L-14 50 L0 64 Z" fill="#fff" opacity=".28"/>
+   <!-- side vents -->
+   <g fill="#0b0d10" stroke="#c9d0d7" stroke-width="1.2"><rect x="-108" y="54" width="34" height="7" rx="3.5"/><rect x="-104" y="70" width="32" height="7" rx="3.5"/><rect x="-99" y="86" width="28" height="7" rx="3.5"/>
+   <rect x="74" y="54" width="34" height="7" rx="3.5"/><rect x="72" y="70" width="32" height="7" rx="3.5"/><rect x="71" y="86" width="28" height="7" rx="3.5"/></g>
+   <!-- mouth slit -->
+   <path d="M-46 104 Q0 96 46 104" fill="none" stroke="#0b0d10" stroke-width="8" stroke-linecap="round"/>
+   <path d="M-44 112 Q0 104 44 112" fill="none" stroke="#fff" stroke-width="2" opacity=".45"/>
+   <!-- chin plate -->
+   <path d="M-56 132 Q0 120 56 132" fill="none" stroke="#2e333b" stroke-width="3"/>
+   <!-- scratches -->
+   <g stroke="#fff" stroke-width="1.3" opacity=".55" fill="none"><path d="M-96 -132 L-70 -118"/><path d="M-90 -126 L-76 -116"/><path d="M84 18 L112 -2"/><path d="M-30 146 L-6 138"/><path d="M40 -150 L58 -140"/></g>
+   <!-- specular streak -->
+   <ellipse cx="-56" cy="-110" rx="24" ry="70" transform="rotate(30 -56 -110)" fill="#fff" opacity=".35" filter="url(#soft)"/>
+  </g>
+  <!-- bevel -->
+  <use href="#maskP" fill="none" stroke="#111" stroke-width="8"/>
+  <path d="M0 -164 C72 -164 120 -122 126 -52 C132 16 117 76 87 116 C60 149 28 163 0 163 C-28 163 -60 149 -87 116 C-117 76 -132 16 -126 -52 C-120 -122 -72 -164 0 -164 Z" fill="none" stroke="#e9eef3" stroke-width="2.5" opacity=".6"/>
+  <!-- rivets -->
+  <g fill="url(#steelD)" stroke="#111" stroke-width="2"><circle cx="-122" cy="-60" r="7"/><circle cx="122" cy="-60" r="7"/><circle cx="-118" cy="30" r="6.5"/><circle cx="118" cy="30" r="6.5"/><circle cx="-80" cy="136" r="6"/><circle cx="80" cy="136" r="6"/><circle cx="0" cy="-160" r="6"/></g>
+  <!-- brow ridge -->
+  <path d="M-112 -52 L-12 -30 L0 -16 L12 -30 L112 -52 L108 -36 L14 -12 L0 2 L-14 -12 L-108 -36 Z" fill="url(#steelD)" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M-110 -50 L-12 -28 L0 -15 L12 -28 L110 -50" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/>
+  <!-- eye sockets + eyes -->
+  <path d="M-104 -30 L-22 -10 L-30 14 L-98 2 Z" fill="#040605" stroke="#111" stroke-width="3"/>
+  <path d="M104 -30 L22 -10 L30 14 L98 2 Z" fill="#040605" stroke="#111" stroke-width="3"/>
+  <circle cx="-62" cy="-4" r="62" fill="url(#eyeg)" opacity=".55"/><circle cx="62" cy="-4" r="62" fill="url(#eyeg)" opacity=".55"/>
+  <path d="M-94 -22 L-30 -6 L-35 8 L-90 -2 Z" fill="#7dff95" filter="url(#glow)"/>
+  <path d="M94 -22 L30 -6 L35 8 L90 -2 Z" fill="#7dff95" filter="url(#glow)"/>
+  <path d="M-80 -14 L-46 -6" stroke="#eaffee" stroke-width="3" stroke-linecap="round"/><path d="M80 -14 L46 -6" stroke="#eaffee" stroke-width="3" stroke-linecap="round"/>
+ </g>
+
+ <!-- ball outline + rim -->
+ <circle r="210" fill="none" stroke="#06080a" stroke-width="9"/>
+ <path d="M150 -146 A210 210 0 0 1 196 76" fill="none" stroke="#7dff95" stroke-width="4" opacity=".7" filter="url(#soft3)"/>
+
+ <!-- ===== CHAIN + CLASPS ===== -->
+ <g id="chain" fill="none" stroke="url(#steel)" stroke-width="5"></g>
+ <g id="cl"><circle cx="-168" cy="178" r="30" fill="url(#steel)" stroke="#111" stroke-width="5"/><circle cx="-168" cy="178" r="20" fill="none" stroke="#3a4049" stroke-width="2"/>
+  <path d="M-168 162 L-163 173 L-151 174 L-160 181 L-157 193 L-168 186 L-179 193 L-176 181 L-185 174 L-173 173 Z" fill="#2fbf4f" stroke="#0d3a18" stroke-width="1.5" filter="url(#glow)"/></g>
+ <use href="#cl" transform="scale(-1,1)"/>
+
+ <!-- particles -->
+ <g id="parts" fill="#7dff95" filter="url(#glow)"></g>
+</g>
+</svg>
+<div class="t">EVIL USA <span>· mirror universe</span></div>
+<div class="s">EP52 villain · design v5 (detail pass, no horns)<br>steel mask strapped on · green cape with folds, lining &amp; trim<br>pauldrons · chain clasp · green eyes · grey-green flag</div>
+<script>
+const NS='http://www.w3.org/2000/svg';
+const st=document.getElementById('stars');for(let r=0;r<9;r++)for(let c=0;c<(r%2?5:6);c++){const s=document.createElementNS(NS,'circle');s.setAttribute('cx',(r%2?34:17)+c*34);s.setAttribute('cy',13+r*25);s.setAttribute('r',6.5);st.appendChild(s);}
+let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const bs=document.getElementById('bgstars');for(let i=0;i<260;i++){const s=document.createElementNS(NS,'circle');s.setAttribute('cx',R()*1920);s.setAttribute('cy',R()*1080);s.setAttribute('r',R()*1.6+.3);s.setAttribute('opacity',R()*.7+.1);bs.appendChild(s);}
+const ch=document.getElementById('chain');for(let i=0;i<=14;i++){const t=i/14,x=-140+280*t,y=190+60*4*t*(1-t);const e=document.createElementNS(NS,'ellipse');e.setAttribute('cx',x);e.setAttribute('cy',y);e.setAttribute('rx',i%2?9:6);e.setAttribute('ry',i%2?6:9);ch.appendChild(e);}
+const p=document.getElementById('parts');for(let i=0;i<46;i++){const a=R()*6.283,d=250+R()*260;const s=document.createElementNS(NS,'circle');s.setAttribute('cx',Math.cos(a)*d);s.setAttribute('cy',Math.sin(a)*d*.8-60);s.setAttribute('r',R()*3+1);s.setAttribute('opacity',R()*.7+.2);p.appendChild(s);}
+</script>
+</body></html>
