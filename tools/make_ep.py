@@ -158,12 +158,21 @@ def main():
     enc = (["-c:v", "h264_nvenc", "-preset", "p6", "-rc", "vbr", "-cq", "19", "-b:v", "0", "-maxrate", "12M", "-bufsize", "24M"] if has_nvenc()
            else ["-c:v", "libx264", "-preset", "slow", "-crf", "18", "-maxrate", "12M", "-bufsize", "24M"])
     f1080 = os.path.join(out, f"{eid}{'_' + a.name if a.name else ''}_1080p.mp4"); f720 = f1080.replace("_1080p", "_720p")
-    g = 0.0
-    for _ in range(4):                       # AAC can add inter-sample peaks: measure the real file, lower until <= -1.2 dBTP
-        mux(vid, master, f1080, enc, g)
-        tp = true_peak(f1080); print(f"true peak after AAC: {tp:.2f} dBTP (gain {g:+.2f} dB)", flush=True)
-        if tp <= -1.2: break
-        g -= tp + 1.3
+    # AAC overshoot is not monotonic in gain (EP52: 0 dB -> -0.6 dBTP, -0.7 dB -> +1.9 dBTP), so never loop full video encodes.
+    # Instead: oversampled limiter on the master, test-encode the AUDIO only, pick the first setting that passes, encode video once.
+    best = None
+    for vol, lim in ((0.0, 0.70), (0.6, 0.63), (1.0, 0.60), (1.4, 0.56), (0.0, 0.50)):
+        cand = master + f".v{vol}.wav"; m4a = cand + ".m4a"
+        run(["ffmpeg", "-v", "error", "-y", "-i", master, "-af", f"volume={vol}dB,aresample=192000,alimiter=limit={lim}:attack=0.5:release=50:level=false,aresample=48000",
+             "-c:a", "pcm_s16le", cand])
+        run(["ffmpeg", "-v", "error", "-y", "-i", cand, "-c:a", "aac", "-b:a", "320k", "-ar", "48000", m4a])
+        eb = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", m4a, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
+        I = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", eb)[-1]); tp = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", eb)[-1])
+        print(f"audio test vol {vol:+.1f} lim {lim}: {I:.1f} LUFS, {tp:.1f} dBTP", flush=True)
+        if tp <= -1.2 and -15.0 <= I <= -13.0: best = m4a; break
+    best = best or m4a
+    run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-i", best, "-map", "0:v", "-map", "1:a", "-r", "60"] + enc +
+        ["-pix_fmt", "yuv420p", "-c:a", "copy", "-shortest", "-movflags", "+faststart", f1080])
     run(["ffmpeg", "-v", "error", "-y", "-i", f1080, "-vf", "scale=1280:-2:flags=lanczos", "-r", "60", "-c:v", "libx264", "-preset", "slow",
          "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", f720])
     rep = os.path.join(out, "QC.txt"); open(rep, "w").write(f"EARTHBALL auto QC {eid} {time.strftime('%Y-%m-%d %H:%M')}\n\n")

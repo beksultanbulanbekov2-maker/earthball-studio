@@ -19,14 +19,14 @@ for r, a in ((180, 70), (110, 120), (55, 210)): d.ellipse((640-r, 110-r*1.2, 640
 im.alpha_composite(L.filter(ImageFilter.GaussianBlur(32)))
 L = layer(); d = ImageDraw.Draw(L)
 for side in (-1, 1):
-    for k in range(8):
+    for k in range(5):
         x, y = 640+side*6, 30+k*26; pts = [(x, y)]
         for j in range(4): x += side*random.uniform(16, 36); y += random.uniform(-16, 16); pts.append((x, y))
         d.line(pts, fill=(255, 110, 20, 255), width=6); d.line(pts, fill=(255, 235, 150, 255), width=2)
 im.alpha_composite(L.filter(ImageFilter.GaussianBlur(5))); im.alpha_composite(L)
 L = layer(); d = ImageDraw.Draw(L)
 for b in range(6):
-    x, y = 640, 110; ang = [-2.8, -2.2, -0.9, -0.3, 0.4, 2.7][b]; pts = [(x, y)]
+    x, y = 640, 110; ang = [-2.8, -2.2, -0.9, -0.3, -0.05, -3.1][b]; pts = [(x, y)]
     for j in range(7): x += math.cos(ang)*random.uniform(22, 44)+random.uniform(-14, 14); y += math.sin(ang)*random.uniform(10, 26)+random.uniform(-14, 14); pts.append((x, y))
     d.line(pts, fill=(235, 245, 255, 255), width=4)
 G = L.filter(ImageFilter.GaussianBlur(9)); im.alpha_composite(G); im.alpha_composite(G); im.alpha_composite(L)
