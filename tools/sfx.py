@@ -290,3 +290,37 @@ def ambience(name, dur, seed=0):
         raise SystemExit(f"unknown ambience '{name}'")
     bed *= 0.0316 / max(1e-6, np.sqrt(np.mean(bed ** 2)))
     return bed
+
+
+# ---- Shorts 2026-12: balloon pop + deflate (raspberry that falls in pitch), inflate (rising rubber squeak), chomp
+def deflate(R):
+    n = int(SR * 2.2); t = np.arange(n) / SR
+    f = 420 * np.exp(-t * 0.9) + 60 + 25 * np.sin(2 * np.pi * 7 * t)
+    ph = 2 * np.pi * np.cumsum(f) / SR
+    buzz = np.sign(np.sin(ph)) * 0.6 + 0.4 * np.sin(2 * ph)
+    w = _bp(buzz + 0.15 * _noise(R, n), 120, 2500) * np.minimum(1, t / 0.02) * np.clip((2.2 - t) / 0.4, 0, 1)
+    return _norm(w, 0.6)
+
+
+def inflate(R):
+    n = int(SR * 1.6); t = np.arange(n) / SR
+    f = 160 + 260 * t / 1.6 + 18 * np.sin(2 * np.pi * 11 * t)
+    w = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.3 * _bp(_noise(R, n), 800, 3000)
+    return _norm(w * np.minimum(1, t / 0.1) * np.clip((1.6 - t) / 0.1, 0, 1), 0.45)
+
+
+def balloon(R):
+    n = int(SR * 0.5); t = np.arange(n) / SR
+    w = _hp(_noise(R, n), 300) * np.exp(-t * 18) + 0.8 * np.sin(2 * np.pi * 70 * t) * np.exp(-t * 10)
+    return _norm(w, 0.85)
+
+
+def chomp(R):
+    n = int(SR * 0.35); out = np.zeros(n, np.float32)
+    for k in range(3):
+        i = int(k * 0.1 * SR); m = int(0.07 * SR); tt = np.arange(m) / SR
+        out[i:i + m] += (_bp(_noise(R, m), 300, 2200) * np.exp(-tt * 40)).astype(np.float32)
+    return _norm(out, 0.6)
+
+
+GEN.update({"deflate": deflate, "inflate": inflate, "balloon": balloon, "chomp": chomp})

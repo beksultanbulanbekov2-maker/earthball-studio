@@ -29,6 +29,15 @@ const DRAW: Record<string, (g: CanvasRenderingContext2D, S: number, text?: strin
     g.fillStyle = "#c97a2c"; g.beginPath(); g.moveTo(S * 0.12, S * 0.18); g.quadraticCurveTo(S * 0.5, S * 0.02, S * 0.88, S * 0.18); g.quadraticCurveTo(S * 0.5, S * 0.12, S * 0.12, S * 0.18); g.fill(); g.stroke();
     g.fillStyle = "#c0392b"; for (const [x, y] of [[0.4, 0.32], [0.6, 0.35], [0.5, 0.55], [0.45, 0.72]]) { g.beginPath(); g.arc(S * x, S * y, S * 0.06, 0, Math.PI * 2); g.fill(); g.lineWidth = 6; g.stroke(); }
   },
+  burger: (g, S) => {
+    ink(g);
+    g.fillStyle = "#e0a04a"; g.beginPath(); g.ellipse(S * 0.5, S * 0.4, S * 0.36, S * 0.2, 0, Math.PI, 0); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = "#fff6d8"; for (const [x, y] of [[0.36, 0.3], [0.5, 0.26], [0.62, 0.31], [0.44, 0.35], [0.57, 0.36]]) { g.beginPath(); g.ellipse(S * x, S * y, S * 0.018, S * 0.01, 0.4, 0, Math.PI * 2); g.fill(); }
+    g.fillStyle = "#5fbf3f"; g.beginPath(); g.moveTo(S * 0.12, S * 0.42); for (let i = 0; i <= 8; i++) g.lineTo(S * (0.12 + i * 0.095), S * (i % 2 ? 0.5 : 0.43)); g.lineTo(S * 0.88, S * 0.42); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = "#f5c518"; g.fillRect(S * 0.15, S * 0.48, S * 0.7, S * 0.05); g.strokeRect(S * 0.15, S * 0.48, S * 0.7, S * 0.05);
+    g.fillStyle = "#6b3a1f"; g.beginPath(); g.roundRect(S * 0.14, S * 0.53, S * 0.72, S * 0.12, S * 0.05); g.fill(); g.stroke();
+    g.fillStyle = "#e0a04a"; g.beginPath(); g.roundRect(S * 0.15, S * 0.65, S * 0.7, S * 0.12, S * 0.06); g.fill(); g.stroke();
+  },
   gadget: (g, S, text) => {
     ink(g); g.fillStyle = "#2b2f3a"; g.beginPath(); g.roundRect(S * 0.08, S * 0.12, S * 0.84, S * 0.76, S * 0.08); g.fill(); g.stroke();
     g.fillStyle = "#0c2a1a"; g.fillRect(S * 0.15, S * 0.2, S * 0.7, S * 0.56);

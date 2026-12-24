@@ -63,7 +63,7 @@ class Episode:
             self.chars[name] = {"cfg": c, "r": float(c.get("r", 0.5)), "moves": [], "pos0": None,
                                 "present": Track(False), "emo": Track(c.get("emo", "sleepy" if c.get("zombie") else "normal")),
                                 "look": Track(None), "zombie": [(-1e9, 1.0 if c.get("zombie") else 0.0, 0.0)],
-                                "talks": [], "hops": [], "impulses": [], "lift": [(-1e9, 0.0, 0.0)], "faint": [(-1e9, 0.0, 0.0)],
+                                "talks": [], "hops": [], "impulses": [], "lift": [(-1e9, 0.0, 0.0)], "faint": [(-1e9, 0.0, 0.0)], "grow": [(-1e9, 1.0, 0.0)], "spins": [],
                                 "lookup": Track(None)}
         self.scenes = []; self.audio = []; self.music = []; self.amb = []; self.cams = []; self.shots = []
         self.lines = []; self.shakes = []; self.flashes = []; self.t = 0.0
@@ -273,6 +273,10 @@ class Episode:
             self.chars[name]["hops"].append((t_off, 0.6, float(st.get("hop", 0.6))))
             self.step({"move": name, "to": [x + v * 0.3, z + float(st.get("dz", 2.4))], "style": "slide", "dur": 0.6, "block": False}, t_off)
             return t_off + 0.6 - t
+        if "grow" in st:          # Shorts 2026-12: size change, {"grow": name, "to": factor, "dur": s} (1.0 = normal)
+            self.chars[st["grow"]]["grow"].append((t, float(st["to"]), float(st.get("dur", 0.8)))); return float(st.get("block", 0.0))
+        if "spin" in st:          # roll over n turns, {"spin": name, "turns": n, "dur": s}
+            self.chars[st["spin"]]["spins"].append((t, float(st.get("dur", 1.0)), float(st.get("turns", 1.0)))); return float(st.get("block", 0.0))
         if "lift" in st:          # EP52: rise into the air (Canada), {"lift": name, "h": metres, "dur": s}
             self.chars[st["lift"]]["lift"].append((t, float(st["h"]), float(st.get("dur", 1.5))))
             return float(st.get("block", 0.0))
@@ -373,7 +377,7 @@ def viseme(word, k):
 def char_frame(ep, name, t, prev):
     c = ep.chars[name]
     if not c["present"].at(t) or c["pos0"] is None: return None
-    x, z = ep.pos(name, t); r = c["r"]
+    x, z = ep.pos(name, t); r = c["r"] * ep.ramp_at(name, "grow", t)
     sd = H(name) % 997
     y = 0.0; tilt = 0.0; sq = 1.0 + 0.018 * math.sin(t * 2.4 + sd)
     mv = ep.moving(name, t)
@@ -389,6 +393,8 @@ def char_frame(ep, name, t, prev):
     y += ep.ground(x, z, t) + float(c["cfg"].get("fly", 0.0)) + lift - 0.22 * r * fnt
     if lift > 0.05: y += 0.05 * math.sin(t * 1.7 + sd)
     tilt += 1.25 * fnt
+    for (t0, du, n) in c["spins"]:
+        if t0 <= t < t0 + du: tilt += 2 * math.pi * n * (t - t0) / du
     if c["cfg"].get("fly"): y += 0.06 * r * math.sin(t * 1.1 + sd)          # flying/hologram: slow float
     for (t0, du, h) in c["hops"]:
         if t0 <= t < t0 + du: k = (t - t0) / du; y += 4 * k * (1 - k) * h; sq *= 1 + 0.1 * math.sin(k * math.pi * 2)

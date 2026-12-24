@@ -1,0 +1,163 @@
+[
+ {
+  "id": "canada_92214254",
+  "text": "Fun fact: I'm bigger than you.",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/short01_canada_bigger/voices/canada_92214254.wav"
+ },
+ {
+  "id": "usa_92362699",
+  "text": "WHAT?!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/short01_canada_bigger/voices/usa_92362699.wav"
+ },
+ {
+  "id": "japan_54051827",
+  "text": "It's true.",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "normal",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/short01_canada_bigger/voices/japan_54051827.wav"
+ },
+ {
+  "id": "usa_05646194",
+  "text": "NOOO!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "crying",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/short01_canada_bigger/voices/usa_05646194.wav"
+ },
+ {
+  "id": "usa_22718155",
+  "text": "Now?",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/short01_canada_bigger/voices/usa_22718155.wav"
+ },
+ {
+  "id": "canada_49883572",
+  "text": "No.",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "normal",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/short01_canada_bigger/voices/canada_49883572.wav"
+ },
+ {
+  "id": "usa_75186077",
+  "text": "NOW?!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/short01_canada_bigger/voices/usa_75186077.wav"
+ },
+ {
+  "id": "canada_87084786",
+  "text": "Still no, eh.",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "normal",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/short01_canada_bigger/voices/canada_87084786.wav"
+ },
+ {
+  "id": "brazil_15233030",
+  "text": "Hahaha!",
+  "voice": {
+   "kokoro": "pm_alex",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/short01_canada_bigger/voices/brazil_15233030.wav"
+ },
+ {
+  "id": "usa_84815861",
+  "text": "...Okay. You're bigger.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a",
+   "pitch": 6.0,
+   "speed": 1.12
+  },
+  "emo": "sad",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/short01_canada_bigger/voices/usa_84815861.wav"
+ },
+ {
+  "id": "canada_77999867",
+  "text": "Sorry!",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/short01_canada_bigger/voices/canada_77999867.wav"
+ },
+ {
+  "id": "usa_33485889",
+  "text": "WHY are YOU sorry?!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a",
+   "pitch": 6.0,
+   "speed": 1.12
+  },
+  "emo": "angry",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/short01_canada_bigger/voices/usa_33485889.wav"
+ },
+ {
+  "id": "canada_55857835",
+  "text": "I'm Canadian.",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/short01_canada_bigger/voices/canada_55857835.wav"
+ }
+]

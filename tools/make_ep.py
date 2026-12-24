@@ -48,7 +48,7 @@ def voice_jobs(spec, base):
             elif "say" in st:
                 name = st["say"]; c = spec["cast"][name]
                 lid = eb4.Episode.line_id(None, name, st["text"])
-                jobs.append({"id": lid, "text": st["text"], "voice": c["voice"], "emo": st.get("emo", "normal"),
+                jobs.append({"id": lid, "text": st["text"], "voice": {**c["voice"], **st.get("voice_ov", {})}, "emo": st.get("emo", "normal"),
                              "delivery": st.get("delivery", ""), "takes": int(spec.get("voice_takes", 2)),
                              "out": os.path.join(base, "voices", lid + ".wav")})
     walk(spec["script"])
@@ -173,7 +173,7 @@ def main():
     best = best or m4a
     run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-i", best, "-map", "0:v", "-map", "1:a", "-r", "60"] + enc +
         ["-pix_fmt", "yuv420p", "-c:a", "copy", "-shortest", "-movflags", "+faststart", f1080])
-    run(["ffmpeg", "-v", "error", "-y", "-i", f1080, "-vf", "scale=1280:-2:flags=lanczos", "-r", "60", "-c:v", "libx264", "-preset", "slow",
+    run(["ffmpeg", "-v", "error", "-y", "-i", f1080, "-vf", ("scale=1280:-2:flags=lanczos" if spec.get("format", "landscape") == "landscape" else "scale=720:-2:flags=lanczos"), "-r", "60", "-c:v", "libx264", "-preset", "slow",
          "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", f720])
     rep = os.path.join(out, "QC.txt"); open(rep, "w").write(f"EARTHBALL auto QC {eid} {time.strftime('%Y-%m-%d %H:%M')}\n\n")
     ok = qc(f1080, rep) & qc(f720, rep)

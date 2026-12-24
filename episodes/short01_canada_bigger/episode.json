@@ -1,0 +1,987 @@
+{
+ "id": "short01_canada_bigger",
+ "title": "Canada is BIGGER than USA",
+ "format": "short",
+ "fps": 60,
+ "seed": 6101,
+ "music_db": -16,
+ "voice_takes": 2,
+ "captions": true,
+ "cast": {
+  "usa": {
+   "flag": "us",
+   "r": 0.55,
+   "voice": {
+    "kokoro": "am_fenrir",
+    "lang": "a"
+   }
+  },
+  "canada": {
+   "flag": "ca",
+   "r": 0.55,
+   "voice": {
+    "kokoro": "am_liam",
+    "lang": "a"
+   }
+  },
+  "japan": {
+   "flag": "jp",
+   "r": 0.45,
+   "voice": {
+    "kokoro": "jm_kumo",
+    "lang": "a"
+   }
+  },
+  "brazil": {
+   "flag": "br",
+   "r": 0.45,
+   "voice": {
+    "kokoro": "pm_alex",
+    "lang": "a",
+    "expressive": 0.1
+   }
+  }
+ },
+ "tail": 0.6,
+ "line_gap": 0.25,
+ "script": [
+  {
+   "scene": "beach",
+   "opts": {
+    "morning": true,
+    "fireOut": true
+   },
+   "place": {
+    "usa": [
+     -0.55,
+     0.3
+    ],
+    "canada": [
+     0.65,
+     0.3
+    ],
+    "japan": [
+     1.5,
+     -0.8
+    ],
+    "brazil": [
+     -1.5,
+     -0.8
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     0.05,
+     0.85,
+     5.6
+    ],
+    "look": [
+     0.05,
+     0.55,
+     0.0
+    ],
+    "to_pos": [
+     0.05,
+     0.82,
+     5.1
+    ],
+    "fov": 48,
+    "hold": 0.8
+   }
+  },
+  {
+   "music": "comedy",
+   "vol": 0.8
+  },
+  {
+   "amb": "beach_night",
+   "vol": 0.6
+  },
+  {
+   "emo": {
+    "usa": "happy",
+    "canada": "happy",
+    "japan": "normal",
+    "brazil": "happy"
+   }
+  },
+  {
+   "look": {
+    "usa": "canada",
+    "japan": "canada",
+    "brazil": "canada"
+   }
+  },
+  {
+   "look": {
+    "canada": "usa"
+   }
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "say": "canada",
+   "text": "Fun fact: I'm bigger than you.",
+   "emo": "happy",
+   "to": "usa",
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     0.45,
+     0.7,
+     2.9
+    ],
+    "look": [
+     0.65,
+     0.58,
+     0.3
+    ],
+    "to_pos": [
+     0.47,
+     0.68,
+     2.6
+    ],
+    "fov": 44
+   }
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "usa": "shock"
+     }
+    },
+    {
+     "hop": "usa",
+     "dur": 0.4,
+     "h": 0.25
+    },
+    {
+     "sfx": "hit",
+     "vol": 0.7
+    },
+    {
+     "say": "usa",
+     "text": "WHAT?!",
+     "emo": "shock",
+     "to": "canada",
+     "delivery": "shout",
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -0.35,
+       0.7,
+       2.9
+      ],
+      "look": [
+       -0.55,
+       0.58,
+       0.3
+      ],
+      "to_pos": [
+       -0.37,
+       0.68,
+       2.6
+      ],
+      "fov": 40
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "map",
+      "kind": "gadget",
+      "on": "japan",
+      "size": 0.8,
+      "off": [
+       -0.2,
+       0.75
+      ],
+      "text": "TOTAL AREA|CANADA  9.98|USA     9.83|MILLION KM2"
+     },
+     "dur": 4.2
+    },
+    {
+     "sfx": "chime",
+     "vol": 0.5
+    },
+    {
+     "look": {
+      "usa": "japan",
+      "canada": "japan"
+     }
+    },
+    {
+     "say": "japan",
+     "text": "It's true.",
+     "emo": "normal",
+     "to": "usa",
+     "lead": 0.5,
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       1.25,
+       0.95,
+       2.4
+      ],
+      "look": [
+       1.4,
+       1.05,
+       -0.8
+      ],
+      "to_pos": [
+       1.25,
+       0.95,
+       2.0
+      ],
+      "fov": 46
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "usa": "crying"
+     }
+    },
+    {
+     "music": "off"
+    },
+    {
+     "say": "usa",
+     "text": "NOOO!",
+     "emo": "crying",
+     "delivery": "shout",
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -0.35,
+       0.7,
+       2.9
+      ],
+      "look": [
+       -0.55,
+       0.58,
+       0.3
+      ],
+      "to_pos": [
+       -0.37,
+       0.68,
+       2.6
+      ],
+      "fov": 38
+     }
+    }
+   ]
+  },
+  {
+   "music": "comedy",
+   "vol": 0.8
+  },
+  {
+   "together": [
+    {
+     "lift": "usa",
+     "h": 0.32,
+     "dur": 0.35
+    },
+    {
+     "sfx": "boing",
+     "vol": 0.5
+    },
+    {
+     "emo": {
+      "usa": "determined"
+     }
+    },
+    {
+     "look": {
+      "usa": "canada"
+     }
+    },
+    {
+     "say": "usa",
+     "text": "Now?",
+     "emo": "determined",
+     "to": "canada",
+     "lead": 0.4,
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0.05,
+       0.85,
+       5.6
+      ],
+      "look": [
+       0.05,
+       0.55,
+       0.0
+      ],
+      "to_pos": [
+       0.05,
+       0.82,
+       5.1
+      ],
+      "fov": 48
+     }
+    }
+   ]
+  },
+  {
+   "say": "canada",
+   "text": "No.",
+   "emo": "normal",
+   "to": "usa",
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     0.45,
+     0.7,
+     2.9
+    ],
+    "look": [
+     0.65,
+     0.58,
+     0.3
+    ],
+    "to_pos": [
+     0.47,
+     0.68,
+     2.6
+    ],
+    "fov": 44
+   }
+  },
+  {
+   "lift": "usa",
+   "h": 0.0,
+   "dur": 0.25
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "b0",
+      "kind": "burger",
+      "at": [
+       -0.8700000000000001,
+       0.12,
+       0.95
+      ],
+      "size": 0.32
+     },
+     "dur": 0.25
+    },
+    {
+     "prop": {
+      "id": "b1",
+      "kind": "burger",
+      "at": [
+       -0.55,
+       0.12,
+       0.95
+      ],
+      "size": 0.32
+     },
+     "dur": 0.47
+    },
+    {
+     "prop": {
+      "id": "b2",
+      "kind": "burger",
+      "at": [
+       -0.23000000000000004,
+       0.12,
+       0.95
+      ],
+      "size": 0.32
+     },
+     "dur": 0.69
+    },
+    {
+     "prop": {
+      "id": "b3",
+      "kind": "burger",
+      "at": [
+       -0.8700000000000001,
+       0.3,
+       0.95
+      ],
+      "size": 0.32
+     },
+     "dur": 0.91
+    },
+    {
+     "prop": {
+      "id": "b4",
+      "kind": "burger",
+      "at": [
+       -0.55,
+       0.3,
+       0.95
+      ],
+      "size": 0.32
+     },
+     "dur": 1.13
+    },
+    {
+     "prop": {
+      "id": "b5",
+      "kind": "burger",
+      "at": [
+       -0.23000000000000004,
+       0.3,
+       0.95
+      ],
+      "size": 0.32
+     },
+     "dur": 1.35
+    },
+    {
+     "sfx": "chomp",
+     "at": 0.25,
+     "vol": 0.6
+    },
+    {
+     "sfx": "chomp",
+     "at": 0.47,
+     "vol": 0.6
+    },
+    {
+     "sfx": "chomp",
+     "at": 0.69,
+     "vol": 0.6
+    },
+    {
+     "sfx": "chomp",
+     "at": 0.91,
+     "vol": 0.6
+    },
+    {
+     "sfx": "chomp",
+     "at": 1.13,
+     "vol": 0.6
+    },
+    {
+     "sfx": "chomp",
+     "at": 1.35,
+     "vol": 0.6
+    },
+    {
+     "emo": {
+      "usa": "happy"
+     }
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -0.5,
+       0.6,
+       2.6
+      ],
+      "look": [
+       -0.55,
+       0.45,
+       0.4
+      ],
+      "fov": 48,
+      "hold": 1.6
+     }
+    },
+    {
+     "wait": 1.6
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "grow": "usa",
+     "to": 1.6,
+     "dur": 1.0
+    },
+    {
+     "sfx": "inflate",
+     "vol": 0.6
+    },
+    {
+     "emo": {
+      "usa": "smug"
+     }
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0.05,
+       1.0,
+       4.4
+      ],
+      "look": [
+       0.05,
+       0.8,
+       0.0
+      ],
+      "fov": 48,
+      "hold": 1.0
+     }
+    },
+    {
+     "wait": 1.0
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "NOW?!",
+   "emo": "smug",
+   "to": "canada",
+   "delivery": "shout",
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     0.05,
+     1.0,
+     4.4
+    ],
+    "look": [
+     0.05,
+     0.8,
+     0.0
+    ],
+    "fov": 48
+   }
+  },
+  {
+   "say": "canada",
+   "text": "Still no, eh.",
+   "emo": "normal",
+   "to": "usa",
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     0.45,
+     0.7,
+     2.9
+    ],
+    "look": [
+     0.65,
+     0.58,
+     0.3
+    ],
+    "to_pos": [
+     0.47,
+     0.68,
+     2.6
+    ],
+    "fov": 44
+   }
+  },
+  {
+   "together": [
+    {
+     "grow": "usa",
+     "to": 3.2,
+     "dur": 2.2
+    },
+    {
+     "sfx": "inflate",
+     "vol": 0.8
+    },
+    {
+     "sfx": "inflate",
+     "at": 1.0,
+     "vol": 0.7
+    },
+    {
+     "emo": {
+      "usa": "determined",
+      "canada": "shock",
+      "japan": "shock",
+      "brazil": "shock"
+     }
+    },
+    {
+     "look": {
+      "canada": "usa",
+      "japan": "usa",
+      "brazil": "usa"
+     }
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0.7,
+       0.45,
+       6.2
+      ],
+      "look": [
+       -0.3,
+       1.8,
+       0.0
+      ],
+      "to_pos": [
+       0.8,
+       0.45,
+       6.8
+      ],
+      "fov": 56,
+      "hold": 2.4
+     }
+    },
+    {
+     "wait": 2.4
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "flash": 0.0
+    },
+    {
+     "sfx": "balloon",
+     "vol": 1.0
+    },
+    {
+     "shake": 0.05,
+     "dur": 0.5
+    },
+    {
+     "grow": "usa",
+     "to": 0.38,
+     "dur": 0.15
+    },
+    {
+     "emo": {
+      "usa": "shock"
+     }
+    },
+    {
+     "wait": 0.15
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "deflate",
+     "vol": 0.9
+    },
+    {
+     "lift": "usa",
+     "h": 1.6,
+     "dur": 0.3
+    },
+    {
+     "spin": "usa",
+     "turns": 7,
+     "dur": 2.2
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0.0,
+       1.5,
+       6.0
+      ],
+      "look": [
+       0.0,
+       1.3,
+       0.0
+      ],
+      "fov": 54,
+      "hold": 2.2
+     }
+    },
+    {
+     "move": "usa",
+     "to": [
+      1.1,
+      -0.4
+     ],
+     "style": "slide",
+     "dur": 0.45
+    },
+    {
+     "wait": 0.45
+    }
+   ]
+  },
+  {
+   "move": "usa",
+   "to": [
+    -1.1,
+    0.0
+   ],
+   "style": "slide",
+   "dur": 0.45
+  },
+  {
+   "move": "usa",
+   "to": [
+    0.8,
+    0.5
+   ],
+   "style": "slide",
+   "dur": 0.4
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      -0.15,
+      0.6
+     ],
+     "style": "slide",
+     "dur": 0.45
+    },
+    {
+     "lift": "usa",
+     "h": 0.0,
+     "dur": 0.45
+    },
+    {
+     "wait": 0.45
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "pop",
+     "vol": 0.6
+    },
+    {
+     "hop": "usa",
+     "dur": 0.3,
+     "h": 0.12
+    },
+    {
+     "emo": {
+      "usa": "sleepy"
+     }
+    },
+    {
+     "wait": 0.3
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "brazil": "happy",
+      "japan": "happy"
+     }
+    },
+    {
+     "look": {
+      "brazil": "usa",
+      "japan": "usa"
+     }
+    },
+    {
+     "say": "brazil",
+     "text": "Hahaha!",
+     "emo": "happy",
+     "to": "usa",
+     "delivery": "shout",
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -1.2,
+       0.6,
+       1.6
+      ],
+      "look": [
+       -1.5,
+       0.5,
+       -0.8
+      ],
+      "fov": 46
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "usa": "sad"
+     }
+    },
+    {
+     "look": {
+      "usa": "canada"
+     }
+    },
+    {
+     "look": {
+      "canada": "usa"
+     }
+    },
+    {
+     "say": "usa",
+     "text": "...Okay. You're bigger.",
+     "emo": "sad",
+     "to": "canada",
+     "voice_ov": {
+      "pitch": 6.0,
+      "speed": 1.12
+     },
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0.25,
+       0.6,
+       3.6
+      ],
+      "look": [
+       0.25,
+       0.42,
+       0.4
+      ],
+      "to_pos": [
+       0.25,
+       0.58,
+       3.3
+      ],
+      "fov": 48
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "canada": "happy"
+     }
+    },
+    {
+     "say": "canada",
+     "text": "Sorry!",
+     "emo": "happy",
+     "to": "usa",
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0.45,
+       0.7,
+       2.9
+      ],
+      "look": [
+       0.65,
+       0.58,
+       0.3
+      ],
+      "to_pos": [
+       0.47,
+       0.68,
+       2.6
+      ],
+      "fov": 44
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "usa": "angry"
+     }
+    },
+    {
+     "hop": "usa",
+     "dur": 0.35,
+     "h": 0.15
+    },
+    {
+     "say": "usa",
+     "text": "WHY are YOU sorry?!",
+     "emo": "angry",
+     "to": "canada",
+     "delivery": "shout",
+     "voice_ov": {
+      "pitch": 6.0,
+      "speed": 1.12
+     },
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -0.1,
+       0.34,
+       2.9
+      ],
+      "look": [
+       0.1,
+       0.42,
+       0.4
+      ],
+      "to_pos": [
+       -0.1,
+       0.32,
+       2.6
+      ],
+      "fov": 52
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "canada": "happy"
+     }
+    },
+    {
+     "sfx": "chime",
+     "at": 1.0,
+     "vol": 0.4
+    },
+    {
+     "say": "canada",
+     "text": "I'm Canadian.",
+     "emo": "happy",
+     "to": "usa",
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0.25,
+       0.7,
+       3.9
+      ],
+      "look": [
+       0.25,
+       0.48,
+       0.3
+      ],
+      "to_pos": [
+       0.25,
+       0.66,
+       3.5
+      ],
+      "fov": 48
+     }
+    }
+   ]
+  },
+  {
+   "wait": 1.2
+  }
+ ]
+}
