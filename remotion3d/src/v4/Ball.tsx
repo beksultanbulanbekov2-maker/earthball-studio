@@ -44,16 +44,18 @@ export const Ball: React.FC<{ flag: HTMLCanvasElement | null; s: BallState; floo
   fmat.map = face; fmat.needsUpdate = true;
   const broken = evil && !holo && EVFX.ts >= EVFX.breakAt, bt = EVFX.ts - EVFX.breakAt;
   const sx = s.r / Math.sqrt(s.sq), sy = s.r * s.sq;
-  const lift = s.y;
+  const lift = Math.max(0, s.y);
   return (
     <group>
       {holo ? null : <mesh position={[s.x, floorY + 0.002, s.z]} rotation={[-Math.PI / 2, 0, 0]} scale={[s.r * 2.3 / (1 + lift * 1.5), s.r * 1.6 / (1 + lift * 1.5), 1]} renderOrder={1}>
         <planeGeometry args={[1, 1]} />
         <meshBasicMaterial map={SHADOW_TEX} transparent depthWrite={false} opacity={1 / (1 + lift * 2)} />
       </mesh>}
-      <group position={[s.x, floorY + sy + lift, s.z]} rotation={[0, s.turn, s.tilt]} scale={[sx, sy, sx]}>
+      <group position={[s.x, floorY + sy + s.y, s.z]} rotation={[0, s.turn, s.tilt]} scale={[sx, sy, sx]}>
         <mesh geometry={SPHERE} material={mat} castShadow />
         <mesh geometry={SPHERE} material={OUTLINE_MAT} scale={1.05} />
+        {kind === "monkey" ? <MonkeyGear t={t} /> : null}
+        {kind === "captain" ? <CaptainHat /> : null}
         {evil && !broken ? <EvilGear t={t} talk={s.vis === "rest" ? 0 : 1} holo={holo} /> : <mesh geometry={FACE_GEO} material={fmat} renderOrder={2} />}
         {broken && bt < 1.6 ? [-1, 1].map((sd) => (                 // the two halves fly off and fall away
           <group key={sd} position={[sd * (0.25 + bt * 1.1), 0.1 + bt * 0.9 - 2.4 * bt * bt, 0.9 + bt * 0.8]} rotation={[bt * 2.0, sd * bt * 1.4, sd * bt * 3.0]}>
@@ -62,3 +64,32 @@ export const Ball: React.FC<{ flag: HTMLCanvasElement | null; s: BallState; floo
     </group>
   );
 };
+
+// EP53 extras: monkey ears + curly tail; the captain's cap (Norway). Drawn in the ball's unit space.
+const FUR = new THREE.MeshStandardMaterial({ color: "#7a4a26", roughness: 0.8 });
+const SKIN = new THREE.MeshStandardMaterial({ color: "#e8c49a", roughness: 0.7 });
+const INKM = new THREE.MeshBasicMaterial({ color: "#0b0b0b", side: THREE.BackSide });
+const MonkeyGear: React.FC<{ t: number }> = ({ t }) => (
+  <group>
+    {[-1, 1].map((sd) => (
+      <group key={sd} position={[sd * 0.92, 0.32, -0.05]} rotation={[0, 0, -sd * 0.3]}>
+        <mesh material={FUR} scale={[0.32, 0.34, 0.16]}><sphereGeometry args={[1, 24, 16]} /></mesh>
+        <mesh material={INKM} scale={[0.35, 0.37, 0.19]}><sphereGeometry args={[1, 24, 16]} /></mesh>
+        <mesh material={SKIN} position={[0, 0, 0.08]} scale={[0.2, 0.22, 0.1]}><sphereGeometry args={[1, 20, 12]} /></mesh>
+      </group>))}
+    <group position={[0.55, -0.35, -0.75]} rotation={[0.4, 0.3, 0.25 * Math.sin(t * 3)]}>
+      <mesh material={FUR}><torusGeometry args={[0.32, 0.07, 10, 28, Math.PI * 1.5]} /></mesh>
+    </group>
+  </group>
+);
+const CAPW = new THREE.MeshStandardMaterial({ color: "#f4f4f4", roughness: 0.5 });
+const CAPB = new THREE.MeshStandardMaterial({ color: "#16213a", roughness: 0.5 });
+const GOLD = new THREE.MeshStandardMaterial({ color: "#f2c230", roughness: 0.3, metalness: 0.5 });
+const CaptainHat: React.FC = () => (
+  <group position={[0, 0.86, 0]} rotation={[-0.12, 0, 0]}>
+    <mesh material={CAPB} position={[0, 0.02, 0]}><cylinderGeometry args={[0.55, 0.58, 0.16, 40]} /></mesh>
+    <mesh material={CAPW} position={[0, 0.17, 0]} scale={[1, 0.55, 1]}><sphereGeometry args={[0.66, 40, 16, 0, Math.PI * 2, 0, Math.PI / 2]} /></mesh>
+    <mesh material={CAPB} position={[0, 0.0, 0.5]} rotation={[0.35, 0, 0]} scale={[0.5, 0.06, 0.3]}><sphereGeometry args={[1, 24, 12]} /></mesh>
+    <mesh material={GOLD} position={[0, 0.12, 0.57]}><sphereGeometry args={[0.09, 16, 12]} /></mesh>
+  </group>
+);

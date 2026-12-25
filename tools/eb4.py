@@ -67,7 +67,7 @@ class Episode:
                                 "lookup": Track(None)}
         self.scenes = []; self.audio = []; self.music = []; self.amb = []; self.cams = []; self.shots = []
         self.lines = []; self.shakes = []; self.flashes = []; self.t = 0.0
-        self.props = {}; self.blacks = []; self.cards = []
+        self.props = {}; self.blacks = []; self.cards = []; self.huds = []
         self.voice_dir = os.path.join(base, "voices")
         self.words = json.load(open(os.path.join(self.voice_dir, "words.json"))) if os.path.exists(os.path.join(self.voice_dir, "words.json")) else {}
         self.compile(spec["script"])
@@ -105,6 +105,7 @@ class Episode:
             for i, a in enumerate(names):
                 for b in names[i + 1:]:
                     if abs(G[a] - G[b]) > 0.3: continue
+                    if self.stacked(a, t) or self.stacked(b, t): continue
                     dx = P[b][0] - P[a][0]; dz = P[b][1] - P[a][1]; d = math.hypot(dx, dz)
                     need = self.chars[a]["r"] + self.chars[b]["r"] + 0.04
                     if d >= need: continue
@@ -113,6 +114,11 @@ class Episode:
                     P[a][0] -= ux * push; P[a][1] -= uz * push; P[b][0] += ux * push; P[b][1] += uz * push; moved = True
             if not moved: break
         return {n: (P[n][0], P[n][1]) for n in names}
+
+    def stacked(self, name, t):
+        for (t0, t1, names) in getattr(self, "stacks", []):
+            if t0 <= t < t1 and name in names: return True
+        return False
 
     def raw_pos(self, name, t):
         c = self.chars[name]; p = c["pos0"]
@@ -277,11 +283,28 @@ class Episode:
             self.chars[st["grow"]]["grow"].append((t, float(st["to"]), float(st.get("dur", 0.8)))); return float(st.get("block", 0.0))
         if "spin" in st:          # roll over n turns, {"spin": name, "turns": n, "dur": s}
             self.chars[st["spin"]]["spins"].append((t, float(st.get("dur", 1.0)), float(st.get("turns", 1.0)))); return float(st.get("block", 0.0))
+        if "hud" in st:           # EP53: ticket counter + countdown clock overlay ({"tickets": n (-1 hides), "clock": s, "rate": clock s per s})
+            h = st["hud"]; self.huds.append((t, int(h.get("tickets", 0)), float(h.get("clock", 0)), float(h.get("rate", 1.0)))); return 0.0
+        if "stack" in st:         # EP53: balls climb on each other ({"stack": [bottom, middle, top]}, all at the bottom's spot)
+            names = st["stack"]; dur = float(st.get("dur", 0.5)); h = 0.0
+            self.stacks = getattr(self, "stacks", []); self.stacks.append([t, 1e9, names])
+            for i, n in enumerate(names):
+                if i: self.chars[n]["lift"].append((t + 0.15 * i, h, dur))
+                h += 2 * self.chars[n]["r"] * 0.96
+            return float(st.get("block", 0.0))
+        if "unstack" in st:
+            names = st["unstack"]; x, z = self.pos(names[0], t)
+            for sk in getattr(self, "stacks", []):
+                if sk[2] == names and sk[1] > t: sk[1] = t + 0.5
+            for i, n in enumerate(names):
+                if i: self.chars[n]["lift"].append((t, 0.0, 0.45)); self.chars[n]["hops"].append((t, 0.45, 0.3))
+                self.step({"move": n, "to": [x + (i - 1) * 1.1, z + 0.6], "style": "slide", "dur": 0.45, "block": False}, t)
+            return float(st.get("block", 0.0))
         if "lift" in st:          # EP52: rise into the air (Canada), {"lift": name, "h": metres, "dur": s}
             self.chars[st["lift"]]["lift"].append((t, float(st["h"]), float(st.get("dur", 1.5))))
             return float(st.get("block", 0.0))
         if "faint" in st or "unfaint" in st:     # fall over on the side (France) and get back up
-            name = st.get("faint") or st.get("unfaint")
+            name = st.get("faint") or st.get("unfaint"); t = t + float(st.get("at", 0.0))
             self.chars[name]["faint"].append((t, 1.0 if "faint" in st else 0.0, float(st.get("dur", 0.45))))
             return float(st.get("block", 0.0))
         if "lookup" in st:        # eyes up to the sky until the next lookup reset ({"lookup": name, "off": true})
@@ -296,7 +319,7 @@ class Episode:
             return d
         if "hop" in st:
             for name in (st["hop"] if isinstance(st["hop"], list) else [st["hop"]]):
-                self.chars[name]["hops"].append((t, float(st.get("dur", 0.45)), float(st.get("h", 0.35))))
+                self.chars[name]["hops"].append((t + float(st.get("at", 0.0)), float(st.get("dur", 0.45)), float(st.get("h", 0.35))))
             return float(st.get("block", 0.0))
         if "wait" in st:
             return float(st["wait"])
@@ -391,7 +414,7 @@ def char_frame(ep, name, t, prev):
     if zom > 0.5 and not mv: tilt += 0.09 * math.sin(t * 1.3 + sd) * zom
     lift = ep.ramp_at(name, "lift", t); fnt = ep.ramp_at(name, "faint", t)
     y += ep.ground(x, z, t) + float(c["cfg"].get("fly", 0.0)) + lift - 0.22 * r * fnt
-    if lift > 0.05: y += 0.05 * math.sin(t * 1.7 + sd)
+    if lift > 0.05 and not ep.stacked(name, t): y += 0.05 * math.sin(t * 1.7 + sd)
     tilt += 1.25 * fnt
     for (t0, du, n) in c["spins"]:
         if t0 <= t < t0 + du: tilt += 2 * math.pi * n * (t - t0) / du
@@ -586,7 +609,8 @@ def camera_track(ep, n, t0, st=None):
         if s["shot"] == "custom":                 # explicit move: pos/look -> to_pos/to_look
             p0 = np.array(s["pos"], float); l0 = np.array(s["look"], float)
             p1 = np.array(s.get("to_pos", s["pos"]), float); l1 = np.array(s.get("to_look", s["look"]), float)
-            pos, tgt, fov = p0 + (p1 - p0) * k, l0 + (l1 - l0) * k, float(s.get("fov") or 40)
+            f0 = float(s.get("fov") or 40); f1 = float(s.get("to_fov", f0))      # EP53: zoom (to_fov) for telephoto reveals
+            pos, tgt, fov = p0 + (p1 - p0) * k, l0 + (l1 - l0) * k, f0 + (f1 - f0) * k
         else:
             def turn_of(nm, f=f):
                 v = (st or {}).get(nm, [None] * n)[f]
@@ -721,7 +745,8 @@ def main():
           "shakes": [[int((s0 - t0) * ep.fps), int((s1 - t0) * ep.fps), amp] for (s0, s1, amp) in ep.shakes if s1 > t0 and s0 < t1],
           "flashes": [[int((s0 - t0) * ep.fps), int((s1 - t0) * ep.fps)] for (s0, s1) in ep.flashes if s1 > t0 and s0 < t1],
           "cards": [[int((s0 - t0) * ep.fps), int((s1 - t0) * ep.fps), txt] for (s0, s1, txt) in ep.cards if s1 > t0 and s0 < t1],
-          "props": props, "black": [[int((s0 - t0) * ep.fps), int((s1 - t0) * ep.fps)] for (s0, s1) in ep.blacks if s1 > t0 and s0 < t1]}
+          "props": props, "hud": [[int(round((h0 - t0) * ep.fps)), k, c - max(0.0, t0 - h0) * r, r] for (h0, k, c, r) in ep.huds if h0 < t1],
+          "black": [[int((s0 - t0) * ep.fps), int((s1 - t0) * ep.fps)] for (s0, s1) in ep.blacks if s1 > t0 and s0 < t1]}
     json.dump(tl, open(os.path.join(a.out, "timeline.json"), "w"), separators=(",", ":"))
     if not os.environ.get("EB_NOMIX"): build_mix(ep, t0, t1, os.path.join(a.out, "mix.wav"))
     json.dump({"duration": ep.duration, "shots": [{k: v for k, v in s.items()} for s in shots],

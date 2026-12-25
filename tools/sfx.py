@@ -286,6 +286,34 @@ def ambience(name, dur, seed=0):
             drone = sum(0.05 * np.sin(2 * np.pi * (f + ch * 0.3) * tt + R.uniform(0, 6)) for f in (55.0, 82.4, 110.0))
             bed.append(b + drone.astype(np.float32) * (0.7 + 0.3 * np.sin(2 * np.pi * tt / 9.0)))
         bed = np.array(bed, np.float32)
+    elif name in ("island_day", "sea", "jungle", "cave", "waterfall"):     # EP53 island beds
+        tt = np.arange(n) / SR; bed = []
+        for ch in range(2):
+            x = R.standard_normal(n).astype(np.float32)
+            if name == "cave":
+                b = np.cumsum(x); b -= _lp(b, 0.5); bed.append(_lp(b, 120) / max(1e-6, np.abs(_lp(b, 120)).max()))
+            elif name == "waterfall":
+                bed.append(_bp(x, 200, 5000) * (0.9 + 0.1 * np.sin(2 * np.pi * tt / 3.1 + ch)))
+            else:
+                sw = 0.35 + 0.65 * (0.5 + 0.5 * np.sin(2 * np.pi * tt / R.uniform(6, 10) + ch * 0.7)) ** 2
+                lo, hi = (120, 1500) if name == "sea" else (150, 1800)
+                wind = _lp(np.cumsum(R.standard_normal(n).astype(np.float32)) * 0.02, 300)
+                bed.append(_bp(x, lo, hi) * sw * (0.4 if name == "jungle" else 1.0) + 0.3 * wind / max(1e-6, np.abs(wind).max()))
+        bed = np.array(bed, np.float32)
+        if name in ("island_day", "jungle"):                 # birds (gull cries by the sea, chirps in the jungle)
+            k = int(R.uniform(1, 3) * SR)
+            while k < n - SR:
+                m = int(R.uniform(0.12, 0.35) * SR); ts = np.arange(m) / SR
+                f = (R.uniform(2500, 4200) if name == "jungle" else R.uniform(900, 1400)) * (1 + 0.3 * np.sin(np.pi * ts / ts[-1]))
+                c = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * ts / ts[-1]) ** 2 * R.uniform(0.15, 0.4)
+                ch = int(R.integers(0, 2)); j = min(n, k + m); bed[ch, k:j] += c[: j - k].astype(np.float32)
+                k += int(R.uniform(0.5, 4.0 if name == "island_day" else 1.2) * SR)
+        if name == "cave":                                   # water drips
+            k = int(R.uniform(0.5, 2) * SR)
+            while k < n - 4000:
+                m = 3000; ts = np.arange(m) / SR
+                c = np.sin(2 * np.pi * (R.uniform(1200, 2200) * (1 + 2 * ts)) * ts) * np.exp(-ts * 60) * 0.5
+                ch = int(R.integers(0, 2)); bed[ch, k:k + m] += c.astype(np.float32); k += int(R.uniform(0.8, 3.0) * SR)
     else:
         raise SystemExit(f"unknown ambience '{name}'")
     bed *= 0.0316 / max(1e-6, np.sqrt(np.mean(bed ** 2)))
@@ -324,3 +352,60 @@ def chomp(R):
 
 
 GEN.update({"deflate": deflate, "inflate": inflate, "balloon": balloon, "chomp": chomp})
+
+
+# ---- EP53 island: ship horn, distant wave rumble, sand dig, monkey chatter, bat wings, paper rip, wave crash
+def horn(R):
+    n = int(SR * 1.8); t = np.arange(n) / SR
+    w = sum(a * np.sin(2 * np.pi * f * t + R.uniform(0, 6)) for f, a in ((110, 1.0), (220, 0.5), (330, 0.3), (165, 0.25)))
+    env = np.minimum(1, t / 0.15) * np.clip((1.8 - t) / 0.35, 0, 1)
+    return _norm(_lp(w * env, 1400), 0.7)
+
+
+def rumble(R):
+    n = int(SR * 3.5); t = np.arange(n) / SR
+    b = np.cumsum(_noise(R, n)); b -= _lp(b, 1.0); b = _lp(b, 140)
+    env = np.minimum(1, t / 0.8) * np.clip((3.5 - t) / 1.2, 0, 1)
+    return _norm(b * env + 0.3 * np.sin(2 * np.pi * 38 * t) * env, 0.8)
+
+
+def dig(R):
+    n = int(SR * 1.2); out = np.zeros(n, np.float32)
+    for k in range(5):
+        i = int((k * 0.22 + R.uniform(0, 0.04)) * SR); m = int(0.12 * SR); tt = np.arange(m) / SR
+        seg = _bp(_noise(R, m), 500, 4000) * np.exp(-tt * 28); j = min(n, i + m); out[i:j] += seg[: j - i]
+    return _norm(out, 0.6)
+
+
+def monkey(R):
+    n = int(SR * 0.7); out = np.zeros(n, np.float32)
+    for k in range(4):
+        i = int(k * 0.15 * SR); m = int(0.11 * SR); tt = np.arange(m) / SR
+        f = 900 + 500 * np.sin(np.pi * tt / tt[-1]) + R.uniform(-80, 80)
+        seg = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * tt / tt[-1]) ** 2
+        out[i:i + m] += seg.astype(np.float32)
+    return _norm(out + 0.1 * _bp(_noise(R, n), 1000, 3000) * np.exp(-np.arange(n) / SR * 4), 0.55)
+
+
+def flutter(R):
+    n = int(SR * 1.6); t = np.arange(n) / SR
+    am = 0.5 + 0.5 * np.sign(np.sin(2 * np.pi * (14 + 4 * np.sin(2 * np.pi * 1.3 * t)) * t))
+    w = _bp(_noise(R, n), 400, 3000) * am * np.minimum(1, t / 0.1) * np.clip((1.6 - t) / 0.5, 0, 1)
+    return _norm(w, 0.6)
+
+
+def rip(R):
+    n = int(SR * 0.55); t = np.arange(n) / SR
+    crack = (R.random(n) < 0.08 + 0.2 * t / 0.55).astype(np.float32) * R.uniform(-1, 1, n)
+    w = _bp(crack + 0.4 * _noise(R, n), 1200, 7000) * np.minimum(1, t / 0.02) * np.clip((0.55 - t) / 0.08, 0, 1)
+    return _norm(w, 0.7)
+
+
+def wave(R):
+    n = int(SR * 4.5); t = np.arange(n) / SR
+    roar = _bp(_noise(R, n), 80, 2200) * (np.minimum(1, t / 1.6) ** 2) * np.clip((4.5 - t) / 2.0, 0, 1)
+    boom = _lp(_noise(R, n), 120) * np.exp(-np.maximum(0, t - 1.6) * 2.5) * (t > 1.6)
+    return _norm(roar + 1.5 * boom, 0.9)
+
+
+GEN.update({"horn": horn, "rumble": rumble, "dig": dig, "monkey": monkey, "flutter": flutter, "rip": rip, "wave": wave})

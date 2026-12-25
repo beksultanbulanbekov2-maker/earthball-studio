@@ -13,6 +13,7 @@ import { Prop } from "./Props";
 import { Beach } from "./Beach";
 import { Moon, Throne } from "./Moon";
 import { EVFX } from "./Evil";
+import { Island } from "./Island";
 
 const IP = getInputProps() as any;
 const LITE = !!IP.lite;
@@ -29,6 +30,7 @@ export type TL = {
   shakes?: [number, number, number][]; flashes?: [number, number][];
   props?: { id: string; kind: string; text?: string; tr: (number[] | null)[] }[];   // tr per frame: x y z size
   black?: [number, number][]; cards?: [number, number, string][];
+  hud?: [number, number, number, number][];          // EP53: [frame, tickets (-1 hides), clock seconds, rate]
 };
 
 function useTimeline(): TL | null {
@@ -68,7 +70,7 @@ const Cam: React.FC<{ c: number[]; shake: number; t: number }> = ({ c, shake, t 
   const cam = camera as THREE.PerspectiveCamera;
   const sx = shake * (Math.sin(t * 61.0) * 0.6 + Math.sin(t * 37.3) * 0.4), sy = shake * (Math.sin(t * 53.1 + 1) * 0.6 + Math.sin(t * 29.7) * 0.4);
   cam.position.set(c[0] + sx, c[1] + sy, c[2]);
-  cam.fov = c[6]; cam.near = 0.1; cam.far = 120; cam.updateProjectionMatrix();
+  cam.fov = c[6]; cam.near = 0.1; cam.far = 420; cam.updateProjectionMatrix();
   cam.lookAt(c[3] + sx * 0.5, c[4] + sy * 0.5, c[5]);
   return null;
 };
@@ -84,6 +86,7 @@ const World: React.FC<{ name: string; t: number; opts: any }> = ({ name, t, opts
   if (name === "beach") return <Beach t={t} lite={LITE} {...o} />;
   if (name === "moon") return <Moon t={t} lite={LITE} {...o} />;
   if (name === "throne") return <Throne t={t} lite={LITE} {...o} />;
+  if (name === "island") return <Island t={t} lite={LITE} {...o} />;
   if (name === "runway") return <Runway t={t} lite={LITE} {...o} />;
   return <AirportHall t={t} lite={LITE} {...o} />;
 };
@@ -106,6 +109,30 @@ const Caption: React.FC<{ tl: TL; f: number }> = ({ tl, f }) => {
           );
         })}
       </div>
+    </div>
+  );
+};
+
+
+// EP53: ticket counter + countdown clock (top-left), bounces when a ticket is found
+const Hud: React.FC<{ tl: TL; f: number }> = ({ tl, f }) => {
+  const hs = (tl.hud || []).filter((h) => h[0] <= f); if (!hs.length) return null;
+  const h = hs[hs.length - 1]; if (h[1] < 0) return null;
+  const prev = hs.length > 1 ? hs[hs.length - 2][1] : h[1]; const since = (f - h[0]) / tl.fps;
+  const pop = h[1] > prev && since < 0.5 ? 1 + 0.35 * Math.sin(since / 0.5 * Math.PI) : 1;
+  const sec = Math.max(0, h[2] - since * h[3]); const mm = Math.floor(sec / 60), ss = Math.floor(sec % 60);
+  const urgent = sec < 90;
+  const box: React.CSSProperties = { fontFamily: "Inter, Arial, sans-serif", fontWeight: 900, fontSize: 54, WebkitTextStroke: "9px #000", paintOrder: "stroke fill",
+    display: "flex", alignItems: "center", gap: 14, padding: "8px 26px", borderRadius: 22, background: "rgba(0,0,0,0.38)" };
+  return (
+    <div style={{ position: "absolute", left: 40, top: 34, display: "flex", flexDirection: "column", gap: 12 }}>
+      <div style={{ ...box, color: "#ffd23a", transform: `scale(${pop})`, transformOrigin: "left center" }}>
+        <svg width="78" height="46" viewBox="0 0 78 46"><path d="M4 4h70v13a6 6 0 0 0 0 12v13H4V29a6 6 0 0 0 0-12z" fill="#ffc52e" stroke="#000" strokeWidth="5" strokeLinejoin="round" />
+          <path d="M54 8v30" stroke="#7a3b00" strokeWidth="3" strokeDasharray="4 4" /></svg>
+        TICKETS {h[1]}/6</div>
+      <div style={{ ...box, color: urgent && Math.floor(since * 2) % 2 === 0 ? "#ff4a3a" : "#ffffff" }}>
+        <svg width="46" height="46" viewBox="0 0 46 46"><circle cx="23" cy="25" r="18" fill="#fff" stroke="#000" strokeWidth="5" /><path d="M23 25V14M23 25l8 5" stroke="#000" strokeWidth="4" strokeLinecap="round" /><rect x="18" y="1" width="10" height="6" rx="2" fill="#000" /></svg>
+        {mm}:{String(ss).padStart(2, "0")}</div>
     </div>
   );
 };
@@ -155,6 +182,7 @@ export const EBVideo: React.FC = () => {
       {card ? <AbsoluteFill style={{ justifyContent: "center", alignItems: "center" }}>
         <div style={{ fontFamily: "Inter, Arial, sans-serif", fontWeight: 900, fontSize: 104, color: "#ffd23a", WebkitTextStroke: "14px #000", paintOrder: "stroke fill",
           textAlign: "center", opacity: Math.min(1, (f - card[0]) / 18), transform: `scale(${1 + 0.03 * Math.min(1, (f - card[0]) / 60)})` }}>{card[2]}</div></AbsoluteFill> : null}
+      <Hud tl={tl} f={f} />
       {IP.nocaps ? null : <Caption tl={tl} f={f} />}
       <Audio src={staticFile("v4/mix.wav")} />
     </AbsoluteFill>

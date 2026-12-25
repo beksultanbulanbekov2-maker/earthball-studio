@@ -65,6 +65,45 @@ const DRAW: Record<string, (g: CanvasRenderingContext2D, S: number, text?: strin
     g.font = `900 ${S * 0.3}px Inter, Arial`; g.textAlign = "center"; ink(g, 12); g.fillStyle = "#b8f5a0";
     [["Z", 0.3, 0.8, 1], ["Z", 0.55, 0.5, 0.8], ["z", 0.75, 0.25, 0.6]].forEach(([c, x, y, k]) => { g.save(); g.translate(S * (x as number), S * (y as number)); g.scale(k as number, k as number); g.strokeText(c as string, 0, 0); g.fillText(c as string, 0, 0); g.restore(); });
   },
+  // EP53: golden boat ticket, a torn half, a bottle with a note, the note itself
+  ticket: (g, S) => {
+    g.save(); g.translate(S / 2, S / 2); g.rotate(-0.12);
+    const w = S * 0.86, h = S * 0.44; ink(g);
+    const gr = g.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); gr.addColorStop(0, "#ffe27a"); gr.addColorStop(0.5, "#ffc52e"); gr.addColorStop(1, "#f29d12");
+    g.fillStyle = gr; g.beginPath(); g.moveTo(-w / 2, -h / 2); g.lineTo(w / 2, -h / 2); g.lineTo(w / 2, -h * 0.12); g.arc(w / 2, 0, h * 0.12, -Math.PI / 2, Math.PI / 2, true);
+    g.lineTo(w / 2, h / 2); g.lineTo(-w / 2, h / 2); g.lineTo(-w / 2, h * 0.12); g.arc(-w / 2, 0, h * 0.12, Math.PI / 2, -Math.PI / 2, true); g.closePath(); g.fill(); g.stroke();
+    g.setLineDash([10, 10]); g.lineWidth = 5; g.beginPath(); g.moveTo(w * 0.22, -h * 0.42); g.lineTo(w * 0.22, h * 0.42); g.stroke(); g.setLineDash([]);
+    g.fillStyle = "#7a3b00"; g.font = `900 ${S * 0.1}px Inter, Arial`; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText("TICKET", -w * 0.12, -h * 0.08); g.font = `800 ${S * 0.05}px Inter, Arial`; g.fillText("LAST BOAT", -w * 0.12, h * 0.2);
+    g.font = `900 ${S * 0.09}px Inter, Arial`; g.save(); g.translate(w * 0.36, 0); g.rotate(-Math.PI / 2); g.fillText("ADMIT 1", 0, 0); g.restore();
+    g.restore();
+  },
+  half: (g, S) => {
+    g.save(); g.translate(S / 2, S / 2); g.rotate(0.2); const w = S * 0.46, h = S * 0.44; ink(g);
+    g.fillStyle = "#ffc52e"; g.beginPath(); g.moveTo(-w / 2, -h / 2); g.lineTo(w / 2 - 6, -h / 2);
+    for (let i = 0; i <= 8; i++) g.lineTo(w / 2 + (i % 2 ? 14 : -10), -h / 2 + (i / 8) * h);
+    g.lineTo(-w / 2, h / 2); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = "#7a3b00"; g.font = `900 ${S * 0.09}px Inter, Arial`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("TIC", -w * 0.05, 0);
+    g.restore();
+  },
+  bottle: (g, S) => {
+    g.save(); g.translate(S / 2, S / 2); g.rotate(-0.9); ink(g);
+    g.fillStyle = "rgba(120,200,150,0.85)"; g.beginPath(); g.roundRect(-S * 0.14, -S * 0.1, S * 0.28, S * 0.46, S * 0.08); g.fill(); g.stroke();
+    g.beginPath(); g.roundRect(-S * 0.06, -S * 0.3, S * 0.12, S * 0.22, S * 0.03); g.fill(); g.stroke();
+    g.fillStyle = "#a0703c"; g.fillRect(-S * 0.06, -S * 0.36, S * 0.12, S * 0.07); g.strokeRect(-S * 0.06, -S * 0.36, S * 0.12, S * 0.07);
+    g.fillStyle = "#f4ead0"; g.save(); g.rotate(0.1); g.fillRect(-S * 0.07, -S * 0.02, S * 0.14, S * 0.3); g.restore();
+    g.restore();
+  },
+  note: (g, S, text) => {
+    ink(g, 10); g.fillStyle = "#f4ead0"; g.beginPath(); g.moveTo(S * 0.1, S * 0.14); g.lineTo(S * 0.9, S * 0.1); g.lineTo(S * 0.88, S * 0.86); g.lineTo(S * 0.12, S * 0.9); g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = "#2a3a8a"; g.textAlign = "center"; g.textBaseline = "middle";
+    (text || "HELP!").split("|").forEach((l, i, a) => { g.font = `900 ${S * (i ? 0.085 : 0.16)}px "Comic Sans MS", Inter, Arial`; g.fillText(l, S * 0.5, S * (0.5 + (i - (a.length - 1) / 2) * 0.2)); });
+  },
+  coconut: (g, S) => {
+    ink(g); g.fillStyle = "#6b4325"; g.beginPath(); g.arc(S * 0.5, S * 0.5, S * 0.36, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.strokeStyle = "rgba(40,25,10,0.6)"; g.lineWidth = 6; for (let i = 0; i < 9; i++) { g.beginPath(); g.arc(S * 0.5, S * 0.5, S * (0.1 + i * 0.03), i, i + 1.6); g.stroke(); }
+    g.fillStyle = "#2b1a0c"; for (const [x, y] of [[0.42, 0.34], [0.56, 0.34], [0.49, 0.45]]) { g.beginPath(); g.arc(S * x, S * y, S * 0.03, 0, 7); g.fill(); }
+  },
 };
 export const PROP_KINDS = Object.keys(DRAW);
 
