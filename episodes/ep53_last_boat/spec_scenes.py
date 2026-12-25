@@ -15,10 +15,10 @@ def C(pos, look, to_pos=None, to_look=None, fov=40, hold=None, **k):
     d.update(k); return d
 def ticket(who, n, clock, rate=1.0):
     return tog({"prop": {"id": f"tk_{who}", "kind": "ticket", "on": who, "off": [0.0, 0.55], "size": 0.42}, "dur": 4.0},
-               {"sfx": "sparkle", "vol": 0.7}, {"hop": who, "dur": 0.5, "h": 0.5}, hud(n, clock, rate))
+               {"sfx": "sparkle", "vol": 0.7}, {"hop": who, "dur": 0.5, "h": 0.5}, hud(n, clock, rate), wait(1.3))
 
 AER = [0]
-def aerial(wave, storm, dur=3.4):
+def aerial(wave, storm, dur=4.6):
     """transition: the whole island from the air, the wave on the horizon is bigger every time (scale + clock)"""
     k = AER[0]; AER[0] += 1; a0 = 0.6 + k * 0.8
     import math as _m
@@ -38,7 +38,7 @@ s += [
     {"scene": "island", "opts": {"spot": "port", "wave": 0.35, "storm": 0.0}, "place": P,
      "cam": C([-9, 6.5, 14], [0, 1.0, -6], [-5, 3.2, 8.5], [0.5, 0.8, -2], fov=44, hold=4.2)},
     {"music": "wonder", "vol": 0.8}, {"amb": "island_day"},
-    emo(**{n: "happy" for n in RUN}), wait(2.6),
+    emo(**{n: "happy" for n in RUN}), wait(3.6),
     cam(**C([-4.5, 0.6, 3.0], [-1.0, 0.5, -0.2], [1.5, 0.7, 3.2], [2.5, 0.5, -0.2], fov=44, hold=3.0)),
     tog(*[{"hop": n, "dur": 0.4, "h": 0.25, "at": 0.15 * i} for i, n in enumerate(RUN)], {"sfx": "boing", "vol": 0.3, "at": 0.4}, wait(2.4)),
     {"sfx": "horn", "vol": 0.8}, wait(1.4),
@@ -48,7 +48,7 @@ s += [
     say("norway", "Not this one. It's as big as a mountain.", "serious", "usa", cam="cu"),
     # REVEAL: the wave far out on the horizon (vast shot)
     tog({"scene_opt": {"waveAt": 0.0}}, {"music": "dread", "vol": 1.0}, {"sfx": "rumble", "vol": 0.8},
-        cam(**C([-1.0, 2.4, 3.5], [16.0, 3.0, -80], [-1.0, 2.6, 3.0], [16.0, 5.0, -80], fov=40, to_fov=14, hold=3.4)), wait(3.4)),
+        cam(**C([-1.0, 2.4, 3.5], [16.0, 3.0, -80], [-1.0, 2.6, 3.0], [16.0, 5.0, -80], fov=40, to_fov=14, hold=4.4)), wait(4.4)),
     tog(emo(**{n: "shock" for n in RUN}), say("france", "A MOUNTAIN?!", "shock", "norway", delivery="shout", cam="cu"), {"hop": "france", "dur": 0.5, "h": 0.5}),
     say("norway", "My boat leaves in ten minutes.", "serious", "uk", cam="two"),
     tog(hud(0, 600, 1.0), say("norway", "Six tickets are hidden on this island.", "serious", "uk", cam="cu")),
@@ -120,7 +120,7 @@ s += [
     tog({"music": "quirk", "vol": 0.9}, mv("france", [0.9, -1.0], "hop", 0.6), mv("usa", [0.9, -1.0], "hop", 0.6),
         mv("germany", [0.9, -1.0], "hop", 0.6), wait(0.3)),
     tog({"stack": ["france", "usa", "germany"]}, {"sfx": "boing", "vol": 0.6},
-        cam(**C([2.6, 1.2, 3.2], [0.9, 1.6, -1.0], [2.4, 1.6, 2.8], [0.9, 2.2, -1.0], fov=46, hold=2.0)), wait(1.0)),
+        cam(**C([2.6, 1.2, 3.2], [0.9, 1.6, -1.0], [2.4, 1.6, 2.8], [0.9, 2.2, -1.0], fov=46, hold=3.0)), wait(2.4)),
     say("france", "Why am I at the bottom?!", "angry", "germany", delivery="shout", cam="keep"),
     say("germany", "Because you complain the most.", "smug", "france", cam="keep"),
     tog({"scene_opt": {"coconutAt": 0.0}}, {"sfx": "hit", "vol": 0.7, "at": 0.55}, {"shake": 0.05, "dur": 0.3}, emo(usa="shock"), wait(0.8)),
@@ -192,7 +192,7 @@ s += [
     tog({"scene_opt": {"beamAt": 0.0}}, {"sfx": "holo", "vol": 0.6},
         say("japan", "No problem. Flashlight mode!", "happy", "france", cam="cu")),
     tog({"scene_opt": {"batsAt": 0.0}}, {"sfx": "flutter", "vol": 0.9}, {"music": "comedy", "vol": 0.8},
-        cam(**C([0, 0.8, 1.6], [0, 1.8, -5], [0, 1.2, 2.6], [0, 1.4, -5], fov=50, hold=2.2)), wait(1.0)),
+        cam(**C([0, 0.8, 1.6], [0, 1.8, -5], [0, 1.2, 2.6], [0, 1.4, -5], fov=50, hold=3.0)), wait(2.4)),
     tog(say("france", "BATS! I am too beautiful for bats!", "shock", "japan", delivery="shout", cam="cu"), {"hop": "france", "dur": 0.5, "h": 0.5}),
     tog(mv("japan", [0.4, -3.4], "walk", 1.0, True)),
     tog({"scene_opt": {"ticketUp": 0.0}}, ticket("japan", 4, 230)),
@@ -235,8 +235,10 @@ s += [
     tog(*[{"move": n, "to": [-0.9 - i * 0.7, -0.6], "style": "hop", "dur": 0.8, "block": False} for i, n in enumerate(["spain", "brazil", "germany", "usa"])],
         *[{"move": n, "to": [1.7 + i * 0.7, -0.6], "style": "hop", "dur": 0.8, "block": False} for i, n in enumerate(["japan", "canada", "mexico"])], wait(0.9)),
     tog({"music": "joy", "vol": 1.0}, say("brazil", "Pull! One, two, three!", "determined", "spain", delivery="shout", cam="two")),
+    tog({"lift": "australia", "h": -0.6, "dur": 0.5}, {"shake": 0.03, "dur": 0.5}, wait(0.8)),
+    tog({"lift": "australia", "h": -0.85, "dur": 0.4}, wait(0.6)),
     tog({"lift": "australia", "h": 0.0, "dur": 0.6}, {"hop": "australia", "dur": 0.6, "h": 0.5, "at": 0.5}, {"move": "australia", "to": [-0.3, -0.6], "style": "slide", "dur": 0.6, "block": False},
-        {"sfx": "boing", "vol": 0.6, "at": 0.5}, emo(**{n: "happy" for n in BR}), wait(1.1)),
+        {"sfx": "boing", "vol": 0.6, "at": 0.5}, emo(**{n: "happy" for n in BR}), wait(1.6)),
     say("australia", "Thanks. That was almost a long swim.", "happy", "spain", cam="cu"),
     say("japan", "Teamwork makes bridges stronger.", "happy", "australia", cam="cu"),
     tog({"music": "tension", "vol": 0.8}, run_all(BR, 9.0, 0.0, 1.8)),
@@ -347,12 +349,13 @@ s += [
     tog(cam(**C([-8, 12, 16], [3, 0, -6], [-4, 16, 22], [3, 0, -12], fov=50, hold=3.0)), {"sfx": "horn", "vol": 0.6}, wait(3.0)),
 ]
 # ---- at sea: the deck; the wave passes under the boat as a small bump, then hits the empty island
-DECK = {n: [-2.7 + (i % 6) * 1.08, 0.5 - (i // 6) * 1.2] for i, n in enumerate(RUN)}
+DECK = lineup(-3.6, 3.2, 0.6, -0.95, ["usa", "canada", "mexico", "italy", "france", "japan"], ["uk", "germany", "brazil", "india", "australia", "spain"])
 DECK["norway"] = [3.6, -0.6]
 s += [
     {"scene": "island", "opts": {"spot": "deck", "wave": 1.0, "storm": 0.8}, "place": DECK,
      "cam": C([-3, 9, 16], [0, 0, -2], [-2, 5, 10], [0, 0.3, -2], fov=46, hold=2.4)},
-    {"amb": "sea"}, hud(-1, 0, 0), wait(1.2),
+    {"amb": "sea"}, hud(-1, 0, 0), wait(1.6),
+    tog(cam(**C([-14, 2.0, 2.0], [-40, 3.0, -70], [-12, 2.4, 1.0], [-40, 5.0, -70], fov=42, to_fov=26, hold=3.4)), {"sfx": "rumble", "vol": 0.9}, {"music": "dread", "vol": 0.9}, wait(3.4)),
     tog(emo(**{n: "scared" for n in RUN}), say("usa", "I'm too young to be a fish!", "scared", "japan", delivery="shout", cam="cu")),
     tog({"scene_opt": {"bumpAt": 1.2}}, {"music": "wonder", "vol": 1.0},
         cam(**C([6, 1.2, 5], [0, 0.5, -1], [5, 1.6, 4], [0, 0.5, -1], fov=46, hold=3.6)), {"sfx": "splash", "vol": 0.5, "at": 1.6}, wait(1.2)),
@@ -362,7 +365,7 @@ s += [
     say("japan", "Deep water makes it gentle. True fact.", "happy", "italy", cam="cu"),
     # the empty island behind them: the wave rises near the shore and covers it (nobody is there)
     tog({"scene_opt": {"hitAt": 0.4}}, {"sfx": "wave", "vol": 1.0, "at": 0.4}, {"music": "dread", "vol": 0.9},
-        cam(**C([1, 1.6, -3], [0, 3, -60], [1, 2.4, -5], [0, 4, -60], fov=44, hold=4.2)), wait(4.2)),
+        cam(**C([1, 1.6, -3], [0, 3, -60], [1, 2.4, -5], [0, 4, -60], fov=44, hold=5.6)), wait(5.6)),
     tog(emo(**{n: "sad" for n in RUN}), look(RUN, "norway"), say("france", "Our island... it's all wet.", "sad", "uk", cam="cu")),
     say("uk", "Better the island than us.", "happy", "france", cam="cu"),
 ]
@@ -374,7 +377,7 @@ s += [
     say("canada", "Sorry... is that okay?", "worried", "usa", cam="cu"),
     say("usa", "It's more than okay, buddy.", "happy", "canada", cam="two"),
     tog(say("mexico", "Group hug!", "happy", "usa", delivery="shout", cam="cu"), {"music": "joy", "vol": 1.0}),
-    tog(*[mv(n, [0.0 + 0.9 * math.cos(i / 12 * 6.283), -0.4 + 0.7 * math.sin(i / 12 * 6.283)], "hop", 0.7) for i, n in enumerate(RUN)], wait(0.9)),
+    tog(*[mv(n, [0.0 + 0.9 * math.cos(i / 12 * 6.283), -0.4 + 0.7 * math.sin(i / 12 * 6.283)], "hop", 0.7) for i, n in enumerate(RUN)], {"sfx": "boing", "vol": 0.4, "at": 0.6}, wait(2.2)),
     say("norway", "No hugging on my boat.", "angry", "usa", cam="cu"),
     wait(0.6),
     # cliffhanger
@@ -382,9 +385,9 @@ s += [
         cam(**C([2.4, 0.9, 3.4], [1.2, 0.1, 0.8], fov=42, hold=2.0)), wait(0.6)),
     tog(look(RUN, "india"), say("india", "Look! A bottle with a message!", "surprised", "japan", cam="keep")),
     tog({"prop": {"id": "note", "kind": "note", "on": "japan", "off": [0.85, 0.35], "size": 0.62, "text": "HELP!|- THE PENGUINS"}, "dur": 5.0},
-        say("japan", "It says... \"Help! Signed, the penguins.\"", "surprised", "usa", cam="cu")),
+        say("japan", "It says... \"Help! Signed, the penguins.\"", "surprised", "usa", cam={"shot": "custom", "pos": [3.9, 0.75, 2.9], "look": [3.0, 0.75, 0.6], "to_pos": [3.8, 0.75, 2.5], "fov": 42})),
     tog(emo(**{n: "shock" for n in RUN}), say("usa", "...Penguins?!", "shock", "japan", delivery="shout", cam="cu")),
-    cam(**C([0, 2.5, 6], [0, 1.0, -30], [0, 9.0, 20], [0, 2.0, -40], fov=46, hold=4.5)), wait(4.5),
+    cam(**C([0, 2.5, 6], [0, 1.0, -30], [0, 9.0, 20], [0, 2.0, -40], fov=46, hold=6.0)), wait(6.0),
     {"card": "TO BE CONTINUED...", "dur": 3.0},
 ]
 N_TEST = 16

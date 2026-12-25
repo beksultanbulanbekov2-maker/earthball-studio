@@ -71,22 +71,36 @@ const Boat: React.FC<{ p: number[]; s?: number; rot?: number; t: number; deck?: 
   );
 };
 
-// ---- the giant wave: a long curling wall with a foam crest
+// ---- the giant wave: a curling breaking wall (profile extruded along x), dark at the base, light at the top, white lip + spray
+const PROF: [number, number][] = [[1.1, 0], [0.7, 0.03], [0.42, 0.14], [0.22, 0.34], [0.1, 0.56], [0.08, 0.74], [0.14, 0.88], [0.26, 0.97], [0.4, 0.98], [0.52, 0.9], [0.58, 0.78], [0.56, 0.68]];
+const WAVE_GEO = (() => {
+  const nx = 48, np = PROF.length, pos: number[] = [], uv: number[] = [], idx: number[] = [];
+  for (let i = 0; i <= nx; i++) for (let j = 0; j < np; j++) {
+    const x = i / nx - 0.5, wob = 0.06 * Math.sin(i * 0.9) + 0.04 * Math.sin(i * 2.3);
+    pos.push(x, PROF[j][1] * (1 + wob), PROF[j][0] * (1 + wob * 0.5)); uv.push(i / nx * 6, j / (np - 1));
+  }
+  for (let i = 0; i < nx; i++) for (let j = 0; j < np - 1; j++) { const a = i * np + j, b = a + np; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx); g.computeVertexNormals(); return g;
+})();
 const Wave: React.FC<{ z: number; x?: number; h: number; w?: number; t: number; storm: number; opacity?: number }> = ({ z, x = 0, h, w = 220, t, storm, opacity = 1 }) => {
-  const tex = useMemo(() => canvasTex(1024, 512, (g, W, H) => {
-    const gr = g.createLinearGradient(0, H, 0, 0); gr.addColorStop(0, "#0d3d6e"); gr.addColorStop(0.55, "#1f6fa8"); gr.addColorStop(0.85, "#5fb6dc"); gr.addColorStop(1, "#d9f2ff");
+  const tex = useMemo(() => canvasTex(512, 512, (g, W, H) => {
+    const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#0a2f58"); gr.addColorStop(0.35, "#145a92"); gr.addColorStop(0.62, "#2f8cc4"); gr.addColorStop(0.8, "#8fd4f0"); gr.addColorStop(0.9, "#f4fcff"); gr.addColorStop(1, "#ffffff");
     g.fillStyle = gr; g.fillRect(0, 0, W, H); const r = rng(5);
-    for (let i = 0; i < 260; i++) { g.strokeStyle = `rgba(220,245,255,${0.08 + r() * 0.22})`; g.lineWidth = 2 + r() * 4; g.beginPath(); const y = r() * H; g.moveTo(r() * W, y); g.bezierCurveTo(r() * W, y - 30, r() * W, y + 30, r() * W, y - 10); g.stroke(); }
-  }, [3, 1]), []);
-  tex.offset.x = t * 0.02;
+    for (let i = 0; i < 160; i++) { const y = r() * H * 0.85; g.strokeStyle = `rgba(220,245,255,${0.06 + r() * 0.2})`; g.lineWidth = 2 + r() * 5; g.beginPath(); g.moveTo(r() * W, y); g.bezierCurveTo(r() * W, y - 20, r() * W, y + 20, r() * W, y - 8); g.stroke(); }
+  }), []);
+  tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.ClampToEdgeWrapping; tex.offset.x = t * 0.03;
   if (h < 0.05) return null;
   return (
     <group position={[x, -0.6, z]}>
-      <mesh position={[0, h / 2, 0]} rotation={[-0.25, 0, 0]}><planeGeometry args={[w, h, 1, 1]} />
-        <meshStandardMaterial map={tex} emissiveMap={tex} emissive="#3f6f98" emissiveIntensity={0.22 - 0.1 * storm} transparent opacity={opacity} side={THREE.DoubleSide} fog={false} /></mesh>
-      {Array.from({ length: 34 }).map((_, i) => { const xx = -w / 2 + (i + 0.5) * w / 34; const b = 1 + 0.25 * Math.sin(t * 2 + i * 1.7);
-        return <mesh key={i} position={[xx, h * 0.98, -h * 0.12]} scale={[w / 34 * 0.75, h * 0.1 * b, h * 0.12]}><sphereGeometry args={[1, 12, 8]} />
-          <meshBasicMaterial color="#f2fbff" transparent opacity={0.95 * opacity} fog={false} /></mesh>; })}
+      <mesh geometry={WAVE_GEO} scale={[w, h, h]}>
+        <meshStandardMaterial map={tex} emissiveMap={tex} emissive="#6f9fc8" emissiveIntensity={0.35 - 0.15 * storm} roughness={0.3} transparent opacity={opacity} side={THREE.DoubleSide} fog={false} /></mesh>
+      {Array.from({ length: 90 }).map((_, i) => { const r = rng(i + 900); const xx = -w / 2 + (i + r()) * w / 90; const b = (0.6 + 0.6 * r()) * (1 + 0.25 * Math.sin(t * 2.4 + i * 1.7));
+        return <mesh key={i} position={[xx, h * (0.78 + 0.08 * r()), h * (0.5 + 0.1 * r())]} scale={[w / 90 * (0.5 + 0.5 * r()), h * 0.06 * b, h * 0.07 * b]}><sphereGeometry args={[1, 12, 8]} />
+          <meshBasicMaterial color="#f6fcff" transparent opacity={0.9 * opacity} fog={false} /></mesh>; })}
+      {Array.from({ length: 30 }).map((_, i) => { const r = rng(i + 31); const k = (t * 0.35 + r()) % 1;
+        return <mesh key={"s" + i} position={[-w / 2 + r() * w, h * (0.95 + k * 0.25), h * (0.3 + k * 0.4)]} scale={[h * 0.06 * (1 + k), h * 0.06 * (1 + k), h * 0.06 * (1 + k)]}><sphereGeometry args={[1, 8, 6]} />
+          <meshBasicMaterial color="#ffffff" transparent opacity={0.6 * (1 - k) * opacity} depthWrite={false} fog={false} /></mesh>; })}
     </group>
   );
 };
@@ -286,8 +300,8 @@ export const Island: React.FC<IO> = (o) => {
         <group position={[0, 0, 0]}>
           <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0.4, 0, -0.7]} receiveShadow><planeGeometry args={[9.5, 4.6]} /><meshStandardMaterial map={planks} roughness={0.8} /></mesh>
           <mesh position={[0.4, -0.5, -0.7]} material={M("#b3261e", 0.5)}><boxGeometry args={[9.6, 1.0, 4.7]} /></mesh>
-          {[-3.0, 1.6].map((z) => <mesh key={z} position={[0.4, 0.45, z]} material={M("#f4f1e6", 0.5)}><boxGeometry args={[9.5, 0.08, 0.08]} /></mesh>)}
-          {Array.from({ length: 11 }).map((_, i) => [-3.0, 1.6].map((z) => <mesh key={i + "_" + z} position={[-4.3 + i * 0.95, 0.22, z]} material={M("#f4f1e6", 0.5)}><cylinderGeometry args={[0.035, 0.035, 0.45, 6]} /></mesh>))}
+          {[-3.0].map((z) => <mesh key={z} position={[0.4, 0.45, z]} material={M("#f4f1e6", 0.5)}><boxGeometry args={[9.5, 0.08, 0.08]} /></mesh>)}
+          {Array.from({ length: 11 }).map((_, i) => [-3.0].map((z) => <mesh key={i + "_" + z} position={[-4.3 + i * 0.95, 0.22, z]} material={M("#f4f1e6", 0.5)}><cylinderGeometry args={[0.035, 0.035, 0.45, 6]} /></mesh>))}
           <Boat p={[6.0, -1.2, -1.4]} t={0} deck />
         </group>
         {/* the island behind the boat; the wave covers it after hitAt (nobody is there) */}

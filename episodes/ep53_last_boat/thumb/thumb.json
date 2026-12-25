@@ -1,0 +1,134 @@
+{
+ "id": "ep53_thumb",
+ "title": "thumb",
+ "format": "landscape",
+ "fps": 60,
+ "seed": 5,
+ "captions": false,
+ "cast": {
+  "usa": {
+   "flag": "us",
+   "r": 0.62,
+   "voice": {
+    "kokoro": "am_fenrir",
+    "lang": "a"
+   }
+  },
+  "canada": {
+   "flag": "ca",
+   "r": 0.56,
+   "voice": {
+    "kokoro": "am_fenrir",
+    "lang": "a"
+   }
+  },
+  "mexico": {
+   "flag": "mx",
+   "r": 0.56,
+   "voice": {
+    "kokoro": "am_fenrir",
+    "lang": "a"
+   }
+  },
+  "france": {
+   "flag": "fr",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "am_fenrir",
+    "lang": "a"
+   }
+  },
+  "brazil": {
+   "flag": "br",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "am_fenrir",
+    "lang": "a"
+   }
+  },
+  "norway": {
+   "flag": "no",
+   "r": 0.75,
+   "kind": "captain",
+   "voice": {
+    "kokoro": "am_fenrir",
+    "lang": "a"
+   }
+  }
+ },
+ "tail": 0.2,
+ "script": [
+  {
+   "scene": "island",
+   "opts": {
+    "spot": "port",
+    "wave": 1.0,
+    "storm": 0.7
+   },
+   "place": {
+    "usa": [
+     -0.6,
+     1.2
+    ],
+    "canada": [
+     0.55,
+     0.9
+    ],
+    "mexico": [
+     -1.85,
+     0.75
+    ],
+    "brazil": [
+     1.55,
+     0.2
+    ],
+    "france": [
+     -2.85,
+     0.1
+    ],
+    "norway": [
+     3.1,
+     -1.2
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     0.1,
+     0.5,
+     5.0
+    ],
+    "look": [
+     -0.3,
+     2.0,
+     -8.0
+    ],
+    "fov": 54,
+    "hold": 3.0
+   }
+  },
+  {
+   "emo": {
+    "usa": "shock",
+    "canada": "scared",
+    "mexico": "shock",
+    "brazil": "scared",
+    "france": "shock",
+    "norway": "smug"
+   }
+  },
+  {
+   "look": {
+    "usa": "camera",
+    "canada": "usa",
+    "mexico": "usa",
+    "brazil": "usa",
+    "france": "usa",
+    "norway": "usa"
+   }
+  },
+  {
+   "wait": 3.0
+  }
+ ]
+}

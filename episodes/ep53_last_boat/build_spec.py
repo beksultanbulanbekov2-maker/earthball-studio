@@ -38,7 +38,7 @@ s = []
 exec(open(os.path.join(HERE, "spec_scenes.py"), encoding="utf-8").read())
 spec_common = {"id": "ep53_last_boat", "title": "Only 6 Tickets", "format": "landscape", "fps": 60, "seed": 5301,
                "music_db": -16, "voice_takes": 2, "captions": True, "cast": cast}
-LINE_GAP = float(os.environ.get("EP53_GAP", 0.7))
+LINE_GAP = float(os.environ.get("EP53_GAP", 0.85))
 json.dump({**spec_common, "tail": 0.6, "script": s[:N_TEST]}, open(os.path.join(HERE, "episode_test.json"), "w", encoding="utf-8"), indent=1)
 json.dump({**spec_common, "tail": 1.0, "line_gap": LINE_GAP, "script": s}, open(os.path.join(HERE, "episode.json"), "w", encoding="utf-8"), indent=1)
 # check every script line is in the spec, word for word
