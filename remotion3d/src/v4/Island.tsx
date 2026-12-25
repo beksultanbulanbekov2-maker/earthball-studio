@@ -17,7 +17,13 @@ function noiseTex(base: string, spot: string, n: number, seed: number, rep: numb
     for (let i = 0; i < n; i++) { g.fillStyle = spot.replace("A", (0.08 + r() * 0.25).toFixed(2)); g.beginPath(); g.ellipse(r() * w, r() * h, 2 + r() * 10, 1 + r() * 5, r() * 3, 0, 7); g.fill(); }
   }, [rep, rep]);
 }
-const M = (c: string, r = 0.85, extra: any = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: r, ...extra });
+// materials are cached (creating new materials every frame forced shader recompiles: the jungle rendered 4x slower)
+const MCACHE = new Map<string, THREE.MeshStandardMaterial>();
+const M = (c: string, r = 0.85, extra: any = {}) => {
+  const key = c + "|" + r + "|" + Object.entries(extra).map(([k, v]) => k + ":" + ((v as any)?.uuid ?? String(v))).join(",");
+  let m = MCACHE.get(key); if (!m) { m = new THREE.MeshStandardMaterial({ color: c, roughness: r, ...extra }); MCACHE.set(key, m); }
+  return m;
+};
 
 // ---- painted palm: curved trunk of rings + 7 drooping fronds + coconuts
 const Palm: React.FC<{ p: number[]; h?: number; lean?: number; t: number; seed?: number; coconuts?: boolean }> = ({ p, h = 4.2, lean = 0.25, t, seed = 1, coconuts = true }) => {

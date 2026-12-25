@@ -94,3 +94,12 @@
 - 2026-12-23 EP52: AAC true-peak overshoot is not monotonic in gain (0 dB -> -0.6 dBTP, -0.7 dB -> +1.9, next step -3.9 dB would have dropped loudness to ~-18 LUFS), and each loop step re-encoded the whole 7-min video (~12 min). Fix in make_ep.py: oversampled alimiter on the master + audio-only AAC test encodes, pick the first passing setting (-14 +/-1 LUFS, <= -1.2 dBTP), encode the video once with -c:a copy.
 - 2026-12-23 EP52: container restarts mid-render: chunks on disk survive; resume by checking the timeline md5 against chunks52/stamp and running only the render/concat/finish part (out/ep52_resume.sh) instead of re-running eb4.
 - 2026-12-22 EP52: a 1.0 s line gap to reach 7:00 makes dialogue sluggish; add motivated visual beats (wide/vast shots, reactions) instead and keep the gap <= 0.75 s.
+
+## EP53 (2026-12-25)
+- Stills: `remotion still build_th` uses the timeline baked into the bundle. ALWAYS re-bundle after eb4 writes a new timeline (thumbnail came out unchanged once).
+- Never run many Chromium stills in parallel while voices run: the kernel killed voices.py (OOM). Stills one at a time (out/ep53_stills.sh).
+- Camera far plane was 120 m: sky spheres of r 150 clipped to black. Now far = 420; island sky r 380.
+- Dry timing (2.4 words/s) over-estimates Kokoro/Chatterbox lines by ~20 %: plan the dry timeline ~15 % longer than the target.
+- A giant wave must read at phone size: a curling profile wall (dark base, light top, white lip) + telephoto zoom (`to_fov`) on the reveal; a flat tilted plane reads as horizon.
+- Crowds of 12: back row in the gaps of the front row and 0.45 m further back (lineup()), no rail in front of the faces.
+- Voices on CPU: ~1 line/min alone, ~4 min/line when a render runs at the same time. Don't render tests while voicing.
