@@ -205,6 +205,7 @@ export const Island: React.FC<IO> = (o) => {
       </>}
 
       {ground}
+      {(o as any).extraWave ? <Wave x={(o as any).extraWave[0]} z={(o as any).extraWave[1]} w={(o as any).extraWave[2]} h={(o as any).extraWave[3]} t={t} storm={storm} /> : null}
 
       {/* ================= spots ================= */}
       {spot === "port" ? <>
