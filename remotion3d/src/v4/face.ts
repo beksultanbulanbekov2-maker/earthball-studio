@@ -4,6 +4,8 @@
 import * as THREE from "three";
 
 export const FACE_PX = 512;
+// "illu" = illustrated style (owner reference 2026-12-27): worried brows, sweat drops, screaming mouths, tear streams
+export const FACE_STYLE = { illu: false };
 const cache = new Map<string, THREE.CanvasTexture>();
 
 type Lid = { cut: number; tilt: number };   // cut: 0 open .. 1 closed ; tilt: + angry (inner low), - sad (outer low)
@@ -98,7 +100,7 @@ function mouth(g: CanvasRenderingContext2D, cx: number, cy: number, s: number, e
 
 export function faceTexture(emo: string, blink: number, vis: string, lx: number, ly: number, sleepy = false): THREE.CanvasTexture {
   const b = Math.round(blink * 4) / 4, qx = Math.round(lx * 4) / 4, qy = Math.round(ly * 2) / 2;
-  const key = `${emo}|${b}|${vis}|${qx}|${qy}|${sleepy ? 1 : 0}`;
+  const key = `${emo}|${b}|${vis}|${qx}|${qy}|${sleepy ? 1 : 0}|${FACE_STYLE.illu ? 1 : 0}`;
   const hit = cache.get(key);
   if (hit) { cache.delete(key); cache.set(key, hit); return hit; }        // LRU touch
   // EP52 fix: the cache grew without limit over a long render tab (hundreds of 512px GPU textures), and the GL
@@ -114,7 +116,61 @@ export function faceTexture(emo: string, blink: number, vis: string, lx: number,
     g.strokeStyle = "rgba(70,40,90,0.55)"; g.lineWidth = S * 0.018; g.lineCap = "round";
     for (const cx of [S * 0.33, S * 0.67]) { g.beginPath(); g.ellipse(cx, S * 0.6, S * 0.1, S * 0.035, 0, 0.15, Math.PI - 0.15); g.stroke(); }
   }
-  mouth(g, S * 0.5, S * 0.74, S * 0.42, e, vis);
+  if (FACE_STYLE.illu) illuExtras(g, S, e, vis); else mouth(g, S * 0.5, S * 0.74, S * 0.42, e, vis);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   cache.set(key, t); return t;
+}
+
+// ---- illustrated-style extras -------------------------------------------------------------------------------
+const FEAR = new Set(["scared", "worried", "crying", "shock", "sad", "surprised"]);
+function brow(g: CanvasRenderingContext2D, cx: number, cy: number, w: number, side: number, kind: string) {
+  g.save(); g.strokeStyle = "#1a1210"; g.lineCap = "round"; g.lineWidth = w * 0.2;
+  g.beginPath();
+  if (kind === "angry" || kind === "determined" || kind === "smug") {       // inner end low
+    g.moveTo(cx - side * w * 1.0, cy + w * 0.2); g.quadraticCurveTo(cx, cy - w * 0.25, cx + side * w * 0.95, cy - w * 0.4);
+  } else if (FEAR.has(kind)) {                                              // worried: inner end high, wavy
+    g.moveTo(cx - side * w * 0.95, cy - w * 0.6); g.quadraticCurveTo(cx - side * w * 0.2, cy - w * 0.15, cx + side * w * 0.95, cy + w * 0.05);
+  } else { g.moveTo(cx - w * 0.85, cy - w * 0.1); g.quadraticCurveTo(cx, cy - w * 0.45, cx + w * 0.85, cy - w * 0.1); }
+  g.stroke(); g.restore();
+}
+function drop(g: CanvasRenderingContext2D, x: number, y: number, r: number, rot = 0) {
+  g.save(); g.translate(x, y); g.rotate(rot);
+  g.beginPath(); g.moveTo(0, -r * 1.9); g.bezierCurveTo(r * 0.9, -r * 0.6, r, r * 0.2, r, r * 0.35);
+  g.arc(0, r * 0.35, r, 0, Math.PI); g.bezierCurveTo(-r, r * 0.2, -r * 0.9, -r * 0.6, 0, -r * 1.9); g.closePath();
+  const gr = g.createLinearGradient(0, -r * 2, 0, r * 1.4); gr.addColorStop(0, "#e9f8ff"); gr.addColorStop(1, "#6cc4f0");
+  g.fillStyle = gr; g.fill(); g.lineWidth = r * 0.28; g.strokeStyle = "#2a6f9a"; g.stroke();
+  g.fillStyle = "rgba(255,255,255,0.95)"; g.beginPath(); g.ellipse(-r * 0.35, r * 0.1, r * 0.22, r * 0.38, 0, 0, Math.PI * 2); g.fill();
+  g.restore();
+}
+function scream(g: CanvasRenderingContext2D, cx: number, cy: number, s: number, h: number) {
+  // wailing mouth (reference): arched top, corners pulled down, flat-ish bottom; dark inside, pink tongue at the bottom
+  g.save(); g.lineJoin = "round"; g.lineCap = "round";
+  const w = s * 0.27;
+  const path = () => { g.beginPath(); g.moveTo(cx - w, cy + h * 0.45);
+    g.bezierCurveTo(cx - w * 0.9, cy - h * 0.75, cx + w * 0.9, cy - h * 0.75, cx + w, cy + h * 0.45);
+    g.quadraticCurveTo(cx, cy + h * 0.75, cx - w, cy + h * 0.45); g.closePath(); };
+  path(); g.fillStyle = "#4a1014"; g.fill();
+  g.save(); path(); g.clip();
+  g.fillStyle = "#e46a78"; g.beginPath(); g.ellipse(cx, cy + h * 0.62, w * 0.62, h * 0.4, 0, 0, Math.PI * 2); g.fill();
+  g.restore();
+  path(); g.lineWidth = s * 0.065; g.strokeStyle = "#1a1210"; g.stroke();
+  g.restore();
+}
+function illuExtras(g: CanvasRenderingContext2D, S: number, e: string, vis: string) {
+  const fear = FEAR.has(e);
+  brow(g, S * 0.33, S * 0.2, S * 0.11, -1, e); brow(g, S * 0.67, S * 0.2, S * 0.11, 1, e);
+  if (e === "crying") {                                     // tear streams down from both eyes
+    for (const [x, sd] of [[S * 0.27, -1], [S * 0.73, 1]] as const) {
+      const gr = g.createLinearGradient(0, S * 0.5, 0, S * 0.98); gr.addColorStop(0, "rgba(120,200,255,0.95)"); gr.addColorStop(1, "rgba(120,200,255,0.2)");
+      g.fillStyle = gr; g.beginPath(); g.moveTo(x - S * 0.035, S * 0.52); g.quadraticCurveTo(x + sd * S * 0.02, S * 0.75, x - S * 0.02 + sd * S * 0.03, S * 0.98);
+      g.lineTo(x + S * 0.05 + sd * S * 0.03, S * 0.98); g.quadraticCurveTo(x + S * 0.05 + sd * S * 0.02, S * 0.75, x + S * 0.04, S * 0.52); g.closePath(); g.fill();
+      g.strokeStyle = "rgba(40,110,160,0.6)"; g.lineWidth = S * 0.008; g.stroke();
+    }
+  }
+  if (vis === "A" || vis === "O" || vis === "E" || vis === "F") {
+    const h = vis === "A" ? S * 0.2 : vis === "O" ? S * 0.17 : vis === "E" ? S * 0.11 : S * 0.07;
+    scream(g, S * 0.5, S * 0.72, vis === "O" ? S * 0.3 : S * 0.42, h * 1.4);
+  } else if (fear && e !== "sad") scream(g, S * 0.5, S * 0.74, e === "worried" ? S * 0.32 : S * 0.42, e === "worried" ? S * 0.12 : S * 0.2);
+  else mouth(g, S * 0.5, S * 0.74, S * 0.42, e, vis);
+  if (fear) { drop(g, S * 0.86, S * 0.3, S * 0.032, 0.15); if (e !== "worried") drop(g, S * 0.13, S * 0.56, S * 0.025, -0.1); }
 }

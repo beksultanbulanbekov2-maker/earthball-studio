@@ -1,0 +1,261 @@
+// Illustrated harbor (owner reference 2026-12-27): big white/red ferry "LAST BOAT" moored at a warm wooden pier,
+// teal sea, painted stormy-but-sunny sky with god rays, posts + rope, iron bollards, seagulls, a far green headland.
+// Everything is toon-shaded with ink-lined canvas textures; the Ink post effect adds the silhouette lines.
+import React, { useMemo } from "react";
+import * as THREE from "three";
+import { TOON_GRAD } from "./Ball";
+
+const TC = new Map<string, THREE.Texture>();
+const tex = (key: string, w: number, h: number, draw: (g: CanvasRenderingContext2D, w: number, h: number) => void, rep?: [number, number]) => {
+  const k = key + (rep ? rep.join("x") : ""); const hit = TC.get(k); if (hit) return hit;
+  const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d")!, w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  if (rep) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); }
+  TC.set(k, t); return t;
+};
+const MC = new Map<string, THREE.Material>();
+const T = (key: string, p: any) => { let m = MC.get(key); if (!m) { m = new THREE.MeshToonMaterial({ gradientMap: TOON_GRAD, ...p }); MC.set(key, m); } return m; };
+const B = (key: string, p: any) => { let m = MC.get(key); if (!m) { m = new THREE.MeshBasicMaterial(p); MC.set(key, m); } return m; };
+const INK = "#1c1410";
+const rnd = (s: number) => { let x = s; return () => (x = (x * 16807) % 2147483647) / 2147483647; };
+
+// ---------- painted textures ----------
+const planks = () => tex("planks", 1024, 1024, (g, w, h) => {
+  const R = rnd(7); const n = 8, pw = w / n;
+  for (let i = 0; i < n; i++) {
+    const base = [[150, 98, 58], [138, 88, 52], [160, 108, 64], [128, 82, 48]][i % 4];
+    g.fillStyle = `rgb(${base[0]},${base[1]},${base[2]})`; g.fillRect(i * pw, 0, pw, h);
+    // grain strokes
+    for (let k = 0; k < 26; k++) {
+      g.strokeStyle = `rgba(${70 + R() * 30},${40 + R() * 20},${20},${0.25 + R() * 0.3})`; g.lineWidth = 1 + R() * 2.2;
+      const x0 = i * pw + R() * pw; g.beginPath(); g.moveTo(x0, 0);
+      for (let y = 0; y <= h; y += 64) g.lineTo(x0 + Math.sin(y * 0.01 + k) * (3 + R() * 5), y); g.stroke();
+    }
+    // light top edge + ink gap
+    g.fillStyle = "rgba(255,220,170,0.22)"; g.fillRect(i * pw + 4, 0, 6, h);
+    g.fillStyle = INK; g.fillRect(i * pw - 3, 0, 6, h);
+    // plank ends + nails
+    const cut = R() * h; g.fillRect(i * pw, cut - 3, pw, 6);
+    g.fillStyle = "#2a1c14"; for (const y of [cut + 16, cut - 18]) { g.beginPath(); g.arc(i * pw + 14, y, 4, 0, 7); g.arc(i * pw + pw - 14, y, 4, 0, 7); g.fill(); }
+    // knots
+    if (R() > 0.5) { const kx = i * pw + pw * (0.3 + R() * 0.4), ky = R() * h; g.strokeStyle = "rgba(70,40,20,0.7)"; g.lineWidth = 3;
+      g.beginPath(); g.ellipse(kx, ky, 8, 16, 0, 0, 7); g.stroke(); g.beginPath(); g.ellipse(kx, ky, 3, 7, 0, 0, 7); g.stroke(); }
+  }
+}, [3, 3]);
+const woodSide = () => tex("woodside", 512, 128, (g, w, h) => {
+  g.fillStyle = "#6e4528"; g.fillRect(0, 0, w, h); g.fillStyle = "#57351e"; g.fillRect(0, h * 0.55, w, h * 0.45);
+  g.fillStyle = INK; g.fillRect(0, 0, w, 6); for (let x = 0; x < w; x += 128) g.fillRect(x, 0, 5, h);
+}, [6, 1]);
+const seaTex = () => tex("sea", 1024, 1024, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#3f8fa0"); gr.addColorStop(1, "#2c6f86"); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  const R = rnd(3);
+  for (let i = 0; i < 520; i++) {                   // painted wave strokes: dark troughs + light crests
+    const x = R() * w, y = R() * h, l = 20 + R() * 70;
+    g.strokeStyle = R() > 0.45 ? `rgba(18,60,80,${0.35 + R() * 0.3})` : `rgba(190,235,240,${0.35 + R() * 0.45})`;
+    g.lineWidth = 2 + R() * 4; g.lineCap = "round"; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + l / 2, y - 6 - R() * 6, x + l, y); g.stroke();
+  }
+}, [26, 26]);
+const skyTex = () => tex("sky", 1024, 512, (g, w, h) => {
+  const gr = g.createLinearGradient(0, 0, 0, h * 0.5);
+  gr.addColorStop(0, "#3c5568"); gr.addColorStop(0.55, "#7f96a2"); gr.addColorStop(1, "#d8d6c8");
+  g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = "#cfd2c6"; g.fillRect(0, h * 0.5, w, h * 0.5);
+  const R = rnd(11);
+  const cloud = (cx: number, cy: number, s: number, dark: number) => {   // painted cumulus: shadow base, mid body, lit tops
+    const pts = Array.from({ length: 11 }, () => [cx + (R() - 0.5) * s * 3.2, cy + (R() - 0.7) * s * 0.5, s * (0.3 + R() * 0.35)]);
+    const sh = (v: number) => Math.round(v);
+    const base = [sh(118 - dark * 40), sh(132 - dark * 40), sh(142 - dark * 38)], mid = [sh(178 - dark * 55), sh(184 - dark * 52), sh(184 - dark * 48)], top = [sh(240 - dark * 60), sh(236 - dark * 60), sh(222 - dark * 58)];
+    g.filter = "blur(2px)";
+    for (const [x, y, r] of pts) { g.fillStyle = `rgb(${base})`; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+    g.fillRect(cx - s * 1.9, cy - s * 0.05, s * 3.8, s * 0.35);
+    for (const [x, y, r] of pts) { g.fillStyle = `rgb(${mid})`; g.beginPath(); g.arc(x - r * 0.05, y - r * 0.2, r * 0.82, 0, 7); g.fill(); }
+    g.filter = "blur(3px)";
+    for (const [x, y, r] of pts) { g.fillStyle = `rgba(${top},0.9)`; g.beginPath(); g.arc(x - r * 0.12, y - r * 0.42, r * 0.52, 0, 7); g.fill(); }
+    g.filter = "none";
+  };
+  for (let i = 0; i < 16; i++) cloud(R() * w, h * (0.12 + R() * 0.22), 30 + R() * 35, R() * 0.9);
+  for (let i = 0; i < 14; i++) cloud(R() * w, h * (0.4 + R() * 0.07), 13 + R() * 15, 0.1 + R() * 0.3);
+});
+const raysTex = () => tex("rays", 1024, 1024, (g, w, h) => {
+  g.translate(w / 2, h / 2); const R = rnd(5);
+  for (let i = 0; i < 26; i++) {
+    const a = (i / 26) * Math.PI * 2 + R() * 0.1, sw = 0.03 + R() * 0.05;
+    const gr = g.createRadialGradient(0, 0, 0, 0, 0, w / 2); gr.addColorStop(0, "rgba(255,240,190,0.55)"); gr.addColorStop(1, "rgba(255,240,190,0)");
+    g.fillStyle = gr; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, w / 2, a, a + sw); g.closePath(); g.fill();
+  }
+  const c = g.createRadialGradient(0, 0, 0, 0, 0, w * 0.3); c.addColorStop(0, "rgba(255,250,225,1)"); c.addColorStop(0.25, "rgba(255,235,170,0.8)"); c.addColorStop(1, "rgba(255,220,150,0)");
+  g.fillStyle = c; g.beginPath(); g.arc(0, 0, w * 0.3, 0, 7); g.fill();
+});
+// window rows for the superstructure sides
+const winTex = (key: string, cols: number, rows: number, bg: string, big = false) => tex("win" + key, 1024, 256, (g, w, h) => {
+  g.fillStyle = bg; g.fillRect(0, 0, w, h);
+  g.fillStyle = "rgba(0,0,0,0.08)"; g.fillRect(0, h * 0.8, w, h * 0.2);
+  const cw = w / cols, rh = h / rows;
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const x = c * cw + cw * 0.18, y = r * rh + rh * 0.22, ww = cw * (big ? 0.7 : 0.6), hh = rh * 0.5;
+    const gg = g.createLinearGradient(0, y, 0, y + hh); gg.addColorStop(0, "#2c4a63"); gg.addColorStop(1, "#5d86a0");
+    g.fillStyle = gg; g.fillRect(x, y, ww, hh); g.fillStyle = "rgba(255,255,255,0.35)"; g.fillRect(x + 4, y + 4, ww * 0.25, hh - 8);
+    g.strokeStyle = INK; g.lineWidth = 5; g.strokeRect(x, y, ww, hh);
+  }
+  g.strokeStyle = INK; g.lineWidth = 10; g.strokeRect(0, 0, w, h);
+});
+const hullTex = () => tex("hull", 2048, 512, (g, w, h) => {
+  g.fillStyle = "#f1efe8"; g.fillRect(0, 0, w, h * 0.5);
+  g.fillStyle = "#c33a36"; g.fillRect(0, h * 0.5, w, h * 0.5);
+  g.fillStyle = "#8f2522"; g.fillRect(0, h * 0.85, w, h * 0.15);
+  g.fillStyle = INK; g.fillRect(0, h * 0.49, w, 8); g.fillRect(0, 0, w, 10);
+  for (let x = 160; x < w - 120; x += 120) {         // portholes
+    g.beginPath(); g.arc(x, h * 0.28, 22, 0, 7); g.fillStyle = "#33536b"; g.fill(); g.lineWidth = 7; g.strokeStyle = INK; g.stroke();
+    g.beginPath(); g.arc(x - 6, h * 0.26, 6, 0, 7); g.fillStyle = "rgba(255,255,255,0.5)"; g.fill();
+  }
+  g.strokeStyle = "rgba(60,20,20,0.35)"; g.lineWidth = 3; for (let x = 0; x < w; x += 256) { g.beginPath(); g.moveTo(x, h * 0.5); g.lineTo(x, h); g.stroke(); }
+});
+const signTex = () => tex("lastboat", 1024, 256, (g, w, h) => {
+  g.fillStyle = "#f3f1ea"; g.fillRect(0, 0, w, h);
+  g.font = "900 150px Inter, Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.lineWidth = 16; g.strokeStyle = "#5a1010"; g.strokeText("LAST BOAT", w / 2, h / 2 + 6); g.fillStyle = "#d8382f"; g.fillText("LAST BOAT", w / 2, h / 2 + 6);
+});
+const gullTex = () => tex("gull", 128, 64, (g) => {
+  g.strokeStyle = "#f6f6f2"; g.lineWidth = 9; g.lineCap = "round"; g.beginPath(); g.moveTo(8, 34); g.quadraticCurveTo(36, 8, 64, 34); g.quadraticCurveTo(92, 8, 120, 34); g.stroke();
+  g.strokeStyle = "#555"; g.lineWidth = 3; g.stroke();
+});
+
+// ---------- pieces ----------
+const Box: React.FC<{ p: [number, number, number]; s: [number, number, number]; m: THREE.Material | THREE.Material[]; r?: [number, number, number]; ink?: boolean }> = ({ p, s, m, r = [0, 0, 0], ink = true }) => (
+  <group position={p} rotation={r}>
+    <mesh material={m as any}><boxGeometry args={s} /></mesh>
+    {ink ? <mesh material={B("inkb", { color: INK, side: THREE.BackSide })} scale={[1 + 0.06 / s[0], 1 + 0.06 / s[1], 1 + 0.06 / s[2]]}><boxGeometry args={s} /></mesh> : null}
+  </group>
+);
+const Cyl: React.FC<{ p: [number, number, number]; r: number; h: number; m: THREE.Material; rt?: number }> = ({ p, r, h, m, rt }) => (
+  <group position={p}>
+    <mesh material={m}><cylinderGeometry args={[rt ?? r, r, h, 28]} /></mesh>
+    <mesh material={B("inkb", { color: INK, side: THREE.BackSide })} scale={[1 + 0.05 / r, 1 + 0.02 / h, 1 + 0.05 / r]}><cylinderGeometry args={[rt ?? r, r, h, 28]} /></mesh>
+  </group>
+);
+
+const HULL_GEO = (() => {                       // top-down hull outline with a pointed bow (+x) and round stern
+  const s = new THREE.Shape(); const L = 7, Bm = 1.7;
+  s.moveTo(-L, -Bm * 0.9); s.lineTo(L * 0.55, -Bm); s.quadraticCurveTo(L * 0.95, -Bm * 0.7, L * 1.12, 0);
+  s.quadraticCurveTo(L * 0.95, Bm * 0.7, L * 0.55, Bm); s.lineTo(-L, Bm * 0.9); s.quadraticCurveTo(-L * 1.08, 0, -L, -Bm * 0.9);
+  const g = new THREE.ExtrudeGeometry(s, { depth: 2.8, bevelEnabled: false, curveSegments: 24 });
+  g.rotateX(-Math.PI / 2);                      // extrude goes up (+y)
+  // side UVs: u along the outline length, v up
+  const p = g.attributes.position as THREE.BufferAttribute, uv = g.attributes.uv as THREE.BufferAttribute;
+  for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + L * 1.12) / (L * 2.2), p.getY(i) / 2.8);
+  uv.needsUpdate = true; return g;
+})();
+
+const Ferry: React.FC<{ t: number }> = ({ t }) => {
+  const white = T("fw", { color: "#f2f0ea" });
+  const red = T("fr", { color: "#c73b35" });
+  const black = T("fk", { color: "#1e1e22" });
+  const deckM = (k: string, cols: number, rows: number) => [T("ws" + k, { map: winTex(k, cols, rows, "#f2f0ea") }), T("ws" + k, { map: winTex(k, cols, rows, "#f2f0ea") }), white, white, T("ws" + k, { map: winTex(k, cols, rows, "#f2f0ea") }), T("ws" + k, { map: winTex(k, cols, rows, "#f2f0ea") })];
+  const bob = Math.sin(t * 1.1) * 0.04;
+  return (
+    <group position={[-7.6, -1.25 + bob, -7.4]} rotation={[0, 0.5, Math.sin(t * 0.8) * 0.006]}>
+      <mesh geometry={HULL_GEO} material={T("hull", { map: hullTex() })} />
+      <mesh geometry={HULL_GEO} material={B("inkb", { color: INK, side: THREE.BackSide })} scale={[1.006, 1.004, 1.02]} />
+      {/* main deck */}
+      <Box p={[0.2, 2.84, 0]} s={[13.6, 0.08, 3.2]} m={T("deck", { color: "#d9d2c2" })} />
+      {/* superstructure: 3 decks + bridge */}
+      <Box p={[-0.6, 3.55, 0]} s={[9.4, 1.35, 2.9]} m={deckM("a", 14, 1)} />
+      <Box p={[0.0, 4.75, 0]} s={[7.0, 1.05, 2.6]} m={deckM("b", 11, 1)} />
+      <Box p={[1.6, 5.75, 0]} s={[3.0, 0.95, 2.3]} m={deckM("c", 5, 1)} />
+      <Box p={[1.6, 6.27, 0]} s={[3.3, 0.1, 2.6]} m={T("roof", { color: "#c94038" })} />
+      {/* railings (white bars) along deck edges */}
+      {[-1.6, 1.6].map((z) => <Box key={z} p={[0.2, 3.25, z]} s={[13.0, 0.06, 0.06]} m={white} ink={false} />)}
+      {[-1.45, 1.45].map((z) => <Box key={"b" + z} p={[-0.6, 4.4, z]} s={[9.2, 0.06, 0.06]} m={white} ink={false} />)}
+      {Array.from({ length: 26 }).map((_, i) => [-1.6, 1.6].map((z) => <mesh key={i + "_" + z} position={[-6.2 + i * 0.5, 3.05, z]} material={white}><boxGeometry args={[0.04, 0.4, 0.04]} /></mesh>))}
+      {/* LAST BOAT sign on the front of deck b */}
+      <mesh position={[0.0, 4.75, 1.32]} material={B("sign", { map: signTex() })}><planeGeometry args={[4.2, 1.0]} /></mesh>
+      <mesh position={[0.0, 4.75, -1.32]} rotation={[0, Math.PI, 0]} material={B("sign", { map: signTex() })}><planeGeometry args={[4.2, 1.0]} /></mesh>
+      {/* funnels */}
+      {[-3.4, -1.7].map((x) => <group key={x}><Cyl p={[x, 6.1, 0]} r={0.55} rt={0.5} h={2.4} m={red} /><Cyl p={[x, 7.45, 0]} r={0.51} h={0.4} m={black} /></group>)}
+      {/* mast */}
+      <Cyl p={[3.4, 7.2, 0]} r={0.06} h={2.6} m={white} />
+      <Box p={[3.4, 7.9, 0]} s={[0.08, 0.08, 1.2]} m={white} />
+      {/* lifeboats */}
+      {[-4.6, -2.9, -1.2].map((x) => [-1.75, 1.75].map((z) => <group key={x + "" + z} position={[x, 3.75, z]} rotation={[0, 0, Math.PI / 2]}>
+        <mesh material={T("lb", { color: "#f07a2a" })} scale={[0.32, 0.75, 0.32]}><sphereGeometry args={[1, 18, 12]} /></mesh>
+        <mesh material={B("inkb", { color: INK, side: THREE.BackSide })} scale={[0.35, 0.79, 0.35]}><sphereGeometry args={[1, 18, 12]} /></mesh>
+        <mesh position={[0.12, 0, 0]} material={white} scale={[0.22, 0.72, 0.3]}><sphereGeometry args={[1, 18, 12]} /></mesh></group>))}
+      {/* open side door + gangway down to the pier */}
+      <Box p={[3.6, 1.9, 1.62]} s={[1.3, 1.6, 0.05]} m={T("door", { color: "#3a3f46" })} />
+      <mesh position={[3.6, 1.35, 2.75]} rotation={[0.42, 0, 0]} material={T("gang", { color: "#b9bec4" })}><boxGeometry args={[1.2, 0.08, 2.4]} /></mesh>
+      {[-0.6, 0.6].map((x) => <mesh key={x} position={[3.6 + x, 1.85, 2.75]} rotation={[0.42, 0, 0]} material={B("rail", { color: "#9aa0a6" })}><boxGeometry args={[0.05, 0.05, 2.4]} /></mesh>)}
+      {/* smoke from the front funnel */}
+      {Array.from({ length: 9 }).map((_, i) => { const k = ((t * 0.25 + i / 9) % 1); return (
+        <mesh key={"s" + i} position={[-3.4 - k * 6, 8.0 + k * 3.2, -k * 1.5]} material={B("smk" + i, { color: "#5b5f63", transparent: true, opacity: 0.55, depthWrite: false })} scale={0.6 + k * 1.8}>
+          <sphereGeometry args={[1, 14, 10]} /></mesh>); })}
+    </group>
+  );
+};
+
+const Rope: React.FC<{ a: [number, number, number]; b: [number, number, number]; sag?: number; r?: number }> = ({ a, b, sag = 0.3, r = 0.045 }) => {
+  const geo = useMemo(() => {
+    const A = new THREE.Vector3(...a), Bv = new THREE.Vector3(...b), M = A.clone().lerp(Bv, 0.5); M.y -= sag;
+    return new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(A, M, Bv), 24, r, 8, false);
+  }, [a.join(), b.join(), sag, r]);
+  return <group><mesh geometry={geo} material={T("rope", { color: "#b58d55" })} /><mesh geometry={geo} material={B("inkb", { color: INK, side: THREE.BackSide })} scale={1.0} /></group>;
+};
+const Post: React.FC<{ p: [number, number, number]; h?: number }> = ({ p, h = 1.3 }) => (
+  <group position={p}>
+    <Cyl p={[0, h / 2 - 0.9, 0]} r={0.17} h={h + 0.9} m={T("post", { color: "#8a5a34" })} />
+    <Cyl p={[0, h - 0.92 + 0.45 + 0.02, 0]} r={0.175} h={0.04} m={T("postt", { color: "#b07a4c" })} />
+    <mesh position={[0, h * 0.62 - 0.9 + 0.45, 0]} material={T("rope", { color: "#b58d55" })}><torusGeometry args={[0.19, 0.04, 8, 24]} /></mesh>
+  </group>
+);
+const Bollard: React.FC<{ p: [number, number, number] }> = ({ p }) => (
+  <group position={p}>
+    <Cyl p={[0, 0.18, 0]} r={0.16} rt={0.13} h={0.36} m={T("iron", { color: "#3b3f45" })} />
+    <Cyl p={[0, 0.4, 0]} r={0.22} h={0.1} m={T("iron", { color: "#3b3f45" })} />
+  </group>
+);
+
+export const Harbor: React.FC<{ t: number; lite?: boolean; sunX?: number; sunY?: number; rays?: number; burst?: [number, number, number, number] }> = ({ t, sunX = 14, sunY = 16, rays = 1, burst }) => {
+  return (
+    <group>
+      <hemisphereLight args={["#e9eef0", "#3d5560", 0.9]} />
+      <directionalLight position={[sunX, sunY, 6]} intensity={2.3} color="#fff1d6" />
+      <directionalLight position={[-12, 6, 10]} intensity={0.5} color="#a8c4d6" />
+      {/* sky + sun */}
+      <mesh material={B("sky", { map: skyTex(), side: THREE.BackSide, fog: false })} rotation={[0, 1.2, 0]}><sphereGeometry args={[380, 48, 24]} /></mesh>
+      <mesh position={[sunX * 9, sunY * 7, -300]} material={B("rays", { map: raysTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.5 * rays, fog: false })}>
+        <planeGeometry args={[300, 300]} /></mesh>
+      {/* sea + far headland */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.9, -100]} material={T("sea", { map: seaTex() })}><planeGeometry args={[900, 700]} /></mesh>
+      <mesh position={[150, -6, -260]} scale={[90, 22, 30]} material={T("hill", { color: "#5f7d66" })}><sphereGeometry args={[1, 32, 16]} /></mesh>
+      <mesh position={[60, -4, -300]} scale={[50, 12, 20]} material={T("hill2", { color: "#7a948a" })}><sphereGeometry args={[1, 32, 16]} /></mesh>
+      {/* foam where the hull meets the water */}
+      {Array.from({ length: 30 }).map((_, i) => <mesh key={i} position={[-12 + i * 0.5 + Math.sin(i) * 0.2, -0.88, -3.2 + i * 0.22 + Math.sin(t * 2 + i) * 0.05]} rotation={[-Math.PI / 2, 0, 0]}
+        material={B("foam", { color: "#e8f4f2", transparent: true, opacity: 0.75 })}><circleGeometry args={[0.25 + (i % 3) * 0.12, 12]} /></mesh>)}
+      <Ferry t={t} />
+      {/* the pier */}
+      <mesh position={[4.5, -0.18, 0.5]} material={[T("dside", { map: woodSide() }), T("dside", { map: woodSide() }), T("dtop", { map: planks() }), T("dside", { map: woodSide() }), T("dside", { map: woodSide() }), T("dside", { map: woodSide() })]}>
+        <boxGeometry args={[17, 0.36, 9]} /></mesh>
+      <mesh position={[4.5, -0.18, 0.5]} material={B("inkb", { color: INK, side: THREE.BackSide })} scale={[1.004, 1.15, 1.006]}><boxGeometry args={[17, 0.36, 9]} /></mesh>
+      {[-3.6, -0.8, 2.0, 4.8, 7.6, 10.4].map((x) => <Cyl key={x} p={[x, -0.9, -4.1]} r={0.2} h={1.4} m={T("pile", { color: "#5a3a22" })} />)}
+      {/* posts + rope along the back-right edge, a stump at the front */}
+      {[[6.5, -3.4], [9.0, -3.4], [11.5, -3.4], [12.6, -1.0], [12.6, 1.5]].map(([x, z], i) => <Post key={i} p={[x, 0, z]} />)}
+      <Rope a={[6.5, 0.85, -3.4]} b={[9.0, 0.85, -3.4]} />
+      <Rope a={[9.0, 0.85, -3.4]} b={[11.5, 0.85, -3.4]} />
+      <Rope a={[11.5, 0.85, -3.4]} b={[12.6, 0.85, -1.0]} />
+      <Rope a={[12.6, 0.85, -1.0]} b={[12.6, 0.85, 1.5]} />
+      <Post p={[5.2, 0, 4.2]} h={0.55} />
+      <Bollard p={[-1.6, 0, -3.3]} /><Bollard p={[-2.2, 0, 3.0]} /><Bollard p={[3.0, 0, -3.5]} />
+      {/* mooring ropes from the ferry to the bollards */}
+      <Rope a={[-1.6, 0.38, -3.3]} b={[-3.0, 2.0, -4.6]} sag={0.4} r={0.05} />
+      <Rope a={[3.0, 0.38, -3.5]} b={[1.6, 2.2, -2.6]} sag={0.35} r={0.05} />
+      {/* rope coil */}
+      {[0, 1, 2].map((k) => <mesh key={k} position={[-2.6, 0.04 + k * 0.05, 1.6]} rotation={[-Math.PI / 2, 0, 0]} material={T("rope", { color: "#b58d55" })}><torusGeometry args={[0.32 - k * 0.07, 0.045, 8, 28]} /></mesh>)}
+      {/* seagulls */}
+      {[[-14, 9, -20], [-10, 11, -26], [16, 8, -22], [20, 10.5, -28], [12, 12, -35]].map(([x, y, z], i) => (
+        <mesh key={i} position={[x + Math.sin(t * 0.6 + i) * 1.2, y + Math.sin(t * 2.2 + i) * 0.25, z]} material={B("gull", { map: gullTex(), transparent: true, depthWrite: false })} scale={[1.6, 0.8, 1]}>
+          <planeGeometry args={[1, 1]} /></mesh>))}
+      {/* golden burst behind the tickets */}
+      {burst ? <mesh position={[burst[0], burst[1], burst[2]]} material={B("burst", { map: raysTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.75 })}>
+        <planeGeometry args={[burst[3], burst[3]]} /></mesh> : null}
+      <fog attach="fog" args={["#b9c6c6", 70, 360]} />
+    </group>
+  );
+};

@@ -3,7 +3,7 @@
 import React, { useMemo } from "react";
 import * as THREE from "three";
 import { DecalGeometry } from "three/examples/jsm/geometries/DecalGeometry.js";
-import { faceTexture } from "./face";
+import { faceTexture, FACE_STYLE } from "./face";
 import { EvilGear, EVFX, MaskHalf } from "./Evil";
 
 export type BallState = {
@@ -18,6 +18,10 @@ const SPHERE = (() => {
   uv.needsUpdate = true; return g;
 })();
 const OUTLINE_MAT = new THREE.MeshBasicMaterial({ color: "#0b0b0b", side: THREE.BackSide });
+const INK_MAT = new THREE.MeshBasicMaterial({ color: "#1c1410", side: THREE.BackSide });
+// illustrated style: soft 4-tone cel shading (lit side flat, a clear shadow band on the far side)
+export const TOON_GRAD = (() => { const d = new Uint8Array([120, 165, 215, 255]); const t = new THREE.DataTexture(d, 4, 1, THREE.RedFormat);
+  t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
 const FACE_GEO = (() => {
   const m = new THREE.Mesh(SPHERE); m.updateMatrixWorld();
   return new DecalGeometry(m, new THREE.Vector3(0, 0.04, 1), new THREE.Euler(0, 0, 0), new THREE.Vector3(1.55, 1.55, 1.2));
@@ -29,18 +33,27 @@ const SHADOW_TEX = (() => {
   g.fillStyle = gr; g.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); return t;
 })();
 
+// soft top-left gloss highlight painted over the flag (front projection, like the reference's airbrushed shine)
+const GLOSS_TEX = (() => {
+  const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d")!;
+  const gr = g.createRadialGradient(70, 52, 2, 70, 52, 42); gr.addColorStop(0, "rgba(255,255,255,0.30)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+  const t = new THREE.CanvasTexture(c); return t;
+})();
 export const Ball: React.FC<{ flag: HTMLCanvasElement | null; s: BallState; floorY: number; kind?: string; t?: number }> = ({ flag, s, floorY, kind = "", t = 0 }) => {
   const evil = kind.startsWith("evil"), holo = kind.endsWith("holo");
   const flagTex = useMemo(() => {
     if (!flag) return null;
     const t = new THREE.CanvasTexture(flag); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
   }, [flag]);
-  const mat = useMemo(() => { const m = new THREE.MeshStandardMaterial({ map: flagTex, roughness: 0.42, metalness: 0.0 }); if (holo) { m.transparent = true; m.opacity = 0.9; m.emissive = new THREE.Color("#ffffff"); m.emissiveMap = flagTex; m.emissiveIntensity = 0.75; } return m; }, [flagTex, holo]);
+  const illu = FACE_STYLE.illu;
+  const mat = useMemo(() => { const m: any = illu ? new THREE.MeshToonMaterial({ map: flagTex, gradientMap: TOON_GRAD }) : new THREE.MeshStandardMaterial({ map: flagTex, roughness: 0.42, metalness: 0.0 }); if (holo) { m.transparent = true; m.opacity = 0.9; m.emissive = new THREE.Color("#ffffff"); m.emissiveMap = flagTex; m.emissiveIntensity = 0.75; } return m; }, [flagTex, holo, illu]);
   // sleepy "zombie": the flag turns pale green (multiply + soft green glow), no wounds
   mat.color.setRGB(1 - 0.38 * s.zombie, 1 - 0.05 * s.zombie, 1 - 0.42 * s.zombie);
-  if (!holo) mat.emissive.setRGB(0.10 * s.zombie, 0.22 * s.zombie, 0.08 * s.zombie);
+  if (!holo && mat.emissive) mat.emissive.setRGB(0.10 * s.zombie, 0.22 * s.zombie, 0.08 * s.zombie);
   const face = faceTexture(s.emo, s.blink, s.vis, s.lx, s.ly, s.zombie > 0.5);
-  const fmat = useMemo(() => new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -4, depthWrite: false }), []);
+  const fmat = useMemo(() => illu ? new THREE.MeshBasicMaterial({ transparent: true, polygonOffset: true, polygonOffsetFactor: -4, depthWrite: false }) as any
+    : new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -4, depthWrite: false }), [illu]);
   fmat.map = face; fmat.needsUpdate = true;
   const broken = evil && !holo && EVFX.ts >= EVFX.breakAt, bt = EVFX.ts - EVFX.breakAt;
   const sx = s.r / Math.sqrt(s.sq), sy = s.r * s.sq;
@@ -53,7 +66,8 @@ export const Ball: React.FC<{ flag: HTMLCanvasElement | null; s: BallState; floo
       </mesh>}
       <group position={[s.x, floorY + sy + s.y, s.z]} rotation={[0, s.turn, s.tilt]} scale={[sx, sy, sx]}>
         <mesh geometry={SPHERE} material={mat} castShadow />
-        <mesh geometry={SPHERE} material={OUTLINE_MAT} scale={1.05} />
+        <mesh geometry={SPHERE} material={illu ? INK_MAT : OUTLINE_MAT} scale={illu ? 1.04 : 1.05} />
+        {illu ? <mesh geometry={SPHERE} scale={1.001} renderOrder={3}><meshBasicMaterial map={GLOSS_TEX} transparent depthWrite={false} blending={THREE.AdditiveBlending} /></mesh> : null}
         {kind === "monkey" ? <MonkeyGear t={t} /> : null}
         {kind === "captain" ? <CaptainHat /> : null}
         {evil && !broken ? <EvilGear t={t} talk={s.vis === "rest" ? 0 : 1} holo={holo} /> : <mesh geometry={FACE_GEO} material={fmat} renderOrder={2} />}

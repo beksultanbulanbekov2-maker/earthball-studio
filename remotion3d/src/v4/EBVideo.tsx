@@ -6,6 +6,10 @@ import { AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig, delay
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import { EffectComposer, Bloom, Vignette, DepthOfField } from "@react-three/postprocessing";
+import { Harbor } from "./Harbor";
+import { InkEffect } from "./Ink";
+import { FACE_STYLE } from "./face";
+const INK_FX = new InkEffect({ thick: 1.6, strength: 0.92 });
 import { Ball, BallState } from "./Ball";
 import { AirportHall } from "./Airport";
 import { Security, Walkway, FoodCourt, Baggage, Gate, Cabin, Runway } from "./Sets2";
@@ -86,6 +90,7 @@ const World: React.FC<{ name: string; t: number; opts: any }> = ({ name, t, opts
   if (name === "beach") return <Beach t={t} lite={LITE} {...o} />;
   if (name === "moon") return <Moon t={t} lite={LITE} {...o} />;
   if (name === "throne") return <Throne t={t} lite={LITE} {...o} />;
+  if (name === "harbor") return <Harbor t={t} lite={LITE} {...o} />;
   if (name === "island") return <Island t={t} lite={LITE} {...o} />;
   if (name === "runway") return <Runway t={t} lite={LITE} {...o} />;
   return <AirportHall t={t} lite={LITE} {...o} />;
@@ -149,6 +154,7 @@ export const EBVideo: React.FC = () => {
   const shake = (tl.shakes || []).reduce((a, [f0, f1, amp]) => (f >= f0 && f < f1 ? Math.max(a, amp * (1 - (f - f0) / (f1 - f0))) : a), 0);
   const flash = (tl.flashes || []).reduce((a, [f0, f1]) => (f >= f0 && f < f1 ? Math.max(a, 1 - (f - f0) / (f1 - f0)) : a), 0);
   const so = sc.opts || {}; EVFX.ts = (f - sc.f0) / fps; EVFX.crackAt = so.crackAt ?? 999; EVFX.breakAt = so.breakAt ?? 999;
+  FACE_STYLE.illu = !!so.illu;
   const card = (tl.cards || []).find(([a, b]) => f >= a && f < b);
   const balls: React.ReactNode[] = [];
   for (const [name, arr] of Object.entries(tl.st)) {
@@ -171,9 +177,10 @@ export const EBVideo: React.FC = () => {
         {(tl.props || []).map((p) => { const v = p.tr[f]; return v ? <Prop key={p.id} p={{ id: p.id, kind: p.kind, text: p.text, x: v[0], y: v[1], z: v[2], s: v[3], rot: 0, t }} /> : null; })}
         {LITE ? null : (
           <EffectComposer multisampling={4}>
-            <DepthOfField focusDistance={0} focalLength={0.02} bokehScale={c[7] ?? 2.0} target={[c[3], c[4], c[5]]} />
+            <DepthOfField focusDistance={0} focalLength={0.02} bokehScale={so.illu ? 0 : (c[7] ?? 2.0)} target={[c[3], c[4], c[5]]} />
             <Bloom intensity={0.55} luminanceThreshold={0.82} luminanceSmoothing={0.2} mipmapBlur />
-            <Vignette eskil={false} offset={0.22} darkness={0.62} />
+            <Vignette eskil={false} offset={0.22} darkness={so.illu ? 0.38 : 0.62} />
+            {so.illu ? <primitive object={INK_FX} /> : <></>}
           </EffectComposer>
         )}
       </ThreeCanvas>

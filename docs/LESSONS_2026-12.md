@@ -103,3 +103,9 @@
 - A giant wave must read at phone size: a curling profile wall (dark base, light top, white lip) + telephoto zoom (`to_fov`) on the reveal; a flat tilted plane reads as horizon.
 - Crowds of 12: back row in the gaps of the front row and 0.45 m further back (lineup()), no rail in front of the faces.
 - Voices on CPU: ~1 line/min alone, ~4 min/line when a render runs at the same time. Don't render tests while voicing.
+
+## Illustrated style test (2026-12-27, owner reference: painted harbor thumbnail)
+- New opt-in style `opts.illu` (old episodes unchanged): toon balls (4-tone cel, TOON_GRAD) + soft gloss, unlit face decal with worried brows, sweat drops, wailing mouths, tear streams (face.ts FACE_STYLE), Ink post effect (depth-edge lines + warm grade + grain, Ink.ts), DoF off (it blurred the painted sky), world `harbor` (Harbor.tsx: ferry, plank pier, posts + rope, bollards, painted sky, god rays, teal sea).
+- Brow direction: worried = INNER end (towards the nose) HIGH; angry = inner end low. Got it inverted first.
+- Canvas `filter: blur()` on a 2048 px sky made the still time out (33 s): paint skies at 1024x512.
+- When editing a test spec in a loop, re-assign every field you change (camera was silently left old once).

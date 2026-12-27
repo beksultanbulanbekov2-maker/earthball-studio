@@ -1,0 +1,323 @@
+{
+ "id": "ep53_style",
+ "title": "style",
+ "format": "landscape",
+ "fps": 60,
+ "seed": 9,
+ "captions": false,
+ "cast": {
+  "usa": {
+   "flag": "us",
+   "r": 0.55,
+   "voice": {
+    "kokoro": "am_fenrir",
+    "lang": "a"
+   }
+  },
+  "canada": {
+   "flag": "ca",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "am_liam",
+    "lang": "a"
+   }
+  },
+  "mexico": {
+   "flag": "mx",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "em_alex",
+    "lang": "a"
+   }
+  },
+  "brazil": {
+   "flag": "br",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "pm_alex",
+    "lang": "a",
+    "expressive": 0.1
+   }
+  },
+  "uk": {
+   "flag": "gb",
+   "r": 0.48,
+   "voice": {
+    "kokoro": "bm_george",
+    "lang": "a"
+   }
+  },
+  "france": {
+   "flag": "fr",
+   "r": 0.48,
+   "voice": {
+    "kokoro": "bm_fable",
+    "lang": "a",
+    "expressive": 0.1
+   }
+  },
+  "germany": {
+   "flag": "de",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "am_onyx",
+    "lang": "a"
+   }
+  },
+  "italy": {
+   "flag": "it",
+   "r": 0.48,
+   "voice": {
+    "kokoro": "im_nicola",
+    "lang": "a"
+   }
+  },
+  "japan": {
+   "flag": "jp",
+   "r": 0.45,
+   "voice": {
+    "kokoro": "jm_kumo",
+    "lang": "a"
+   }
+  },
+  "india": {
+   "flag": "in",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "am_eric",
+    "lang": "a",
+    "pitch": 1.0
+   }
+  },
+  "australia": {
+   "flag": "au",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "am_puck",
+    "lang": "a"
+   }
+  },
+  "spain": {
+   "flag": "es",
+   "r": 0.48,
+   "voice": {
+    "kokoro": "am_michael",
+    "lang": "a",
+    "pitch": -0.5
+   }
+  },
+  "norway": {
+   "flag": "no",
+   "r": 0.95,
+   "kind": "captain",
+   "extra": true,
+   "voice": {
+    "kokoro": "am_santa",
+    "lang": "a",
+    "speed": 0.95
+   }
+  }
+ },
+ "tail": 0.2,
+ "script": [
+  {
+   "scene": "harbor",
+   "opts": {
+    "illu": true,
+    "burst": [
+     5.6,
+     5.2,
+     -7.2,
+     10
+    ]
+   },
+   "place": {
+    "mexico": [
+     1.2,
+     3.0
+    ],
+    "usa": [
+     2.3,
+     3.4
+    ],
+    "canada": [
+     3.4,
+     3.2
+    ],
+    "germany": [
+     1.8,
+     1.6
+    ],
+    "france": [
+     2.9,
+     1.7
+    ],
+    "italy": [
+     4.5,
+     3.0
+    ],
+    "uk": [
+     2.6,
+     0.1
+    ],
+    "japan": [
+     4.0,
+     1.6
+    ],
+    "india": [
+     3.9,
+     0.0
+    ],
+    "brazil": [
+     5.6,
+     2.8
+    ],
+    "australia": [
+     5.1,
+     1.4
+    ],
+    "spain": [
+     6.6,
+     2.4
+    ],
+    "norway": [
+     -4.44,
+     -7.87
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     0.8,
+     3.7,
+     10.6
+    ],
+    "look": [
+     2.0,
+     1.2,
+     -3.5
+    ],
+    "fov": 46,
+    "hold": 3.0
+   }
+  },
+  {
+   "emo": {
+    "usa": "scared",
+    "canada": "crying",
+    "germany": "scared",
+    "france": "shock",
+    "italy": "scared",
+    "uk": "worried",
+    "japan": "crying",
+    "india": "worried",
+    "brazil": "worried",
+    "australia": "shock",
+    "spain": "scared",
+    "mexico": "scared",
+    "norway": "smug"
+   }
+  },
+  {
+   "lift": "norway",
+   "h": 1.63,
+   "dur": 0.01
+  },
+  {
+   "look": {
+    "norway": "usa"
+   }
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "t0",
+      "kind": "ticket",
+      "on": "norway",
+      "off": [
+       4.6,
+       3.45
+      ],
+      "size": 1.5
+     },
+     "dur": 3.0,
+     "block": false
+    },
+    {
+     "prop": {
+      "id": "t1",
+      "kind": "ticket",
+      "on": "norway",
+      "off": [
+       5.6499999999999995,
+       3.67
+      ],
+      "size": 1.5
+     },
+     "dur": 3.0,
+     "block": false
+    },
+    {
+     "prop": {
+      "id": "t2",
+      "kind": "ticket",
+      "on": "norway",
+      "off": [
+       6.699999999999999,
+       3.89
+      ],
+      "size": 1.5
+     },
+     "dur": 3.0,
+     "block": false
+    },
+    {
+     "prop": {
+      "id": "t3",
+      "kind": "ticket",
+      "on": "norway",
+      "off": [
+       7.75,
+       3.89
+      ],
+      "size": 1.5
+     },
+     "dur": 3.0,
+     "block": false
+    },
+    {
+     "prop": {
+      "id": "t4",
+      "kind": "ticket",
+      "on": "norway",
+      "off": [
+       8.8,
+       3.67
+      ],
+      "size": 1.5
+     },
+     "dur": 3.0,
+     "block": false
+    },
+    {
+     "prop": {
+      "id": "t5",
+      "kind": "ticket",
+      "on": "norway",
+      "off": [
+       9.85,
+       3.45
+      ],
+      "size": 1.5
+     },
+     "dur": 3.0,
+     "block": false
+    },
+    {
+     "wait": 3.0
+    }
+   ]
+  }
+ ]
+}
