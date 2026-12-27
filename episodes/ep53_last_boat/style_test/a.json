@@ -123,7 +123,7 @@
   {
    "scene": "harbor",
    "opts": {
-    "illu": "paint",
+    "illu": "flat",
     "burst": [
      -0.9,
      5.6,
@@ -323,5 +323,5 @@
    ]
   }
  ],
- "style": "paint"
+ "style": "flat"
 }

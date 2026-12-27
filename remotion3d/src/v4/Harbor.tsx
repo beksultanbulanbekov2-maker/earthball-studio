@@ -15,21 +15,23 @@ const tex = (key: string, w: number, h: number, draw: (g: CanvasRenderingContext
 };
 const MC = new Map<string, THREE.Material>();
 // paint mode (owner 2026-12-27: "yours looks cartoony"): smooth airbrushed shading instead of flat toon bands
-export const HSTYLE = { paint: false };
-const T = (key: string, p: any) => { const k = key + (HSTYLE.paint ? "|p" : ""); let m = MC.get(k);
-  if (!m) { m = HSTYLE.paint ? new THREE.MeshStandardMaterial({ roughness: 0.72, metalness: 0.0, ...p }) : new THREE.MeshToonMaterial({ gradientMap: TOON_GRAD, ...p }); MC.set(k, m); } return m; };
+export const HSTYLE = { paint: false, flat: false };
+// flat mode (owner 2026-12-27, classic countryball reference): two flat tones (lit + one shadow), no gradients
+const FLAT_GRAD = (() => { const d = new Uint8Array([170, 255]); const t = new THREE.DataTexture(d, 2, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
+const T = (key: string, p: any) => { const k = key + (HSTYLE.paint ? "|p" : HSTYLE.flat ? "|f" : ""); let m = MC.get(k);
+  if (!m) { m = HSTYLE.flat ? new THREE.MeshToonMaterial({ gradientMap: FLAT_GRAD, ...p }) : HSTYLE.paint ? new THREE.MeshStandardMaterial({ roughness: 0.72, metalness: 0.0, ...p }) : new THREE.MeshToonMaterial({ gradientMap: TOON_GRAD, ...p }); MC.set(k, m); } return m; };
 const B = (key: string, p: any) => { let m = MC.get(key); if (!m) { m = new THREE.MeshBasicMaterial(p); MC.set(key, m); } return m; };
 const INK = "#1c1410";
 const rnd = (s: number) => { let x = s; return () => (x = (x * 16807) % 2147483647) / 2147483647; };
 
 // ---------- painted textures ----------
-const planks = () => tex("planks", 1024, 1024, (g, w, h) => {
-  const R = rnd(7); const n = 8, pw = w / n;
+const planks = () => tex("planks" + (HSTYLE.flat ? "f" : ""), 1024, 1024, (g, w, h) => {
+  const R = rnd(7); const n = 8, pw = w / n; const FL = HSTYLE.flat;
   for (let i = 0; i < n; i++) {
     const base = [[168, 138, 108], [154, 124, 96], [178, 148, 116], [146, 116, 90]][i % 4];
     g.fillStyle = `rgb(${base[0]},${base[1]},${base[2]})`; g.fillRect(i * pw, 0, pw, h);
     // grain strokes
-    for (let k = 0; k < 26; k++) {
+    for (let k = 0; k < (FL ? 3 : 26); k++) {
       g.strokeStyle = `rgba(${80 + R() * 20},${62 + R() * 16},${48},${0.3 + R() * 0.3})`; g.lineWidth = 1 + R() * 2.2;
       const x0 = i * pw + R() * pw; g.beginPath(); g.moveTo(x0, 0);
       for (let y = 0; y <= h; y += 64) g.lineTo(x0 + Math.sin(y * 0.01 + k) * (3 + R() * 5), y); g.stroke();
@@ -41,7 +43,7 @@ const planks = () => tex("planks", 1024, 1024, (g, w, h) => {
     const cut = R() * h; g.fillRect(i * pw, cut - 3, pw, 6);
     g.fillStyle = "#2a1c14"; for (const y of [cut + 16, cut - 18]) { g.beginPath(); g.arc(i * pw + 14, y, 4, 0, 7); g.arc(i * pw + pw - 14, y, 4, 0, 7); g.fill(); }
     // knots
-    if (R() > 0.5) { const kx = i * pw + pw * (0.3 + R() * 0.4), ky = R() * h; g.strokeStyle = "rgba(70,40,20,0.7)"; g.lineWidth = 3;
+    if (!FL && R() > 0.5) { const kx = i * pw + pw * (0.3 + R() * 0.4), ky = R() * h; g.strokeStyle = "rgba(70,40,20,0.7)"; g.lineWidth = 3;
       g.beginPath(); g.ellipse(kx, ky, 8, 16, 0, 0, 7); g.stroke(); g.beginPath(); g.ellipse(kx, ky, 3, 7, 0, 0, 7); g.stroke(); }
   }
 }, [3, 3]);
@@ -58,7 +60,17 @@ const seaTex = () => tex("sea", 1024, 1024, (g, w, h) => {
     g.lineWidth = 2 + R() * 4; g.lineCap = "round"; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + l / 2, y - 6 - R() * 6, x + l, y); g.stroke();
   }
 }, [26, 26]);
-const skyTex = () => tex("sky", 2048, 1024, (g, w, h) => {
+const skyTex = () => tex("sky" + (HSTYLE.flat ? "f" : ""), 2048, 1024, (g, w, h) => {
+  if (HSTYLE.flat) {                       // flat cartoon sky: clean gradient + simple white puffy clouds with an ink edge
+    const q = g.createLinearGradient(0, 0, 0, h * 0.5); q.addColorStop(0, "#5aa6e0"); q.addColorStop(1, "#bfe2f5"); g.fillStyle = q; g.fillRect(0, 0, w, h);
+    const R = rnd(4);
+    for (let i = 0; i < 14; i++) { const cx = R() * w, cy = h * (0.12 + R() * 0.25), s = 40 + R() * 50;
+      const pts = Array.from({ length: 6 }, (_, k) => [cx + (k - 2.5) * s * 0.55, cy - Math.sin(k / 5 * Math.PI) * s * 0.45, s * (0.45 + R() * 0.2)]);
+      g.fillStyle = "#2a3a48"; for (const [x, y, r] of pts) { g.beginPath(); g.arc(x, y, r + 5, 0, 7); g.fill(); } g.fillRect(cx - s * 1.6, cy, s * 3.2, s * 0.45 + 5);
+      g.fillStyle = "#ffffff"; for (const [x, y, r] of pts) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } g.fillRect(cx - s * 1.6 + 5, cy, s * 3.2 - 10, s * 0.45);
+    }
+    g.fillStyle = "#bfe2f5"; g.fillRect(0, h * 0.5, w, h * 0.5); return;
+  }
   const gr = g.createLinearGradient(0, 0, 0, h * 0.5);
   gr.addColorStop(0, "#3a5568"); gr.addColorStop(0.55, "#7d97a5"); gr.addColorStop(1, "#c3d0d0");
   g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = "#c3d0d0"; g.fillRect(0, h * 0.5, w, h * 0.5);
@@ -318,7 +330,7 @@ const Bollard: React.FC<{ p: [number, number, number] }> = ({ p }) => (
 );
 
 export const Harbor: React.FC<{ t: number; lite?: boolean; sunX?: number; sunY?: number; rays?: number; burst?: [number, number, number, number]; illu?: any }> = ({ t, sunX = 14, sunY = 16, rays = 1, burst, illu }) => {
-  HSTYLE.paint = illu === "paint";
+  HSTYLE.paint = illu === "paint"; HSTYLE.flat = illu === "flat";
   const P = HSTYLE.paint;
   return (
     <group>
@@ -328,8 +340,8 @@ export const Harbor: React.FC<{ t: number; lite?: boolean; sunX?: number; sunY?:
       {P ? <directionalLight position={[-6, 5, -12]} intensity={1.1} color="#bcd8ff" /> : null}
       <directionalLight position={[-12, 6, 10]} intensity={0.5} color="#a8c4d6" />
       {/* sky + sun */}
-      <mesh material={B("sky", { map: skyTex(), side: THREE.BackSide, fog: false })} rotation={[0, 1.2, 0]}><sphereGeometry args={[380, 48, 24]} /></mesh>
-      <mesh position={[sunX * 9, sunY * 7, -300]} material={B("rays", { map: raysTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.28 * rays, fog: false })}>
+      <mesh material={B("sky" + (HSTYLE.flat ? "f" : ""), { map: skyTex(), side: THREE.BackSide, fog: false })} rotation={[0, 1.2, 0]}><sphereGeometry args={[380, 48, 24]} /></mesh>
+      <mesh position={[sunX * 9, sunY * 7, -300]} material={B("rays", { map: raysTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: (HSTYLE.flat ? 0 : 0.28) * rays, fog: false })}>
         <planeGeometry args={[300, 300]} /></mesh>
       {/* sea + far headland */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.9, -100]} material={T("sea", { map: seaTex() })}><planeGeometry args={[900, 700]} /></mesh>

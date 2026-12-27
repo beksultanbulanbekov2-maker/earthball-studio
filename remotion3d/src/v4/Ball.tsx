@@ -46,8 +46,9 @@ export const Ball: React.FC<{ flag: HTMLCanvasElement | null; s: BallState; floo
     if (!flag) return null;
     const t = new THREE.CanvasTexture(flag); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
   }, [flag]);
-  const illu = FACE_STYLE.illu && !FACE_STYLE.paint;
-  const mat = useMemo(() => { const m: any = illu ? new THREE.MeshToonMaterial({ map: flagTex, gradientMap: TOON_GRAD }) : new THREE.MeshStandardMaterial({ map: flagTex, roughness: 0.42, metalness: 0.0 }); if (holo) { m.transparent = true; m.opacity = 0.9; m.emissive = new THREE.Color("#ffffff"); m.emissiveMap = flagTex; m.emissiveIntensity = 0.75; } return m; }, [flagTex, holo, illu]);
+  const flat = FACE_STYLE.flat;
+  const illu = FACE_STYLE.illu && !FACE_STYLE.paint && !flat;
+  const mat = useMemo(() => { const m: any = flat ? new THREE.MeshBasicMaterial({ map: flagTex }) : illu ? new THREE.MeshToonMaterial({ map: flagTex, gradientMap: TOON_GRAD }) : new THREE.MeshStandardMaterial({ map: flagTex, roughness: 0.42, metalness: 0.0 }); if (holo) { m.transparent = true; m.opacity = 0.9; m.emissive = new THREE.Color("#ffffff"); m.emissiveMap = flagTex; m.emissiveIntensity = 0.75; } return m; }, [flagTex, holo, illu, flat]);
   if (FACE_STYLE.paint && mat.roughness !== undefined) { mat.roughness = 0.38; }
   // sleepy "zombie": the flag turns pale green (multiply + soft green glow), no wounds
   mat.color.setRGB(1 - 0.38 * s.zombie, 1 - 0.05 * s.zombie, 1 - 0.42 * s.zombie);
@@ -67,7 +68,7 @@ export const Ball: React.FC<{ flag: HTMLCanvasElement | null; s: BallState; floo
       </mesh>}
       <group position={[s.x, floorY + sy + s.y, s.z]} rotation={[0, s.turn, s.tilt]} scale={[sx, sy, sx]}>
         <mesh geometry={SPHERE} material={mat} castShadow />
-        <mesh geometry={SPHERE} material={FACE_STYLE.illu ? INK_MAT : OUTLINE_MAT} scale={FACE_STYLE.paint ? 1.03 : illu ? 1.04 : 1.05} />
+        <mesh geometry={SPHERE} material={flat ? OUTLINE_MAT : FACE_STYLE.illu ? INK_MAT : OUTLINE_MAT} scale={flat ? 1.065 : FACE_STYLE.paint ? 1.03 : illu ? 1.04 : 1.05} />
         {illu ? <mesh geometry={SPHERE} scale={1.001} renderOrder={3}><meshBasicMaterial map={GLOSS_TEX} transparent depthWrite={false} blending={THREE.AdditiveBlending} /></mesh> : null}
         {kind === "monkey" ? <MonkeyGear t={t} /> : null}
         {kind === "captain" ? <CaptainHat /> : null}

@@ -59,7 +59,7 @@ class Episode:
         self.seed = int(spec.get("seed", 1))
         # owner 2026-12-27: "animation 2x faster": motion_speed scales walk/run/hop speed, step cycles, hops, lifts and
         # idle bobbing. New (paint-style) episodes default to 2.0; older specs keep 1.0 so they re-render unchanged.
-        self.ms = float(spec.get("motion_speed", 2.0 if spec.get("style") == "paint" else 1.0))
+        self.ms = float(spec.get("motion_speed", 2.0 if spec.get("style") in ("paint", "flat") else 1.0))
         self.land = spec.get("format", "landscape") == "landscape"
         self.chars = {}
         for name, c in spec["cast"].items():
