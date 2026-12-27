@@ -1,0 +1,7426 @@
+{
+ "id": "ep53_last_boat",
+ "title": "Only 6 Tickets",
+ "format": "landscape",
+ "fps": 60,
+ "seed": 5301,
+ "style": "flat",
+ "music_db": -16,
+ "voice_takes": 2,
+ "captions": true,
+ "cast": {
+  "usa": {
+   "flag": "us",
+   "r": 0.55,
+   "voice": {
+    "kokoro": "am_fenrir",
+    "lang": "a"
+   }
+  },
+  "canada": {
+   "flag": "ca",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "am_liam",
+    "lang": "a"
+   }
+  },
+  "mexico": {
+   "flag": "mx",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "em_alex",
+    "lang": "a"
+   }
+  },
+  "brazil": {
+   "flag": "br",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "pm_alex",
+    "lang": "a",
+    "expressive": 0.1
+   }
+  },
+  "uk": {
+   "flag": "gb",
+   "r": 0.48,
+   "voice": {
+    "kokoro": "bm_george",
+    "lang": "a"
+   }
+  },
+  "france": {
+   "flag": "fr",
+   "r": 0.48,
+   "voice": {
+    "kokoro": "bm_fable",
+    "lang": "a",
+    "expressive": 0.1
+   }
+  },
+  "germany": {
+   "flag": "de",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "am_onyx",
+    "lang": "a"
+   }
+  },
+  "italy": {
+   "flag": "it",
+   "r": 0.48,
+   "voice": {
+    "kokoro": "im_nicola",
+    "lang": "a"
+   }
+  },
+  "japan": {
+   "flag": "jp",
+   "r": 0.45,
+   "voice": {
+    "kokoro": "jm_kumo",
+    "lang": "a"
+   }
+  },
+  "india": {
+   "flag": "in",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "am_eric",
+    "lang": "a",
+    "pitch": 1.0
+   }
+  },
+  "australia": {
+   "flag": "au",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "am_puck",
+    "lang": "a"
+   }
+  },
+  "spain": {
+   "flag": "es",
+   "r": 0.48,
+   "voice": {
+    "kokoro": "am_michael",
+    "lang": "a",
+    "pitch": -0.5
+   }
+  },
+  "norway": {
+   "flag": "no",
+   "r": 0.6,
+   "kind": "captain",
+   "extra": true,
+   "voice": {
+    "kokoro": "am_santa",
+    "lang": "a",
+    "speed": 0.95
+   }
+  },
+  "monkey": {
+   "flag": "monkey",
+   "r": 0.36,
+   "kind": "monkey",
+   "extra": true,
+   "voice": {
+    "kokoro": "am_puck",
+    "lang": "a",
+    "pitch": 4.0
+   }
+  }
+ },
+ "tail": 1.0,
+ "line_gap": 0.85,
+ "script": [
+  {
+   "scene": "island",
+   "opts": {
+    "spot": "port",
+    "wave": 0.35,
+    "storm": 0.0
+   },
+   "place": {
+    "usa": [
+     -3.4,
+     0.35
+    ],
+    "canada": [
+     -2.2,
+     0.35
+    ],
+    "mexico": [
+     -1.0,
+     0.35
+    ],
+    "brazil": [
+     0.20000000000000018,
+     0.35
+    ],
+    "france": [
+     1.4,
+     0.35
+    ],
+    "japan": [
+     2.6,
+     0.35
+    ],
+    "uk": [
+     -2.8,
+     -1.5999999999999999
+    ],
+    "germany": [
+     -1.5999999999999999,
+     -1.5999999999999999
+    ],
+    "italy": [
+     -0.3999999999999999,
+     -1.5999999999999999
+    ],
+    "india": [
+     0.8000000000000003,
+     -1.5999999999999999
+    ],
+    "australia": [
+     2.0,
+     -1.5999999999999999
+    ],
+    "spain": [
+     3.2,
+     -1.5999999999999999
+    ],
+    "norway": [
+     4.3,
+     -0.4
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     -9,
+     6.5,
+     14
+    ],
+    "look": [
+     0,
+     1.0,
+     -6
+    ],
+    "fov": 44,
+    "to_pos": [
+     -5,
+     3.2,
+     8.5
+    ],
+    "to_look": [
+     0.5,
+     0.8,
+     -2
+    ],
+    "hold": 4.2
+   }
+  },
+  {
+   "music": "wonder",
+   "vol": 0.8
+  },
+  {
+   "amb": "island_day"
+  },
+  {
+   "emo": {
+    "usa": "happy",
+    "canada": "happy",
+    "mexico": "happy",
+    "brazil": "happy",
+    "uk": "happy",
+    "france": "happy",
+    "germany": "happy",
+    "italy": "happy",
+    "japan": "happy",
+    "india": "happy",
+    "australia": "happy",
+    "spain": "happy"
+   }
+  },
+  {
+   "wait": 3.6
+  },
+  {
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     -4.5,
+     0.6,
+     3.0
+    ],
+    "look": [
+     -1.0,
+     0.5,
+     -0.2
+    ],
+    "fov": 44,
+    "to_pos": [
+     1.5,
+     0.7,
+     3.2
+    ],
+    "to_look": [
+     2.5,
+     0.5,
+     -0.2
+    ],
+    "hold": 3.0
+   }
+  },
+  {
+   "together": [
+    {
+     "hop": "usa",
+     "dur": 0.4,
+     "h": 0.25,
+     "at": 0.0
+    },
+    {
+     "hop": "canada",
+     "dur": 0.4,
+     "h": 0.25,
+     "at": 0.15
+    },
+    {
+     "hop": "mexico",
+     "dur": 0.4,
+     "h": 0.25,
+     "at": 0.3
+    },
+    {
+     "hop": "brazil",
+     "dur": 0.4,
+     "h": 0.25,
+     "at": 0.44999999999999996
+    },
+    {
+     "hop": "uk",
+     "dur": 0.4,
+     "h": 0.25,
+     "at": 0.6
+    },
+    {
+     "hop": "france",
+     "dur": 0.4,
+     "h": 0.25,
+     "at": 0.75
+    },
+    {
+     "hop": "germany",
+     "dur": 0.4,
+     "h": 0.25,
+     "at": 0.8999999999999999
+    },
+    {
+     "hop": "italy",
+     "dur": 0.4,
+     "h": 0.25,
+     "at": 1.05
+    },
+    {
+     "hop": "japan",
+     "dur": 0.4,
+     "h": 0.25,
+     "at": 1.2
+    },
+    {
+     "hop": "india",
+     "dur": 0.4,
+     "h": 0.25,
+     "at": 1.3499999999999999
+    },
+    {
+     "hop": "australia",
+     "dur": 0.4,
+     "h": 0.25,
+     "at": 1.5
+    },
+    {
+     "hop": "spain",
+     "dur": 0.4,
+     "h": 0.25,
+     "at": 1.65
+    },
+    {
+     "sfx": "boing",
+     "vol": 0.3,
+     "at": 0.4
+    },
+    {
+     "wait": 2.4
+    }
+   ]
+  },
+  {
+   "sfx": "horn",
+   "vol": 0.8
+  },
+  {
+   "wait": 1.4
+  },
+  {
+   "together": [
+    {
+     "look": {
+      "usa": "norway",
+      "canada": "norway",
+      "mexico": "norway",
+      "brazil": "norway",
+      "uk": "norway",
+      "france": "norway",
+      "germany": "norway",
+      "italy": "norway",
+      "japan": "norway",
+      "india": "norway",
+      "australia": "norway",
+      "spain": "norway"
+     }
+    },
+    {
+     "emo": {
+      "usa": "surprised",
+      "canada": "surprised",
+      "mexico": "surprised",
+      "brazil": "surprised",
+      "uk": "surprised",
+      "france": "surprised",
+      "germany": "surprised",
+      "italy": "surprised",
+      "japan": "surprised",
+      "india": "surprised",
+      "australia": "surprised",
+      "spain": "surprised"
+     }
+    },
+    {
+     "hop": "norway",
+     "dur": 0.4,
+     "h": 0.25
+    }
+   ]
+  },
+  {
+   "say": "norway",
+   "text": "Attention! A giant wave is coming!",
+   "emo": "shock",
+   "to": "usa",
+   "delivery": "shout",
+   "cam": "low"
+  },
+  {
+   "together": [
+    {
+     "music": "comedy",
+     "vol": 0.8
+    },
+    {
+     "say": "usa",
+     "text": "A wave? I love waves! Surf's up!",
+     "emo": "happy",
+     "to": "norway",
+     "cam": "cu"
+    },
+    {
+     "hop": "usa",
+     "dur": 0.45,
+     "h": 0.4
+    }
+   ]
+  },
+  {
+   "say": "norway",
+   "text": "Not this one. It's as big as a mountain.",
+   "emo": "determined",
+   "to": "usa",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "scene_opt": {
+      "waveAt": 0.0
+     }
+    },
+    {
+     "music": "dread",
+     "vol": 1.0
+    },
+    {
+     "sfx": "rumble",
+     "vol": 0.8
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -1.0,
+       2.4,
+       3.5
+      ],
+      "look": [
+       16.0,
+       3.0,
+       -80
+      ],
+      "fov": 40,
+      "to_pos": [
+       -1.0,
+       2.6,
+       3.0
+      ],
+      "to_look": [
+       16.0,
+       5.0,
+       -80
+      ],
+      "hold": 4.4,
+      "to_fov": 14
+     }
+    },
+    {
+     "wait": 4.4
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "usa": "shock",
+      "canada": "shock",
+      "mexico": "shock",
+      "brazil": "shock",
+      "uk": "shock",
+      "france": "shock",
+      "germany": "shock",
+      "italy": "shock",
+      "japan": "shock",
+      "india": "shock",
+      "australia": "shock",
+      "spain": "shock"
+     }
+    },
+    {
+     "say": "france",
+     "text": "A MOUNTAIN?!",
+     "emo": "shock",
+     "to": "norway",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "france",
+     "dur": 0.5,
+     "h": 0.5
+    }
+   ]
+  },
+  {
+   "say": "norway",
+   "text": "My boat leaves in ten minutes.",
+   "emo": "determined",
+   "to": "uk",
+   "cam": "two"
+  },
+  {
+   "together": [
+    {
+     "hud": {
+      "tickets": 0,
+      "clock": 600,
+      "rate": 1.0
+     }
+    },
+    {
+     "say": "norway",
+     "text": "Six tickets are hidden on this island.",
+     "emo": "determined",
+     "to": "uk",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0.0,
+       9.0,
+       9.0
+      ],
+      "look": [
+       0.0,
+       0.3,
+       -0.6
+      ],
+      "fov": 46,
+      "to_pos": [
+       0.0,
+       7.0,
+       6.0
+      ]
+     }
+    },
+    {
+     "say": "brazil",
+     "text": "Six tickets? But we are twelve!",
+     "emo": "worried",
+     "to": "norway",
+     "cam": "keep"
+    }
+   ]
+  },
+  {
+   "say": "norway",
+   "text": "Find a ticket, get a seat. Go!",
+   "emo": "angry",
+   "to": "brazil",
+   "delivery": "shout",
+   "cam": "low"
+  },
+  {
+   "say": "uk",
+   "text": "Every country for himself, then.",
+   "emo": "smug",
+   "to": "germany",
+   "cam": "cu"
+  },
+  {
+   "say": "canada",
+   "text": "Sorry... can we maybe share?",
+   "emo": "worried",
+   "to": "uk",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "say": "usa",
+     "text": "No time! The first ticket is MINE!",
+     "emo": "angry",
+     "to": "canada",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "usa",
+     "dur": 0.4,
+     "h": 0.3
+    }
+   ]
+  },
+  {
+   "prop": {
+    "id": "gad1",
+    "kind": "gadget",
+    "on": "japan",
+    "off": [
+     0.85,
+     0.35
+    ],
+    "size": 0.62,
+    "text": "TSUNAMI|  500 MPH|JET PLANE|  500 MPH"
+   },
+   "dur": 4.6
+  },
+  {
+   "say": "japan",
+   "text": "In deep water, a tsunami moves like a jet!",
+   "emo": "determined",
+   "to": "mexico",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "say": "mexico",
+     "text": "Like a JET?! V\u00e1monos!",
+     "emo": "shock",
+     "to": "japan",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "mexico",
+     "dur": 0.4,
+     "h": 0.4
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "music": "tension",
+     "vol": 0.9
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -6,
+       1.2,
+       4.5
+      ],
+      "look": [
+       -2,
+       0.5,
+       -1
+      ],
+      "fov": 44,
+      "to_pos": [
+       4,
+       1.0,
+       4.5
+      ],
+      "to_look": [
+       5,
+       0.5,
+       -1
+      ],
+      "hold": 2.4
+     }
+    },
+    {
+     "together": [
+      {
+       "move_by": "usa",
+       "dx": 9.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 2.4,
+       "block": false
+      },
+      {
+       "move_by": "canada",
+       "dx": 9.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 2.4,
+       "block": false
+      },
+      {
+       "move_by": "mexico",
+       "dx": 9.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 2.4,
+       "block": false
+      },
+      {
+       "move_by": "brazil",
+       "dx": 9.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 2.4,
+       "block": false
+      },
+      {
+       "move_by": "uk",
+       "dx": 9.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 2.4,
+       "block": false
+      },
+      {
+       "move_by": "france",
+       "dx": 9.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 2.4,
+       "block": false
+      },
+      {
+       "move_by": "germany",
+       "dx": 9.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 2.4,
+       "block": false
+      },
+      {
+       "move_by": "italy",
+       "dx": 9.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 2.4,
+       "block": false
+      },
+      {
+       "move_by": "japan",
+       "dx": 9.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 2.4,
+       "block": false
+      },
+      {
+       "move_by": "india",
+       "dx": 9.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 2.4,
+       "block": false
+      },
+      {
+       "move_by": "australia",
+       "dx": 9.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 2.4,
+       "block": false
+      },
+      {
+       "move_by": "spain",
+       "dx": 9.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 2.4,
+       "block": false
+      },
+      {
+       "wait": 2.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       14,
+       9,
+       10
+      ],
+      "look": [
+       -10,
+       1,
+       -25
+      ],
+      "fov": 48,
+      "to_pos": [
+       10,
+       7,
+       4
+      ],
+      "to_look": [
+       -12,
+       1,
+       -26
+      ],
+      "hold": 3.0
+     }
+    },
+    {
+     "sfx": "rumble",
+     "vol": 0.5
+    },
+    {
+     "wait": 3.0
+    }
+   ]
+  },
+  {
+   "scene": "island",
+   "opts": {
+    "spot": "aerial",
+    "wave": 0.15,
+    "storm": 0.1
+   },
+   "place": {},
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     45.39345882003231,
+     26,
+     31.055336036726946
+    ],
+    "look": [
+     0,
+     2,
+     -8
+    ],
+    "fov": 48,
+    "to_pos": [
+     27.920788294266412,
+     22,
+     39.04394422988994
+    ],
+    "to_look": [
+     0,
+     2,
+     -10
+    ],
+    "hold": 4.6
+   }
+  },
+  {
+   "sfx": "rumble",
+   "vol": 0.6
+  },
+  {
+   "amb": "sea",
+   "vol": 0.8
+  },
+  {
+   "wait": 4.6
+  },
+  {
+   "scene": "island",
+   "opts": {
+    "spot": "beach",
+    "wave": 0.15,
+    "storm": 0.1
+   },
+   "place": {
+    "usa": [
+     -1.6,
+     0.2
+    ],
+    "canada": [
+     -3.0,
+     0.6
+    ],
+    "mexico": [
+     -4.2,
+     0.4
+    ],
+    "brazil": [
+     1.2,
+     0.3
+    ],
+    "india": [
+     0.0,
+     -1.0
+    ],
+    "australia": [
+     2.6,
+     -0.6
+    ],
+    "france": [
+     3.8,
+     0.2
+    ],
+    "uk": [
+     -3.6,
+     -1.4
+    ],
+    "germany": [
+     4.6,
+     -1.5
+    ],
+    "italy": [
+     -0.6,
+     -2.2
+    ],
+    "japan": [
+     1.8,
+     -2.0
+    ],
+    "spain": [
+     3.2,
+     -2.4
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     6,
+     2.5,
+     7
+    ],
+    "look": [
+     -1,
+     0.4,
+     -1
+    ],
+    "fov": 44,
+    "to_pos": [
+     3,
+     1.4,
+     5.0
+    ],
+    "to_look": [
+     -1,
+     0.4,
+     -1
+    ],
+    "hold": 2.0
+   }
+  },
+  {
+   "amb": "island_day"
+  },
+  {
+   "hud": {
+    "tickets": 0,
+    "clock": 540,
+    "rate": 1.0
+   }
+  },
+  {
+   "together": [
+    {
+     "music": "quirk",
+     "vol": 0.8
+    },
+    {
+     "move_by": "usa",
+     "dx": -1.2,
+     "dz": -0.4,
+     "style": "hop",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "canada",
+     "dx": 1.2,
+     "dz": 0.5,
+     "style": "hop",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "mexico",
+     "dx": -1.2,
+     "dz": 0.5,
+     "style": "hop",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "brazil",
+     "dx": 1.2,
+     "dz": -0.4,
+     "style": "hop",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "uk",
+     "dx": -1.2,
+     "dz": 0.5,
+     "style": "hop",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "france",
+     "dx": 1.2,
+     "dz": 0.5,
+     "style": "hop",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "germany",
+     "dx": -1.2,
+     "dz": -0.4,
+     "style": "hop",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "italy",
+     "dx": 1.2,
+     "dz": 0.5,
+     "style": "hop",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "japan",
+     "dx": -1.2,
+     "dz": 0.5,
+     "style": "hop",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "india",
+     "dx": 1.2,
+     "dz": -0.4,
+     "style": "hop",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "australia",
+     "dx": -1.2,
+     "dz": 0.5,
+     "style": "hop",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "spain",
+     "dx": 1.2,
+     "dz": 0.5,
+     "style": "hop",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "sfx": "dig",
+     "vol": 0.5,
+     "at": 0.4
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0,
+       5.5,
+       8
+      ],
+      "look": [
+       0,
+       0.3,
+       -1
+      ],
+      "fov": 46,
+      "to_pos": [
+       0,
+       4.0,
+       6.5
+      ],
+      "hold": 2.4
+     }
+    },
+    {
+     "wait": 2.4
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move_by": "usa",
+     "dx": 1.2,
+     "dz": 0.4,
+     "style": "hop",
+     "dur": 1.2,
+     "block": false
+    },
+    {
+     "move_by": "canada",
+     "dx": -1.2,
+     "dz": -0.5,
+     "style": "hop",
+     "dur": 1.2,
+     "block": false
+    },
+    {
+     "move_by": "mexico",
+     "dx": 1.2,
+     "dz": -0.5,
+     "style": "hop",
+     "dur": 1.2,
+     "block": false
+    },
+    {
+     "move_by": "brazil",
+     "dx": -1.2,
+     "dz": 0.4,
+     "style": "hop",
+     "dur": 1.2,
+     "block": false
+    },
+    {
+     "move_by": "uk",
+     "dx": 1.2,
+     "dz": -0.5,
+     "style": "hop",
+     "dur": 1.2,
+     "block": false
+    },
+    {
+     "move_by": "france",
+     "dx": -1.2,
+     "dz": -0.5,
+     "style": "hop",
+     "dur": 1.2,
+     "block": false
+    },
+    {
+     "move_by": "germany",
+     "dx": 1.2,
+     "dz": 0.4,
+     "style": "hop",
+     "dur": 1.2,
+     "block": false
+    },
+    {
+     "move_by": "italy",
+     "dx": -1.2,
+     "dz": -0.5,
+     "style": "hop",
+     "dur": 1.2,
+     "block": false
+    },
+    {
+     "move_by": "japan",
+     "dx": 1.2,
+     "dz": -0.5,
+     "style": "hop",
+     "dur": 1.2,
+     "block": false
+    },
+    {
+     "move_by": "india",
+     "dx": -1.2,
+     "dz": 0.4,
+     "style": "hop",
+     "dur": 1.2,
+     "block": false
+    },
+    {
+     "move_by": "australia",
+     "dx": 1.2,
+     "dz": -0.5,
+     "style": "hop",
+     "dur": 1.2,
+     "block": false
+    },
+    {
+     "move_by": "spain",
+     "dx": -1.2,
+     "dz": -0.5,
+     "style": "hop",
+     "dur": 1.2,
+     "block": false
+    },
+    {
+     "wait": 1.3
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "look": {
+      "usa": "india",
+      "canada": "india",
+      "mexico": "india",
+      "brazil": "india",
+      "uk": "india",
+      "france": "india",
+      "germany": "india",
+      "italy": "india",
+      "japan": "india",
+      "india": "india",
+      "australia": "india",
+      "spain": "india"
+     }
+    },
+    {
+     "say": "india",
+     "text": "Look! Something shiny in the sand!",
+     "emo": "surprised",
+     "to": "usa",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "music": "comedy",
+     "vol": 0.9
+    },
+    {
+     "move": "usa",
+     "to": [
+      -0.4,
+      -0.6
+     ],
+     "style": "run",
+     "block": true,
+     "dur": 0.5
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "Out of my way! Digging champion!",
+   "emo": "happy",
+   "to": "india",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "scene_opt": {
+      "digAt": 0.0
+     }
+    },
+    {
+     "sfx": "dig",
+     "vol": 0.8
+    },
+    {
+     "grow": "usa",
+     "to": 1.0,
+     "dur": 0.1
+    },
+    {
+     "lift": "usa",
+     "h": -0.75,
+     "dur": 2.4
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -0.4,
+       0.9,
+       3.2
+      ],
+      "look": [
+       -0.4,
+       0.2,
+       -0.6
+      ],
+      "fov": 42,
+      "to_pos": [
+       -0.4,
+       0.75,
+       2.6
+      ],
+      "hold": 2.6
+     }
+    },
+    {
+     "wait": 2.6
+    }
+   ]
+  },
+  {
+   "emo": {
+    "usa": "worried"
+   }
+  },
+  {
+   "say": "usa",
+   "text": "...Little help?",
+   "emo": "worried",
+   "to": "australia",
+   "delivery": "whisper",
+   "cam": "cu"
+  },
+  {
+   "say": "australia",
+   "text": "Mate, you dug yourself into a hole.",
+   "emo": "smug",
+   "to": "usa",
+   "cam": "two"
+  },
+  {
+   "together": [
+    {
+     "move": "brazil",
+     "to": [
+      0.6,
+      -0.9
+     ],
+     "style": "hop",
+     "block": true,
+     "dur": 0.6
+    },
+    {
+     "music": "joy",
+     "vol": 0.9
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "say": "brazil",
+     "text": "Dance and dig! Dance and dig!",
+     "emo": "happy",
+     "to": "india",
+     "cam": "cu"
+    },
+    {
+     "spin": "brazil",
+     "turns": 2,
+     "dur": 1.6
+    },
+    {
+     "sfx": "dig",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "scene_opt": {
+      "ticketUp": 0.0
+     }
+    },
+    {
+     "together": [
+      {
+       "prop": {
+        "id": "tk_brazil",
+        "kind": "ticket",
+        "on": "brazil",
+        "off": [
+         0.0,
+         0.55
+        ],
+        "size": 0.42
+       },
+       "dur": 4.0
+      },
+      {
+       "sfx": "sparkle",
+       "vol": 0.7
+      },
+      {
+       "hop": "brazil",
+       "dur": 0.5,
+       "h": 0.5
+      },
+      {
+       "hud": {
+        "tickets": 1,
+        "clock": 470,
+        "rate": 1.0
+       }
+      },
+      {
+       "wait": 1.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "brazil",
+   "text": "TICKET! Ha-ha! Number one!",
+   "emo": "happy",
+   "to": "usa",
+   "delivery": "shout",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "say": "usa",
+     "text": "That was MY sand!",
+     "emo": "angry",
+     "to": "brazil",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "lift": "usa",
+     "h": 0.0,
+     "dur": 0.6
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "coupon",
+      "kind": "note",
+      "on": "uk",
+      "off": [
+       0.8,
+       0.3
+      ],
+      "size": 0.5,
+      "text": "FREE|ICE CREAM"
+     },
+     "dur": 6.0
+    },
+    {
+     "hop": "uk",
+     "dur": 0.4,
+     "h": 0.4
+    },
+    {
+     "say": "uk",
+     "text": "I found one! A ticket!",
+     "emo": "happy",
+     "to": "germany",
+     "delivery": "shout",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "say": "germany",
+   "text": "That's a coupon. \"Free ice cream.\"",
+   "emo": "smug",
+   "to": "uk",
+   "cam": "two"
+  },
+  {
+   "say": "uk",
+   "text": "...Still useful.",
+   "emo": "smug",
+   "to": "germany",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "together": [
+      {
+       "move_by": "usa",
+       "dx": 8.0,
+       "dz": -0.5,
+       "style": "run",
+       "dur": 1.6,
+       "block": false
+      },
+      {
+       "move_by": "brazil",
+       "dx": 8.0,
+       "dz": -0.5,
+       "style": "run",
+       "dur": 1.6,
+       "block": false
+      },
+      {
+       "move_by": "uk",
+       "dx": 8.0,
+       "dz": -0.5,
+       "style": "run",
+       "dur": 1.6,
+       "block": false
+      },
+      {
+       "move_by": "france",
+       "dx": 8.0,
+       "dz": -0.5,
+       "style": "run",
+       "dur": 1.6,
+       "block": false
+      },
+      {
+       "move_by": "germany",
+       "dx": 8.0,
+       "dz": -0.5,
+       "style": "run",
+       "dur": 1.6,
+       "block": false
+      },
+      {
+       "move_by": "italy",
+       "dx": 8.0,
+       "dz": -0.5,
+       "style": "run",
+       "dur": 1.6,
+       "block": false
+      },
+      {
+       "move_by": "japan",
+       "dx": 8.0,
+       "dz": -0.5,
+       "style": "run",
+       "dur": 1.6,
+       "block": false
+      },
+      {
+       "move_by": "india",
+       "dx": 8.0,
+       "dz": -0.5,
+       "style": "run",
+       "dur": 1.6,
+       "block": false
+      },
+      {
+       "move_by": "australia",
+       "dx": 8.0,
+       "dz": -0.5,
+       "style": "run",
+       "dur": 1.6,
+       "block": false
+      },
+      {
+       "move_by": "spain",
+       "dx": 8.0,
+       "dz": -0.5,
+       "style": "run",
+       "dur": 1.6,
+       "block": false
+      },
+      {
+       "wait": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "faint": "canada",
+     "dur": 0.35
+    },
+    {
+     "sfx": "hit",
+     "vol": 0.5
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -2.6,
+       0.6,
+       2.6
+      ],
+      "look": [
+       -3.0,
+       0.3,
+       0.5
+      ],
+      "fov": 40
+     }
+    }
+   ]
+  },
+  {
+   "say": "canada",
+   "text": "Ow! Sorry, sorry, I tripped.",
+   "emo": "sad",
+   "to": "mexico",
+   "cam": "keep"
+  },
+  {
+   "together": [
+    {
+     "move": "mexico",
+     "to": [
+      -3.9,
+      0.7
+     ],
+     "style": "run",
+     "block": true,
+     "dur": 0.35
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "say": "mexico",
+     "text": "Need a hand, Canada? Up you go!",
+     "emo": "happy",
+     "to": "canada",
+     "cam": "two"
+    },
+    {
+     "unfaint": "canada",
+     "dur": 0.5,
+     "at": 0.8
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "music": "heart",
+     "vol": 0.8
+    },
+    {
+     "say": "canada",
+     "text": "Thank you, amigo!",
+     "emo": "happy",
+     "to": "mexico",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "together": [
+      {
+       "move_by": "canada",
+       "dx": 8.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 1.4,
+       "block": false
+      },
+      {
+       "move_by": "mexico",
+       "dx": 8.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 1.4,
+       "block": false
+      },
+      {
+       "wait": 1.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "island",
+   "opts": {
+    "spot": "aerial",
+    "wave": 0.3,
+    "storm": 0.2
+   },
+   "place": {},
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     9.348192859513256,
+     29,
+     54.19973514936531
+    ],
+    "look": [
+     0,
+     2,
+     -8
+    ],
+    "fov": 48,
+    "to_pos": [
+     -8.555810671175621,
+     25,
+     47.23132544994897
+    ],
+    "to_look": [
+     0,
+     2,
+     -10
+    ],
+    "hold": 4.6
+   }
+  },
+  {
+   "sfx": "rumble",
+   "vol": 0.6
+  },
+  {
+   "amb": "sea",
+   "vol": 0.8
+  },
+  {
+   "wait": 4.6
+  },
+  {
+   "scene": "island",
+   "opts": {
+    "spot": "palm",
+    "wave": 0.3,
+    "storm": 0.2
+   },
+   "place": {
+    "usa": [
+     -3.2,
+     0.6
+    ],
+    "canada": [
+     -2.12,
+     0.6
+    ],
+    "mexico": [
+     -1.04,
+     0.6
+    ],
+    "brazil": [
+     0.04000000000000048,
+     0.6
+    ],
+    "france": [
+     1.12,
+     0.6
+    ],
+    "japan": [
+     2.2,
+     0.6
+    ],
+    "uk": [
+     -2.66,
+     -1.05
+    ],
+    "germany": [
+     -1.58,
+     -1.05
+    ],
+    "italy": [
+     -0.5,
+     -1.05
+    ],
+    "india": [
+     0.5800000000000005,
+     -1.05
+    ],
+    "australia": [
+     1.6600000000000001,
+     -1.05
+    ],
+    "spain": [
+     2.74,
+     -1.05
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     0.6,
+     0.4,
+     2.4
+    ],
+    "look": [
+     0.9,
+     4.2,
+     -1.4
+    ],
+    "fov": 50,
+    "to_pos": [
+     0.6,
+     0.9,
+     4.2
+    ],
+    "to_look": [
+     0.9,
+     3.6,
+     -1.4
+    ],
+    "hold": 2.6
+   }
+  },
+  {
+   "amb": "island_day"
+  },
+  {
+   "music": "wonder",
+   "vol": 0.7
+  },
+  {
+   "hud": {
+    "tickets": 1,
+    "clock": 430,
+    "rate": 1.0
+   }
+  },
+  {
+   "wait": 1.6
+  },
+  {
+   "together": [
+    {
+     "look": {
+      "usa": "spain",
+      "canada": "spain",
+      "mexico": "spain",
+      "brazil": "spain",
+      "uk": "spain",
+      "france": "spain",
+      "germany": "spain",
+      "italy": "spain",
+      "japan": "spain",
+      "india": "spain",
+      "australia": "spain",
+      "spain": "spain"
+     }
+    },
+    {
+     "lookup": "spain"
+    },
+    {
+     "say": "spain",
+     "text": "Up there! A ticket on the coconut!",
+     "emo": "surprised",
+     "to": "italy",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "lookup": "usa"
+    },
+    {
+     "lookup": "canada"
+    },
+    {
+     "lookup": "mexico"
+    },
+    {
+     "lookup": "brazil"
+    },
+    {
+     "lookup": "uk"
+    },
+    {
+     "lookup": "france"
+    },
+    {
+     "lookup": "germany"
+    },
+    {
+     "lookup": "italy"
+    },
+    {
+     "lookup": "japan"
+    },
+    {
+     "lookup": "india"
+    },
+    {
+     "lookup": "australia"
+    }
+   ]
+  },
+  {
+   "say": "italy",
+   "text": "Too high! Nobody can reach that.",
+   "emo": "worried",
+   "to": "spain",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "lookup": "usa",
+     "off": true
+    },
+    {
+     "lookup": "canada",
+     "off": true
+    },
+    {
+     "lookup": "mexico",
+     "off": true
+    },
+    {
+     "lookup": "brazil",
+     "off": true
+    },
+    {
+     "lookup": "uk",
+     "off": true
+    },
+    {
+     "lookup": "france",
+     "off": true
+    },
+    {
+     "lookup": "germany",
+     "off": true
+    },
+    {
+     "lookup": "italy",
+     "off": true
+    },
+    {
+     "lookup": "japan",
+     "off": true
+    },
+    {
+     "lookup": "india",
+     "off": true
+    },
+    {
+     "lookup": "australia",
+     "off": true
+    },
+    {
+     "lookup": "spain",
+     "off": true
+    }
+   ]
+  },
+  {
+   "say": "germany",
+   "text": "Not a problem. I have a plan.",
+   "emo": "smug",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "say": "germany",
+   "text": "Three balls high. Very simple math.",
+   "emo": "determined",
+   "to": "france",
+   "cam": "two"
+  },
+  {
+   "together": [
+    {
+     "music": "quirk",
+     "vol": 0.9
+    },
+    {
+     "move": "france",
+     "to": [
+      0.9,
+      -1.0
+     ],
+     "style": "hop",
+     "block": false,
+     "dur": 0.6
+    },
+    {
+     "move": "usa",
+     "to": [
+      0.9,
+      -1.0
+     ],
+     "style": "hop",
+     "block": false,
+     "dur": 0.6
+    },
+    {
+     "move": "germany",
+     "to": [
+      0.9,
+      -1.0
+     ],
+     "style": "hop",
+     "block": false,
+     "dur": 0.6
+    },
+    {
+     "wait": 0.3
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "stack": [
+      "france",
+      "usa",
+      "germany"
+     ]
+    },
+    {
+     "sfx": "boing",
+     "vol": 0.6
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       2.6,
+       1.2,
+       3.2
+      ],
+      "look": [
+       0.9,
+       1.6,
+       -1.0
+      ],
+      "fov": 46,
+      "to_pos": [
+       2.4,
+       1.6,
+       2.8
+      ],
+      "to_look": [
+       0.9,
+       2.2,
+       -1.0
+      ],
+      "hold": 3.0
+     }
+    },
+    {
+     "wait": 2.4
+    }
+   ]
+  },
+  {
+   "say": "france",
+   "text": "Why am I at the bottom?!",
+   "emo": "angry",
+   "to": "germany",
+   "delivery": "shout",
+   "cam": "keep"
+  },
+  {
+   "say": "germany",
+   "text": "Because you complain the most.",
+   "emo": "smug",
+   "to": "france",
+   "cam": "keep"
+  },
+  {
+   "together": [
+    {
+     "scene_opt": {
+      "coconutAt": 0.0
+     }
+    },
+    {
+     "sfx": "hit",
+     "vol": 0.7,
+     "at": 0.55
+    },
+    {
+     "shake": 0.05,
+     "dur": 0.3
+    },
+    {
+     "emo": {
+      "usa": "shock"
+     }
+    },
+    {
+     "wait": 0.8
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "OW! Why is it always me?!",
+   "emo": "angry",
+   "to": "germany",
+   "delivery": "shout",
+   "cam": "keep"
+  },
+  {
+   "together": [
+    {
+     "scene_opt": {
+      "ticketUp": 0.0
+     }
+    },
+    {
+     "together": [
+      {
+       "prop": {
+        "id": "tk_germany",
+        "kind": "ticket",
+        "on": "germany",
+        "off": [
+         0.0,
+         0.55
+        ],
+        "size": 0.42
+       },
+       "dur": 4.0
+      },
+      {
+       "sfx": "sparkle",
+       "vol": 0.7
+      },
+      {
+       "hop": "germany",
+       "dur": 0.5,
+       "h": 0.5
+      },
+      {
+       "hud": {
+        "tickets": 2,
+        "clock": 380,
+        "rate": 1.0
+       }
+      },
+      {
+       "wait": 1.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "germany",
+   "text": "Ticket secured. Very efficient.",
+   "emo": "smug",
+   "to": "uk",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "unstack": [
+      "france",
+      "usa",
+      "germany"
+     ]
+    },
+    {
+     "sfx": "boing",
+     "vol": 0.5
+    },
+    {
+     "wait": 0.6
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "scene_opt": {
+      "floatAt": 0.0
+     }
+    },
+    {
+     "sfx": "splash",
+     "vol": 0.6,
+     "at": 1.2
+    },
+    {
+     "music": "wonder",
+     "vol": 0.8
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       3.5,
+       1.0,
+       1.5
+      ],
+      "look": [
+       6,
+       0.0,
+       -9
+      ],
+      "fov": 44,
+      "to_pos": [
+       4.5,
+       1.6,
+       0.5
+      ],
+      "to_look": [
+       8,
+       0.0,
+       -14
+      ],
+      "hold": 3.2
+     }
+    },
+    {
+     "wait": 1.0
+    }
+   ]
+  },
+  {
+   "say": "japan",
+   "text": "Fun fact: coconuts can float across oceans.",
+   "emo": "happy",
+   "to": "australia",
+   "cam": "keep"
+  },
+  {
+   "say": "australia",
+   "text": "Lucky coconut. It can swim home.",
+   "emo": "smug",
+   "to": "japan",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "music": "tension",
+     "vol": 0.8
+    },
+    {
+     "together": [
+      {
+       "move_by": "usa",
+       "dx": -8.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 1.6,
+       "block": false
+      },
+      {
+       "move_by": "canada",
+       "dx": -8.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 1.6,
+       "block": false
+      },
+      {
+       "move_by": "mexico",
+       "dx": -8.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 1.6,
+       "block": false
+      },
+      {
+       "move_by": "brazil",
+       "dx": -8.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 1.6,
+       "block": false
+      },
+      {
+       "move_by": "uk",
+       "dx": -8.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 1.6,
+       "block": false
+      },
+      {
+       "move_by": "france",
+       "dx": -8.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 1.6,
+       "block": false
+      },
+      {
+       "move_by": "germany",
+       "dx": -8.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 1.6,
+       "block": false
+      },
+      {
+       "move_by": "italy",
+       "dx": -8.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 1.6,
+       "block": false
+      },
+      {
+       "move_by": "japan",
+       "dx": -8.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 1.6,
+       "block": false
+      },
+      {
+       "move_by": "india",
+       "dx": -8.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 1.6,
+       "block": false
+      },
+      {
+       "move_by": "australia",
+       "dx": -8.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 1.6,
+       "block": false
+      },
+      {
+       "move_by": "spain",
+       "dx": -8.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 1.6,
+       "block": false
+      },
+      {
+       "wait": 1.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "island",
+   "opts": {
+    "spot": "aerial",
+    "wave": 0.45,
+    "storm": 0.3
+   },
+   "place": {},
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     -32.36756144904402,
+     26,
+     44.467302210077456
+    ],
+    "look": [
+     0,
+     2,
+     -8
+    ],
+    "fov": 48,
+    "to_pos": [
+     -39.84256969129068,
+     22,
+     26.768818434788
+    ],
+    "to_look": [
+     0,
+     2,
+     -10
+    ],
+    "hold": 4.6
+   }
+  },
+  {
+   "sfx": "rumble",
+   "vol": 0.6
+  },
+  {
+   "amb": "sea",
+   "vol": 0.8
+  },
+  {
+   "wait": 4.6
+  },
+  {
+   "scene": "island",
+   "opts": {
+    "spot": "jungle",
+    "wave": 0.45,
+    "storm": 0.3
+   },
+   "place": {
+    "usa": [
+     -3.0,
+     0.7
+    ],
+    "canada": [
+     -1.92,
+     0.7
+    ],
+    "mexico": [
+     -0.8399999999999999,
+     0.7
+    ],
+    "brazil": [
+     0.24000000000000066,
+     0.7
+    ],
+    "france": [
+     1.3200000000000003,
+     0.7
+    ],
+    "japan": [
+     2.4000000000000004,
+     0.7
+    ],
+    "uk": [
+     -2.46,
+     -0.95
+    ],
+    "germany": [
+     -1.38,
+     -0.95
+    ],
+    "italy": [
+     -0.2999999999999998,
+     -0.95
+    ],
+    "india": [
+     0.7800000000000007,
+     -0.95
+    ],
+    "australia": [
+     1.8600000000000003,
+     -0.95
+    ],
+    "spain": [
+     2.9400000000000004,
+     -0.95
+    ],
+    "monkey": [
+     1.0,
+     -2.2
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     -6,
+     3.5,
+     6
+    ],
+    "look": [
+     0,
+     0.6,
+     -1
+    ],
+    "fov": 44,
+    "to_pos": [
+     -3,
+     1.6,
+     4.6
+    ],
+    "to_look": [
+     0.5,
+     0.6,
+     -1
+    ],
+    "hold": 2.4
+   }
+  },
+  {
+   "amb": "jungle"
+  },
+  {
+   "hud": {
+    "tickets": 2,
+    "clock": 360,
+    "rate": 1.0
+   }
+  },
+  {
+   "wait": 1.0
+  },
+  {
+   "prop": {
+    "id": "tk_monkey",
+    "kind": "ticket",
+    "on": "monkey",
+    "off": [
+     0.7,
+     0.2
+    ],
+    "size": 0.32
+   },
+   "dur": 22.0
+  },
+  {
+   "together": [
+    {
+     "look": {
+      "usa": "monkey",
+      "canada": "monkey",
+      "mexico": "monkey",
+      "brazil": "monkey",
+      "uk": "monkey",
+      "france": "monkey",
+      "germany": "monkey",
+      "italy": "monkey",
+      "japan": "monkey",
+      "india": "monkey",
+      "australia": "monkey",
+      "spain": "monkey"
+     }
+    },
+    {
+     "hop": "monkey",
+     "dur": 0.35,
+     "h": 0.3
+    },
+    {
+     "sfx": "monkey",
+     "vol": 0.7
+    },
+    {
+     "say": "india",
+     "text": "That monkey has a ticket!",
+     "emo": "surprised",
+     "to": "usa",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.0,
+      -1.6
+     ],
+     "style": "run",
+     "block": true,
+     "dur": 0.6
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "Give it! I'm the USA!",
+   "emo": "angry",
+   "to": "monkey",
+   "delivery": "shout",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "hop": "monkey",
+     "dur": 0.8,
+     "h": 1.2
+    },
+    {
+     "move": "monkey",
+     "to": [
+      -1.4,
+      -2.4
+     ],
+     "style": "slide",
+     "block": false,
+     "dur": 0.8
+    },
+    {
+     "sfx": "monkey",
+     "vol": 0.8
+    },
+    {
+     "move": "usa",
+     "to": [
+      1.6,
+      -2.6
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 0.5
+    },
+    {
+     "sfx": "hit",
+     "vol": 0.6,
+     "at": 0.55
+    },
+    {
+     "shake": 0.04,
+     "dur": 0.3
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0.2,
+       1.0,
+       2.2
+      ],
+      "look": [
+       0.3,
+       0.6,
+       -2.2
+      ],
+      "fov": 46,
+      "hold": 1.6
+     }
+    },
+    {
+     "wait": 1.4
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "music": "comedy",
+     "vol": 0.9
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0,
+       5.0,
+       6.5
+      ],
+      "look": [
+       0,
+       0.3,
+       -1.6
+      ],
+      "fov": 48,
+      "hold": 3.6
+     }
+    },
+    {
+     "move": "monkey",
+     "to": [
+      2.6,
+      -0.6
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 0.9
+    },
+    {
+     "move": "brazil",
+     "to": [
+      1.4,
+      -1.2
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 0.9
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.8,
+      -0.2
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 0.9
+    },
+    {
+     "sfx": "monkey",
+     "vol": 0.7
+    },
+    {
+     "wait": 0.9
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "monkey",
+     "to": [
+      -2.6,
+      -0.4
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 1.1
+    },
+    {
+     "move": "brazil",
+     "to": [
+      -1.2,
+      -0.6
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 1.1
+    },
+    {
+     "move": "mexico",
+     "to": [
+      -1.6,
+      0.4
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 1.1
+    },
+    {
+     "move": "spain",
+     "to": [
+      -0.4,
+      -0.2
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 1.1
+    },
+    {
+     "sfx": "monkey",
+     "vol": 0.6,
+     "at": 0.5
+    },
+    {
+     "wait": 1.1
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "monkey",
+     "to": [
+      -1.0,
+      -2.4
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 0.8
+    },
+    {
+     "hop": "monkey",
+     "dur": 0.6,
+     "h": 0.8
+    },
+    {
+     "faint": "brazil",
+     "dur": 0.3,
+     "at": 0.3
+    },
+    {
+     "sfx": "hit",
+     "vol": 0.5,
+     "at": 0.35
+    },
+    {
+     "wait": 0.9
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "unfaint": "brazil",
+     "dur": 0.4
+    }
+   ]
+  },
+  {
+   "emo": {
+    "usa": "sad"
+   }
+  },
+  {
+   "say": "usa",
+   "text": "...I hate this island.",
+   "emo": "sad",
+   "to": "italy",
+   "delivery": "whisper",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "move": "italy",
+     "to": [
+      -0.4,
+      -1.6
+     ],
+     "style": "walk",
+     "block": true,
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "pz",
+      "kind": "pizza",
+      "on": "italy",
+      "off": [
+       0.8,
+       0.25
+      ],
+      "size": 0.42
+     },
+     "dur": 6.5
+    },
+    {
+     "say": "italy",
+     "text": "Signore monkey. You like pizza?",
+     "emo": "smug",
+     "to": "monkey",
+     "cam": "two"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "hop": "monkey",
+     "dur": 0.4,
+     "h": 0.25
+    },
+    {
+     "sfx": "monkey",
+     "vol": 0.6
+    },
+    {
+     "emo": {
+      "monkey": "happy"
+     }
+    }
+   ]
+  },
+  {
+   "say": "italy",
+   "text": "One pizza, one ticket. Fair deal.",
+   "emo": "happy",
+   "to": "monkey",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "prop_off": "tk_monkey"
+    },
+    {
+     "prop_off": "pz"
+    },
+    {
+     "prop": {
+      "id": "pz2",
+      "kind": "pizza",
+      "on": "monkey",
+      "off": [
+       0.7,
+       0.2
+      ],
+      "size": 0.36
+     },
+     "dur": 9.0
+    },
+    {
+     "together": [
+      {
+       "prop": {
+        "id": "tk_italy",
+        "kind": "ticket",
+        "on": "italy",
+        "off": [
+         0.0,
+         0.55
+        ],
+        "size": 0.42
+       },
+       "dur": 4.0
+      },
+      {
+       "sfx": "sparkle",
+       "vol": 0.7
+      },
+      {
+       "hop": "italy",
+       "dur": 0.5,
+       "h": 0.5
+      },
+      {
+       "hud": {
+        "tickets": 3,
+        "clock": 300,
+        "rate": 1.0
+       }
+      },
+      {
+       "wait": 1.3
+      }
+     ]
+    },
+    {
+     "sfx": "chomp",
+     "vol": 0.6,
+     "at": 0.6
+    }
+   ]
+  },
+  {
+   "say": "spain",
+   "text": "You carry pizza... everywhere?",
+   "emo": "surprised",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "say": "italy",
+   "text": "Always. Emergencies happen.",
+   "emo": "smug",
+   "to": "spain",
+   "cam": "cu"
+  },
+  {
+   "prop": {
+    "id": "gad2",
+    "kind": "gadget",
+    "on": "japan",
+    "off": [
+     0.85,
+     0.35
+    ],
+    "size": 0.62,
+    "text": "BALI MONKEYS|TRADE STOLEN|THINGS|FOR FOOD"
+   },
+   "dur": 4.8
+  },
+  {
+   "say": "japan",
+   "text": "Real monkeys in Bali trade stolen things for food!",
+   "emo": "happy",
+   "to": "spain",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "music": "dread",
+     "vol": 1.0
+    },
+    {
+     "sfx": "rumble",
+     "vol": 0.8
+    },
+    {
+     "shake": 0.03,
+     "dur": 1.5
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0.0,
+       11.0,
+       5.0
+      ],
+      "look": [
+       0.0,
+       6.0,
+       -70
+      ],
+      "fov": 40,
+      "to_pos": [
+       0.0,
+       12.0,
+       3.0
+      ],
+      "to_look": [
+       0.0,
+       7.0,
+       -70
+      ],
+      "hold": 2.4,
+      "to_fov": 24
+     }
+    },
+    {
+     "wait": 1.2
+    },
+    {
+     "emo": {
+      "usa": "scared",
+      "canada": "scared",
+      "mexico": "scared",
+      "brazil": "scared",
+      "uk": "scared",
+      "france": "scared",
+      "germany": "scared",
+      "italy": "scared",
+      "japan": "scared",
+      "india": "scared",
+      "australia": "scared",
+      "spain": "scared"
+     }
+    }
+   ]
+  },
+  {
+   "say": "uk",
+   "text": "The wave! I can see it!",
+   "emo": "scared",
+   "to": "germany",
+   "delivery": "shout",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "move_by": "usa",
+     "dx": 8.0,
+     "dz": -0.4,
+     "style": "run",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "canada",
+     "dx": 8.0,
+     "dz": -0.4,
+     "style": "run",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "mexico",
+     "dx": 8.0,
+     "dz": -0.4,
+     "style": "run",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "brazil",
+     "dx": 8.0,
+     "dz": -0.4,
+     "style": "run",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "uk",
+     "dx": 8.0,
+     "dz": -0.4,
+     "style": "run",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "france",
+     "dx": 8.0,
+     "dz": -0.4,
+     "style": "run",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "germany",
+     "dx": 8.0,
+     "dz": -0.4,
+     "style": "run",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "italy",
+     "dx": 8.0,
+     "dz": -0.4,
+     "style": "run",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "japan",
+     "dx": 8.0,
+     "dz": -0.4,
+     "style": "run",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "india",
+     "dx": 8.0,
+     "dz": -0.4,
+     "style": "run",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "australia",
+     "dx": 8.0,
+     "dz": -0.4,
+     "style": "run",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "spain",
+     "dx": 8.0,
+     "dz": -0.4,
+     "style": "run",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "wait": 1.4
+    }
+   ]
+  },
+  {
+   "scene": "island",
+   "opts": {
+    "spot": "aerial",
+    "wave": 0.55,
+    "storm": 0.4
+   },
+   "place": {},
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     -54.4495873130245,
+     29,
+     7.761600443292672
+    ],
+    "look": [
+     0,
+     2,
+     -8
+    ],
+    "fov": 48,
+    "to_pos": [
+     -46.96136057193283,
+     25,
+     -9.931294640323209
+    ],
+    "to_look": [
+     0,
+     2,
+     -10
+    ],
+    "hold": 4.6
+   }
+  },
+  {
+   "sfx": "rumble",
+   "vol": 0.6
+  },
+  {
+   "amb": "sea",
+   "vol": 0.8
+  },
+  {
+   "wait": 4.6
+  },
+  {
+   "scene": "island",
+   "opts": {
+    "spot": "cave",
+    "wave": 0.55,
+    "storm": 0.4
+   },
+   "place": {
+    "usa": [
+     -3.0,
+     0.6
+    ],
+    "canada": [
+     -2.0,
+     0.6
+    ],
+    "mexico": [
+     -1.0,
+     0.6
+    ],
+    "brazil": [
+     0.0,
+     0.6
+    ],
+    "france": [
+     1.0,
+     0.6
+    ],
+    "japan": [
+     2.0,
+     0.6
+    ],
+    "uk": [
+     -2.5,
+     -1.05
+    ],
+    "germany": [
+     -1.5,
+     -1.05
+    ],
+    "italy": [
+     -0.5,
+     -1.05
+    ],
+    "india": [
+     0.5,
+     -1.05
+    ],
+    "australia": [
+     1.5,
+     -1.05
+    ],
+    "spain": [
+     2.5,
+     -1.05
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     0,
+     1.4,
+     6.5
+    ],
+    "look": [
+     0,
+     1.4,
+     -6
+    ],
+    "fov": 46,
+    "to_pos": [
+     0,
+     1.0,
+     4.2
+    ],
+    "to_look": [
+     0,
+     0.9,
+     -4
+    ],
+    "hold": 2.4
+   }
+  },
+  {
+   "amb": "cave"
+  },
+  {
+   "music": "tension",
+   "vol": 0.7
+  },
+  {
+   "hud": {
+    "tickets": 3,
+    "clock": 280,
+    "rate": 1.0
+   }
+  },
+  {
+   "wait": 1.0
+  },
+  {
+   "say": "mexico",
+   "text": "The next ticket is in that cave.",
+   "emo": "worried",
+   "to": "canada",
+   "cam": "cu"
+  },
+  {
+   "say": "canada",
+   "text": "Sorry, it's very dark in there.",
+   "emo": "scared",
+   "to": "mexico",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "scene_opt": {
+      "darkAt": 0.0
+     }
+    },
+    {
+     "music": "dread",
+     "vol": 0.7
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0,
+       0.7,
+       2.2
+      ],
+      "look": [
+       0,
+       0.6,
+       -2
+      ],
+      "fov": 50,
+      "to_pos": [
+       0,
+       0.6,
+       0.6
+      ],
+      "to_look": [
+       0,
+       0.6,
+       -3
+      ],
+      "hold": 3.2
+     }
+    },
+    {
+     "together": [
+      {
+       "move_by": "usa",
+       "dx": 0.0,
+       "dz": -2.2,
+       "style": "shuffle",
+       "dur": 3.0,
+       "block": false
+      },
+      {
+       "move_by": "canada",
+       "dx": 0.0,
+       "dz": -2.2,
+       "style": "shuffle",
+       "dur": 3.0,
+       "block": false
+      },
+      {
+       "move_by": "mexico",
+       "dx": 0.0,
+       "dz": -2.2,
+       "style": "shuffle",
+       "dur": 3.0,
+       "block": false
+      },
+      {
+       "move_by": "brazil",
+       "dx": 0.0,
+       "dz": -2.2,
+       "style": "shuffle",
+       "dur": 3.0,
+       "block": false
+      },
+      {
+       "move_by": "uk",
+       "dx": 0.0,
+       "dz": -2.2,
+       "style": "shuffle",
+       "dur": 3.0,
+       "block": false
+      },
+      {
+       "move_by": "france",
+       "dx": 0.0,
+       "dz": -2.2,
+       "style": "shuffle",
+       "dur": 3.0,
+       "block": false
+      },
+      {
+       "move_by": "germany",
+       "dx": 0.0,
+       "dz": -2.2,
+       "style": "shuffle",
+       "dur": 3.0,
+       "block": false
+      },
+      {
+       "move_by": "italy",
+       "dx": 0.0,
+       "dz": -2.2,
+       "style": "shuffle",
+       "dur": 3.0,
+       "block": false
+      },
+      {
+       "move_by": "japan",
+       "dx": 0.0,
+       "dz": -2.2,
+       "style": "shuffle",
+       "dur": 3.0,
+       "block": false
+      },
+      {
+       "move_by": "india",
+       "dx": 0.0,
+       "dz": -2.2,
+       "style": "shuffle",
+       "dur": 3.0,
+       "block": false
+      },
+      {
+       "move_by": "australia",
+       "dx": 0.0,
+       "dz": -2.2,
+       "style": "shuffle",
+       "dur": 3.0,
+       "block": false
+      },
+      {
+       "move_by": "spain",
+       "dx": 0.0,
+       "dz": -2.2,
+       "style": "shuffle",
+       "dur": 3.0,
+       "block": false
+      },
+      {
+       "wait": 3.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "scene_opt": {
+      "beamAt": 0.0
+     }
+    },
+    {
+     "sfx": "holo",
+     "vol": 0.6
+    },
+    {
+     "say": "japan",
+     "text": "No problem. Flashlight mode!",
+     "emo": "happy",
+     "to": "france",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "scene_opt": {
+      "batsAt": 0.0
+     }
+    },
+    {
+     "sfx": "flutter",
+     "vol": 0.9
+    },
+    {
+     "music": "comedy",
+     "vol": 0.8
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0,
+       0.8,
+       1.6
+      ],
+      "look": [
+       0,
+       1.8,
+       -5
+      ],
+      "fov": 50,
+      "to_pos": [
+       0,
+       1.2,
+       2.6
+      ],
+      "to_look": [
+       0,
+       1.4,
+       -5
+      ],
+      "hold": 3.0
+     }
+    },
+    {
+     "wait": 2.4
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "say": "france",
+     "text": "BATS! I am too beautiful for bats!",
+     "emo": "shock",
+     "to": "japan",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "france",
+     "dur": 0.5,
+     "h": 0.5
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "japan",
+     "to": [
+      0.4,
+      -3.4
+     ],
+     "style": "walk",
+     "block": true,
+     "dur": 1.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "scene_opt": {
+      "ticketUp": 0.0
+     }
+    },
+    {
+     "together": [
+      {
+       "prop": {
+        "id": "tk_japan",
+        "kind": "ticket",
+        "on": "japan",
+        "off": [
+         0.0,
+         0.55
+        ],
+        "size": 0.42
+       },
+       "dur": 4.0
+      },
+      {
+       "sfx": "sparkle",
+       "vol": 0.7
+      },
+      {
+       "hop": "japan",
+       "dur": 0.5,
+       "h": 0.5
+      },
+      {
+       "hud": {
+        "tickets": 4,
+        "clock": 230,
+        "rate": 1.0
+       }
+      },
+      {
+       "wait": 1.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "japan",
+   "text": "Found it. Ticket number four.",
+   "emo": "happy",
+   "to": "germany",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "enter": "usa",
+     "from": [
+      -5.5,
+      0.6
+     ],
+     "at": [
+      -3.0,
+      -2.8
+     ],
+     "style": "run",
+     "dur": 1.0,
+     "block": false
+    },
+    {
+     "wait": 0.2
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "Wait for me! I'm coming!",
+   "emo": "worried",
+   "to": "japan",
+   "delivery": "shout",
+   "cam": "keep"
+  },
+  {
+   "together": [
+    {
+     "sfx": "hit",
+     "vol": 0.8
+    },
+    {
+     "shake": 0.06,
+     "dur": 0.35
+    },
+    {
+     "emo": {
+      "usa": "shock"
+     }
+    },
+    {
+     "faint": "usa",
+     "dur": 0.3
+    },
+    {
+     "wait": 0.6
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "Who put a wall there?!",
+   "emo": "angry",
+   "to": "japan",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "unfaint": "usa",
+     "dur": 0.4
+    },
+    {
+     "together": [
+      {
+       "move_by": "usa",
+       "dx": 7.5,
+       "dz": 1.0,
+       "style": "run",
+       "dur": 1.4,
+       "block": false
+      },
+      {
+       "move_by": "canada",
+       "dx": 7.5,
+       "dz": 1.0,
+       "style": "run",
+       "dur": 1.4,
+       "block": false
+      },
+      {
+       "move_by": "mexico",
+       "dx": 7.5,
+       "dz": 1.0,
+       "style": "run",
+       "dur": 1.4,
+       "block": false
+      },
+      {
+       "move_by": "brazil",
+       "dx": 7.5,
+       "dz": 1.0,
+       "style": "run",
+       "dur": 1.4,
+       "block": false
+      },
+      {
+       "move_by": "uk",
+       "dx": 7.5,
+       "dz": 1.0,
+       "style": "run",
+       "dur": 1.4,
+       "block": false
+      },
+      {
+       "move_by": "france",
+       "dx": 7.5,
+       "dz": 1.0,
+       "style": "run",
+       "dur": 1.4,
+       "block": false
+      },
+      {
+       "move_by": "germany",
+       "dx": 7.5,
+       "dz": 1.0,
+       "style": "run",
+       "dur": 1.4,
+       "block": false
+      },
+      {
+       "move_by": "italy",
+       "dx": 7.5,
+       "dz": 1.0,
+       "style": "run",
+       "dur": 1.4,
+       "block": false
+      },
+      {
+       "move_by": "japan",
+       "dx": 7.5,
+       "dz": 1.0,
+       "style": "run",
+       "dur": 1.4,
+       "block": false
+      },
+      {
+       "move_by": "india",
+       "dx": 7.5,
+       "dz": 1.0,
+       "style": "run",
+       "dur": 1.4,
+       "block": false
+      },
+      {
+       "move_by": "australia",
+       "dx": 7.5,
+       "dz": 1.0,
+       "style": "run",
+       "dur": 1.4,
+       "block": false
+      },
+      {
+       "move_by": "spain",
+       "dx": 7.5,
+       "dz": 1.0,
+       "style": "run",
+       "dur": 1.4,
+       "block": false
+      },
+      {
+       "wait": 1.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "island",
+   "opts": {
+    "spot": "aerial",
+    "wave": 0.6,
+    "storm": 0.45
+   },
+   "place": {},
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     -43.503224155292905,
+     26,
+     -33.65218400184956
+    ],
+    "look": [
+     0,
+     2,
+     -8
+    ],
+    "fov": 48,
+    "to_pos": [
+     -25.59402028978341,
+     22,
+     -40.60721765162143
+    ],
+    "to_look": [
+     0,
+     2,
+     -10
+    ],
+    "hold": 4.6
+   }
+  },
+  {
+   "sfx": "rumble",
+   "vol": 0.6
+  },
+  {
+   "amb": "sea",
+   "vol": 0.8
+  },
+  {
+   "wait": 4.6
+  },
+  {
+   "scene": "island",
+   "opts": {
+    "spot": "bridge",
+    "wave": 0.6,
+    "storm": 0.45
+   },
+   "place": {
+    "germany": [
+     -5.6,
+     -0.2
+    ],
+    "usa": [
+     -6.4,
+     0.6
+    ],
+    "italy": [
+     -6.6,
+     -0.9
+    ],
+    "uk": [
+     -7.4,
+     0.2
+    ],
+    "india": [
+     -7.6,
+     -1.0
+    ],
+    "australia": [
+     -8.2,
+     0.5
+    ],
+    "spain": [
+     -8.6,
+     -0.6
+    ],
+    "brazil": [
+     -9.2,
+     0.4
+    ],
+    "japan": [
+     -9.4,
+     -0.8
+    ],
+    "france": [
+     -10.0,
+     0.2
+    ],
+    "canada": [
+     -10.4,
+     -0.9
+    ],
+    "mexico": [
+     -11.0,
+     0.3
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     0.0,
+     -3.5,
+     7.0
+    ],
+    "look": [
+     0.0,
+     1.0,
+     -0.6
+    ],
+    "fov": 50,
+    "to_pos": [
+     0.0,
+     -1.2,
+     6.0
+    ],
+    "to_look": [
+     -3.0,
+     0.4,
+     -0.6
+    ],
+    "hold": 3.0
+   }
+  },
+  {
+   "amb": "island_day"
+  },
+  {
+   "music": "dread",
+   "vol": 0.8
+  },
+  {
+   "hud": {
+    "tickets": 4,
+    "clock": 255,
+    "rate": 1.0
+   }
+  },
+  {
+   "wait": 1.6
+  },
+  {
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     -3.6,
+     1.2,
+     3.2
+    ],
+    "look": [
+     -6.5,
+     0.5,
+     -0.2
+    ],
+    "fov": 42
+   }
+  },
+  {
+   "say": "germany",
+   "text": "A rope bridge. One at a time, please.",
+   "emo": "determined",
+   "to": "usa",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "say": "usa",
+     "text": "One at a time? Nobody has time!",
+     "emo": "angry",
+     "to": "germany",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "usa",
+     "dur": 0.4,
+     "h": 0.3
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "music": "tension",
+     "vol": 1.0
+    },
+    {
+     "scene_opt": {
+      "swingAt": 0.0
+     }
+    },
+    {
+     "sfx": "crack",
+     "vol": 0.5,
+     "at": 1.0
+    },
+    {
+     "move": "germany",
+     "to": [
+      -3.2,
+      -0.95
+     ],
+     "style": "run",
+     "dur": 1.6,
+     "block": false
+    },
+    {
+     "move": "usa",
+     "to": [
+      -2.58,
+      -0.25
+     ],
+     "style": "run",
+     "dur": 1.6,
+     "block": false
+    },
+    {
+     "move": "italy",
+     "to": [
+      -1.9600000000000002,
+      -0.95
+     ],
+     "style": "run",
+     "dur": 1.6,
+     "block": false
+    },
+    {
+     "move": "uk",
+     "to": [
+      -1.3400000000000003,
+      -0.25
+     ],
+     "style": "run",
+     "dur": 1.6,
+     "block": false
+    },
+    {
+     "move": "india",
+     "to": [
+      -0.7200000000000002,
+      -0.95
+     ],
+     "style": "run",
+     "dur": 1.6,
+     "block": false
+    },
+    {
+     "move": "australia",
+     "to": [
+      -0.10000000000000009,
+      -0.25
+     ],
+     "style": "run",
+     "dur": 1.6,
+     "block": false
+    },
+    {
+     "move": "spain",
+     "to": [
+      0.5199999999999996,
+      -0.95
+     ],
+     "style": "run",
+     "dur": 1.6,
+     "block": false
+    },
+    {
+     "move": "brazil",
+     "to": [
+      1.1399999999999997,
+      -0.25
+     ],
+     "style": "run",
+     "dur": 1.6,
+     "block": false
+    },
+    {
+     "move": "japan",
+     "to": [
+      1.7599999999999998,
+      -0.95
+     ],
+     "style": "run",
+     "dur": 1.6,
+     "block": false
+    },
+    {
+     "move": "france",
+     "to": [
+      2.38,
+      -0.25
+     ],
+     "style": "run",
+     "dur": 1.6,
+     "block": false
+    },
+    {
+     "move": "canada",
+     "to": [
+      3.0,
+      -0.95
+     ],
+     "style": "run",
+     "dur": 1.6,
+     "block": false
+    },
+    {
+     "move": "mexico",
+     "to": [
+      3.62,
+      -0.25
+     ],
+     "style": "run",
+     "dur": 1.6,
+     "block": false
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -7.5,
+       0.9,
+       2.8
+      ],
+      "look": [
+       -2.0,
+       0.4,
+       -0.6
+      ],
+      "fov": 46,
+      "to_pos": [
+       -4.5,
+       1.1,
+       3.2
+      ],
+      "to_look": [
+       1.5,
+       0.4,
+       -0.6
+      ],
+      "hold": 2.0
+     }
+    },
+    {
+     "wait": 2.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "germany": "scared",
+      "usa": "scared",
+      "italy": "scared",
+      "uk": "scared",
+      "india": "scared",
+      "australia": "scared",
+      "spain": "scared",
+      "brazil": "scared",
+      "japan": "scared",
+      "france": "scared",
+      "canada": "scared",
+      "mexico": "scared"
+     }
+    },
+    {
+     "say": "italy",
+     "text": "Mamma mia... it's moving!",
+     "emo": "scared",
+     "to": "uk",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "say": "uk",
+   "text": "Nobody look down.",
+   "emo": "scared",
+   "to": "italy",
+   "delivery": "whisper",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "lookup": "india",
+     "off": true
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0.2,
+       1.4,
+       -0.3
+      ],
+      "look": [
+       0.2,
+       -18.0,
+       -1.6
+      ],
+      "fov": 56,
+      "to_pos": [
+       0.2,
+       1.0,
+       -0.4
+      ],
+      "to_look": [
+       0.2,
+       -18.0,
+       -1.8
+      ],
+      "hold": 2.0
+     }
+    },
+    {
+     "wait": 1.6
+    }
+   ]
+  },
+  {
+   "say": "india",
+   "text": "I looked down. Very bad idea.",
+   "emo": "scared",
+   "to": "uk",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "scene_opt": {
+      "breakAt": 0.0
+     }
+    },
+    {
+     "sfx": "crack",
+     "vol": 1.0
+    },
+    {
+     "shake": 0.08,
+     "dur": 0.6
+    },
+    {
+     "music": "dread",
+     "vol": 1.1
+    },
+    {
+     "lift": "australia",
+     "h": -1.05,
+     "dur": 0.35
+    },
+    {
+     "emo": {
+      "germany": "shock",
+      "usa": "shock",
+      "italy": "shock",
+      "uk": "shock",
+      "india": "shock",
+      "australia": "shock",
+      "spain": "shock",
+      "brazil": "shock",
+      "japan": "shock",
+      "france": "shock",
+      "canada": "shock",
+      "mexico": "shock"
+     }
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0.4,
+       0.2,
+       2.6
+      ],
+      "look": [
+       0.4,
+       -0.5,
+       -0.6
+      ],
+      "fov": 46,
+      "hold": 1.6
+     }
+    },
+    {
+     "wait": 1.2
+    }
+   ]
+  },
+  {
+   "say": "australia",
+   "text": "Uh... mates? Little problem here!",
+   "emo": "scared",
+   "to": "spain",
+   "cam": "keep"
+  },
+  {
+   "say": "spain",
+   "text": "Hold on! Everybody, make a chain!",
+   "emo": "determined",
+   "to": "brazil",
+   "delivery": "shout",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "move": "spain",
+     "to": [
+      -0.9,
+      -0.6
+     ],
+     "style": "hop",
+     "dur": 0.8,
+     "block": false
+    },
+    {
+     "move": "brazil",
+     "to": [
+      -1.6,
+      -0.6
+     ],
+     "style": "hop",
+     "dur": 0.8,
+     "block": false
+    },
+    {
+     "move": "germany",
+     "to": [
+      -2.3,
+      -0.6
+     ],
+     "style": "hop",
+     "dur": 0.8,
+     "block": false
+    },
+    {
+     "move": "usa",
+     "to": [
+      -2.9999999999999996,
+      -0.6
+     ],
+     "style": "hop",
+     "dur": 0.8,
+     "block": false
+    },
+    {
+     "move": "japan",
+     "to": [
+      1.7,
+      -0.6
+     ],
+     "style": "hop",
+     "dur": 0.8,
+     "block": false
+    },
+    {
+     "move": "canada",
+     "to": [
+      2.4,
+      -0.6
+     ],
+     "style": "hop",
+     "dur": 0.8,
+     "block": false
+    },
+    {
+     "move": "mexico",
+     "to": [
+      3.0999999999999996,
+      -0.6
+     ],
+     "style": "hop",
+     "dur": 0.8,
+     "block": false
+    },
+    {
+     "wait": 0.9
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "music": "joy",
+     "vol": 1.0
+    },
+    {
+     "say": "brazil",
+     "text": "Pull! One, two, three!",
+     "emo": "determined",
+     "to": "spain",
+     "delivery": "shout",
+     "cam": "two"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "lift": "australia",
+     "h": -0.6,
+     "dur": 0.5
+    },
+    {
+     "shake": 0.03,
+     "dur": 0.5
+    },
+    {
+     "wait": 0.8
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "lift": "australia",
+     "h": -0.85,
+     "dur": 0.4
+    },
+    {
+     "wait": 0.6
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "lift": "australia",
+     "h": 0.0,
+     "dur": 0.6
+    },
+    {
+     "hop": "australia",
+     "dur": 0.6,
+     "h": 0.5,
+     "at": 0.5
+    },
+    {
+     "move": "australia",
+     "to": [
+      -0.3,
+      -0.6
+     ],
+     "style": "slide",
+     "dur": 0.6,
+     "block": false
+    },
+    {
+     "sfx": "boing",
+     "vol": 0.6,
+     "at": 0.5
+    },
+    {
+     "emo": {
+      "germany": "happy",
+      "usa": "happy",
+      "italy": "happy",
+      "uk": "happy",
+      "india": "happy",
+      "australia": "happy",
+      "spain": "happy",
+      "brazil": "happy",
+      "japan": "happy",
+      "france": "happy",
+      "canada": "happy",
+      "mexico": "happy"
+     }
+    },
+    {
+     "wait": 1.6
+    }
+   ]
+  },
+  {
+   "say": "australia",
+   "text": "Thanks. That was almost a long swim.",
+   "emo": "happy",
+   "to": "spain",
+   "cam": "cu"
+  },
+  {
+   "say": "japan",
+   "text": "Teamwork makes bridges stronger.",
+   "emo": "happy",
+   "to": "australia",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "music": "tension",
+     "vol": 0.8
+    },
+    {
+     "together": [
+      {
+       "move_by": "germany",
+       "dx": 9.0,
+       "dz": 0.0,
+       "style": "run",
+       "dur": 1.8,
+       "block": false
+      },
+      {
+       "move_by": "usa",
+       "dx": 9.0,
+       "dz": 0.0,
+       "style": "run",
+       "dur": 1.8,
+       "block": false
+      },
+      {
+       "move_by": "italy",
+       "dx": 9.0,
+       "dz": 0.0,
+       "style": "run",
+       "dur": 1.8,
+       "block": false
+      },
+      {
+       "move_by": "uk",
+       "dx": 9.0,
+       "dz": 0.0,
+       "style": "run",
+       "dur": 1.8,
+       "block": false
+      },
+      {
+       "move_by": "india",
+       "dx": 9.0,
+       "dz": 0.0,
+       "style": "run",
+       "dur": 1.8,
+       "block": false
+      },
+      {
+       "move_by": "australia",
+       "dx": 9.0,
+       "dz": 0.0,
+       "style": "run",
+       "dur": 1.8,
+       "block": false
+      },
+      {
+       "move_by": "spain",
+       "dx": 9.0,
+       "dz": 0.0,
+       "style": "run",
+       "dur": 1.8,
+       "block": false
+      },
+      {
+       "move_by": "brazil",
+       "dx": 9.0,
+       "dz": 0.0,
+       "style": "run",
+       "dur": 1.8,
+       "block": false
+      },
+      {
+       "move_by": "japan",
+       "dx": 9.0,
+       "dz": 0.0,
+       "style": "run",
+       "dur": 1.8,
+       "block": false
+      },
+      {
+       "move_by": "france",
+       "dx": 9.0,
+       "dz": 0.0,
+       "style": "run",
+       "dur": 1.8,
+       "block": false
+      },
+      {
+       "move_by": "canada",
+       "dx": 9.0,
+       "dz": 0.0,
+       "style": "run",
+       "dur": 1.8,
+       "block": false
+      },
+      {
+       "move_by": "mexico",
+       "dx": 9.0,
+       "dz": 0.0,
+       "style": "run",
+       "dur": 1.8,
+       "block": false
+      },
+      {
+       "wait": 1.8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "island",
+   "opts": {
+    "spot": "aerial",
+    "wave": 0.65,
+    "storm": 0.5
+   },
+   "place": {},
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     -6.168388981428018,
+     29,
+     -54.65300519984054
+    ],
+    "look": [
+     0,
+     2,
+     -8
+    ],
+    "fov": 48,
+    "to_pos": [
+     11.298309261813616,
+     25,
+     -46.65134733128741
+    ],
+    "to_look": [
+     0,
+     2,
+     -10
+    ],
+    "hold": 4.6
+   }
+  },
+  {
+   "sfx": "rumble",
+   "vol": 0.6
+  },
+  {
+   "amb": "sea",
+   "vol": 0.8
+  },
+  {
+   "wait": 4.6
+  },
+  {
+   "scene": "island",
+   "opts": {
+    "spot": "falls",
+    "wave": 0.65,
+    "storm": 0.5
+   },
+   "place": {
+    "usa": [
+     -3.2,
+     0.7
+    ],
+    "canada": [
+     -2.16,
+     0.7
+    ],
+    "mexico": [
+     -1.12,
+     0.7
+    ],
+    "brazil": [
+     -0.08000000000000007,
+     0.7
+    ],
+    "france": [
+     0.96,
+     0.7
+    ],
+    "japan": [
+     2.0,
+     0.7
+    ],
+    "uk": [
+     -2.68,
+     -0.8500000000000001
+    ],
+    "germany": [
+     -1.6400000000000001,
+     -0.8500000000000001
+    ],
+    "italy": [
+     -0.6000000000000001,
+     -0.8500000000000001
+    ],
+    "india": [
+     0.43999999999999995,
+     -0.8500000000000001
+    ],
+    "australia": [
+     1.48,
+     -0.8500000000000001
+    ],
+    "spain": [
+     2.52,
+     -0.8500000000000001
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     -3,
+     4.5,
+     8
+    ],
+    "look": [
+     1.0,
+     1.5,
+     -6
+    ],
+    "fov": 44,
+    "to_pos": [
+     -1,
+     2.0,
+     5.5
+    ],
+    "to_look": [
+     1.5,
+     1.0,
+     -4
+    ],
+    "hold": 2.4
+   }
+  },
+  {
+   "amb": "waterfall"
+  },
+  {
+   "music": "wonder",
+   "vol": 0.9
+  },
+  {
+   "hud": {
+    "tickets": 4,
+    "clock": 220,
+    "rate": 1.0
+   }
+  },
+  {
+   "wait": 1.2
+  },
+  {
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     5.5,
+     -3.0,
+     3.0
+    ],
+    "look": [
+     3.4,
+     0.5,
+     -2.1
+    ],
+    "fov": 50,
+    "to_pos": [
+     6.5,
+     -1.0,
+     4.5
+    ],
+    "to_look": [
+     3.4,
+     0.0,
+     -2.1
+    ],
+    "hold": 2.6
+   }
+  },
+  {
+   "wait": 2.6
+  },
+  {
+   "together": [
+    {
+     "scene_opt": {
+      "floatTicketAt": 0.0
+     }
+    },
+    {
+     "look": {
+      "usa": "australia",
+      "canada": "australia",
+      "mexico": "australia",
+      "brazil": "australia",
+      "uk": "australia",
+      "france": "australia",
+      "germany": "australia",
+      "italy": "australia",
+      "japan": "australia",
+      "india": "australia",
+      "australia": "australia",
+      "spain": "australia"
+     }
+    },
+    {
+     "say": "australia",
+     "text": "There! A ticket in the river!",
+     "emo": "surprised",
+     "to": "india",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "music": "tension",
+     "vol": 1.0
+    },
+    {
+     "say": "india",
+     "text": "It's going to the waterfall!",
+     "emo": "shock",
+     "to": "australia",
+     "delivery": "shout",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "canada",
+     "to": [
+      2.4,
+      -1.6
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 0.8
+    },
+    {
+     "hop": "canada",
+     "dur": 0.8,
+     "h": 0.7,
+     "at": 0.2
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       4.6,
+       0.8,
+       1.6
+      ],
+      "look": [
+       2.4,
+       0.4,
+       -1.6
+      ],
+      "fov": 44,
+      "to_pos": [
+       4.0,
+       0.9,
+       1.2
+      ],
+      "hold": 1.6
+     }
+    },
+    {
+     "sfx": "splash",
+     "vol": 0.7,
+     "at": 0.8
+    },
+    {
+     "wait": 1.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "scene_opt": {
+      "caughtAt": 0.0
+     }
+    },
+    {
+     "prop": {
+      "id": "tk_canada",
+      "kind": "ticket",
+      "on": "canada",
+      "off": [
+       0.0,
+       0.55
+      ],
+      "size": 0.42
+     },
+     "dur": 7.6
+    },
+    {
+     "sfx": "sparkle",
+     "vol": 0.6
+    },
+    {
+     "say": "canada",
+     "text": "Got it! Sorry, excuse me, got it!",
+     "emo": "happy",
+     "to": "mexico",
+     "cam": "keep"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "canada",
+     "to": [
+      1.2,
+      -0.4
+     ],
+     "style": "walk",
+     "block": true,
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "music": "heart",
+     "vol": 0.9
+    },
+    {
+     "emo": {
+      "mexico": "sad"
+     }
+    },
+    {
+     "say": "mexico",
+     "text": "I'm too slow... no ticket for me.",
+     "emo": "sad",
+     "to": "canada",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "say": "canada",
+   "text": "Here, amigo. You take it.",
+   "emo": "happy",
+   "to": "mexico",
+   "cam": "two"
+  },
+  {
+   "together": [
+    {
+     "prop_off": "tk_canada"
+    },
+    {
+     "together": [
+      {
+       "prop": {
+        "id": "tk_mexico",
+        "kind": "ticket",
+        "on": "mexico",
+        "off": [
+         0.0,
+         0.55
+        ],
+        "size": 0.42
+       },
+       "dur": 4.0
+      },
+      {
+       "sfx": "sparkle",
+       "vol": 0.7
+      },
+      {
+       "hop": "mexico",
+       "dur": 0.5,
+       "h": 0.5
+      },
+      {
+       "hud": {
+        "tickets": 5,
+        "clock": 170,
+        "rate": 1.0
+       }
+      },
+      {
+       "wait": 1.3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "say": "mexico",
+   "text": "You're giving me your ticket?",
+   "emo": "surprised",
+   "to": "canada",
+   "cam": "cu"
+  },
+  {
+   "say": "canada",
+   "text": "You helped me up. Remember?",
+   "emo": "happy",
+   "to": "mexico",
+   "cam": "cu"
+  },
+  {
+   "say": "mexico",
+   "text": "Gracias, my friend!",
+   "emo": "happy",
+   "to": "canada",
+   "cam": "cu"
+  },
+  {
+   "say": "usa",
+   "text": "You HAD a ticket! Why?!",
+   "emo": "shock",
+   "to": "canada",
+   "delivery": "shout",
+   "cam": "cu"
+  },
+  {
+   "say": "canada",
+   "text": "Friends first, eh.",
+   "emo": "happy",
+   "to": "usa",
+   "cam": "cu"
+  },
+  {
+   "wait": 0.6
+  },
+  {
+   "together": [
+    {
+     "music": "tension",
+     "vol": 0.9
+    },
+    {
+     "together": [
+      {
+       "move_by": "usa",
+       "dx": 8.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 1.4,
+       "block": false
+      },
+      {
+       "move_by": "canada",
+       "dx": 8.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 1.4,
+       "block": false
+      },
+      {
+       "move_by": "mexico",
+       "dx": 8.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 1.4,
+       "block": false
+      },
+      {
+       "move_by": "brazil",
+       "dx": 8.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 1.4,
+       "block": false
+      },
+      {
+       "move_by": "uk",
+       "dx": 8.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 1.4,
+       "block": false
+      },
+      {
+       "move_by": "france",
+       "dx": 8.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 1.4,
+       "block": false
+      },
+      {
+       "move_by": "germany",
+       "dx": 8.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 1.4,
+       "block": false
+      },
+      {
+       "move_by": "italy",
+       "dx": 8.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 1.4,
+       "block": false
+      },
+      {
+       "move_by": "japan",
+       "dx": 8.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 1.4,
+       "block": false
+      },
+      {
+       "move_by": "india",
+       "dx": 8.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 1.4,
+       "block": false
+      },
+      {
+       "move_by": "australia",
+       "dx": 8.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 1.4,
+       "block": false
+      },
+      {
+       "move_by": "spain",
+       "dx": 8.0,
+       "dz": -0.4,
+       "style": "run",
+       "dur": 1.4,
+       "block": false
+      },
+      {
+       "wait": 1.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "scene": "island",
+   "opts": {
+    "spot": "aerial",
+    "wave": 0.8,
+    "storm": 0.65
+   },
+   "place": {},
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     34.908108176844905,
+     26,
+     -42.50204681557929
+    ],
+    "look": [
+     0,
+     2,
+     -8
+    ],
+    "fov": 48,
+    "to_pos": [
+     41.337236023753,
+     22,
+     -24.3973957199644
+    ],
+    "to_look": [
+     0,
+     2,
+     -10
+    ],
+    "hold": 4.6
+   }
+  },
+  {
+   "sfx": "rumble",
+   "vol": 0.6
+  },
+  {
+   "amb": "sea",
+   "vol": 0.8
+  },
+  {
+   "wait": 4.6
+  },
+  {
+   "scene": "island",
+   "opts": {
+    "spot": "tower",
+    "wave": 0.8,
+    "storm": 0.65
+   },
+   "place": {
+    "usa": [
+     -3.4,
+     0.8
+    ],
+    "canada": [
+     -2.36,
+     0.8
+    ],
+    "mexico": [
+     -1.3199999999999998,
+     0.8
+    ],
+    "brazil": [
+     -0.2799999999999998,
+     0.8
+    ],
+    "france": [
+     0.7600000000000002,
+     0.8
+    ],
+    "japan": [
+     1.8000000000000003,
+     0.8
+    ],
+    "uk": [
+     -2.88,
+     -0.8500000000000001
+    ],
+    "germany": [
+     -1.8399999999999999,
+     -0.8500000000000001
+    ],
+    "italy": [
+     -0.7999999999999998,
+     -0.8500000000000001
+    ],
+    "india": [
+     0.2400000000000002,
+     -0.8500000000000001
+    ],
+    "australia": [
+     1.2800000000000002,
+     -0.8500000000000001
+    ],
+    "spain": [
+     2.3200000000000003,
+     -0.8500000000000001
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     2,
+     0.3,
+     4
+    ],
+    "look": [
+     0.5,
+     4.0,
+     -4
+    ],
+    "fov": 50,
+    "to_pos": [
+     2.5,
+     1.2,
+     6.5
+    ],
+    "to_look": [
+     0.5,
+     2.5,
+     -4
+    ],
+    "hold": 2.4
+   }
+  },
+  {
+   "amb": "island_day",
+   "vol": 1.2
+  },
+  {
+   "hud": {
+    "tickets": 5,
+    "clock": 140,
+    "rate": 1.0
+   }
+  },
+  {
+   "wait": 1.0
+  },
+  {
+   "together": [
+    {
+     "look": {
+      "usa": "spain",
+      "canada": "spain",
+      "mexico": "spain",
+      "brazil": "spain",
+      "uk": "spain",
+      "france": "spain",
+      "germany": "spain",
+      "italy": "spain",
+      "japan": "spain",
+      "india": "spain",
+      "australia": "spain",
+      "spain": "spain"
+     }
+    },
+    {
+     "say": "spain",
+     "text": "The last ticket! On the old tower!",
+     "emo": "surprised",
+     "to": "usa",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.0,
+      -2.0
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 0.6
+    },
+    {
+     "move": "france",
+     "to": [
+      1.0,
+      -2.0
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 0.6
+    },
+    {
+     "wait": 0.7
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "scene_opt": {
+      "ticketUp": 0.0
+     }
+    },
+    {
+     "prop": {
+      "id": "tk_last",
+      "kind": "ticket",
+      "at": [
+       0.5,
+       0.95,
+       -1.9
+      ],
+      "size": 0.5
+     },
+     "dur": 6.6
+    },
+    {
+     "look": {
+      "usa": "france"
+     }
+    },
+    {
+     "look": {
+      "france": "usa"
+     }
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0.5,
+       0.9,
+       1.4
+      ],
+      "look": [
+       0.5,
+       0.7,
+       -2.0
+      ],
+      "fov": 46,
+      "hold": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "say": "usa",
+     "text": "Let go! It's mine!",
+     "emo": "angry",
+     "to": "france",
+     "delivery": "shout",
+     "cam": "keep"
+    },
+    {
+     "music": "comedy",
+     "vol": 0.9
+    }
+   ]
+  },
+  {
+   "say": "france",
+   "text": "Non! It is MINE!",
+   "emo": "angry",
+   "to": "usa",
+   "delivery": "shout",
+   "cam": "keep"
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      -0.2,
+      -2.0
+     ],
+     "style": "slide",
+     "block": false,
+     "dur": 0.4
+    },
+    {
+     "move": "france",
+     "to": [
+      0.8,
+      -2.0
+     ],
+     "style": "slide",
+     "block": false,
+     "dur": 0.4
+    },
+    {
+     "wait": 0.45
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.2,
+      -2.0
+     ],
+     "style": "slide",
+     "block": false,
+     "dur": 0.4
+    },
+    {
+     "move": "france",
+     "to": [
+      1.2,
+      -2.0
+     ],
+     "style": "slide",
+     "block": false,
+     "dur": 0.4
+    },
+    {
+     "wait": 0.45
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      -0.3,
+      -2.0
+     ],
+     "style": "slide",
+     "block": false,
+     "dur": 0.35
+    },
+    {
+     "move": "france",
+     "to": [
+      0.7,
+      -2.0
+     ],
+     "style": "slide",
+     "block": false,
+     "dur": 0.35
+    },
+    {
+     "shake": 0.03,
+     "dur": 0.4
+    },
+    {
+     "wait": 0.4
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop_off": "tk_last"
+    },
+    {
+     "sfx": "rip",
+     "vol": 0.9
+    },
+    {
+     "prop": {
+      "id": "half_u",
+      "kind": "half",
+      "on": "usa",
+      "off": [
+       0.6,
+       0.5
+      ],
+      "size": 0.36
+     },
+     "dur": 60.0
+    },
+    {
+     "prop": {
+      "id": "half_f",
+      "kind": "half",
+      "on": "france",
+      "off": [
+       -0.6,
+       0.5
+      ],
+      "size": 0.36
+     },
+     "dur": 60.0
+    },
+    {
+     "move": "usa",
+     "to": [
+      -0.6,
+      -1.6
+     ],
+     "style": "slide",
+     "block": false,
+     "dur": 0.4
+    },
+    {
+     "move": "france",
+     "to": [
+      1.6,
+      -1.6
+     ],
+     "style": "slide",
+     "block": false,
+     "dur": 0.4
+    },
+    {
+     "emo": {
+      "usa": "shock",
+      "france": "shock"
+     }
+    },
+    {
+     "music": "off"
+    },
+    {
+     "wait": 1.0
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "...Oops.",
+   "emo": "worried",
+   "to": "france",
+   "delivery": "whisper",
+   "cam": "cu"
+  },
+  {
+   "say": "uk",
+   "text": "Brilliant. Now nobody has it.",
+   "emo": "smug",
+   "to": "usa",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "music": "dread",
+     "vol": 1.0
+    },
+    {
+     "sfx": "rumble",
+     "vol": 0.9
+    },
+    {
+     "shake": 0.05,
+     "dur": 2.0
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -2.0,
+       8.5,
+       7.0
+      ],
+      "look": [
+       2.0,
+       6.0,
+       -60
+      ],
+      "fov": 46,
+      "to_pos": [
+       -1.0,
+       9.5,
+       5.0
+      ],
+      "to_look": [
+       2.0,
+       8.0,
+       -60
+      ],
+      "hold": 2.2,
+      "to_fov": 30
+     }
+    },
+    {
+     "wait": 2.2
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "hud": {
+      "tickets": 5,
+      "clock": 60,
+      "rate": 1.0
+     }
+    },
+    {
+     "say": "germany",
+     "text": "One minute left! Run to the boat!",
+     "emo": "scared",
+     "to": "uk",
+     "delivery": "shout",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move_by": "usa",
+     "dx": 8.0,
+     "dz": 0.0,
+     "style": "run",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "canada",
+     "dx": 8.0,
+     "dz": 0.0,
+     "style": "run",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "mexico",
+     "dx": 8.0,
+     "dz": 0.0,
+     "style": "run",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "brazil",
+     "dx": 8.0,
+     "dz": 0.0,
+     "style": "run",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "uk",
+     "dx": 8.0,
+     "dz": 0.0,
+     "style": "run",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "france",
+     "dx": 8.0,
+     "dz": 0.0,
+     "style": "run",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "germany",
+     "dx": 8.0,
+     "dz": 0.0,
+     "style": "run",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "italy",
+     "dx": 8.0,
+     "dz": 0.0,
+     "style": "run",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "japan",
+     "dx": 8.0,
+     "dz": 0.0,
+     "style": "run",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "india",
+     "dx": 8.0,
+     "dz": 0.0,
+     "style": "run",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "australia",
+     "dx": 8.0,
+     "dz": 0.0,
+     "style": "run",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "spain",
+     "dx": 8.0,
+     "dz": 0.0,
+     "style": "run",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "wait": 1.4
+    }
+   ]
+  },
+  {
+   "scene": "island",
+   "opts": {
+    "spot": "beach",
+    "wave": 0.95,
+    "storm": 0.9,
+    "waveAt": 0.0
+   },
+   "place": {
+    "usa": [
+     -9.0,
+     0.4
+    ],
+    "canada": [
+     -8.1,
+     0.4
+    ],
+    "mexico": [
+     -7.2,
+     0.4
+    ],
+    "brazil": [
+     -6.3,
+     0.4
+    ],
+    "uk": [
+     -5.4,
+     0.4
+    ],
+    "france": [
+     -4.5,
+     0.4
+    ],
+    "germany": [
+     -9.0,
+     -0.7999999999999999
+    ],
+    "italy": [
+     -8.1,
+     -0.7999999999999999
+    ],
+    "japan": [
+     -7.2,
+     -0.7999999999999999
+    ],
+    "india": [
+     -6.3,
+     -0.7999999999999999
+    ],
+    "australia": [
+     -5.4,
+     -0.7999999999999999
+    ],
+    "spain": [
+     -4.5,
+     -0.7999999999999999
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     0,
+     9,
+     12
+    ],
+    "look": [
+     0,
+     3,
+     -60
+    ],
+    "fov": 50,
+    "to_pos": [
+     0,
+     3.5,
+     6
+    ],
+    "to_look": [
+     0,
+     6,
+     -60
+    ],
+    "hold": 2.6
+   }
+  },
+  {
+   "amb": "island_day",
+   "vol": 1.4
+  },
+  {
+   "music": "tension",
+   "vol": 1.1
+  },
+  {
+   "sfx": "rumble",
+   "vol": 1.0
+  },
+  {
+   "shake": 0.04,
+   "dur": 2.5
+  },
+  {
+   "wait": 2.6
+  },
+  {
+   "together": [
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -7.0,
+       0.8,
+       4.0
+      ],
+      "look": [
+       -5.0,
+       0.5,
+       0.0
+      ],
+      "fov": 46,
+      "to_pos": [
+       5.0,
+       0.9,
+       4.0
+      ],
+      "to_look": [
+       7.0,
+       0.5,
+       0.0
+      ],
+      "hold": 4.0
+     }
+    },
+    {
+     "move": "usa",
+     "to": [
+      6.0,
+      0.4
+     ],
+     "style": "run",
+     "dur": 5.1,
+     "block": false
+    },
+    {
+     "move": "canada",
+     "to": [
+      6.9,
+      0.4
+     ],
+     "style": "run",
+     "dur": 4.6,
+     "block": false
+    },
+    {
+     "move": "mexico",
+     "to": [
+      7.8,
+      0.4
+     ],
+     "style": "run",
+     "dur": 4.6,
+     "block": false
+    },
+    {
+     "move": "brazil",
+     "to": [
+      8.7,
+      0.4
+     ],
+     "style": "run",
+     "dur": 4.6,
+     "block": false
+    },
+    {
+     "move": "uk",
+     "to": [
+      9.6,
+      0.4
+     ],
+     "style": "run",
+     "dur": 4.6,
+     "block": false
+    },
+    {
+     "move": "france",
+     "to": [
+      10.5,
+      0.4
+     ],
+     "style": "run",
+     "dur": 4.6,
+     "block": false
+    },
+    {
+     "move": "germany",
+     "to": [
+      6.0,
+      -0.7999999999999999
+     ],
+     "style": "run",
+     "dur": 4.6,
+     "block": false
+    },
+    {
+     "move": "italy",
+     "to": [
+      6.9,
+      -0.7999999999999999
+     ],
+     "style": "run",
+     "dur": 4.6,
+     "block": false
+    },
+    {
+     "move": "japan",
+     "to": [
+      7.8,
+      -0.7999999999999999
+     ],
+     "style": "run",
+     "dur": 4.6,
+     "block": false
+    },
+    {
+     "move": "india",
+     "to": [
+      8.7,
+      -0.7999999999999999
+     ],
+     "style": "run",
+     "dur": 4.6,
+     "block": false
+    },
+    {
+     "move": "australia",
+     "to": [
+      9.6,
+      -0.7999999999999999
+     ],
+     "style": "run",
+     "dur": 4.6,
+     "block": false
+    },
+    {
+     "move": "spain",
+     "to": [
+      10.5,
+      -0.7999999999999999
+     ],
+     "style": "run",
+     "dur": 4.6,
+     "block": false
+    },
+    {
+     "wait": 1.2
+    }
+   ]
+  },
+  {
+   "say": "france",
+   "text": "Faster! My beautiful face cannot get wet!",
+   "emo": "scared",
+   "to": "usa",
+   "delivery": "shout",
+   "cam": "keep"
+  },
+  {
+   "say": "mexico",
+   "text": "There's the boat! I can see it!",
+   "emo": "happy",
+   "to": "canada",
+   "delivery": "shout",
+   "cam": "keep"
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "together": [
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       4.0,
+       0.7,
+       3.0
+      ],
+      "look": [
+       8.0,
+       0.4,
+       0.0
+      ],
+      "fov": 44
+     }
+    },
+    {
+     "say": "usa",
+     "text": "Last one there is a... wet sandwich!",
+     "emo": "happy",
+     "to": "france",
+     "delivery": "shout",
+     "cam": "keep"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "faint": "usa",
+     "dur": 0.3
+    },
+    {
+     "sfx": "hit",
+     "vol": 0.6
+    },
+    {
+     "move": "canada",
+     "to": [
+      9.2,
+      0.0
+     ],
+     "style": "run",
+     "dur": 0.7,
+     "block": false
+    },
+    {
+     "wait": 0.4
+    }
+   ]
+  },
+  {
+   "say": "canada",
+   "text": "Sorry! Coming through! Sorry!",
+   "emo": "happy",
+   "to": "usa",
+   "cam": "keep"
+  },
+  {
+   "together": [
+    {
+     "unfaint": "usa",
+     "dur": 0.3
+    },
+    {
+     "move": "usa",
+     "to": [
+      14.0,
+      0.4
+     ],
+     "style": "run",
+     "dur": 1.2,
+     "block": false
+    },
+    {
+     "wait": 1.0
+    }
+   ]
+  },
+  {
+   "scene": "island",
+   "opts": {
+    "spot": "aerial",
+    "wave": 0.97,
+    "storm": 0.9
+   },
+   "place": {},
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     54.80981533627696,
+     29,
+     -4.569917154962302
+    ],
+    "look": [
+     0,
+     2,
+     -8
+    ],
+    "fov": 48,
+    "to_pos": [
+     46.30155010541847,
+     25,
+     12.655688753893362
+    ],
+    "to_look": [
+     0,
+     2,
+     -10
+    ],
+    "hold": 4.6
+   }
+  },
+  {
+   "sfx": "rumble",
+   "vol": 0.6
+  },
+  {
+   "amb": "sea",
+   "vol": 0.8
+  },
+  {
+   "wait": 4.6
+  },
+  {
+   "scene": "island",
+   "opts": {
+    "spot": "port",
+    "wave": 0.95,
+    "storm": 0.85,
+    "waveAt": 0.0
+   },
+   "place": {
+    "brazil": [
+     -4.2,
+     0.7
+    ],
+    "germany": [
+     -3.4000000000000004,
+     0.7
+    ],
+    "italy": [
+     -2.6,
+     0.7
+    ],
+    "japan": [
+     -1.7999999999999998,
+     0.7
+    ],
+    "mexico": [
+     -1.0,
+     0.7
+    ],
+    "usa": [
+     -4.6,
+     -0.9
+    ],
+    "france": [
+     -3.8,
+     -0.9
+    ],
+    "canada": [
+     -3.0,
+     -0.9
+    ],
+    "uk": [
+     -2.1999999999999997,
+     -0.9
+    ],
+    "india": [
+     -1.4,
+     -0.9
+    ],
+    "australia": [
+     -0.5999999999999996,
+     -0.9
+    ],
+    "spain": [
+     0.20000000000000018,
+     -0.9
+    ],
+    "norway": [
+     2.6,
+     0.1
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     -10,
+     1.2,
+     8
+    ],
+    "look": [
+     0,
+     0.8,
+     -1
+    ],
+    "fov": 44,
+    "to_pos": [
+     -6,
+     1.0,
+     5.5
+    ],
+    "to_look": [
+     0,
+     0.6,
+     -1
+    ],
+    "hold": 2.2
+   }
+  },
+  {
+   "amb": "island_day",
+   "vol": 1.4
+  },
+  {
+   "music": "tension",
+   "vol": 0.9
+  },
+  {
+   "hud": {
+    "tickets": 5,
+    "clock": 45,
+    "rate": 1.0
+   }
+  },
+  {
+   "wait": 1.0
+  },
+  {
+   "together": [
+    {
+     "look": {
+      "usa": "norway",
+      "canada": "norway",
+      "mexico": "norway",
+      "brazil": "norway",
+      "uk": "norway",
+      "france": "norway",
+      "germany": "norway",
+      "italy": "norway",
+      "japan": "norway",
+      "india": "norway",
+      "australia": "norway",
+      "spain": "norway"
+     }
+    },
+    {
+     "say": "norway",
+     "text": "Tickets, please.",
+     "emo": "determined",
+     "to": "brazil",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "say": "norway",
+   "text": "Brazil, Germany, Italy, Japan, Mexico. Five.",
+   "emo": "determined",
+   "to": "brazil",
+   "cam": "two"
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.6,
+      0.2
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 0.5
+    },
+    {
+     "move": "france",
+     "to": [
+      1.0,
+      -0.8
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 0.5
+    },
+    {
+     "wait": 0.5
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "We have two halves! That's one ticket!",
+   "emo": "happy",
+   "to": "norway",
+   "cam": "cu"
+  },
+  {
+   "say": "norway",
+   "text": "Half a ticket is not a ticket.",
+   "emo": "determined",
+   "to": "usa",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "coupon2",
+      "kind": "note",
+      "on": "uk",
+      "off": [
+       0.8,
+       0.3
+      ],
+      "size": 0.5,
+      "text": "FREE|ICE CREAM"
+     },
+     "dur": 4.0
+    },
+    {
+     "say": "uk",
+     "text": "Does a free ice cream coupon count?",
+     "emo": "happy",
+     "to": "norway",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "say": "norway",
+   "text": "No.",
+   "emo": "determined",
+   "to": "uk",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "usa": "sad",
+      "france": "sad",
+      "canada": "sad",
+      "uk": "sad",
+      "india": "sad",
+      "australia": "sad",
+      "spain": "sad"
+     }
+    },
+    {
+     "say": "india",
+     "text": "And the rest of us? We have nothing!",
+     "emo": "sad",
+     "to": "norway",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "rumble",
+     "vol": 1.0
+    },
+    {
+     "shake": 0.06,
+     "dur": 2.5
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0.0,
+       1.0,
+       5.0
+      ],
+      "look": [
+       0.0,
+       4.0,
+       -60
+      ],
+      "fov": 46,
+      "to_pos": [
+       0.0,
+       1.0,
+       3.0
+      ],
+      "to_look": [
+       0.0,
+       6.0,
+       -60
+      ],
+      "hold": 2.0
+     }
+    },
+    {
+     "wait": 1.0
+    }
+   ]
+  },
+  {
+   "say": "australia",
+   "text": "Mate... the wave is right there.",
+   "emo": "scared",
+   "to": "norway",
+   "delivery": "whisper",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "music": "off"
+    },
+    {
+     "say": "canada",
+     "text": "Sorry, captain... how many seats are on your boat?",
+     "emo": "worried",
+     "to": "norway",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "wait": 0.5
+  },
+  {
+   "together": [
+    {
+     "music": "quirk",
+     "vol": 0.9
+    },
+    {
+     "say": "norway",
+     "text": "...Twelve. Plus me.",
+     "emo": "smug",
+     "to": "canada",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "usa": "shock",
+      "canada": "shock",
+      "mexico": "shock",
+      "brazil": "shock",
+      "uk": "shock",
+      "france": "shock",
+      "germany": "shock",
+      "italy": "shock",
+      "japan": "shock",
+      "india": "shock",
+      "australia": "shock",
+      "spain": "shock"
+     }
+    },
+    {
+     "say": "france",
+     "text": "TWELVE?!",
+     "emo": "shock",
+     "to": "norway",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "france",
+     "dur": 0.5,
+     "h": 0.5
+    }
+   ]
+  },
+  {
+   "say": "norway",
+   "text": "I said six tickets. I never said six seats.",
+   "emo": "smug",
+   "to": "france",
+   "cam": "two"
+  },
+  {
+   "say": "germany",
+   "text": "This is... very confusing.",
+   "emo": "worried",
+   "to": "norway",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "music": "heart",
+     "vol": 0.9
+    },
+    {
+     "say": "norway",
+     "text": "I wanted to see who shares. Canada did.",
+     "emo": "happy",
+     "to": "canada",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "say": "norway",
+     "text": "Everybody in! NOW!",
+     "emo": "angry",
+     "to": "usa",
+     "delivery": "shout",
+     "cam": "low"
+    },
+    {
+     "music": "tension",
+     "vol": 1.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      3.6,
+      -2.6
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 1.2
+    },
+    {
+     "move": "canada",
+     "to": [
+      4.5,
+      -2.6
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 1.2
+    },
+    {
+     "move": "mexico",
+     "to": [
+      5.4,
+      -2.6
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 1.2
+    },
+    {
+     "move": "brazil",
+     "to": [
+      6.300000000000001,
+      -2.6
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 1.2
+    },
+    {
+     "move": "uk",
+     "to": [
+      3.6,
+      -3.5
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 1.2
+    },
+    {
+     "move": "france",
+     "to": [
+      4.5,
+      -3.5
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 1.2
+    },
+    {
+     "move": "germany",
+     "to": [
+      5.4,
+      -3.5
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 1.2
+    },
+    {
+     "move": "italy",
+     "to": [
+      6.300000000000001,
+      -3.5
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 1.2
+    },
+    {
+     "move": "japan",
+     "to": [
+      3.6,
+      -4.4
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 1.2
+    },
+    {
+     "move": "india",
+     "to": [
+      4.5,
+      -4.4
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 1.2
+    },
+    {
+     "move": "australia",
+     "to": [
+      5.4,
+      -4.4
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 1.2
+    },
+    {
+     "move": "spain",
+     "to": [
+      6.300000000000001,
+      -4.4
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 1.2
+    },
+    {
+     "sfx": "horn",
+     "vol": 0.8
+    },
+    {
+     "wait": 0.4
+    }
+   ]
+  },
+  {
+   "say": "brazil",
+   "text": "Go, go, GO!",
+   "emo": "happy",
+   "to": "usa",
+   "delivery": "shout",
+   "cam": "keep"
+  },
+  {
+   "together": [
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -8,
+       12,
+       16
+      ],
+      "look": [
+       3,
+       0,
+       -6
+      ],
+      "fov": 50,
+      "to_pos": [
+       -4,
+       16,
+       22
+      ],
+      "to_look": [
+       3,
+       0,
+       -12
+      ],
+      "hold": 3.0
+     }
+    },
+    {
+     "sfx": "horn",
+     "vol": 0.6
+    },
+    {
+     "wait": 3.0
+    }
+   ]
+  },
+  {
+   "scene": "island",
+   "opts": {
+    "spot": "deck",
+    "wave": 1.0,
+    "storm": 0.8
+   },
+   "place": {
+    "usa": [
+     -3.6,
+     0.6
+    ],
+    "canada": [
+     -2.24,
+     0.6
+    ],
+    "mexico": [
+     -0.8799999999999999,
+     0.6
+    ],
+    "italy": [
+     0.48,
+     0.6
+    ],
+    "france": [
+     1.8400000000000003,
+     0.6
+    ],
+    "japan": [
+     3.1999999999999997,
+     0.6
+    ],
+    "uk": [
+     -2.92,
+     -1.4
+    ],
+    "germany": [
+     -1.5599999999999998,
+     -1.4
+    ],
+    "brazil": [
+     -0.19999999999999973,
+     -1.4
+    ],
+    "india": [
+     1.1600000000000001,
+     -1.4
+    ],
+    "australia": [
+     2.5200000000000005,
+     -1.4
+    ],
+    "spain": [
+     3.88,
+     -1.4
+    ],
+    "norway": [
+     3.6,
+     -0.6
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     -3,
+     9,
+     16
+    ],
+    "look": [
+     0,
+     0,
+     -2
+    ],
+    "fov": 46,
+    "to_pos": [
+     -2,
+     5,
+     10
+    ],
+    "to_look": [
+     0,
+     0.3,
+     -2
+    ],
+    "hold": 2.4
+   }
+  },
+  {
+   "amb": "sea"
+  },
+  {
+   "hud": {
+    "tickets": -1,
+    "clock": 0,
+    "rate": 0
+   }
+  },
+  {
+   "wait": 1.6
+  },
+  {
+   "together": [
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -14,
+       2.0,
+       2.0
+      ],
+      "look": [
+       -40,
+       3.0,
+       -70
+      ],
+      "fov": 42,
+      "to_pos": [
+       -12,
+       2.4,
+       1.0
+      ],
+      "to_look": [
+       -40,
+       5.0,
+       -70
+      ],
+      "hold": 3.4,
+      "to_fov": 26
+     }
+    },
+    {
+     "sfx": "rumble",
+     "vol": 0.9
+    },
+    {
+     "music": "dread",
+     "vol": 0.9
+    },
+    {
+     "wait": 3.4
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "usa": "scared",
+      "canada": "scared",
+      "mexico": "scared",
+      "brazil": "scared",
+      "uk": "scared",
+      "france": "scared",
+      "germany": "scared",
+      "italy": "scared",
+      "japan": "scared",
+      "india": "scared",
+      "australia": "scared",
+      "spain": "scared"
+     }
+    },
+    {
+     "say": "usa",
+     "text": "I'm too young to be a fish!",
+     "emo": "scared",
+     "to": "japan",
+     "delivery": "shout",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "scene_opt": {
+      "bumpAt": 1.2
+     }
+    },
+    {
+     "music": "wonder",
+     "vol": 1.0
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       6,
+       1.2,
+       5
+      ],
+      "look": [
+       0,
+       0.5,
+       -1
+      ],
+      "fov": 46,
+      "to_pos": [
+       5,
+       1.6,
+       4
+      ],
+      "to_look": [
+       0,
+       0.5,
+       -1
+      ],
+      "hold": 3.6
+     }
+    },
+    {
+     "sfx": "splash",
+     "vol": 0.5,
+     "at": 1.6
+    },
+    {
+     "wait": 1.2
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "gad3",
+      "kind": "gadget",
+      "on": "japan",
+      "off": [
+       0.85,
+       0.35
+      ],
+      "size": 0.62,
+      "text": "DEEP SEA:|LOW + FAST|NEAR LAND:|TALL WAVE"
+     },
+     "dur": 5.0
+    },
+    {
+     "say": "japan",
+     "text": "Far from shore, the big wave gets small!",
+     "emo": "happy",
+     "to": "italy",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "usa": "surprised",
+      "canada": "surprised",
+      "mexico": "surprised",
+      "brazil": "surprised",
+      "uk": "surprised",
+      "france": "surprised",
+      "germany": "surprised",
+      "italy": "surprised",
+      "japan": "surprised",
+      "india": "surprised",
+      "australia": "surprised",
+      "spain": "surprised"
+     }
+    },
+    {
+     "say": "italy",
+     "text": "It's... just a little bump?",
+     "emo": "surprised",
+     "to": "japan",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "say": "japan",
+   "text": "Deep water makes it gentle. True fact.",
+   "emo": "happy",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "scene_opt": {
+      "hitAt": 0.4
+     }
+    },
+    {
+     "sfx": "wave",
+     "vol": 1.0,
+     "at": 0.4
+    },
+    {
+     "music": "dread",
+     "vol": 0.9
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       1,
+       1.6,
+       -3
+      ],
+      "look": [
+       0,
+       3,
+       -60
+      ],
+      "fov": 44,
+      "to_pos": [
+       1,
+       2.4,
+       -5
+      ],
+      "to_look": [
+       0,
+       4,
+       -60
+      ],
+      "hold": 5.6
+     }
+    },
+    {
+     "wait": 5.6
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "usa": "sad",
+      "canada": "sad",
+      "mexico": "sad",
+      "brazil": "sad",
+      "uk": "sad",
+      "france": "sad",
+      "germany": "sad",
+      "italy": "sad",
+      "japan": "sad",
+      "india": "sad",
+      "australia": "sad",
+      "spain": "sad"
+     }
+    },
+    {
+     "look": {
+      "usa": "norway",
+      "canada": "norway",
+      "mexico": "norway",
+      "brazil": "norway",
+      "uk": "norway",
+      "france": "norway",
+      "germany": "norway",
+      "italy": "norway",
+      "japan": "norway",
+      "india": "norway",
+      "australia": "norway",
+      "spain": "norway"
+     }
+    },
+    {
+     "say": "france",
+     "text": "Our island... it's all wet.",
+     "emo": "sad",
+     "to": "uk",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "say": "uk",
+   "text": "Better the island than us.",
+   "emo": "happy",
+   "to": "france",
+   "cam": "cu"
+  },
+  {
+   "scene_opt": {
+    "sunsetAt": 0.0
+   }
+  },
+  {
+   "music": "heart",
+   "vol": 1.0
+  },
+  {
+   "say": "usa",
+   "text": "Canada... you gave away your ticket.",
+   "emo": "sad",
+   "to": "canada",
+   "cam": "cu"
+  },
+  {
+   "say": "usa",
+   "text": "And you saved all of us.",
+   "emo": "happy",
+   "to": "canada",
+   "cam": "cu"
+  },
+  {
+   "say": "canada",
+   "text": "Sorry... is that okay?",
+   "emo": "worried",
+   "to": "usa",
+   "cam": "cu"
+  },
+  {
+   "say": "usa",
+   "text": "It's more than okay, buddy.",
+   "emo": "happy",
+   "to": "canada",
+   "cam": "two"
+  },
+  {
+   "together": [
+    {
+     "say": "mexico",
+     "text": "Group hug!",
+     "emo": "happy",
+     "to": "usa",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "music": "joy",
+     "vol": 1.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      0.9,
+      -0.4
+     ],
+     "style": "hop",
+     "block": false,
+     "dur": 0.7
+    },
+    {
+     "move": "canada",
+     "to": [
+      0.779429812332297,
+      -0.05000936141735729
+     ],
+     "style": "hop",
+     "block": false,
+     "dur": 0.7
+    },
+    {
+     "move": "mexico",
+     "to": [
+      0.4500240718941329,
+      0.20620697277451117
+     ],
+     "style": "hop",
+     "block": false,
+     "dur": 0.7
+    },
+    {
+     "move": "brazil",
+     "to": [
+      4.169411539196198e-05,
+      0.2999999992488398
+     ],
+     "style": "hop",
+     "block": false,
+     "dur": 0.7
+    },
+    {
+     "move": "uk",
+     "to": [
+      -0.44995185492405404,
+      0.20623940066355828
+     ],
+     "style": "hop",
+     "block": false,
+     "dur": 0.7
+    },
+    {
+     "move": "france",
+     "to": [
+      -0.7793881159865577,
+      -0.04995319416519228
+     ],
+     "style": "hop",
+     "block": false,
+     "dur": 0.7
+    },
+    {
+     "move": "germany",
+     "to": [
+      -0.8999999961368906,
+      -0.39993514248723766
+     ],
+     "style": "hop",
+     "block": false,
+     "dur": 0.7
+    },
+    {
+     "move": "italy",
+     "to": [
+      -0.7794715019868748,
+      -0.7499344683259177
+     ],
+     "style": "hop",
+     "block": false,
+     "dur": 0.7
+    },
+    {
+     "move": "japan",
+     "to": [
+      -0.4500962850008956,
+      -1.0061745396813664
+     ],
+     "style": "hop",
+     "block": false,
+     "dur": 0.7
+    },
+    {
+     "move": "india",
+     "to": [
+      -0.00012508234581815484,
+      -1.0999999932395585
+     ],
+     "style": "hop",
+     "block": false,
+     "dur": 0.7
+    },
+    {
+     "move": "australia",
+     "to": [
+      0.44987963409127973,
+      -1.0062718233482293
+     ],
+     "style": "hop",
+     "block": false,
+     "dur": 0.7
+    },
+    {
+     "move": "spain",
+     "to": [
+      0.7793464129500145,
+      -0.7501029700819306
+     ],
+     "style": "hop",
+     "block": false,
+     "dur": 0.7
+    },
+    {
+     "sfx": "boing",
+     "vol": 0.4,
+     "at": 0.6
+    },
+    {
+     "wait": 2.2
+    }
+   ]
+  },
+  {
+   "say": "norway",
+   "text": "No hugging on my boat.",
+   "emo": "angry",
+   "to": "usa",
+   "cam": "cu"
+  },
+  {
+   "wait": 0.6
+  },
+  {
+   "together": [
+    {
+     "music": "dread",
+     "vol": 0.7
+    },
+    {
+     "prop": {
+      "id": "bottle",
+      "kind": "bottle",
+      "at": [
+       1.8,
+       0.05,
+       1.8
+      ],
+      "to": [
+       0.9,
+       0.05,
+       0.6
+      ],
+      "move_dur": 3.0,
+      "size": 0.5
+     },
+     "dur": 14.0
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       2.4,
+       0.9,
+       3.4
+      ],
+      "look": [
+       1.2,
+       0.1,
+       0.8
+      ],
+      "fov": 42,
+      "hold": 2.0
+     }
+    },
+    {
+     "wait": 0.6
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "look": {
+      "usa": "india",
+      "canada": "india",
+      "mexico": "india",
+      "brazil": "india",
+      "uk": "india",
+      "france": "india",
+      "germany": "india",
+      "italy": "india",
+      "japan": "india",
+      "india": "india",
+      "australia": "india",
+      "spain": "india"
+     }
+    },
+    {
+     "say": "india",
+     "text": "Look! A bottle with a message!",
+     "emo": "surprised",
+     "to": "japan",
+     "cam": "keep"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "note",
+      "kind": "note",
+      "on": "japan",
+      "off": [
+       0.85,
+       0.35
+      ],
+      "size": 0.62,
+      "text": "HELP!|- THE PENGUINS"
+     },
+     "dur": 5.0
+    },
+    {
+     "say": "japan",
+     "text": "It says... \"Help! Signed, the penguins.\"",
+     "emo": "surprised",
+     "to": "usa",
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       3.9,
+       0.75,
+       2.9
+      ],
+      "look": [
+       3.0,
+       0.75,
+       0.6
+      ],
+      "to_pos": [
+       3.8,
+       0.75,
+       2.5
+      ],
+      "fov": 42
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "usa": "shock",
+      "canada": "shock",
+      "mexico": "shock",
+      "brazil": "shock",
+      "uk": "shock",
+      "france": "shock",
+      "germany": "shock",
+      "italy": "shock",
+      "japan": "shock",
+      "india": "shock",
+      "australia": "shock",
+      "spain": "shock"
+     }
+    },
+    {
+     "say": "usa",
+     "text": "...Penguins?!",
+     "emo": "shock",
+     "to": "japan",
+     "delivery": "shout",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     0,
+     2.5,
+     6
+    ],
+    "look": [
+     0,
+     1.0,
+     -30
+    ],
+    "fov": 46,
+    "to_pos": [
+     0,
+     9.0,
+     20
+    ],
+    "to_look": [
+     0,
+     2.0,
+     -40
+    ],
+    "hold": 6.0
+   }
+  },
+  {
+   "wait": 6.0
+  },
+  {
+   "card": "TO BE CONTINUED...",
+   "dur": 3.0
+  }
+ ]
+}

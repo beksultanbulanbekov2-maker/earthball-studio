@@ -36,7 +36,7 @@ def row(names, x0, x1, z, dz=0.0):
 
 s = []
 exec(open(os.path.join(HERE, "spec_scenes.py"), encoding="utf-8").read())
-spec_common = {"id": "ep53_last_boat", "title": "Only 6 Tickets", "format": "landscape", "fps": 60, "seed": 5301,
+spec_common = {"id": "ep53_last_boat", "title": "Only 6 Tickets", "format": "landscape", "fps": 60, "seed": 5301, "style": "flat",
                "music_db": -16, "voice_takes": 2, "captions": True, "cast": cast}
 LINE_GAP = float(os.environ.get("EP53_GAP", 0.85))
 json.dump({**spec_common, "tail": 0.6, "script": s[:N_TEST]}, open(os.path.join(HERE, "episode_test.json"), "w", encoding="utf-8"), indent=1)

@@ -5,6 +5,9 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 import { canvasTex, rng, label } from "./tex";
 import { glowTex, sm } from "./Ep52Fx";
+import { FACE_STYLE } from "./face";
+// flat style (owner 2026-12-27): props/sets get two flat tones instead of smooth shading
+const FLAT_GRAD_I = (() => { const d = new Uint8Array([170, 255]); const t = new THREE.DataTexture(d, 2, 1, THREE.RedFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
 
 type IO = { t: number; lite?: boolean; spot?: string; storm?: number; wave?: number; waveAt?: number; digAt?: number; coconutAt?: number;
   floatAt?: number; darkAt?: number; beamAt?: number; batsAt?: number; floatTicketAt?: number; caughtAt?: number; bumpAt?: number;
@@ -18,10 +21,17 @@ function noiseTex(base: string, spot: string, n: number, seed: number, rep: numb
   }, [rep, rep]);
 }
 // materials are cached (creating new materials every frame forced shader recompiles: the jungle rendered 4x slower)
-const MCACHE = new Map<string, THREE.MeshStandardMaterial>();
-const M = (c: string, r = 0.85, extra: any = {}) => {
-  const key = c + "|" + r + "|" + Object.entries(extra).map(([k, v]) => k + ":" + ((v as any)?.uuid ?? String(v))).join(",");
-  let m = MCACHE.get(key); if (!m) { m = new THREE.MeshStandardMaterial({ color: c, roughness: r, ...extra }); MCACHE.set(key, m); }
+const SMat: React.FC<any> = (p) => {
+  if (!FACE_STYLE.flat) return <meshStandardMaterial {...p} />;
+  const { roughness, metalness, envMapIntensity, ...q } = p; return <meshToonMaterial gradientMap={FLAT_GRAD_I} {...q} />;
+};
+const MCACHE = new Map<string, THREE.Material>();
+const M = (c: string, r = 0.85, extra: any = {}): any => {
+  const flat = FACE_STYLE.flat;
+  const key = c + "|" + r + "|" + (flat ? "f|" : "") + Object.entries(extra).map(([k, v]) => k + ":" + ((v as any)?.uuid ?? String(v))).join(",");
+  let m = MCACHE.get(key);
+  if (!m) { m = flat ? new THREE.MeshToonMaterial({ color: c, gradientMap: FLAT_GRAD_I, ...Object.fromEntries(Object.entries(extra).filter(([k]) => !["roughness", "metalness"].includes(k))) })
+    : new THREE.MeshStandardMaterial({ color: c, roughness: r, ...extra }); MCACHE.set(key, m); }
   return m;
 };
 
@@ -71,7 +81,7 @@ const Boat: React.FC<{ p: number[]; s?: number; rot?: number; t: number; deck?: 
       <mesh position={[-1.2, 2.75, 0]} material={M("#1b2a4a", 0.5)}><boxGeometry args={[2.9, 0.18, 2.1]} /></mesh>
       <mesh position={[-0.4, 3.4, 0]} material={M("#1b2a4a", 0.5)}><cylinderGeometry args={[0.32, 0.36, 1.2, 16]} /></mesh>
       <mesh position={[-0.4, 4.02, 0]} material={M("#b3261e", 0.5)}><cylinderGeometry args={[0.34, 0.34, 0.12, 16]} /></mesh>
-      <mesh position={[-1.2, 2.2, 0.97]}><planeGeometry args={[2.0, 0.42]} /><meshStandardMaterial map={sign} roughness={0.6} /></mesh>
+      <mesh position={[-1.2, 2.2, 0.97]}><planeGeometry args={[2.0, 0.42]} /><SMat map={sign} roughness={0.6} /></mesh>
       {Array.from({ length: 5 }).map((_, i) => <mesh key={i} position={[-2.9, 1.2 + 0.0, -1.0 + i * 0.5]} material={M("#ff8c1a", 0.5)}><torusGeometry args={[0.18, 0.06, 8, 16]} /></mesh>)}
     </group>
   );
@@ -100,7 +110,7 @@ const Wave: React.FC<{ z: number; x?: number; h: number; w?: number; t: number; 
   return (
     <group position={[x, -0.6, z]}>
       <mesh geometry={WAVE_GEO} scale={[w, h, h]}>
-        <meshStandardMaterial map={tex} emissiveMap={tex} emissive="#6f9fc8" emissiveIntensity={0.35 - 0.15 * storm} roughness={0.3} transparent opacity={opacity} side={THREE.DoubleSide} fog={false} /></mesh>
+        <SMat map={tex} emissiveMap={tex} emissive="#6f9fc8" emissiveIntensity={0.35 - 0.15 * storm} roughness={0.3} transparent opacity={opacity} side={THREE.DoubleSide} fog={false} /></mesh>
       {Array.from({ length: 90 }).map((_, i) => { const r = rng(i + 900); const xx = -w / 2 + (i + r()) * w / 90; const b = (0.6 + 0.6 * r()) * (1 + 0.25 * Math.sin(t * 2.4 + i * 1.7));
         return <mesh key={i} position={[xx, h * (0.78 + 0.08 * r()), h * (0.5 + 0.1 * r())]} scale={[w / 90 * (0.5 + 0.5 * r()), h * 0.06 * b, h * 0.07 * b]}><sphereGeometry args={[1, 12, 8]} />
           <meshBasicMaterial color="#f6fcff" transparent opacity={0.9 * opacity} fog={false} /></mesh>; })}
@@ -177,7 +187,7 @@ export const Island: React.FC<IO> = (o) => {
   const ground = spot === "port" || spot === "deck" || spot === "aerial" || spot === "bridge" ? null : (
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, spot === "beach" || spot === "palm" ? 2 : -6]} receiveShadow>
       <planeGeometry args={[spot === "cave" ? 30 : 140, shore ? 30 : 60]} />
-      <meshStandardMaterial map={spot === "cave" ? rockT : shore ? sand : grass} roughness={0.95} color={spot === "jungle" ? "#c8e0b0" : "#ffffff"} />
+      <SMat map={spot === "cave" ? rockT : shore ? sand : grass} roughness={0.95} color={spot === "jungle" ? "#c8e0b0" : "#ffffff"} />
     </mesh>);
 
   return (
@@ -200,7 +210,7 @@ export const Island: React.FC<IO> = (o) => {
         <sprite position={sunset > 0.1 ? [20, 8 + 14 * (1 - sunset), -340] : [90, 130, -300]} scale={[80, 80, 1]}><spriteMaterial map={sunG} transparent opacity={0.9 * (1 - storm * 0.8)} depthWrite={false} fog={false} /></sprite>
         {/* the sea */}
         <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, seaY, -40]}><planeGeometry args={[900, 700]} />
-          <meshStandardMaterial map={sea} emissiveMap={sea} emissive={sunset > 0.3 ? "#c07a60" : "#3a8ac0"} emissiveIntensity={0.55 - 0.2 * storm} color="#9fd0f0" roughness={0.2} metalness={0.15} /></mesh>
+          <SMat map={sea} emissiveMap={sea} emissive={sunset > 0.3 ? "#c07a60" : "#3a8ac0"} emissiveIntensity={0.55 - 0.2 * storm} color="#9fd0f0" roughness={0.2} metalness={0.15} /></mesh>
         <Wave z={waveZ} h={spot === "deck" ? waveH * (1 - 0.85 * sm((t - bumpAt + 1) / 2)) * (1 - hitPast) : waveH} t={t} storm={storm} />
       </>}
 
@@ -209,7 +219,7 @@ export const Island: React.FC<IO> = (o) => {
 
       {/* ================= spots ================= */}
       {spot === "port" ? <>
-        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -0.5]} receiveShadow><planeGeometry args={[18, 6]} /><meshStandardMaterial map={planks} roughness={0.85} /></mesh>
+        <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -0.5]} receiveShadow><planeGeometry args={[18, 6]} /><SMat map={planks} roughness={0.85} /></mesh>
         <mesh position={[0, -0.35, -0.5]} material={M("#4a3220", 0.9)}><boxGeometry args={[18, 0.6, 6]} /></mesh>
         {[-8, -5, -2, 1, 4, 7].map((x) => [-3.3, 2.3].map((z) => <mesh key={x + "_" + z} position={[x, -0.55, z]} material={M("#3d2a1a", 0.9)}><cylinderGeometry args={[0.18, 0.18, 1.4, 10]} /></mesh>))}
         {[[-6.5, -2.6], [-5.8, -2.8], [6.8, 1.6]].map(([x, z], i) => <mesh key={i} position={[x, 0.32, z]} rotation={[0, i, 0]} castShadow material={M("#9a6b3a", 0.8)}><boxGeometry args={[0.64, 0.64, 0.64]} /></mesh>)}
@@ -229,7 +239,7 @@ export const Island: React.FC<IO> = (o) => {
         {/* the sand mound USA digs into */}
         <mesh position={[-0.4, 0.0, -0.6]} scale={[1.2, 0.35 * (1 - 0.6 * sm((t - digAt) / 1.5)), 1.0]} material={M("#d9b97a", 0.95)}><sphereGeometry args={[1, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} /></mesh>
         {t > digAt ? Array.from({ length: 14 }).map((_, i) => { const k = ((t - digAt) * 2.2 + i * 0.17) % 1; const a = i * 2.4;
-          return t - digAt < 2.6 ? <mesh key={i} position={[-0.4 + Math.cos(a) * k * 1.4, 0.3 + Math.sin(k * Math.PI) * 1.1, -0.6 + Math.sin(a) * k * 0.6]}><sphereGeometry args={[0.05, 6, 4]} /><meshStandardMaterial color="#d9b97a" /></mesh> : null; }) : null}
+          return t - digAt < 2.6 ? <mesh key={i} position={[-0.4 + Math.cos(a) * k * 1.4, 0.3 + Math.sin(k * Math.PI) * 1.1, -0.6 + Math.sin(a) * k * 0.6]}><sphereGeometry args={[0.05, 6, 4]} /><SMat color="#d9b97a" /></mesh> : null; }) : null}
         <mesh position={[1.6, 0.0, -1.8]} scale={[1.6, 0.4, 1.0]} material={M("#d9b97a", 0.95)}><sphereGeometry args={[1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2]} /></mesh>
         <Rock p={[-4.5, -2.5]} s={0.5} /><Rock p={[5.0, -1.4]} s={0.6} />
       </> : null}
@@ -282,7 +292,7 @@ export const Island: React.FC<IO> = (o) => {
         <mesh position={[16, 0.2, 18]} material={M("#7a5a38", 0.9)}><boxGeometry args={[3, 0.4, 9]} /></mesh>
         <group position={[19, -0.4, 22]} scale={[0.6, 0.6, 0.6]}><Boat p={[0, 0, 0]} t={t} rot={1.5} /></group>
         {Array.from({ length: 12 }).map((_, i) => { const r = rng(i + 600); return <mesh key={i} position={[-60 + r() * 120, 30 + r() * 10, -40 + r() * 60]} scale={[8 + r() * 8, 2, 5 + r() * 4]}>
-          <sphereGeometry args={[1, 16, 8]} /><meshStandardMaterial color={storm > 0.5 ? "#7a8296" : "#ffffff"} transparent opacity={0.85} /></mesh>; })}
+          <sphereGeometry args={[1, 16, 8]} /><SMat color={storm > 0.5 ? "#7a8296" : "#ffffff"} transparent opacity={0.85} /></mesh>; })}
       </> : null}
 
       {spot === "bridge" ? <BridgeSet t={t} swingAt={(o as any).swingAt ?? 999} breakAt={(o as any).breakAt ?? 999} /> : null}
@@ -305,7 +315,7 @@ export const Island: React.FC<IO> = (o) => {
 
       {spot === "deck" ? <>
         <group position={[0, 0, 0]}>
-          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0.4, 0, -0.7]} receiveShadow><planeGeometry args={[9.5, 4.6]} /><meshStandardMaterial map={planks} roughness={0.8} /></mesh>
+          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0.4, 0, -0.7]} receiveShadow><planeGeometry args={[9.5, 4.6]} /><SMat map={planks} roughness={0.8} /></mesh>
           <mesh position={[0.4, -0.5, -0.7]} material={M("#b3261e", 0.5)}><boxGeometry args={[9.6, 1.0, 4.7]} /></mesh>
           {[-3.0].map((z) => <mesh key={z} position={[0.4, 0.45, z]} material={M("#f4f1e6", 0.5)}><boxGeometry args={[9.5, 0.08, 0.08]} /></mesh>)}
           {Array.from({ length: 11 }).map((_, i) => [-3.0].map((z) => <mesh key={i + "_" + z} position={[-4.3 + i * 0.95, 0.22, z]} material={M("#f4f1e6", 0.5)}><cylinderGeometry args={[0.035, 0.035, 0.45, 6]} /></mesh>))}
@@ -341,7 +351,7 @@ const FallsSet: React.FC<{ t: number; floatTicketAt: number; caughtAt: number; s
     <group>
       {/* the river across the middle, flowing to the right edge where it falls */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-1, 0.02, -2.1]}><planeGeometry args={[9, 1.5]} />
-        <meshStandardMaterial map={water} emissiveMap={water} emissive="#4fa8e0" emissiveIntensity={0.35} roughness={0.15} /></mesh>
+        <SMat map={water} emissiveMap={water} emissive="#4fa8e0" emissiveIntensity={0.35} roughness={0.15} /></mesh>
       {[-1.35, -2.85].map((z) => Array.from({ length: 9 }).map((_, i) => <mesh key={z + "_" + i} position={[-5.2 + i * 1.0, 0.06, z]} scale={[0.5, 0.18, 0.25]} material={M("#7a7268", 0.9)}><dodecahedronGeometry args={[1, 0]} /></mesh>))}
       {/* the cliff edge and the falling water */}
       <mesh position={[3.4, -2.6, -2.1]} material={M("#5a5248", 0.95)}><boxGeometry args={[0.3, 5.2, 2.2]} /></mesh>
@@ -352,7 +362,7 @@ const FallsSet: React.FC<{ t: number; floatTicketAt: number; caughtAt: number; s
       <mesh position={[-2.5, 3.5, -12.5]}><planeGeometry args={[2.2, 8]} /><meshBasicMaterial map={fall} transparent opacity={0.85} /></mesh>
       {[[-6, -5, 1.3], [5.5, -6, 1.4], [-4, -8, 1.6], [2, -9, 1.6], [7.5, -3.5, 1.2], [-7.6, -2.4, 1.2]].map(([x, z, s], i) => <Tree key={i} p={[x, z]} s={s} />)}
       {showTk ? <mesh position={[tx, 0.08 + 0.03 * Math.sin(t * 6), -2.1]} rotation={[-Math.PI / 2, 0, Math.sin(t * 2) * 0.3]}><planeGeometry args={[0.45, 0.24]} />
-        <meshStandardMaterial color="#ffc52e" emissive="#ffb000" emissiveIntensity={0.6} /></mesh> : null}
+        <SMat color="#ffc52e" emissive="#ffb000" emissiveIntensity={0.6} /></mesh> : null}
     </group>
   );
 };
@@ -371,7 +381,7 @@ const BridgeSet: React.FC<{ t: number; swingAt: number; breakAt: number }> = ({ 
           {[-1.4, 0.2].map((z) => <mesh key={z} position={[x - sd * 4.8, 0.7, z]} material={M("#5a4028", 0.9)}><cylinderGeometry args={[0.09, 0.1, 1.4, 8]} /></mesh>)}
           {[[x + sd * 1.5, -3.5], [x + sd * 2.8, 2.0]].map((p, i) => <Tree key={i} p={p} s={1.2} />)}
         </group>))}
-      <mesh position={[0.5, -22, -0.6]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[12, 40]} /><meshStandardMaterial color="#2a7ab0" emissive="#1f5f90" emissiveIntensity={0.4} /></mesh>
+      <mesh position={[0.5, -22, -0.6]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[12, 40]} /><SMat color="#2a7ab0" emissive="#1f5f90" emissiveIntensity={0.4} /></mesh>
       {Array.from({ length: 8 }).map((_, i) => { const r = rng(i + 800); return <mesh key={i} position={[-4 + r() * 9, -8 - r() * 12, -6 - r() * 6]} scale={[1.5, 3, 1.5]} material={M("#6d6050", 0.95)}><dodecahedronGeometry args={[1, 0]} /></mesh>; })}
       <group rotation={[sw, 0, 0]} position={[0, 0, -0.6]}>
         {Array.from({ length: N }).map((_, i) => { const x = x0 + (i + 0.5) * (x1 - x0) / N; const broken = t > breakAt && x > 0.15 && x < 1.45;
