@@ -153,7 +153,8 @@ export const EBVideo: React.FC = () => {
   const sc = tl.scenes.find((s) => f >= s.f0 && f < s.f1) ?? tl.scenes[tl.scenes.length - 1];
   const shake = (tl.shakes || []).reduce((a, [f0, f1, amp]) => (f >= f0 && f < f1 ? Math.max(a, amp * (1 - (f - f0) / (f1 - f0))) : a), 0);
   const flash = (tl.flashes || []).reduce((a, [f0, f1]) => (f >= f0 && f < f1 ? Math.max(a, 1 - (f - f0) / (f1 - f0)) : a), 0);
-  const so = sc.opts || {}; EVFX.ts = (f - sc.f0) / fps; EVFX.crackAt = so.crackAt ?? 999; EVFX.breakAt = so.breakAt ?? 999;
+  // style "paint" (owner 2026-12-27) is the default look for every new episode: every scene/world gets it
+  const so = { ...(sc.opts || {}) }; if ((tl as any).style === "paint" && so.illu === undefined) so.illu = "paint"; EVFX.ts = (f - sc.f0) / fps; EVFX.crackAt = so.crackAt ?? 999; EVFX.breakAt = so.breakAt ?? 999;
   FACE_STYLE.illu = !!so.illu; FACE_STYLE.paint = so.illu === "paint";
   INK_FX.uniforms.get("thick")!.value = so.illu === "paint" ? 1.2 : 1.6; INK_FX.uniforms.get("strength")!.value = so.illu === "paint" ? 0.75 : 0.92;
   const card = (tl.cards || []).find(([a, b]) => f >= a && f < b);
@@ -173,7 +174,7 @@ export const EBVideo: React.FC = () => {
       <ThreeCanvas width={width} height={height} shadows={!LITE} gl={{ antialias: !LITE, preserveDrawingBuffer: true }}
         onCreated={({ gl }) => { gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.05; }}>
         <Cam c={c} shake={shake} t={t} />
-        {DBG.includes("noworld") ? null : <World name={sc.world} t={(f - sc.f0) / fps} opts={sc.opts} />}
+        {DBG.includes("noworld") ? null : <World name={sc.world} t={(f - sc.f0) / fps} opts={so} />}
         {DBG.includes("noballs") ? null : balls}
         {(tl.props || []).map((p) => { const v = p.tr[f]; return v ? <Prop key={p.id} p={{ id: p.id, kind: p.kind, text: p.text, x: v[0], y: v[1], z: v[2], s: v[3], rot: 0, t }} /> : null; })}
         {LITE ? null : (

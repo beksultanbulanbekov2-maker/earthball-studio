@@ -21,3 +21,10 @@ known to the assistant from the conversation summary. Anything missing must be a
   don't re-fix EP44 or earlier.
 - Owner choice 2026-12-17: EP51 "Zombie Airport" first (approved script), title option 2:
   "ZOMBIES at the Airport?! The Last Flight Home Leaves in 30 Minutes". EP52 elevator story comes later (original, not a copy).
+
+## #62 Illustrated "paint" look + 2x faster motion (owner 2026-12-27, permanent for every new video)
+- Owner sent a painted harbor thumbnail and said: make the cartoon exactly in that style, the boat maximally detailed, and EVERY video and EVERY background like that; animation movement 2x faster.
+- Every new episode spec sets `"style": "paint"`: smooth airbrushed shading, soft shadows, ambient occlusion, thin dark ink lines (Ink.ts), neutral contrast grade, worried/sweat/tear faces (face.ts), reference palette (blue-grey sky, deep teal sea, grey-brown weathered wood). It is applied to every scene/world automatically (EBVideo reads timeline `style`).
+- `motion_speed` defaults to 2.0 with `style: paint` (walk/run/hop speed, step cycles, hops, lifts, idle bob). Old episodes keep 1.0 and re-render unchanged.
+- Every new background/world is built at the detail level of `Harbor.tsx` (painted textures with grime, seams, rust, railings, props), and compared side by side with the owner's reference after each change.
+- Honest limit: a real-time 3D engine gets close to the painted reference but not pixel-identical.

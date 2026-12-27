@@ -57,6 +57,9 @@ class Episode:
     def __init__(self, spec, base):
         self.spec = spec; self.base = base; self.fps = int(spec.get("fps", 60))
         self.seed = int(spec.get("seed", 1))
+        # owner 2026-12-27: "animation 2x faster": motion_speed scales walk/run/hop speed, step cycles, hops, lifts and
+        # idle bobbing. New (paint-style) episodes default to 2.0; older specs keep 1.0 so they re-render unchanged.
+        self.ms = float(spec.get("motion_speed", 2.0 if spec.get("style") == "paint" else 1.0))
         self.land = spec.get("format", "landscape") == "landscape"
         self.chars = {}
         for name, c in spec["cast"].items():
@@ -223,12 +226,12 @@ class Episode:
             name = st["move"]; c = self.chars[name]
             a = self.pos(name, t); b = tuple(st["to"]); style = st.get("style", "walk")
             dist = math.hypot(b[0] - a[0], b[1] - a[1])
-            speed = {"walk": 1.6, "run": 5.5, "hop": 2.4, "shuffle": 0.9, "slide": 3.0}.get(style, 1.6) * float(st.get("speed", 1.0))
-            dur = float(st.get("dur") or max(0.35, dist / speed))
+            speed = {"walk": 1.6, "run": 5.5, "hop": 2.4, "shuffle": 0.9, "slide": 3.0}.get(style, 1.6) * float(st.get("speed", 1.0)) * self.ms
+            dur = float(st["dur"]) / self.ms if st.get("dur") else max(0.25, dist / speed)
             c["moves"].append((t, t + dur, a, b, style)); c["moves"].sort(key=lambda m: m[0])
             if not c["present"].at(t): c["present"].set(t, True)
             if style in ("walk", "run", "hop") and not st.get("silent"):
-                step = {"walk": 0.36, "run": 0.17, "hop": 0.42}[style]
+                step = {"walk": 0.36, "run": 0.17, "hop": 0.42}[style] / self.ms
                 k = 0
                 while k * step < dur:
                     self.sfx(t + k * step, "step_run" if style == "run" else "step", 0.35 if style != "run" else 0.5, name); k += 1
@@ -301,7 +304,7 @@ class Episode:
                 self.step({"move": n, "to": [x + (i - 1) * 1.1, z + 0.6], "style": "slide", "dur": 0.45, "block": False}, t)
             return float(st.get("block", 0.0))
         if "lift" in st:          # EP52: rise into the air (Canada), {"lift": name, "h": metres, "dur": s}
-            self.chars[st["lift"]]["lift"].append((t, float(st["h"]), float(st.get("dur", 1.5))))
+            self.chars[st["lift"]]["lift"].append((t, float(st["h"]), float(st.get("dur", 1.5)) / self.ms))
             return float(st.get("block", 0.0))
         if "faint" in st or "unfaint" in st:     # fall over on the side (France) and get back up
             name = st.get("faint") or st.get("unfaint"); t = t + float(st.get("at", 0.0))
@@ -319,7 +322,7 @@ class Episode:
             return d
         if "hop" in st:
             for name in (st["hop"] if isinstance(st["hop"], list) else [st["hop"]]):
-                self.chars[name]["hops"].append((t + float(st.get("at", 0.0)), float(st.get("dur", 0.45)), float(st.get("h", 0.35))))
+                self.chars[name]["hops"].append((t + float(st.get("at", 0.0)), float(st.get("dur", 0.45)) / self.ms, float(st.get("h", 0.35))))
             return float(st.get("block", 0.0))
         if "wait" in st:
             return float(st["wait"])
@@ -402,23 +405,24 @@ def char_frame(ep, name, t, prev):
     if not c["present"].at(t) or c["pos0"] is None: return None
     x, z = ep.pos(name, t); r = c["r"] * ep.ramp_at(name, "grow", t)
     sd = H(name) % 997
-    y = 0.0; tilt = 0.0; sq = 1.0 + 0.018 * math.sin(t * 2.4 + sd)
+    ms = ep.ms
+    y = 0.0; tilt = 0.0; sq = 1.0 + 0.018 * math.sin(t * 2.4 * ms + sd)
     mv = ep.moving(name, t)
     zom = ep.zombie_at(name, t)
     if mv:
         style, el, du, dx = mv
-        if style == "walk": ph = el / 0.36 * math.pi; y = abs(math.sin(ph)) * 0.09 * r * 2; sq *= 1 - 0.05 * abs(math.cos(ph)); tilt = -0.08 * np.sign(dx)
-        elif style == "run": ph = el / 0.17 * math.pi; y = abs(math.sin(ph)) * 0.16 * r * 2; sq *= 1 - 0.09 * abs(math.cos(ph)); tilt = -0.2 * np.sign(dx)
-        elif style == "hop": ph = el / 0.42 * math.pi; y = abs(math.sin(ph)) * 0.35 * r * 2; sq *= 1 + 0.08 * math.sin(ph * 2)
-        elif style == "shuffle": tilt = 0.16 * math.sin(el * 2.6 + sd)
+        if style == "walk": ph = el / 0.36 * ms * math.pi; y = abs(math.sin(ph)) * 0.09 * r * 2; sq *= 1 - 0.05 * abs(math.cos(ph)); tilt = -0.08 * np.sign(dx)
+        elif style == "run": ph = el / 0.17 * ms * math.pi; y = abs(math.sin(ph)) * 0.16 * r * 2; sq *= 1 - 0.09 * abs(math.cos(ph)); tilt = -0.2 * np.sign(dx)
+        elif style == "hop": ph = el / 0.42 * ms * math.pi; y = abs(math.sin(ph)) * 0.35 * r * 2; sq *= 1 + 0.08 * math.sin(ph * 2)
+        elif style == "shuffle": tilt = 0.16 * math.sin(el * 2.6 * ms + sd)
     if zom > 0.5 and not mv: tilt += 0.09 * math.sin(t * 1.3 + sd) * zom
     lift = ep.ramp_at(name, "lift", t); fnt = ep.ramp_at(name, "faint", t)
     y += ep.ground(x, z, t) + float(c["cfg"].get("fly", 0.0)) + lift - 0.22 * r * fnt
-    if lift > 0.05 and not ep.stacked(name, t): y += 0.05 * math.sin(t * 1.7 + sd)
+    if lift > 0.05 and not ep.stacked(name, t): y += 0.05 * math.sin(t * 1.7 * ms + sd)
     tilt += 1.25 * fnt
     for (t0, du, n) in c["spins"]:
         if t0 <= t < t0 + du: tilt += 2 * math.pi * n * (t - t0) / du
-    if c["cfg"].get("fly"): y += 0.06 * r * math.sin(t * 1.1 + sd)          # flying/hologram: slow float
+    if c["cfg"].get("fly"): y += 0.06 * r * math.sin(t * 1.1 * ms + sd)          # flying/hologram: slow float
     for (t0, du, h) in c["hops"]:
         if t0 <= t < t0 + du: k = (t - t0) / du; y += 4 * k * (1 - k) * h; sq *= 1 + 0.1 * math.sin(k * math.pi * 2)
     for (t0, a) in c["impulses"]:
@@ -741,7 +745,7 @@ def main():
         if any(tr): props.append({"id": pid, "kind": lst[0]["kind"], "text": lst[0].get("text"), "tr": tr})
     W, Hh = (1920, 1080) if ep.land else (1080, 1920)
     tl = {"fps": ep.fps, "w": W, "h": Hh, "n": n, "chars": {k: {"flag": ep.chars[k]["cfg"]["flag"], "kind": ep.chars[k]["cfg"].get("kind", "")} for k in st},
-          "emos": EMOS, "vis": VIS, "scenes": scenes, "cam": cam, "st": st, "caps": caps if spec.get("captions", True) else [],
+          "style": spec.get("style", ""), "emos": EMOS, "vis": VIS, "scenes": scenes, "cam": cam, "st": st, "caps": caps if spec.get("captions", True) else [],
           "shakes": [[int((s0 - t0) * ep.fps), int((s1 - t0) * ep.fps), amp] for (s0, s1, amp) in ep.shakes if s1 > t0 and s0 < t1],
           "flashes": [[int((s0 - t0) * ep.fps), int((s1 - t0) * ep.fps)] for (s0, s1) in ep.flashes if s1 > t0 and s0 < t1],
           "cards": [[int((s0 - t0) * ep.fps), int((s1 - t0) * ep.fps), txt] for (s0, s1, txt) in ep.cards if s1 > t0 and s0 < t1],
