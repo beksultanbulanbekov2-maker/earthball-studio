@@ -1,0 +1,129 @@
+{
+ "id": "history_t2",
+ "title": "history test",
+ "format": "landscape",
+ "fps": 60,
+ "seed": 702,
+ "captions": false,
+ "tail": 0.6,
+ "style": "paint",
+ "line_gap": 0.25,
+ "cast": {
+  "italy": {
+   "flag": "it",
+   "r": 0.62,
+   "kind": "laurel",
+   "voice": {
+    "kokoro": "im_nicola",
+    "lang": "a"
+   }
+  },
+  "france": {
+   "flag": "fr",
+   "r": 0.52,
+   "voice": {
+    "kokoro": "bm_fable",
+    "lang": "a",
+    "expressive": 0.1
+   }
+  }
+ },
+ "script": [
+  {
+   "scene": "venice",
+   "opts": {},
+   "place": {
+    "italy": [
+     5.0,
+     5.0
+    ],
+    "france": [
+     7.8,
+     5.2
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     5.5,
+     2.2,
+     13.0
+    ],
+    "look": [
+     1.0,
+     2.6,
+     -12.0
+    ],
+    "to_pos": [
+     8.5,
+     1.6,
+     10.5
+    ],
+    "to_look": [
+     5.0,
+     1.4,
+     -2.0
+    ],
+    "fov": 50,
+    "hold": 2.8
+   }
+  },
+  {
+   "music": "joy",
+   "vol": 0.7
+  },
+  {
+   "amb": "sea",
+   "vol": 0.5
+  },
+  {
+   "emo": {
+    "italy": "happy",
+    "france": "worried"
+   }
+  },
+  {
+   "together": [
+    {
+     "move": "italy",
+     "to": [
+      5.4,
+      2.2
+     ],
+     "style": "walk"
+    },
+    {
+     "move": "france",
+     "to": [
+      7.1,
+      2.2
+     ],
+     "style": "walk",
+     "at": 0.2
+    }
+   ]
+  },
+  {
+   "look": {
+    "italy": "france",
+    "france": "italy"
+   }
+  },
+  {
+   "say": "italy",
+   "text": "No roads here. Only water!",
+   "emo": "happy",
+   "to": "france"
+  },
+  {
+   "say": "france",
+   "text": "Then how do I get home?!",
+   "emo": "shock",
+   "to": "italy",
+   "delivery": "shout"
+  },
+  {
+   "wait": 0.6
+  }
+ ]
+}

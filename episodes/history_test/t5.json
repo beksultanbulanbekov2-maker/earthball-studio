@@ -1,0 +1,144 @@
+{
+ "id": "history_t5",
+ "title": "history test",
+ "format": "landscape",
+ "fps": 60,
+ "seed": 705,
+ "captions": false,
+ "tail": 0.6,
+ "style": "paint",
+ "line_gap": 0.25,
+ "cast": {
+  "italy": {
+   "flag": "it",
+   "r": 0.62,
+   "kind": "laurel",
+   "voice": {
+    "kokoro": "im_nicola",
+    "lang": "a"
+   }
+  },
+  "spain": {
+   "flag": "es",
+   "r": 0.52,
+   "voice": {
+    "kokoro": "am_michael",
+    "lang": "a",
+    "pitch": -0.5
+   }
+  }
+ },
+ "script": [
+  {
+   "scene": "tuscany",
+   "opts": {},
+   "place": {
+    "italy": [
+     0.7,
+     6.0
+    ],
+    "spain": [
+     -0.7,
+     6.0
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     0.0,
+     2.6,
+     13.0
+    ],
+    "look": [
+     0.0,
+     3.0,
+     -40.0
+    ],
+    "to_pos": [
+     1.8,
+     1.4,
+     9.0
+    ],
+    "to_look": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "fov": 50,
+    "hold": 2.6
+   }
+  },
+  {
+   "music": "joy",
+   "vol": 0.7
+  },
+  {
+   "amb": "jungle",
+   "vol": 0.3
+  },
+  {
+   "emo": {
+    "italy": "happy",
+    "spain": "surprised"
+   }
+  },
+  {
+   "look": {
+    "italy": "spain",
+    "spain": "italy"
+   }
+  },
+  {
+   "say": "italy",
+   "text": "Last one to the farm cooks dinner!",
+   "emo": "happy",
+   "to": "spain",
+   "delivery": "shout"
+  },
+  {
+   "together": [
+    {
+     "move": "italy",
+     "to": [
+      0.6,
+      -8.0
+     ],
+     "style": "run"
+    },
+    {
+     "move": "spain",
+     "to": [
+      -0.6,
+      -6.0
+     ],
+     "style": "run",
+     "at": 0.5
+    }
+   ]
+  },
+  {
+   "say": "spain",
+   "text": "Wait for me!",
+   "emo": "shock",
+   "to": "italy",
+   "delivery": "shout",
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     0.0,
+     1.6,
+     -12.0
+    ],
+    "look": [
+     0.0,
+     0.8,
+     -2.0
+    ],
+    "fov": 46
+   }
+  },
+  {
+   "wait": 0.5
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "id": "history_t1",
+ "title": "history test",
+ "format": "landscape",
+ "fps": 60,
+ "seed": 701,
+ "captions": false,
+ "tail": 0.6,
+ "style": "paint",
+ "line_gap": 0.25,
+ "cast": {
+  "italy": {
+   "flag": "it",
+   "r": 0.62,
+   "kind": "laurel",
+   "voice": {
+    "kokoro": "im_nicola",
+    "lang": "a"
+   }
+  },
+  "france": {
+   "flag": "fr",
+   "r": 0.52,
+   "voice": {
+    "kokoro": "bm_fable",
+    "lang": "a",
+    "expressive": 0.1
+   }
+  },
+  "greece": {
+   "flag": "gr",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "am_liam",
+    "lang": "a"
+   }
+  },
+  "spain": {
+   "flag": "es",
+   "r": 0.52,
+   "voice": {
+    "kokoro": "am_michael",
+    "lang": "a",
+    "pitch": -0.5
+   }
+  }
+ },
+ "script": [
+  {
+   "scene": "rome",
+   "opts": {},
+   "place": {
+    "italy": [
+     6.5,
+     2.0
+    ],
+    "france": [
+     -3.0,
+     2.0
+    ],
+    "greece": [
+     -1.5,
+     2.0
+    ],
+    "spain": [
+     2.6,
+     2.0
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     -3.5,
+     1.6,
+     9.5
+    ],
+    "look": [
+     0.0,
+     3.6,
+     -8.0
+    ],
+    "to_pos": [
+     2.0,
+     1.3,
+     8.0
+    ],
+    "to_look": [
+     0.6,
+     2.4,
+     -6.0
+    ],
+    "fov": 52,
+    "hold": 2.6
+   }
+  },
+  {
+   "music": "wonder",
+   "vol": 0.7
+  },
+  {
+   "amb": "island_day",
+   "vol": 0.4
+  },
+  {
+   "emo": {
+    "italy": "happy",
+    "france": "surprised",
+    "greece": "smug",
+    "spain": "surprised"
+   }
+  },
+  {
+   "look": {
+    "france": "italy",
+    "greece": "italy",
+    "spain": "italy"
+   }
+  },
+  {
+   "move": "italy",
+   "to": [
+    0.6,
+    2.0
+   ],
+   "style": "hop"
+  },
+  {
+   "say": "italy",
+   "text": "Welcome to Rome! I built all of this!",
+   "emo": "happy",
+   "to": "france",
+   "delivery": "shout"
+  },
+  {
+   "say": "greece",
+   "text": "With my ideas, Italy.",
+   "emo": "smug",
+   "to": "italy"
+  },
+  {
+   "wait": 0.6
+  }
+ ]
+}

@@ -18,7 +18,7 @@ import { Beach } from "./Beach";
 import { Moon, Throne } from "./Moon";
 import { EVFX } from "./Evil";
 import { Island } from "./Island";
-import { Rome } from "./Rome";
+import { Rome2, Venice, Pizzeria, Pisa, Tuscany } from "./Italy";
 
 const IP = getInputProps() as any;
 const LITE = !!IP.lite;
@@ -92,7 +92,11 @@ const World: React.FC<{ name: string; t: number; opts: any }> = ({ name, t, opts
   if (name === "moon") return <Moon t={t} lite={LITE} {...o} />;
   if (name === "throne") return <Throne t={t} lite={LITE} {...o} />;
   if (name === "harbor") return <Harbor t={t} lite={LITE} {...o} />;
-  if (name === "rome") return <Rome t={t} {...o} />;
+  if (name === "rome") return <Rome2 t={t} {...o} />;
+  if (name === "venice") return <Venice t={t} />;
+  if (name === "pizzeria") return <Pizzeria t={t} />;
+  if (name === "pisa") return <Pisa t={t} />;
+  if (name === "tuscany") return <Tuscany t={t} />;
   if (name === "island") return <Island t={t} lite={LITE} {...o} />;
   if (name === "runway") return <Runway t={t} lite={LITE} {...o} />;
   return <AirportHall t={t} lite={LITE} {...o} />;
@@ -181,7 +185,7 @@ export const EBVideo: React.FC = () => {
         {(tl.props || []).map((p) => { const v = p.tr[f]; return v ? <Prop key={p.id} p={{ id: p.id, kind: p.kind, text: p.text, x: v[0], y: v[1], z: v[2], s: v[3], rot: 0, t }} /> : null; })}
         {LITE ? null : (
           <EffectComposer multisampling={4}>
-            {so.illu === "paint" ? <N8AO aoRadius={1.2} intensity={2.2} distanceFalloff={0.6} quality="high" /> : <></>}
+            {so.illu === "paint" ? <N8AO aoRadius={1.2} intensity={2.2} distanceFalloff={0.6} quality="performance" halfRes /> : <></>}
             <DepthOfField focusDistance={0} focalLength={0.02} bokehScale={so.illu ? 0 : (c[7] ?? 2.0)} target={[c[3], c[4], c[5]]} />
             <Bloom intensity={so.illu === "flat" ? 0 : 0.55} luminanceThreshold={0.82} luminanceSmoothing={0.2} mipmapBlur />
             <Vignette eskil={false} offset={0.22} darkness={so.illu ? 0.38 : 0.62} />

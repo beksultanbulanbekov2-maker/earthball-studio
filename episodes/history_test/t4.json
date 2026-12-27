@@ -1,0 +1,127 @@
+{
+ "id": "history_t4",
+ "title": "history test",
+ "format": "landscape",
+ "fps": 60,
+ "seed": 704,
+ "captions": false,
+ "tail": 0.6,
+ "style": "paint",
+ "line_gap": 0.25,
+ "cast": {
+  "italy": {
+   "flag": "it",
+   "r": 0.62,
+   "kind": "laurel",
+   "voice": {
+    "kokoro": "im_nicola",
+    "lang": "a"
+   }
+  },
+  "uk": {
+   "flag": "gb",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "bm_george",
+    "lang": "a"
+   }
+  }
+ },
+ "script": [
+  {
+   "scene": "pisa",
+   "opts": {},
+   "place": {
+    "italy": [
+     4.4,
+     -1.2
+    ],
+    "uk": [
+     6.2,
+     -1.2
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     9.0,
+     1.2,
+     9.0
+    ],
+    "look": [
+     -3.0,
+     9.0,
+     -20.0
+    ],
+    "to_pos": [
+     7.0,
+     1.0,
+     5.5
+    ],
+    "to_look": [
+     2.0,
+     2.4,
+     -6.0
+    ],
+    "fov": 50,
+    "hold": 2.8
+   }
+  },
+  {
+   "music": "quirk",
+   "vol": 0.7
+  },
+  {
+   "amb": "island_day",
+   "vol": 0.3
+  },
+  {
+   "emo": {
+    "italy": "happy",
+    "uk": "worried"
+   }
+  },
+  {
+   "together": [
+    {
+     "move": "italy",
+     "to": [
+      1.8,
+      -1.2
+     ],
+     "style": "walk"
+    },
+    {
+     "move": "uk",
+     "to": [
+      3.6,
+      -1.2
+     ],
+     "style": "walk",
+     "at": 0.3
+    }
+   ]
+  },
+  {
+   "look": {
+    "uk": "italy",
+    "italy": "uk"
+   }
+  },
+  {
+   "say": "uk",
+   "text": "Your tower is falling over!",
+   "emo": "worried",
+   "to": "italy"
+  },
+  {
+   "say": "italy",
+   "text": "It's not falling. It's leaning! For 800 years!",
+   "emo": "smug",
+   "to": "uk"
+  },
+  {
+   "wait": 0.6
+  }
+ ]
+}

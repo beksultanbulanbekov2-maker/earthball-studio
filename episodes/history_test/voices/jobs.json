@@ -1,0 +1,124 @@
+[
+ {
+  "id": "italy_07654444",
+  "text": "Welcome to Rome! I built all of this!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/history_test/voices/italy_07654444.wav"
+ },
+ {
+  "id": "greece_35895858",
+  "text": "With my ideas, Italy.",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/history_test/voices/greece_35895858.wav"
+ },
+ {
+  "id": "italy_61159712",
+  "text": "No roads here. Only water!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/history_test/voices/italy_61159712.wav"
+ },
+ {
+  "id": "france_92138499",
+  "text": "Then how do I get home?!",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/history_test/voices/france_92138499.wav"
+ },
+ {
+  "id": "italy_95606063",
+  "text": "Pizza was born right here. In Naples!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/history_test/voices/italy_95606063.wav"
+ },
+ {
+  "id": "usa_23028228",
+  "text": "Cool. I made it bigger!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/history_test/voices/usa_23028228.wav"
+ },
+ {
+  "id": "uk_05118994",
+  "text": "Your tower is falling over!",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/history_test/voices/uk_05118994.wav"
+ },
+ {
+  "id": "italy_89501031",
+  "text": "It's not falling. It's leaning! For 800 years!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/history_test/voices/italy_89501031.wav"
+ },
+ {
+  "id": "italy_81658356",
+  "text": "Last one to the farm cooks dinner!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/history_test/voices/italy_81658356.wav"
+ },
+ {
+  "id": "spain_06506674",
+  "text": "Wait for me!",
+  "voice": {
+   "kokoro": "am_michael",
+   "lang": "a",
+   "pitch": -0.5
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/history_test/voices/spain_06506674.wav"
+ }
+]
