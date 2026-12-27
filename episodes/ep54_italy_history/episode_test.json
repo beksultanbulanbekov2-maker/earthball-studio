@@ -62,7 +62,7 @@
   }
  },
  "tail": 0.6,
- "line_gap": 0.55,
+ "line_gap": 0.75,
  "script": [
   {
    "scene": "rome",
@@ -152,7 +152,7 @@
    }
   },
   {
-   "wait": 1.4
+   "wait": 4.0
   },
   {
    "say": "france",

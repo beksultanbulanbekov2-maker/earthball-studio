@@ -42,7 +42,7 @@ s = []
 exec(open(os.path.join(HERE, "spec_scenes.py"), encoding="utf-8").read())
 spec_common = {"id": "ep54_italy_history", "title": "History of Italy", "format": "landscape", "fps": 60, "seed": 5401,
                "style": "paint", "music_db": -16, "voice_takes": 2, "captions": True, "cast": cast}
-LINE_GAP = float(os.environ.get("EP54_GAP", 0.55))
+LINE_GAP = float(os.environ.get("EP54_GAP", 0.75))
 json.dump({**spec_common, "tail": 0.6, "line_gap": LINE_GAP, "script": s[:N_TEST]}, open(os.path.join(HERE, "episode_test.json"), "w", encoding="utf-8"), indent=1)
 json.dump({**spec_common, "tail": 1.0, "line_gap": LINE_GAP, "script": s}, open(os.path.join(HERE, "episode.json"), "w", encoding="utf-8"), indent=1)
 lines = re.findall(r"^\| \d+ \| (\w+) \| (.+?) \| .+ \|$", open(os.path.join(HERE, "SCRIPT_FOR_APPROVAL.md"), encoding="utf-8").read(), re.M)
