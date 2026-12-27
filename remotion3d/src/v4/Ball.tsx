@@ -72,6 +72,7 @@ export const Ball: React.FC<{ flag: HTMLCanvasElement | null; s: BallState; floo
         {illu ? <mesh geometry={SPHERE} scale={1.001} renderOrder={3}><meshBasicMaterial map={GLOSS_TEX} transparent depthWrite={false} blending={THREE.AdditiveBlending} /></mesh> : null}
         {kind === "monkey" ? <MonkeyGear t={t} /> : null}
         {kind === "captain" ? <CaptainHat /> : null}
+        {kind === "laurel" ? <Laurel /> : null}
         {evil && !broken ? <EvilGear t={t} talk={s.vis === "rest" ? 0 : 1} holo={holo} /> : <mesh geometry={FACE_GEO} material={fmat} renderOrder={2} />}
         {broken && bt < 1.6 ? [-1, 1].map((sd) => (                 // the two halves fly off and fall away
           <group key={sd} position={[sd * (0.25 + bt * 1.1), 0.1 + bt * 0.9 - 2.4 * bt * bt, 0.9 + bt * 0.8]} rotation={[bt * 2.0, sd * bt * 1.4, sd * bt * 3.0]}>
@@ -96,6 +97,16 @@ const MonkeyGear: React.FC<{ t: number }> = ({ t }) => (
     <group position={[0.55, -0.35, -0.75]} rotation={[0.4, 0.3, 0.25 * Math.sin(t * 3)]}>
       <mesh material={FUR}><torusGeometry args={[0.32, 0.07, 10, 28, Math.PI * 1.5]} /></mesh>
     </group>
+  </group>
+);
+// golden laurel wreath (history idea, 2026-12-27): leaves along two arcs over the top of the ball
+const LEAF = new THREE.MeshStandardMaterial({ color: "#e0b43a", roughness: 0.35, metalness: 0.4 });
+const Laurel: React.FC = () => (
+  <group position={[0, 0.5, 0.12]} rotation={[-0.5, 0, 0]}>
+    {[-1, 1].map((sd) => Array.from({ length: 7 }).map((_, i) => { const a = 0.35 + i * 0.2; return (
+      <group key={sd + "_" + i} position={[sd * Math.sin(a) * 0.9, Math.cos(a) * 0.42, Math.cos(a) * 0.35]} rotation={[0.3, 0, sd * (a + 0.9)]}>
+        <mesh material={LEAF} scale={[0.13, 0.28, 0.05]}><sphereGeometry args={[1, 12, 8]} /></mesh>
+        <mesh material={INKM} scale={[0.15, 0.31, 0.07]}><sphereGeometry args={[1, 12, 8]} /></mesh></group>); }))}
   </group>
 );
 const CAPW = new THREE.MeshStandardMaterial({ color: "#f4f4f4", roughness: 0.5 });

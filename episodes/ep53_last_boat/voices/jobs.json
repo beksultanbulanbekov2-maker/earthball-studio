@@ -1,0 +1,1394 @@
+[
+ {
+  "id": "norway_14016798",
+  "text": "Attention! A giant wave is coming!",
+  "voice": {
+   "kokoro": "am_santa",
+   "lang": "a",
+   "speed": 0.95
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/norway_14016798.wav"
+ },
+ {
+  "id": "usa_02599443",
+  "text": "A wave? I love waves! Surf's up!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/usa_02599443.wav"
+ },
+ {
+  "id": "norway_09176033",
+  "text": "Not this one. It's as big as a mountain.",
+  "voice": {
+   "kokoro": "am_santa",
+   "lang": "a",
+   "speed": 0.95
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/norway_09176033.wav"
+ },
+ {
+  "id": "france_34272235",
+  "text": "A MOUNTAIN?!",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/france_34272235.wav"
+ },
+ {
+  "id": "norway_51019621",
+  "text": "My boat leaves in ten minutes.",
+  "voice": {
+   "kokoro": "am_santa",
+   "lang": "a",
+   "speed": 0.95
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/norway_51019621.wav"
+ },
+ {
+  "id": "norway_44180177",
+  "text": "Six tickets are hidden on this island.",
+  "voice": {
+   "kokoro": "am_santa",
+   "lang": "a",
+   "speed": 0.95
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/norway_44180177.wav"
+ },
+ {
+  "id": "brazil_55073328",
+  "text": "Six tickets? But we are twelve!",
+  "voice": {
+   "kokoro": "pm_alex",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "worried",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/brazil_55073328.wav"
+ },
+ {
+  "id": "norway_79450947",
+  "text": "Find a ticket, get a seat. Go!",
+  "voice": {
+   "kokoro": "am_santa",
+   "lang": "a",
+   "speed": 0.95
+  },
+  "emo": "angry",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/norway_79450947.wav"
+ },
+ {
+  "id": "uk_05933717",
+  "text": "Every country for himself, then.",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/uk_05933717.wav"
+ },
+ {
+  "id": "canada_58182417",
+  "text": "Sorry... can we maybe share?",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/canada_58182417.wav"
+ },
+ {
+  "id": "usa_98072957",
+  "text": "No time! The first ticket is MINE!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "angry",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/usa_98072957.wav"
+ },
+ {
+  "id": "japan_63109774",
+  "text": "In deep water, a tsunami moves like a jet!",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/japan_63109774.wav"
+ },
+ {
+  "id": "mexico_97410791",
+  "text": "Like a JET?! V\u00e1monos!",
+  "voice": {
+   "kokoro": "em_alex",
+   "lang": "a"
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/mexico_97410791.wav"
+ },
+ {
+  "id": "india_21208315",
+  "text": "Look! Something shiny in the sand!",
+  "voice": {
+   "kokoro": "am_eric",
+   "lang": "a",
+   "pitch": 1.0
+  },
+  "emo": "surprised",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/india_21208315.wav"
+ },
+ {
+  "id": "usa_20541802",
+  "text": "Out of my way! Digging champion!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/usa_20541802.wav"
+ },
+ {
+  "id": "usa_07476596",
+  "text": "...Little help?",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "whisper",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/usa_07476596.wav"
+ },
+ {
+  "id": "australia_54415873",
+  "text": "Mate, you dug yourself into a hole.",
+  "voice": {
+   "kokoro": "am_puck",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/australia_54415873.wav"
+ },
+ {
+  "id": "brazil_04272057",
+  "text": "Dance and dig! Dance and dig!",
+  "voice": {
+   "kokoro": "pm_alex",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/brazil_04272057.wav"
+ },
+ {
+  "id": "brazil_29655078",
+  "text": "TICKET! Ha-ha! Number one!",
+  "voice": {
+   "kokoro": "pm_alex",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/brazil_29655078.wav"
+ },
+ {
+  "id": "usa_76642861",
+  "text": "That was MY sand!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "angry",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/usa_76642861.wav"
+ },
+ {
+  "id": "uk_52779100",
+  "text": "I found one! A ticket!",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/uk_52779100.wav"
+ },
+ {
+  "id": "germany_08134946",
+  "text": "That's a coupon. \"Free ice cream.\"",
+  "voice": {
+   "kokoro": "am_onyx",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/germany_08134946.wav"
+ },
+ {
+  "id": "uk_67478569",
+  "text": "...Still useful.",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/uk_67478569.wav"
+ },
+ {
+  "id": "canada_14807482",
+  "text": "Ow! Sorry, sorry, I tripped.",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "sad",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/canada_14807482.wav"
+ },
+ {
+  "id": "mexico_33706764",
+  "text": "Need a hand, Canada? Up you go!",
+  "voice": {
+   "kokoro": "em_alex",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/mexico_33706764.wav"
+ },
+ {
+  "id": "canada_05530391",
+  "text": "Thank you, amigo!",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/canada_05530391.wav"
+ },
+ {
+  "id": "spain_68224111",
+  "text": "Up there! A ticket on the coconut!",
+  "voice": {
+   "kokoro": "am_michael",
+   "lang": "a",
+   "pitch": -0.5
+  },
+  "emo": "surprised",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/spain_68224111.wav"
+ },
+ {
+  "id": "italy_36660626",
+  "text": "Too high! Nobody can reach that.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/italy_36660626.wav"
+ },
+ {
+  "id": "germany_66992005",
+  "text": "Not a problem. I have a plan.",
+  "voice": {
+   "kokoro": "am_onyx",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/germany_66992005.wav"
+ },
+ {
+  "id": "germany_13508167",
+  "text": "Three balls high. Very simple math.",
+  "voice": {
+   "kokoro": "am_onyx",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/germany_13508167.wav"
+ },
+ {
+  "id": "france_65972838",
+  "text": "Why am I at the bottom?!",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "angry",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/france_65972838.wav"
+ },
+ {
+  "id": "germany_40589720",
+  "text": "Because you complain the most.",
+  "voice": {
+   "kokoro": "am_onyx",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/germany_40589720.wav"
+ },
+ {
+  "id": "usa_75295429",
+  "text": "OW! Why is it always me?!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "angry",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/usa_75295429.wav"
+ },
+ {
+  "id": "germany_73419779",
+  "text": "Ticket secured. Very efficient.",
+  "voice": {
+   "kokoro": "am_onyx",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/germany_73419779.wav"
+ },
+ {
+  "id": "japan_91214082",
+  "text": "Fun fact: coconuts can float across oceans.",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/japan_91214082.wav"
+ },
+ {
+  "id": "australia_56921234",
+  "text": "Lucky coconut. It can swim home.",
+  "voice": {
+   "kokoro": "am_puck",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/australia_56921234.wav"
+ },
+ {
+  "id": "india_20264090",
+  "text": "That monkey has a ticket!",
+  "voice": {
+   "kokoro": "am_eric",
+   "lang": "a",
+   "pitch": 1.0
+  },
+  "emo": "surprised",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/india_20264090.wav"
+ },
+ {
+  "id": "usa_12277172",
+  "text": "Give it! I'm the USA!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "angry",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/usa_12277172.wav"
+ },
+ {
+  "id": "usa_01495212",
+  "text": "...I hate this island.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "sad",
+  "delivery": "whisper",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/usa_01495212.wav"
+ },
+ {
+  "id": "italy_38341951",
+  "text": "Signore monkey. You like pizza?",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/italy_38341951.wav"
+ },
+ {
+  "id": "italy_52141313",
+  "text": "One pizza, one ticket. Fair deal.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/italy_52141313.wav"
+ },
+ {
+  "id": "spain_78151711",
+  "text": "You carry pizza... everywhere?",
+  "voice": {
+   "kokoro": "am_michael",
+   "lang": "a",
+   "pitch": -0.5
+  },
+  "emo": "surprised",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/spain_78151711.wav"
+ },
+ {
+  "id": "italy_08477830",
+  "text": "Always. Emergencies happen.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/italy_08477830.wav"
+ },
+ {
+  "id": "japan_72999380",
+  "text": "Real monkeys in Bali trade stolen things for food!",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/japan_72999380.wav"
+ },
+ {
+  "id": "uk_12574770",
+  "text": "The wave! I can see it!",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "scared",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/uk_12574770.wav"
+ },
+ {
+  "id": "mexico_29111399",
+  "text": "The next ticket is in that cave.",
+  "voice": {
+   "kokoro": "em_alex",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/mexico_29111399.wav"
+ },
+ {
+  "id": "canada_62372630",
+  "text": "Sorry, it's very dark in there.",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "scared",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/canada_62372630.wav"
+ },
+ {
+  "id": "japan_56378665",
+  "text": "No problem. Flashlight mode!",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/japan_56378665.wav"
+ },
+ {
+  "id": "france_71045089",
+  "text": "BATS! I am too beautiful for bats!",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/france_71045089.wav"
+ },
+ {
+  "id": "japan_81621156",
+  "text": "Found it. Ticket number four.",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/japan_81621156.wav"
+ },
+ {
+  "id": "usa_46500827",
+  "text": "Wait for me! I'm coming!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/usa_46500827.wav"
+ },
+ {
+  "id": "usa_14954996",
+  "text": "Who put a wall there?!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "angry",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/usa_14954996.wav"
+ },
+ {
+  "id": "germany_20658089",
+  "text": "A rope bridge. One at a time, please.",
+  "voice": {
+   "kokoro": "am_onyx",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/germany_20658089.wav"
+ },
+ {
+  "id": "usa_07712192",
+  "text": "One at a time? Nobody has time!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "angry",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/usa_07712192.wav"
+ },
+ {
+  "id": "italy_49012790",
+  "text": "Mamma mia... it's moving!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "scared",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/italy_49012790.wav"
+ },
+ {
+  "id": "uk_83988446",
+  "text": "Nobody look down.",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "scared",
+  "delivery": "whisper",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/uk_83988446.wav"
+ },
+ {
+  "id": "india_83744769",
+  "text": "I looked down. Very bad idea.",
+  "voice": {
+   "kokoro": "am_eric",
+   "lang": "a",
+   "pitch": 1.0
+  },
+  "emo": "scared",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/india_83744769.wav"
+ },
+ {
+  "id": "australia_60277698",
+  "text": "Uh... mates? Little problem here!",
+  "voice": {
+   "kokoro": "am_puck",
+   "lang": "a"
+  },
+  "emo": "scared",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/australia_60277698.wav"
+ },
+ {
+  "id": "spain_28182552",
+  "text": "Hold on! Everybody, make a chain!",
+  "voice": {
+   "kokoro": "am_michael",
+   "lang": "a",
+   "pitch": -0.5
+  },
+  "emo": "determined",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/spain_28182552.wav"
+ },
+ {
+  "id": "brazil_31881269",
+  "text": "Pull! One, two, three!",
+  "voice": {
+   "kokoro": "pm_alex",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "determined",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/brazil_31881269.wav"
+ },
+ {
+  "id": "australia_72552088",
+  "text": "Thanks. That was almost a long swim.",
+  "voice": {
+   "kokoro": "am_puck",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/australia_72552088.wav"
+ },
+ {
+  "id": "japan_84697491",
+  "text": "Teamwork makes bridges stronger.",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/japan_84697491.wav"
+ },
+ {
+  "id": "australia_00089120",
+  "text": "There! A ticket in the river!",
+  "voice": {
+   "kokoro": "am_puck",
+   "lang": "a"
+  },
+  "emo": "surprised",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/australia_00089120.wav"
+ },
+ {
+  "id": "india_12359292",
+  "text": "It's going to the waterfall!",
+  "voice": {
+   "kokoro": "am_eric",
+   "lang": "a",
+   "pitch": 1.0
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/india_12359292.wav"
+ },
+ {
+  "id": "canada_71337126",
+  "text": "Got it! Sorry, excuse me, got it!",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/canada_71337126.wav"
+ },
+ {
+  "id": "mexico_03738261",
+  "text": "I'm too slow... no ticket for me.",
+  "voice": {
+   "kokoro": "em_alex",
+   "lang": "a"
+  },
+  "emo": "sad",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/mexico_03738261.wav"
+ },
+ {
+  "id": "canada_41653316",
+  "text": "Here, amigo. You take it.",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/canada_41653316.wav"
+ },
+ {
+  "id": "mexico_63862604",
+  "text": "You're giving me your ticket?",
+  "voice": {
+   "kokoro": "em_alex",
+   "lang": "a"
+  },
+  "emo": "surprised",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/mexico_63862604.wav"
+ },
+ {
+  "id": "canada_43864893",
+  "text": "You helped me up. Remember?",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/canada_43864893.wav"
+ },
+ {
+  "id": "mexico_48482556",
+  "text": "Gracias, my friend!",
+  "voice": {
+   "kokoro": "em_alex",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/mexico_48482556.wav"
+ },
+ {
+  "id": "usa_44232339",
+  "text": "You HAD a ticket! Why?!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/usa_44232339.wav"
+ },
+ {
+  "id": "canada_08516324",
+  "text": "Friends first, eh.",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/canada_08516324.wav"
+ },
+ {
+  "id": "spain_45626246",
+  "text": "The last ticket! On the old tower!",
+  "voice": {
+   "kokoro": "am_michael",
+   "lang": "a",
+   "pitch": -0.5
+  },
+  "emo": "surprised",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/spain_45626246.wav"
+ },
+ {
+  "id": "usa_45901673",
+  "text": "Let go! It's mine!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "angry",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/usa_45901673.wav"
+ },
+ {
+  "id": "france_30808196",
+  "text": "Non! It is MINE!",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "angry",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/france_30808196.wav"
+ },
+ {
+  "id": "usa_86256390",
+  "text": "...Oops.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "whisper",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/usa_86256390.wav"
+ },
+ {
+  "id": "uk_44436632",
+  "text": "Brilliant. Now nobody has it.",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/uk_44436632.wav"
+ },
+ {
+  "id": "germany_37531698",
+  "text": "One minute left! Run to the boat!",
+  "voice": {
+   "kokoro": "am_onyx",
+   "lang": "a"
+  },
+  "emo": "scared",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/germany_37531698.wav"
+ },
+ {
+  "id": "france_30745147",
+  "text": "Faster! My beautiful face cannot get wet!",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "scared",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/france_30745147.wav"
+ },
+ {
+  "id": "mexico_96206652",
+  "text": "There's the boat! I can see it!",
+  "voice": {
+   "kokoro": "em_alex",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/mexico_96206652.wav"
+ },
+ {
+  "id": "usa_48081060",
+  "text": "Last one there is a... wet sandwich!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/usa_48081060.wav"
+ },
+ {
+  "id": "canada_67907028",
+  "text": "Sorry! Coming through! Sorry!",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/canada_67907028.wav"
+ },
+ {
+  "id": "norway_53875206",
+  "text": "Tickets, please.",
+  "voice": {
+   "kokoro": "am_santa",
+   "lang": "a",
+   "speed": 0.95
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/norway_53875206.wav"
+ },
+ {
+  "id": "norway_10882196",
+  "text": "Brazil, Germany, Italy, Japan, Mexico. Five.",
+  "voice": {
+   "kokoro": "am_santa",
+   "lang": "a",
+   "speed": 0.95
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/norway_10882196.wav"
+ },
+ {
+  "id": "usa_91644460",
+  "text": "We have two halves! That's one ticket!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/usa_91644460.wav"
+ },
+ {
+  "id": "norway_73567211",
+  "text": "Half a ticket is not a ticket.",
+  "voice": {
+   "kokoro": "am_santa",
+   "lang": "a",
+   "speed": 0.95
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/norway_73567211.wav"
+ },
+ {
+  "id": "uk_98814058",
+  "text": "Does a free ice cream coupon count?",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/uk_98814058.wav"
+ },
+ {
+  "id": "norway_94878552",
+  "text": "No.",
+  "voice": {
+   "kokoro": "am_santa",
+   "lang": "a",
+   "speed": 0.95
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/norway_94878552.wav"
+ },
+ {
+  "id": "india_15748129",
+  "text": "And the rest of us? We have nothing!",
+  "voice": {
+   "kokoro": "am_eric",
+   "lang": "a",
+   "pitch": 1.0
+  },
+  "emo": "sad",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/india_15748129.wav"
+ },
+ {
+  "id": "australia_68754144",
+  "text": "Mate... the wave is right there.",
+  "voice": {
+   "kokoro": "am_puck",
+   "lang": "a"
+  },
+  "emo": "scared",
+  "delivery": "whisper",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/australia_68754144.wav"
+ },
+ {
+  "id": "canada_75979454",
+  "text": "Sorry, captain... how many seats are on your boat?",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/canada_75979454.wav"
+ },
+ {
+  "id": "norway_22006764",
+  "text": "...Twelve. Plus me.",
+  "voice": {
+   "kokoro": "am_santa",
+   "lang": "a",
+   "speed": 0.95
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/norway_22006764.wav"
+ },
+ {
+  "id": "france_84523504",
+  "text": "TWELVE?!",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/france_84523504.wav"
+ },
+ {
+  "id": "norway_50399329",
+  "text": "I said six tickets. I never said six seats.",
+  "voice": {
+   "kokoro": "am_santa",
+   "lang": "a",
+   "speed": 0.95
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/norway_50399329.wav"
+ },
+ {
+  "id": "germany_05112664",
+  "text": "This is... very confusing.",
+  "voice": {
+   "kokoro": "am_onyx",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/germany_05112664.wav"
+ },
+ {
+  "id": "norway_41358326",
+  "text": "I wanted to see who shares. Canada did.",
+  "voice": {
+   "kokoro": "am_santa",
+   "lang": "a",
+   "speed": 0.95
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/norway_41358326.wav"
+ },
+ {
+  "id": "norway_87546788",
+  "text": "Everybody in! NOW!",
+  "voice": {
+   "kokoro": "am_santa",
+   "lang": "a",
+   "speed": 0.95
+  },
+  "emo": "angry",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/norway_87546788.wav"
+ },
+ {
+  "id": "brazil_82125869",
+  "text": "Go, go, GO!",
+  "voice": {
+   "kokoro": "pm_alex",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/brazil_82125869.wav"
+ },
+ {
+  "id": "usa_38322620",
+  "text": "I'm too young to be a fish!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "scared",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/usa_38322620.wav"
+ },
+ {
+  "id": "japan_39206715",
+  "text": "Far from shore, the big wave gets small!",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/japan_39206715.wav"
+ },
+ {
+  "id": "italy_19184566",
+  "text": "It's... just a little bump?",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "surprised",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/italy_19184566.wav"
+ },
+ {
+  "id": "japan_42318114",
+  "text": "Deep water makes it gentle. True fact.",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/japan_42318114.wav"
+ },
+ {
+  "id": "france_94473590",
+  "text": "Our island... it's all wet.",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "sad",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/france_94473590.wav"
+ },
+ {
+  "id": "uk_79025857",
+  "text": "Better the island than us.",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/uk_79025857.wav"
+ },
+ {
+  "id": "usa_50065296",
+  "text": "Canada... you gave away your ticket.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "sad",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/usa_50065296.wav"
+ },
+ {
+  "id": "usa_47274185",
+  "text": "And you saved all of us.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/usa_47274185.wav"
+ },
+ {
+  "id": "canada_61259877",
+  "text": "Sorry... is that okay?",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/canada_61259877.wav"
+ },
+ {
+  "id": "usa_79929841",
+  "text": "It's more than okay, buddy.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/usa_79929841.wav"
+ },
+ {
+  "id": "mexico_25072036",
+  "text": "Group hug!",
+  "voice": {
+   "kokoro": "em_alex",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/mexico_25072036.wav"
+ },
+ {
+  "id": "norway_12632984",
+  "text": "No hugging on my boat.",
+  "voice": {
+   "kokoro": "am_santa",
+   "lang": "a",
+   "speed": 0.95
+  },
+  "emo": "angry",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/norway_12632984.wav"
+ },
+ {
+  "id": "india_65679704",
+  "text": "Look! A bottle with a message!",
+  "voice": {
+   "kokoro": "am_eric",
+   "lang": "a",
+   "pitch": 1.0
+  },
+  "emo": "surprised",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/india_65679704.wav"
+ },
+ {
+  "id": "japan_30169464",
+  "text": "It says... \"Help! Signed, the penguins.\"",
+  "voice": {
+   "kokoro": "jm_kumo",
+   "lang": "a"
+  },
+  "emo": "surprised",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/japan_30169464.wav"
+ },
+ {
+  "id": "usa_88446972",
+  "text": "...Penguins?!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep53_last_boat/voices/usa_88446972.wav"
+ }
+]

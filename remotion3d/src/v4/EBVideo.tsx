@@ -18,6 +18,7 @@ import { Beach } from "./Beach";
 import { Moon, Throne } from "./Moon";
 import { EVFX } from "./Evil";
 import { Island } from "./Island";
+import { Rome } from "./Rome";
 
 const IP = getInputProps() as any;
 const LITE = !!IP.lite;
@@ -91,6 +92,7 @@ const World: React.FC<{ name: string; t: number; opts: any }> = ({ name, t, opts
   if (name === "moon") return <Moon t={t} lite={LITE} {...o} />;
   if (name === "throne") return <Throne t={t} lite={LITE} {...o} />;
   if (name === "harbor") return <Harbor t={t} lite={LITE} {...o} />;
+  if (name === "rome") return <Rome t={t} {...o} />;
   if (name === "island") return <Island t={t} lite={LITE} {...o} />;
   if (name === "runway") return <Runway t={t} lite={LITE} {...o} />;
   return <AirportHall t={t} lite={LITE} {...o} />;

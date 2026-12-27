@@ -28,7 +28,7 @@ known to the assistant from the conversation summary. Anything missing must be a
 - `motion_speed` defaults to 2.0 with `style: paint` (walk/run/hop speed, step cycles, hops, lifts, idle bob). Old episodes keep 1.0 and re-render unchanged.
 - Every new background/world is built at the detail level of `Harbor.tsx` (painted textures with grime, seams, rust, railings, props), and compared side by side with the owner's reference after each change.
 - Honest limit: a real-time 3D engine gets close to the painted reference but not pixel-identical.
-- UPDATE same day: owner then sent a classic flat countryballs thumbnail ("ушундай мультик керек дал озундой"). New default for new episodes: `"style": "flat"`:
-  unlit flat flag colours, thick black outline, classic eyes WITHOUT pupils (emotion by lid cut), mouth only when talking or for strong emotions,
-  flat two-tone backgrounds with ink lines, flat cartoon sky, no bloom. `"paint"` stays available. Motion 2x applies to both.
-  Copy only the style; never another channel's characters/compositions, and never political/war symbols (that reference had fascist-era insignia).
+- CORRECTION same day (owner): the classic countryballs screenshot ("COUNTRYBALLS: Modern history of Italy") was sent for the VIDEO IDEA / title type,
+  NOT for the animation look. I misunderstood and built a flat style; owner said no. Animation stays `"style": "paint"` (the harbor reference look).
+  `flat` code stays in the engine but is never the default. Lesson: when the owner sends a screenshot, ask myself "style or idea?" - a YouTube
+  card with title/views usually means the IDEA. History-type ideas must stay war-free (no wars, regimes, insignia) for monetization.
