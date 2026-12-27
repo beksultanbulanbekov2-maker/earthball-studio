@@ -4,6 +4,19 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 import { INK, rnd, tex, S, Bm, INKB, IBox, ICyl, stucco, roofTex, cobbleTex, grassTex, italySky, Building, Cypress, Pine, Lamp, FlowerPot, Pigeons, SkyDome, Sun } from "./ItalyKit";
 
+// EP54 burst: spray of drops/straw/dust from a point at time `at` (seconds into the scene)
+const Burst: React.FC<{ t: number; at?: number; p: [number, number, number]; color: string; n?: number; spd?: number; size?: number; life?: number }> = ({ t, at = 999, p, color, n = 40, spd = 4, size = 0.12, life = 1.3 }) => {
+  const k = t - at; if (k < 0 || k > life) return null;
+  const R = rnd(Math.floor(p[0] * 13 + p[2] * 7 + 50));
+  return (<group position={p}>{Array.from({ length: n }).map((_, i) => {
+    const a = R() * Math.PI * 2, v = spd * (0.5 + R() * 0.7), up = spd * (0.8 + R() * 0.9);
+    const x = Math.cos(a) * v * k, z = Math.sin(a) * v * k, y = up * k - 4.9 * k * k; if (y < -0.3) return null;
+    const sc = size * (0.6 + R() * 0.8) * (1 - k / life * 0.5);
+    return <mesh key={i} position={[x, y, z]} scale={sc} material={S("burst" + color, { color, roughness: 0.4 })}><sphereGeometry args={[1, 8, 6]} /></mesh>;
+  })}</group>);
+};
+const sstep = (x: number) => { const k = Math.max(0, Math.min(1, x)); return k * k * (3 - 2 * k); };
+
 // ================= ROME =================
 const arcTex = (k: string, tone: [string, string], tiers: number, n: number, attic: boolean, rep: number) => tex("arc" + k, 2048, 1024, (g, w, h) => {
   const R = rnd(k.length * 7 + 3);
@@ -137,7 +150,8 @@ const Pole: React.FC<{ p: [number, number, number]; c: string }> = ({ p, c }) =>
   const m = S("pole" + c, { map: tex("pole" + c, 64, 256, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? "#f4f0e6" : c; g.fillRect(0, i * h / 8, w, h / 8); } }) });
   return <group position={p}><ICyl p={[0, 1.2, 0]} r={0.11} h={3.2} m={m} /><mesh position={[0, 2.9, 0]} material={S("poleTop", { color: "#d9b44a", metalness: 0.4, roughness: 0.4 })}><sphereGeometry args={[0.15, 12, 8]} /></mesh></group>;
 };
-export const Venice: React.FC<{ t: number }> = ({ t }) => {
+export const Venice: React.FC<{ t: number; boat?: number; rockAt?: number; splashAt?: number; sx?: number; sz?: number }> = ({ t, boat = 0, rockAt = 999, splashAt = 999, sx = 2.2, sz = 0 }) => {
+  const rk = t > rockAt ? Math.sin((t - rockAt) * 7) * 0.32 * Math.exp(-(t - rockAt) * 0.6) : 0;
   const wt = waterTex("v", "#2c6a6e", "#4b938f"); wt.offset.y = -t * 0.06; wt.offset.x = Math.sin(t * 0.4) * 0.01;
   const colors = ["#d9744a", "#e7b96a", "#c9534a", "#e8d2a4", "#d98f5c", "#b86a8a", "#e3a35a", "#cfb48c"];
   return (
@@ -167,6 +181,9 @@ export const Venice: React.FC<{ t: number }> = ({ t }) => {
       </group>
       {/* gondolas: one gliding past, two moored */}
       <Gondola p={[-0.5, -0.45, 10 - ((t * 2.2) % 60)]} />
+      {boat ? <group position={[2.5, -0.45, sz]} rotation={[0, 0, rk]}><Gondola p={[0, 0, 0]} /></group> : null}
+      <Burst t={t} at={splashAt} p={[sx, -0.55, sz]} color="#e8f4f2" n={55} spd={3.2} size={0.11} />
+      {t > splashAt && t < splashAt + 2.5 ? <mesh rotation={[-Math.PI / 2, 0, 0]} position={[sx, -0.57, sz]} scale={0.4 + (t - splashAt) * 2.2}><ringGeometry args={[0.8, 1, 40]} /><meshBasicMaterial color="#f4fbfa" transparent opacity={Math.max(0, 0.8 - (t - splashAt) * 0.32)} /></mesh> : null}
       <Gondola p={[-5.2, -0.45, -9]} rot={0.04} /><Gondola p={[-5.3, -0.45, -14]} rot={-0.03} />
       {/* walkway dressing */}
       {[[5.0, -6], [5.0, -16], [5.0, -26]].map(([x, z], i) => <Lamp key={i} p={[x, 0, z]} />)}
@@ -267,12 +284,12 @@ const marbleArc = (k: string, n: number, open = true) => tex("marb" + k, 1024, 5
   g.fillStyle = "#d8cfbb"; g.fillRect(0, 0, w, h * 0.08); g.fillRect(0, h * 0.94, w, h * 0.06); g.fillStyle = INK; g.fillRect(0, h * 0.08, w, 3);
   for (let i = 0; i < 12; i++) { const x = R() * w; const s = g.createLinearGradient(0, 0, 0, h); s.addColorStop(0, "rgba(120,110,90,0)"); s.addColorStop(1, "rgba(120,110,90,0.18)"); g.fillStyle = s; g.fillRect(x, 0, 6, h); }
 }, [1, 1]);
-const Tower: React.FC = () => {
+const Tower: React.FC<{ lean?: number }> = ({ lean = 0 }) => {
   const lev = S("tlev", { map: marbleArc("t", 10), side: THREE.DoubleSide });
   const base = S("tbase", { map: marbleArc("tb", 8, false) });
   const ledge = S("tledge", { color: "#efe8d8" });
   return (
-    <group position={[-3, 0, -20]} rotation={[0, 0, -0.075]}>
+    <group position={[-3, 0, -20]} rotation={[0, 0, -0.075 - lean]}>
       <ICyl p={[0, 2.1, 0]} r={2.3} h={4.2} m={base} seg={48} ink={0.05} />
       {Array.from({ length: 6 }).map((_, i) => <group key={i}>
         <ICyl p={[0, 4.4 + i * 2.6, 0]} r={2.6} h={0.22} m={ledge} seg={48} ink={0.04} />
@@ -287,15 +304,25 @@ const Tower: React.FC = () => {
     </group>
   );
 };
-export const Pisa: React.FC<{ t: number }> = ({ t }) => (
+export const Pisa: React.FC<{ t: number; dropAt?: number; dropX?: [number, number]; dropZ?: number; leanAt?: number; backAt?: number }> = ({ t, dropAt = 999, dropX = [-0.3, -2.7], dropZ = -16.6, leanAt = 999, backAt = 999 }) => {
+  const lean = 0.035 * (sstep((t - leanAt) / 1.4) - sstep((t - backAt) / 1.6)) * (1 + 0.15 * Math.sin(t * 6) * (t > leanAt && t < backAt + 1.6 ? 1 : 0));
+  const fall = (r: number) => { const k = t - dropAt; const y0 = 19.6; const y = k < 0 ? y0 : Math.max(r, y0 - 4.9 * k * k); return y; };
+  const tLand = dropAt + Math.sqrt((19.6 - 0.4) / 4.9);
+  return (
   <group>
+    {t > dropAt - 0.01 ? <>
+      <group position={[dropX[0], fall(0.55), dropZ]}><mesh material={S("dropBig", { color: "#5b5f66", roughness: 0.5, metalness: 0.3 })} castShadow><sphereGeometry args={[0.55, 24, 16]} /></mesh><mesh scale={1.06} material={INKB()}><sphereGeometry args={[0.55, 24, 16]} /></mesh></group>
+      <group position={[dropX[1], fall(0.22), dropZ]}><mesh material={S("dropSmall", { color: "#b5763a", roughness: 0.6 })} castShadow><sphereGeometry args={[0.22, 18, 12]} /></mesh><mesh scale={1.08} material={INKB()}><sphereGeometry args={[0.22, 18, 12]} /></mesh></group>
+      <Burst t={t} at={tLand} p={[dropX[0], 0.05, dropZ]} color="#cdbf9e" n={26} spd={2.2} size={0.12} life={1.0} />
+      <Burst t={t} at={tLand} p={[dropX[1], 0.05, dropZ]} color="#cdbf9e" n={16} spd={1.6} size={0.08} life={0.9} />
+    </> : null}
     <Sun x={-10} y={20} span={24} />
     <SkyDome map={italySky("pisa")} rot={2.6} />
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, -30]} receiveShadow material={S("pgrass", { map: grassTex("pisa", true) })}><planeGeometry args={[220, 160]} /></mesh>
     {/* marble paths */}
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, -2]} receiveShadow material={S("ppath", { map: cobbleTex("pp", 205, 10) })}><planeGeometry args={[60, 5]} /></mesh>
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-3, 0.02, -12]} receiveShadow material={S("ppath2", { map: cobbleTex("pp2", 205, 6) })}><planeGeometry args={[4, 18]} /></mesh>
-    <Tower />
+    <Tower lean={lean} />
     {/* long marble hall in the back right (arcades, striped bands) */}
     <group position={[22, 0, -34]} rotation={[0, -0.25, 0]}>
       <mesh position={[0, 5, 0]} material={[S("hs", { map: marbleArc("hs", 4) }), S("hs", { map: marbleArc("hs", 4) }), S("ht", { color: "#e6dfcf" }), S("ht", { color: "#e6dfcf" }), S("hf", { map: marbleArc("hf", 12) }), S("hf", { map: marbleArc("hf", 12) })]} castShadow receiveShadow>
@@ -314,7 +341,8 @@ export const Pisa: React.FC<{ t: number }> = ({ t }) => (
       {[-0.9, 0.9].map((xx) => <IBox key={xx} p={[xx, 0.22, 0]} s={[0.08, 0.45, 0.55]} m={S("iron", { color: "#2b2d31" })} ink={0.02} />)}</group>)}
     <fog attach="fog" args={["#dfe2dc", 90, 380]} />
   </group>
-);
+  );
+};
 
 // ================= TUSCANY =================
 const fieldTex = (k: string, a: string, b: string, rows: number) => tex("field" + k, 1024, 1024, (g, w, h) => {
@@ -336,7 +364,7 @@ const Olive: React.FC<{ p: [number, number, number]; s?: number }> = ({ p, s = 1
       <mesh position={[x, y, z]} scale={[r + 0.05, r * 0.75 + 0.05, r + 0.05]} material={INKB()}><sphereGeometry args={[1, 14, 10]} /></mesh></group>)}
   </group>
 );
-export const Tuscany: React.FC<{ t: number }> = ({ t }) => {
+export const Tuscany: React.FC<{ t: number; crashAt?: number }> = ({ t, crashAt = 999 }) => {
   const hills: [number, number, number, number, number, string, string, number][] = [
     [-40, -70, 60, 12, 40, "#9aae55", "#b8c46a", 14], [30, -80, 70, 14, 45, "#d7b45a", "#c9a24a", 18], [-10, -130, 120, 20, 60, "#8aa65a", "#a3b866", 22],
     [60, -150, 110, 24, 60, "#b6b06a", "#c8bf78", 16], [-80, -160, 120, 26, 60, "#7f9c5a", "#94ad66", 20]];
@@ -369,6 +397,7 @@ export const Tuscany: React.FC<{ t: number }> = ({ t }) => {
       {/* hay bales + olive trees */}
       {[[7, -18], [9.5, -20], [-8, -14]].map(([x, z], i) => <group key={i} position={[x, 0.55, z]} rotation={[0, i, Math.PI / 2]}>
         <ICyl p={[0, 0, 0]} r={0.55} h={1.1} m={S("hay", { map: tex("hay", 256, 256, (g, w, h) => { const R = rnd(3); g.fillStyle = "#d9b45a"; g.fillRect(0, 0, w, h); for (let k = 0; k < 600; k++) { g.strokeStyle = `rgba(${150 + R() * 80},${110 + R() * 60},40,0.6)`; g.beginPath(); const x = R() * w, y = R() * h; g.moveTo(x, y); g.lineTo(x + 12, y + 2); g.stroke(); } }) })} /></group>)}
+      <Burst t={t} at={crashAt} p={[7, 0.6, -18]} color="#e2c062" n={70} spd={3.6} size={0.1} life={1.8} />
       <Olive p={[-6, 0, -4]} s={1.2} /><Olive p={[7, 0, -30]} s={1.1} /><Olive p={[-9, 0, -34]} s={1.0} />
       {/* small birds */}
       {[[-10, 14, -40], [-7, 15, -44], [12, 13, -50]].map(([x, y, z], i) => <mesh key={i} position={[x + Math.sin(t * 0.5 + i) * 2, y + Math.sin(t * 2 + i) * 0.3, z]} material={Bm("bird", { color: "#2a2a2a" })} rotation={[0, 0, Math.sin(t * 8 + i) * 0.4]}>

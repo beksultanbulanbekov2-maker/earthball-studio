@@ -1,0 +1,279 @@
+{
+ "id": "ep54_italy_history",
+ "title": "History of Italy",
+ "format": "landscape",
+ "fps": 60,
+ "seed": 5401,
+ "style": "paint",
+ "music_db": -16,
+ "voice_takes": 2,
+ "captions": true,
+ "cast": {
+  "italy": {
+   "flag": "it",
+   "r": 0.56,
+   "kind": "laurel",
+   "voice": {
+    "kokoro": "im_nicola",
+    "lang": "a"
+   }
+  },
+  "france": {
+   "flag": "fr",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "bm_fable",
+    "lang": "a",
+    "expressive": 0.1
+   }
+  },
+  "greece": {
+   "flag": "gr",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "am_liam",
+    "lang": "a"
+   }
+  },
+  "spain": {
+   "flag": "es",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "am_michael",
+    "lang": "a",
+    "pitch": -0.5
+   }
+  },
+  "usa": {
+   "flag": "us",
+   "r": 0.58,
+   "voice": {
+    "kokoro": "am_fenrir",
+    "lang": "a"
+   }
+  },
+  "uk": {
+   "flag": "gb",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "bm_george",
+    "lang": "a"
+   }
+  }
+ },
+ "tail": 0.6,
+ "line_gap": 0.55,
+ "script": [
+  {
+   "scene": "rome",
+   "opts": {},
+   "place": {
+    "france": [
+     -4.6,
+     2.0
+    ],
+    "usa": [
+     -2.9,
+     2.0
+    ],
+    "uk": [
+     -1.3,
+     2.0
+    ],
+    "greece": [
+     0.3,
+     2.0
+    ],
+    "spain": [
+     1.9,
+     2.0
+    ],
+    "italy": [
+     4.2,
+     2.0
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     -6.0,
+     2.2,
+     12.0
+    ],
+    "look": [
+     0.0,
+     3.4,
+     -8.0
+    ],
+    "fov": 50,
+    "to_pos": [
+     -2.0,
+     1.3,
+     8.0
+    ],
+    "to_look": [
+     0.4,
+     1.4,
+     -2.0
+    ],
+    "hold": 3.4
+   }
+  },
+  {
+   "music": "quirk",
+   "vol": 0.8
+  },
+  {
+   "amb": "island_day",
+   "vol": 0.4
+  },
+  {
+   "emo": {
+    "france": "smug",
+    "usa": "smug",
+    "uk": "normal",
+    "greece": "normal",
+    "spain": "happy",
+    "italy": "happy"
+   }
+  },
+  {
+   "look": {
+    "france": "italy",
+    "greece": "italy",
+    "spain": "italy",
+    "usa": "italy",
+    "uk": "italy"
+   }
+  },
+  {
+   "look": {
+    "italy": "france"
+   }
+  },
+  {
+   "wait": 1.4
+  },
+  {
+   "say": "france",
+   "text": "Italy, you only invented one thing. Pizza.",
+   "emo": "smug",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "say": "italy",
+     "text": "ONE thing?! I invented EVERYTHING!",
+     "emo": "angry",
+     "to": "france",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "italy",
+     "h": 0.5,
+     "dur": 0.45,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "Prove it, spaghetti boy.",
+   "emo": "smug",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "music": "comedy",
+     "vol": 0.8
+    },
+    {
+     "say": "italy",
+     "text": "A bet! I show you 3000 years of history.",
+     "emo": "determined",
+     "to": "usa",
+     "cam": "two"
+    },
+    {
+     "move": "italy",
+     "to": [
+      3.4,
+      2.4
+     ],
+     "style": "hop",
+     "block": false
+    }
+   ]
+  },
+  {
+   "say": "uk",
+   "text": "And if you lose?",
+   "emo": "smug",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "say": "italy",
+   "text": "I cook pizza for you. Forever.",
+   "emo": "determined",
+   "to": "uk",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "say": "usa",
+     "text": "Deal! I'm hungry already.",
+     "emo": "happy",
+     "to": "italy",
+     "cam": "cu"
+    },
+    {
+     "hop": "usa",
+     "h": 0.4,
+     "dur": 0.4,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "say": "spain",
+   "text": "And if he wins?",
+   "emo": "surprised",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "say": "italy",
+   "text": "You all say: \"Italy is the best.\" Loudly.",
+   "emo": "smug",
+   "to": "spain",
+   "cam": "low"
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "france": "angry",
+      "usa": "surprised"
+     }
+    },
+    {
+     "say": "greece",
+     "text": "This will be... interesting.",
+     "emo": "smug",
+     "to": "italy",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "wait": 0.4
+  }
+ ]
+}

@@ -1,0 +1,3252 @@
+{
+ "id": "ep54_italy_history",
+ "title": "History of Italy",
+ "format": "landscape",
+ "fps": 60,
+ "seed": 5401,
+ "style": "paint",
+ "music_db": -16,
+ "voice_takes": 2,
+ "captions": true,
+ "cast": {
+  "italy": {
+   "flag": "it",
+   "r": 0.56,
+   "kind": "laurel",
+   "voice": {
+    "kokoro": "im_nicola",
+    "lang": "a"
+   }
+  },
+  "france": {
+   "flag": "fr",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "bm_fable",
+    "lang": "a",
+    "expressive": 0.1
+   }
+  },
+  "greece": {
+   "flag": "gr",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "am_liam",
+    "lang": "a"
+   }
+  },
+  "spain": {
+   "flag": "es",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "am_michael",
+    "lang": "a",
+    "pitch": -0.5
+   }
+  },
+  "usa": {
+   "flag": "us",
+   "r": 0.58,
+   "voice": {
+    "kokoro": "am_fenrir",
+    "lang": "a"
+   }
+  },
+  "uk": {
+   "flag": "gb",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "bm_george",
+    "lang": "a"
+   }
+  }
+ },
+ "tail": 1.0,
+ "line_gap": 0.55,
+ "script": [
+  {
+   "scene": "rome",
+   "opts": {},
+   "place": {
+    "france": [
+     -4.6,
+     2.0
+    ],
+    "usa": [
+     -2.9,
+     2.0
+    ],
+    "uk": [
+     -1.3,
+     2.0
+    ],
+    "greece": [
+     0.3,
+     2.0
+    ],
+    "spain": [
+     1.9,
+     2.0
+    ],
+    "italy": [
+     4.2,
+     2.0
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     -6.0,
+     2.2,
+     12.0
+    ],
+    "look": [
+     0.0,
+     3.4,
+     -8.0
+    ],
+    "fov": 50,
+    "to_pos": [
+     -2.0,
+     1.3,
+     8.0
+    ],
+    "to_look": [
+     0.4,
+     1.4,
+     -2.0
+    ],
+    "hold": 3.4
+   }
+  },
+  {
+   "music": "quirk",
+   "vol": 0.8
+  },
+  {
+   "amb": "island_day",
+   "vol": 0.4
+  },
+  {
+   "emo": {
+    "france": "smug",
+    "usa": "smug",
+    "uk": "normal",
+    "greece": "normal",
+    "spain": "happy",
+    "italy": "happy"
+   }
+  },
+  {
+   "look": {
+    "france": "italy",
+    "greece": "italy",
+    "spain": "italy",
+    "usa": "italy",
+    "uk": "italy"
+   }
+  },
+  {
+   "look": {
+    "italy": "france"
+   }
+  },
+  {
+   "wait": 1.4
+  },
+  {
+   "say": "france",
+   "text": "Italy, you only invented one thing. Pizza.",
+   "emo": "smug",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "say": "italy",
+     "text": "ONE thing?! I invented EVERYTHING!",
+     "emo": "angry",
+     "to": "france",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "italy",
+     "h": 0.5,
+     "dur": 0.45,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "Prove it, spaghetti boy.",
+   "emo": "smug",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "music": "comedy",
+     "vol": 0.8
+    },
+    {
+     "say": "italy",
+     "text": "A bet! I show you 3000 years of history.",
+     "emo": "determined",
+     "to": "usa",
+     "cam": "two"
+    },
+    {
+     "move": "italy",
+     "to": [
+      3.4,
+      2.4
+     ],
+     "style": "hop",
+     "block": false
+    }
+   ]
+  },
+  {
+   "say": "uk",
+   "text": "And if you lose?",
+   "emo": "smug",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "say": "italy",
+   "text": "I cook pizza for you. Forever.",
+   "emo": "determined",
+   "to": "uk",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "say": "usa",
+     "text": "Deal! I'm hungry already.",
+     "emo": "happy",
+     "to": "italy",
+     "cam": "cu"
+    },
+    {
+     "hop": "usa",
+     "h": 0.4,
+     "dur": 0.4,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "say": "spain",
+   "text": "And if he wins?",
+   "emo": "surprised",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "say": "italy",
+   "text": "You all say: \"Italy is the best.\" Loudly.",
+   "emo": "smug",
+   "to": "spain",
+   "cam": "low"
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "france": "angry",
+      "usa": "surprised"
+     }
+    },
+    {
+     "say": "greece",
+     "text": "This will be... interesting.",
+     "emo": "smug",
+     "to": "italy",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "together": [
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       9.0,
+       3.5,
+       16.0
+      ],
+      "look": [
+       0.0,
+       6.0,
+       -22.0
+      ],
+      "fov": 54,
+      "to_pos": [
+       3.0,
+       2.5,
+       11.0
+      ],
+      "to_look": [
+       0.0,
+       5.0,
+       -20.0
+      ],
+      "hold": 4.2
+     }
+    },
+    {
+     "music": "wonder",
+     "vol": 0.9
+    },
+    {
+     "year": "753 BC",
+     "sub": "ROME",
+     "dur": 4.5
+    },
+    {
+     "emo": {
+      "france": "surprised",
+      "greece": "surprised",
+      "spain": "surprised",
+      "usa": "surprised",
+      "uk": "surprised",
+      "italy": "happy"
+     }
+    },
+    {
+     "wait": 3.6
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "say": "italy",
+     "text": "Chapter one. Rome! The city of me!",
+     "emo": "happy",
+     "to": "spain",
+     "delivery": "shout",
+     "cam": "low"
+    },
+    {
+     "hop": "italy",
+     "h": 0.45,
+     "dur": 0.45,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "say": "italy",
+   "text": "The story says two baby brothers started it.",
+   "emo": "normal",
+   "to": "usa",
+   "cam": "cu"
+  },
+  {
+   "say": "italy",
+   "text": "And a wolf raised them!",
+   "emo": "surprised",
+   "to": "usa",
+   "cam": "two"
+  },
+  {
+   "together": [
+    {
+     "say": "usa",
+     "text": "A WOLF babysitter?! Cool!",
+     "emo": "happy",
+     "to": "italy",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "usa",
+     "h": 0.5,
+     "dur": 0.45,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "say": "uk",
+   "text": "That explains a lot about Italy.",
+   "emo": "smug",
+   "to": "greece",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "italy": "angry"
+     }
+    },
+    {
+     "say": "italy",
+     "text": "It's a legend. A beautiful legend!",
+     "emo": "angry",
+     "to": "uk",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "wait": 0.3
+  },
+  {
+   "scene": "rome",
+   "opts": {},
+   "place": {
+    "france": [
+     -4.2,
+     1.2
+    ],
+    "usa": [
+     -2.6,
+     1.2
+    ],
+    "uk": [
+     -1.0,
+     1.2
+    ],
+    "greece": [
+     0.6,
+     1.2
+    ],
+    "spain": [
+     2.2,
+     1.2
+    ],
+    "italy": [
+     4.0,
+     1.2
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     3.0,
+     0.8,
+     7.5
+    ],
+    "look": [
+     -1.0,
+     6.0,
+     -20.0
+    ],
+    "fov": 56,
+    "to_pos": [
+     0.0,
+     1.2,
+     9.0
+    ],
+    "to_look": [
+     0.0,
+     3.0,
+     -10.0
+    ],
+    "hold": 3.6
+   }
+  },
+  {
+   "year": "80 AD",
+   "sub": "THE COLOSSEUM",
+   "dur": 4.5
+  },
+  {
+   "emo": {
+    "italy": "normal",
+    "france": "normal",
+    "greece": "normal",
+    "spain": "normal",
+    "usa": "normal",
+    "uk": "normal"
+   }
+  },
+  {
+   "look": {
+    "france": "italy",
+    "greece": "italy",
+    "spain": "italy",
+    "usa": "italy",
+    "uk": "italy"
+   }
+  },
+  {
+   "wait": 2.6
+  },
+  {
+   "together": [
+    {
+     "say": "italy",
+     "text": "Look at this! The Colosseum! I built it!",
+     "emo": "happy",
+     "to": "greece",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "italy",
+     "h": 0.5,
+     "dur": 0.45,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "say": "greece",
+   "text": "With my ideas, Italy.",
+   "emo": "smug",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "say": "italy",
+   "text": "Small ideas! I made them BIG!",
+   "emo": "angry",
+   "to": "greece",
+   "delivery": "shout",
+   "cam": "cu"
+  },
+  {
+   "say": "spain",
+   "text": "How many people fit inside?",
+   "emo": "surprised",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "say": "italy",
+     "text": "Fifty thousand! Like a giant stadium!",
+     "emo": "happy",
+     "to": "spain",
+     "cam": "keep"
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -2.0,
+       9.0,
+       10.0
+      ],
+      "look": [
+       0.0,
+       6.0,
+       -22.0
+      ],
+      "fov": 50,
+      "to_pos": [
+       2.0,
+       12.0,
+       12.0
+      ],
+      "to_look": [
+       0.0,
+       6.0,
+       -22.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "Pfff. My stadiums are bigger.",
+   "emo": "smug",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "say": "italy",
+   "text": "Yours are 50 years old. Mine is almost 2000!",
+   "emo": "smug",
+   "to": "usa",
+   "cam": "two"
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "usa": "sad"
+     }
+    },
+    {
+     "say": "usa",
+     "text": "...Okay, that's a good point.",
+     "emo": "sad",
+     "to": "italy",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "say": "italy",
+   "text": "And it had a roof made of cloth!",
+   "emo": "happy",
+   "to": "france",
+   "cam": "cu"
+  },
+  {
+   "say": "france",
+   "text": "A cloth roof? For the sun?",
+   "emo": "surprised",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "say": "italy",
+   "text": "Exactly! Shade for fifty thousand people!",
+   "emo": "happy",
+   "to": "france",
+   "cam": "low"
+  },
+  {
+   "say": "uk",
+   "text": "So Italy invented... the umbrella.",
+   "emo": "smug",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "say": "italy",
+     "text": "YES! Write that down!",
+     "emo": "happy",
+     "to": "uk",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "italy",
+     "h": 0.5,
+     "dur": 0.4,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "italy": "shock"
+     }
+    },
+    {
+     "say": "greece",
+     "text": "He did not.",
+     "emo": "smug",
+     "to": "uk",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "wait": 0.3
+  },
+  {
+   "together": [
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -4.0,
+       9.0,
+       18.0
+      ],
+      "look": [
+       0.0,
+       3.0,
+       -20.0
+      ],
+      "fov": 56,
+      "to_pos": [
+       4.0,
+       11.0,
+       16.0
+      ],
+      "to_look": [
+       0.0,
+       3.0,
+       -20.0
+      ],
+      "hold": 4.4
+     }
+    },
+    {
+     "year": "312 BC",
+     "sub": "ROMAN ROADS",
+     "dur": 4.5
+    },
+    {
+     "wait": 0.8
+    }
+   ]
+  },
+  {
+   "say": "italy",
+   "text": "And roads! I built so many roads!",
+   "emo": "happy",
+   "to": "spain",
+   "cam": "keep"
+  },
+  {
+   "say": "italy",
+   "text": "Eighty thousand kilometers of stone roads!",
+   "emo": "determined",
+   "to": "spain",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "say": "spain",
+     "text": "That's twice around the whole Earth!",
+     "emo": "shock",
+     "to": "italy",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "spain",
+     "h": 0.4,
+     "dur": 0.4,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "say": "italy",
+   "text": "That's why they say...",
+   "emo": "smug",
+   "to": "spain",
+   "cam": "two"
+  },
+  {
+   "together": [
+    {
+     "say": "italy",
+     "text": "\"All roads lead to Rome!\"",
+     "emo": "happy",
+     "to": "france",
+     "delivery": "shout",
+     "cam": "low"
+    },
+    {
+     "hop": "italy",
+     "h": 0.5,
+     "dur": 0.45,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "say": "france",
+   "text": "Then where is the road to Venice?",
+   "emo": "smug",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "italy": "worried"
+     }
+    },
+    {
+     "say": "italy",
+     "text": "Funny you ask...",
+     "emo": "worried",
+     "to": "france",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "scene": "venice",
+   "opts": {
+    "boat": 1,
+    "sz": 0.4
+   },
+   "place": {
+    "italy": [
+     5.0,
+     2.4
+    ],
+    "france": [
+     6.4,
+     2.4
+    ],
+    "spain": [
+     7.7,
+     2.4
+    ],
+    "usa": [
+     9.0,
+     2.4
+    ],
+    "uk": [
+     10.2,
+     2.0
+    ],
+    "greece": [
+     8.3,
+     0.6
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     0.5,
+     6.0,
+     16.0
+    ],
+    "look": [
+     0.0,
+     3.0,
+     -30.0
+    ],
+    "fov": 50,
+    "to_pos": [
+     3.5,
+     1.8,
+     10.5
+    ],
+    "to_look": [
+     5.5,
+     1.2,
+     -2.0
+    ],
+    "hold": 4.0
+   }
+  },
+  {
+   "music": "joy",
+   "vol": 0.85
+  },
+  {
+   "amb": "sea",
+   "vol": 0.55
+  },
+  {
+   "year": "421 AD",
+   "sub": "VENICE",
+   "dur": 4.5
+  },
+  {
+   "emo": {
+    "france": "surprised",
+    "greece": "surprised",
+    "spain": "surprised",
+    "usa": "surprised",
+    "uk": "surprised",
+    "italy": "happy"
+   }
+  },
+  {
+   "look": {
+    "france": "italy",
+    "greece": "italy",
+    "spain": "italy",
+    "usa": "italy",
+    "uk": "italy"
+   }
+  },
+  {
+   "look": {
+    "italy": "france"
+   }
+  },
+  {
+   "wait": 3.4
+  },
+  {
+   "say": "italy",
+   "text": "Venice! No roads. Only water!",
+   "emo": "happy",
+   "to": "france",
+   "delivery": "shout",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "say": "france",
+     "text": "Then how do I get home?!",
+     "emo": "shock",
+     "to": "italy",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "france",
+     "h": 0.4,
+     "dur": 0.4,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "say": "italy",
+   "text": "By gondola! Very romantic.",
+   "emo": "love",
+   "to": "france",
+   "cam": "two"
+  },
+  {
+   "say": "spain",
+   "text": "How do houses stand on water?",
+   "emo": "surprised",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "say": "italy",
+     "text": "Venice sits on 118 tiny islands.",
+     "emo": "normal",
+     "to": "spain",
+     "cam": "keep"
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -1.5,
+       14.0,
+       6.0
+      ],
+      "look": [
+       -1.0,
+       0.0,
+       -24.0
+      ],
+      "fov": 50,
+      "to_pos": [
+       -1.5,
+       16.0,
+       2.0
+      ],
+      "to_look": [
+       -1.0,
+       0.0,
+       -34.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "say": "italy",
+   "text": "And millions of wooden posts under the houses!",
+   "emo": "happy",
+   "to": "spain",
+   "cam": "cu"
+  },
+  {
+   "say": "uk",
+   "text": "A whole city on sticks. Brave.",
+   "emo": "smug",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "france": "smug"
+     }
+    },
+    {
+     "say": "france",
+     "text": "I will take the gondola. Watch me.",
+     "emo": "smug",
+     "to": "italy",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "france",
+     "to": [
+      2.6,
+      0.4
+     ],
+     "style": "hop",
+     "block": false,
+     "dur": 0.9
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       5.5,
+       1.6,
+       6.5
+      ],
+      "look": [
+       2.4,
+       0.2,
+       0.0
+      ],
+      "fov": 44
+     }
+    },
+    {
+     "wait": 1.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "lift": "france",
+     "h": -0.2,
+     "dur": 0.3
+    },
+    {
+     "scene_opt": {
+      "rockAt": 0.4
+     }
+    },
+    {
+     "sfx": "splash",
+     "vol": 0.3,
+     "at": 0.3
+    },
+    {
+     "wait": 0.5
+    }
+   ]
+  },
+  {
+   "say": "france",
+   "text": "Elegant... balanced... beautiful...",
+   "emo": "smug",
+   "to": "italy",
+   "cam": "keep"
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "france": "shock"
+     }
+    },
+    {
+     "say": "france",
+     "text": "NON NON NON!",
+     "emo": "shock",
+     "to": "italy",
+     "delivery": "shout",
+     "cam": "keep"
+    },
+    {
+     "move": "france",
+     "to": [
+      1.0,
+      0.4
+     ],
+     "style": "slide",
+     "block": false,
+     "at": 0.5,
+     "dur": 0.8
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "lift": "france",
+     "h": -0.85,
+     "dur": 0.35
+    },
+    {
+     "scene_opt": {
+      "splashAt": 0.05
+     }
+    },
+    {
+     "sfx": "splash",
+     "vol": 0.9
+    },
+    {
+     "shake": 0.25,
+     "dur": 0.4
+    },
+    {
+     "wait": 0.6
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "usa": "happy",
+      "uk": "smug",
+      "spain": "worried",
+      "greece": "surprised",
+      "italy": "shock"
+     }
+    },
+    {
+     "look": {
+      "italy": "france",
+      "greece": "france",
+      "spain": "france",
+      "usa": "france",
+      "uk": "france"
+     }
+    },
+    {
+     "say": "usa",
+     "text": "Ha-ha! France is swimming!",
+     "emo": "happy",
+     "to": "france",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "usa",
+     "h": 0.4,
+     "dur": 0.4,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "spain",
+     "to": [
+      4.4,
+      0.7
+     ],
+     "style": "run",
+     "block": false
+    },
+    {
+     "say": "spain",
+     "text": "Grab my hand, France!",
+     "emo": "worried",
+     "to": "france",
+     "cam": "two"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "france",
+     "to": [
+      4.9,
+      1.2
+     ],
+     "style": "slide",
+     "block": false,
+     "dur": 0.8
+    },
+    {
+     "lift": "france",
+     "h": 0.0,
+     "dur": 0.6
+    },
+    {
+     "hop": "france",
+     "h": 0.6,
+     "dur": 0.7,
+     "at": 0.0
+    },
+    {
+     "wait": 0.9
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "france": "crying"
+     }
+    },
+    {
+     "say": "france",
+     "text": "My beautiful face! It's wet!",
+     "emo": "crying",
+     "to": "spain",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "say": "italy",
+   "text": "Okay, okay. Venice gets one point.",
+   "emo": "smug",
+   "to": "uk",
+   "cam": "cu"
+  },
+  {
+   "say": "uk",
+   "text": "For what? Drowning France?",
+   "emo": "smug",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "say": "italy",
+     "text": "For being beautiful! Next!",
+     "emo": "happy",
+     "to": "uk",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "italy",
+     "h": 0.45,
+     "dur": 0.4,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "wait": 0.3
+  },
+  {
+   "scene": "pisa",
+   "opts": {},
+   "place": {
+    "france": [
+     -1.6,
+     -0.6
+    ],
+    "usa": [
+     0.2,
+     -0.6
+    ],
+    "italy": [
+     1.9,
+     -0.8
+    ],
+    "uk": [
+     3.6,
+     -0.8
+    ],
+    "greece": [
+     5.2,
+     -0.6
+    ],
+    "spain": [
+     6.8,
+     -0.6
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     9.0,
+     1.2,
+     9.0
+    ],
+    "look": [
+     -3.0,
+     10.0,
+     -20.0
+    ],
+    "fov": 52,
+    "to_pos": [
+     7.0,
+     1.0,
+     5.5
+    ],
+    "to_look": [
+     2.0,
+     2.4,
+     -6.0
+    ],
+    "hold": 3.6
+   }
+  },
+  {
+   "music": "quirk",
+   "vol": 0.8
+  },
+  {
+   "amb": "island_day",
+   "vol": 0.35
+  },
+  {
+   "year": "1173",
+   "sub": "PISA",
+   "dur": 4.5
+  },
+  {
+   "emo": {
+    "france": "worried",
+    "greece": "worried",
+    "spain": "worried",
+    "usa": "worried",
+    "uk": "worried",
+    "italy": "happy"
+   }
+  },
+  {
+   "look": {
+    "france": "italy",
+    "greece": "italy",
+    "spain": "italy",
+    "usa": "italy",
+    "uk": "italy"
+   }
+  },
+  {
+   "wait": 3.0
+  },
+  {
+   "together": [
+    {
+     "say": "uk",
+     "text": "Your tower is falling over!",
+     "emo": "worried",
+     "to": "italy",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "uk",
+     "h": 0.35,
+     "dur": 0.4,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "say": "italy",
+   "text": "It's not falling. It's leaning!",
+   "emo": "smug",
+   "to": "uk",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "say": "italy",
+     "text": "For more than 800 years!",
+     "emo": "happy",
+     "to": "uk",
+     "cam": "keep"
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       1.0,
+       0.6,
+       -6.0
+      ],
+      "look": [
+       -3.0,
+       14.0,
+       -20.0
+      ],
+      "fov": 58,
+      "to_pos": [
+       2.0,
+       0.6,
+       -4.0
+      ],
+      "to_look": [
+       -2.0,
+       16.0,
+       -20.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "say": "greece",
+   "text": "Why did you build it crooked?",
+   "emo": "surprised",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "say": "italy",
+   "text": "I didn't! The ground was too soft!",
+   "emo": "angry",
+   "to": "greece",
+   "delivery": "shout",
+   "cam": "cu"
+  },
+  {
+   "say": "italy",
+   "text": "It started leaning while we were building.",
+   "emo": "worried",
+   "to": "greece",
+   "cam": "two"
+  },
+  {
+   "say": "usa",
+   "text": "So you just... kept building?",
+   "emo": "surprised",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "say": "italy",
+     "text": "Of course! Now everybody comes to see it!",
+     "emo": "happy",
+     "to": "usa",
+     "cam": "low"
+    },
+    {
+     "hop": "italy",
+     "h": 0.45,
+     "dur": 0.4,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "wait": 0.3
+  },
+  {
+   "scene": "pisa",
+   "opts": {},
+   "place": {
+    "usa": [
+     -0.6,
+     -17.8
+    ],
+    "italy": [
+     -2.4,
+     -17.8
+    ],
+    "spain": [
+     1.6,
+     -9.5
+    ],
+    "greece": [
+     3.0,
+     -9.5
+    ],
+    "france": [
+     4.4,
+     -9.5
+    ],
+    "uk": [
+     5.8,
+     -9.5
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     10.0,
+     1.0,
+     -2.0
+    ],
+    "look": [
+     -1.5,
+     12.0,
+     -19.0
+    ],
+    "fov": 58,
+    "to_pos": [
+     8.0,
+     1.0,
+     -4.0
+    ],
+    "to_look": [
+     -1.5,
+     19.0,
+     -19.0
+    ],
+    "hold": 3.4
+   }
+  },
+  {
+   "lift": "usa",
+   "h": 20.2,
+   "dur": 0.01
+  },
+  {
+   "lift": "italy",
+   "h": 20.2,
+   "dur": 0.01
+  },
+  {
+   "year": "1590",
+   "sub": "GALILEO",
+   "dur": 4.5
+  },
+  {
+   "music": "mystery",
+   "vol": 0.8
+  },
+  {
+   "look": {
+    "usa": "italy"
+   }
+  },
+  {
+   "look": {
+    "italy": "usa"
+   }
+  },
+  {
+   "look": {
+    "spain": "usa",
+    "greece": "usa",
+    "france": "usa",
+    "uk": "usa"
+   }
+  },
+  {
+   "emo": {
+    "spain": "surprised",
+    "greece": "surprised",
+    "france": "surprised",
+    "uk": "surprised",
+    "usa": "worried",
+    "italy": "happy"
+   }
+  },
+  {
+   "wait": 2.8
+  },
+  {
+   "say": "italy",
+   "text": "A famous man from Pisa had a question.",
+   "emo": "normal",
+   "to": "usa",
+   "cam": "keep"
+  },
+  {
+   "together": [
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -1.5,
+       21.6,
+       -12.0
+      ],
+      "look": [
+       -1.5,
+       20.4,
+       -17.8
+      ],
+      "fov": 42
+     }
+    },
+    {
+     "say": "italy",
+     "text": "Galileo! What falls faster? Heavy or light?",
+     "emo": "happy",
+     "to": "usa",
+     "cam": "keep"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "say": "usa",
+     "text": "Heavy! Obviously! Big things win!",
+     "emo": "smug",
+     "to": "italy",
+     "delivery": "shout",
+     "cam": "keep"
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0.6,
+       21.2,
+       -14.6
+      ],
+      "look": [
+       -0.6,
+       20.5,
+       -17.8
+      ],
+      "fov": 38
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "say": "italy",
+     "text": "Let's test it. USA, you are heavy.",
+     "emo": "smug",
+     "to": "usa",
+     "cam": "keep"
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -3.6,
+       21.2,
+       -14.6
+      ],
+      "look": [
+       -2.4,
+       20.5,
+       -17.8
+      ],
+      "fov": 38
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "usa": "angry"
+     }
+    },
+    {
+     "say": "usa",
+     "text": "Hey! It's muscle!",
+     "emo": "angry",
+     "to": "italy",
+     "delivery": "shout",
+     "cam": "keep"
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0.6,
+       21.2,
+       -14.6
+      ],
+      "look": [
+       -0.6,
+       20.5,
+       -17.8
+      ],
+      "fov": 38
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "say": "italy",
+     "text": "Drop the big ball and the small ball!",
+     "emo": "determined",
+     "to": "usa",
+     "delivery": "shout",
+     "cam": "keep"
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -1.5,
+       21.6,
+       -12.0
+      ],
+      "look": [
+       -1.5,
+       20.4,
+       -17.8
+      ],
+      "fov": 42
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       13.0,
+       5.0,
+       1.0
+      ],
+      "look": [
+       -1.5,
+       10.0,
+       -17.0
+      ],
+      "fov": 64,
+      "hold": 3.2
+     }
+    },
+    {
+     "scene_opt": {
+      "dropAt": 0.5
+     }
+    },
+    {
+     "music": "off"
+    },
+    {
+     "sfx": "flutter",
+     "vol": 0.4,
+     "at": 0.5
+    },
+    {
+     "sfx": "hit",
+     "vol": 0.9,
+     "at": 2.48
+    },
+    {
+     "shake": 0.15,
+     "dur": 0.3,
+     "at": 2.48
+    },
+    {
+     "wait": 3.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "music": "wonder",
+     "vol": 0.8
+    },
+    {
+     "emo": {
+      "spain": "shock"
+     }
+    },
+    {
+     "say": "spain",
+     "text": "They landed... at the same time!",
+     "emo": "shock",
+     "to": "greece",
+     "cam": "cu"
+    },
+    {
+     "hop": "spain",
+     "h": 0.4,
+     "dur": 0.4,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -1.5,
+       21.6,
+       -12.0
+      ],
+      "look": [
+       -1.5,
+       20.4,
+       -17.8
+      ],
+      "fov": 42
+     }
+    },
+    {
+     "say": "italy",
+     "text": "Heavy and light fall the same!",
+     "emo": "happy",
+     "to": "usa",
+     "delivery": "shout",
+     "cam": "keep"
+    }
+   ]
+  },
+  {
+   "say": "greece",
+   "text": "Without air in the way, yes. True.",
+   "emo": "smug",
+   "to": "spain",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "scene_opt": {
+      "leanAt": 0.0
+     }
+    },
+    {
+     "music": "tension",
+     "vol": 0.95
+    },
+    {
+     "sfx": "rumble",
+     "vol": 0.8
+    },
+    {
+     "shake": 0.2,
+     "dur": 1.2
+    },
+    {
+     "move_by": "usa",
+     "dx": 0.75,
+     "style": "slide",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "move_by": "italy",
+     "dx": 0.7,
+     "style": "slide",
+     "dur": 1.4,
+     "block": false
+    },
+    {
+     "emo": {
+      "usa": "scared",
+      "italy": "shock"
+     }
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -1.5,
+       21.0,
+       -11.5
+      ],
+      "look": [
+       -1.0,
+       20.2,
+       -17.8
+      ],
+      "fov": 44
+     }
+    },
+    {
+     "say": "usa",
+     "text": "Wait. Why is the tower moving?",
+     "emo": "scared",
+     "to": "italy",
+     "cam": "keep"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "say": "usa",
+     "text": "I'm too heavy! It's leaning MORE!",
+     "emo": "scared",
+     "to": "italy",
+     "delivery": "shout",
+     "cam": "keep"
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       12.0,
+       3.0,
+       -4.0
+      ],
+      "look": [
+       -1.0,
+       12.0,
+       -20.0
+      ],
+      "fov": 62
+     }
+    },
+    {
+     "sfx": "crack",
+     "vol": 0.6
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "spain": "shock",
+      "greece": "shock",
+      "france": "shock",
+      "uk": "shock"
+     }
+    },
+    {
+     "say": "france",
+     "text": "USA, don't move! Not one centimeter!",
+     "emo": "shock",
+     "to": "usa",
+     "delivery": "shout",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "say": "spain",
+   "text": "Roll to the other side! Slowly!",
+   "emo": "worried",
+   "to": "usa",
+   "delivery": "shout",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0.9,
+       21.0,
+       -14.2
+      ],
+      "look": [
+       -0.4,
+       20.4,
+       -17.8
+      ],
+      "fov": 40
+     }
+    },
+    {
+     "say": "usa",
+     "text": "Slowly... slowly...",
+     "emo": "scared",
+     "to": "italy",
+     "delivery": "whisper",
+     "cam": "keep"
+    },
+    {
+     "move_by": "usa",
+     "dx": -1.4,
+     "style": "slide",
+     "dur": 2.2,
+     "block": false
+    },
+    {
+     "move_by": "italy",
+     "dx": -0.6,
+     "style": "slide",
+     "dur": 2.0,
+     "block": false
+    },
+    {
+     "scene_opt": {
+      "backAt": 0.4
+     }
+    }
+   ]
+  },
+  {
+   "wait": 0.6
+  },
+  {
+   "together": [
+    {
+     "music": "joy",
+     "vol": 0.85
+    },
+    {
+     "emo": {
+      "usa": "happy",
+      "italy": "happy",
+      "spain": "happy",
+      "greece": "happy",
+      "france": "happy",
+      "uk": "happy"
+     }
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -1.5,
+       21.6,
+       -12.0
+      ],
+      "look": [
+       -1.5,
+       20.4,
+       -17.8
+      ],
+      "fov": 42
+     }
+    },
+    {
+     "say": "usa",
+     "text": "...I'm alive! And the tower too!",
+     "emo": "happy",
+     "to": "italy",
+     "delivery": "shout",
+     "cam": "keep"
+    },
+    {
+     "hop": "usa",
+     "h": 0.3,
+     "dur": 0.4,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "say": "uk",
+   "text": "That's the most exercise USA has done in years.",
+   "emo": "smug",
+   "to": "greece",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -3.4,
+       21.0,
+       -14.6
+      ],
+      "look": [
+       -2.0,
+       20.5,
+       -17.8
+      ],
+      "fov": 40
+     }
+    },
+    {
+     "say": "italy",
+     "text": "See? Even my tower is strong!",
+     "emo": "smug",
+     "to": "usa",
+     "cam": "keep"
+    }
+   ]
+  },
+  {
+   "wait": 0.3
+  },
+  {
+   "scene": "tuscany",
+   "opts": {},
+   "place": {
+    "france": [
+     -3.8,
+     6.0
+    ],
+    "usa": [
+     2.2,
+     6.0
+    ],
+    "uk": [
+     3.6,
+     6.0
+    ],
+    "greece": [
+     -2.4,
+     6.0
+    ],
+    "spain": [
+     -0.9,
+     6.0
+    ],
+    "italy": [
+     0.7,
+     6.0
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     0.0,
+     7.0,
+     24.0
+    ],
+    "look": [
+     0.0,
+     4.0,
+     -60.0
+    ],
+    "fov": 50,
+    "to_pos": [
+     1.6,
+     1.6,
+     11.0
+    ],
+    "to_look": [
+     0.0,
+     1.0,
+     0.0
+    ],
+    "hold": 4.2
+   }
+  },
+  {
+   "lift": "italy",
+   "h": 0.0,
+   "dur": 0.01
+  },
+  {
+   "lift": "usa",
+   "h": 0.0,
+   "dur": 0.01
+  },
+  {
+   "music": "wonder",
+   "vol": 0.9
+  },
+  {
+   "amb": "jungle",
+   "vol": 0.3
+  },
+  {
+   "year": "1490",
+   "sub": "TUSCANY",
+   "dur": 4.5
+  },
+  {
+   "emo": {
+    "italy": "happy",
+    "france": "happy",
+    "greece": "happy",
+    "spain": "happy",
+    "usa": "happy",
+    "uk": "happy"
+   }
+  },
+  {
+   "look": {
+    "france": "italy",
+    "greece": "italy",
+    "spain": "italy",
+    "usa": "italy",
+    "uk": "italy"
+   }
+  },
+  {
+   "look": {
+    "italy": "france"
+   }
+  },
+  {
+   "wait": 3.6
+  },
+  {
+   "together": [
+    {
+     "say": "italy",
+     "text": "Chapter four. Tuscany! The land of artists!",
+     "emo": "happy",
+     "to": "france",
+     "delivery": "shout",
+     "cam": "low"
+    },
+    {
+     "hop": "italy",
+     "h": 0.45,
+     "dur": 0.45,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "say": "italy",
+   "text": "Here lived Leonardo da Vinci!",
+   "emo": "love",
+   "to": "france",
+   "cam": "cu"
+  },
+  {
+   "say": "france",
+   "text": "The Mona Lisa is in Paris. Just saying.",
+   "emo": "smug",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "italy": "angry"
+     }
+    },
+    {
+     "say": "italy",
+     "text": "Because Leonardo took it with him! Rude!",
+     "emo": "angry",
+     "to": "france",
+     "delivery": "shout",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "italy": "happy"
+     }
+    },
+    {
+     "say": "italy",
+     "text": "Leonardo drew flying machines! 500 years ago!",
+     "emo": "happy",
+     "to": "usa",
+     "cam": "two"
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "Before airplanes? No way!",
+   "emo": "surprised",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "gear": "italy",
+     "kind": "glider"
+    },
+    {
+     "sfx": "pop",
+     "vol": 0.6
+    },
+    {
+     "hop": "italy",
+     "h": 0.4,
+     "dur": 0.4,
+     "at": 0.0
+    },
+    {
+     "say": "italy",
+     "text": "I built one from his drawing. Watch!",
+     "emo": "determined",
+     "to": "usa",
+     "cam": "two"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "spain": "worried"
+     }
+    },
+    {
+     "say": "spain",
+     "text": "Italy... are you sure about this?",
+     "emo": "worried",
+     "to": "italy",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "say": "italy",
+   "text": "Leonardo was a genius. I am Italy.",
+   "emo": "smug",
+   "to": "spain",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "move": "italy",
+     "to": [
+      0.7,
+      9.0
+     ],
+     "style": "walk",
+     "block": false,
+     "dur": 0.8
+    },
+    {
+     "wait": 0.9
+    }
+   ]
+  },
+  {
+   "say": "italy",
+   "text": "What can go wrong?!",
+   "emo": "determined",
+   "to": "spain",
+   "delivery": "shout",
+   "cam": "low"
+  },
+  {
+   "together": [
+    {
+     "music": "action",
+     "vol": 1.0
+    },
+    {
+     "move": "italy",
+     "to": [
+      0.4,
+      1.0
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 1.4
+    },
+    {
+     "lift": "italy",
+     "h": 3.8,
+     "dur": 1.8
+    },
+    {
+     "sfx": "flutter",
+     "vol": 0.8,
+     "at": 0.6
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -7.0,
+       2.0,
+       10.0
+      ],
+      "look": [
+       0.5,
+       2.5,
+       2.0
+      ],
+      "fov": 54,
+      "to_pos": [
+       -6.0,
+       4.0,
+       4.0
+      ],
+      "to_look": [
+       1.0,
+       4.0,
+       -3.0
+      ],
+      "hold": 2.4
+     }
+    },
+    {
+     "look": {
+      "france": "italy",
+      "greece": "italy",
+      "spain": "italy",
+      "usa": "italy",
+      "uk": "italy"
+     }
+    },
+    {
+     "emo": {
+      "france": "shock",
+      "greece": "shock",
+      "spain": "shock",
+      "usa": "shock",
+      "uk": "shock"
+     }
+    },
+    {
+     "wait": 1.5
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "italy": "happy"
+     }
+    },
+    {
+     "move": "italy",
+     "to": [
+      2.0,
+      -4.5
+     ],
+     "style": "slide",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "lift": "italy",
+     "h": 5.2,
+     "dur": 2.0
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -4.0,
+       6.0,
+       4.0
+      ],
+      "look": [
+       1.0,
+       5.0,
+       -4.0
+      ],
+      "fov": 50,
+      "to_pos": [
+       -2.0,
+       7.0,
+       -1.0
+      ],
+      "to_look": [
+       2.0,
+       5.5,
+       -6.0
+      ],
+      "hold": 3.0
+     }
+    },
+    {
+     "say": "italy",
+     "text": "I'M FLYING! I'M REALLY FLYING!",
+     "emo": "happy",
+     "to": "greece",
+     "delivery": "shout",
+     "cam": "keep"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "look": {
+      "france": "italy",
+      "greece": "italy",
+      "spain": "italy",
+      "usa": "italy",
+      "uk": "italy"
+     }
+    },
+    {
+     "emo": {
+      "greece": "surprised"
+     }
+    },
+    {
+     "say": "greece",
+     "text": "He's flying! I'm... impressed.",
+     "emo": "surprised",
+     "to": "italy",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "italy",
+     "to": [
+      4.6,
+      -11.0
+     ],
+     "style": "slide",
+     "block": false,
+     "dur": 3.0
+    },
+    {
+     "lift": "italy",
+     "h": 4.2,
+     "dur": 2.0
+    },
+    {
+     "emo": {
+      "italy": "worried"
+     }
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       10.0,
+       6.0,
+       -2.0
+      ],
+      "look": [
+       4.0,
+       4.5,
+       -10.0
+      ],
+      "fov": 50
+     }
+    },
+    {
+     "say": "italy",
+     "text": "Uh... how do I stop?",
+     "emo": "worried",
+     "to": "uk",
+     "cam": "keep"
+    }
+   ]
+  },
+  {
+   "say": "uk",
+   "text": "Leonardo never drew that part.",
+   "emo": "smug",
+   "to": "spain",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "italy": "shock"
+     }
+    },
+    {
+     "move": "italy",
+     "to": [
+      6.8,
+      -17.2
+     ],
+     "style": "slide",
+     "block": false,
+     "dur": 1.3
+    },
+    {
+     "lift": "italy",
+     "h": 0.9,
+     "dur": 1.3
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       13.0,
+       2.6,
+       -9.0
+      ],
+      "look": [
+       6.5,
+       1.2,
+       -17.5
+      ],
+      "fov": 50
+     }
+    },
+    {
+     "say": "italy",
+     "text": "HAY BALE! HAY BALE!",
+     "emo": "shock",
+     "to": "uk",
+     "delivery": "shout",
+     "cam": "keep"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "scene_opt": {
+      "crashAt": 0.05
+     }
+    },
+    {
+     "gear_off": "italy"
+    },
+    {
+     "sfx": "hit",
+     "vol": 1.0
+    },
+    {
+     "sfx": "boing",
+     "vol": 0.5,
+     "at": 0.15
+    },
+    {
+     "shake": 0.35,
+     "dur": 0.5
+    },
+    {
+     "music": "off"
+    },
+    {
+     "move": "italy",
+     "to": [
+      6.0,
+      -16.0
+     ],
+     "style": "slide",
+     "block": false,
+     "at": 0.1,
+     "dur": 0.5
+    },
+    {
+     "lift": "italy",
+     "h": 0.0,
+     "dur": 0.5
+    },
+    {
+     "spin": "italy",
+     "turns": 1.0,
+     "dur": 0.6
+    },
+    {
+     "wait": 1.2
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "music": "comedy",
+     "vol": 0.85
+    },
+    {
+     "move": "spain",
+     "to": [
+      4.8,
+      -14.8
+     ],
+     "style": "run",
+     "block": false
+    },
+    {
+     "move": "greece",
+     "to": [
+      3.4,
+      -14.6
+     ],
+     "style": "run",
+     "block": false,
+     "at": 0.2
+    },
+    {
+     "move": "usa",
+     "to": [
+      7.4,
+      -14.4
+     ],
+     "style": "run",
+     "block": false,
+     "at": 0.1
+    },
+    {
+     "move": "uk",
+     "to": [
+      8.8,
+      -14.8
+     ],
+     "style": "run",
+     "block": false,
+     "at": 0.3
+    },
+    {
+     "move": "france",
+     "to": [
+      2.0,
+      -15.0
+     ],
+     "style": "run",
+     "block": false,
+     "at": 0.25
+    },
+    {
+     "wait": 1.6
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "look": {
+      "france": "italy",
+      "greece": "italy",
+      "spain": "italy",
+      "usa": "italy",
+      "uk": "italy"
+     }
+    },
+    {
+     "emo": {
+      "spain": "worried"
+     }
+    },
+    {
+     "say": "spain",
+     "text": "Italy! Are you okay?!",
+     "emo": "worried",
+     "to": "italy",
+     "delivery": "shout",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "italy": "smug"
+     }
+    },
+    {
+     "say": "italy",
+     "text": "Perfect landing. I planned it.",
+     "emo": "smug",
+     "to": "spain",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "usa": "happy"
+     }
+    },
+    {
+     "say": "usa",
+     "text": "Okay... that was actually awesome.",
+     "emo": "happy",
+     "to": "italy",
+     "cam": "cu"
+    },
+    {
+     "hop": "usa",
+     "h": 0.35,
+     "dur": 0.4,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "wait": 0.3
+  },
+  {
+   "scene": "pizzeria",
+   "opts": {},
+   "place": {
+    "france": [
+     -4.2,
+     2.2
+    ],
+    "italy": [
+     -2.4,
+     2.2
+    ],
+    "usa": [
+     -0.6,
+     2.2
+    ],
+    "spain": [
+     1.2,
+     2.2
+    ],
+    "greece": [
+     3.0,
+     2.2
+    ],
+    "uk": [
+     4.6,
+     2.2
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     4.0,
+     4.0,
+     14.0
+    ],
+    "look": [
+     -2.0,
+     3.0,
+     -14.0
+    ],
+    "fov": 50,
+    "to_pos": [
+     1.5,
+     1.4,
+     8.0
+    ],
+    "to_look": [
+     -1.0,
+     1.0,
+     0.0
+    ],
+    "hold": 3.8
+   }
+  },
+  {
+   "music": "joy",
+   "vol": 0.85
+  },
+  {
+   "amb": "island_day",
+   "vol": 0.3
+  },
+  {
+   "year": "1889",
+   "sub": "NAPLES",
+   "dur": 4.5
+  },
+  {
+   "emo": {
+    "italy": "happy",
+    "france": "happy",
+    "greece": "happy",
+    "spain": "happy",
+    "usa": "happy",
+    "uk": "happy"
+   }
+  },
+  {
+   "look": {
+    "france": "italy",
+    "greece": "italy",
+    "spain": "italy",
+    "usa": "italy",
+    "uk": "italy"
+   }
+  },
+  {
+   "look": {
+    "italy": "usa"
+   }
+  },
+  {
+   "wait": 3.2
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "pz",
+      "kind": "pizza",
+      "on": "italy",
+      "off": [
+       0.8,
+       0.25
+      ],
+      "size": 0.75
+     },
+     "dur": 60.0
+    },
+    {
+     "sfx": "chime",
+     "vol": 0.5
+    },
+    {
+     "say": "italy",
+     "text": "Last chapter. Pizza! Born in Naples!",
+     "emo": "happy",
+     "to": "usa",
+     "delivery": "shout",
+     "cam": "low"
+    },
+    {
+     "hop": "italy",
+     "h": 0.4,
+     "dur": 0.4,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "say": "italy",
+   "text": "The story says: 1889, a pizza for a queen.",
+   "emo": "love",
+   "to": "usa",
+   "cam": "cu"
+  },
+  {
+   "say": "italy",
+   "text": "Red, white, green. Like my flag!",
+   "emo": "happy",
+   "to": "spain",
+   "cam": "two"
+  },
+  {
+   "say": "usa",
+   "text": "Cool. I made it bigger!",
+   "emo": "smug",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "italy": "angry"
+     }
+    },
+    {
+     "say": "italy",
+     "text": "So? I win! I invented everything!",
+     "emo": "smug",
+     "to": "spain",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "italy",
+     "h": 0.45,
+     "dur": 0.4,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "music": "heart",
+     "vol": 0.85
+    },
+    {
+     "say": "spain",
+     "text": "Italy... where did tomatoes come from?",
+     "emo": "normal",
+     "to": "italy",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "italy": "worried"
+     }
+    },
+    {
+     "say": "italy",
+     "text": "Tomatoes? From... uh...",
+     "emo": "worried",
+     "to": "spain",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "say": "spain",
+   "text": "From the Americas. Ships brought them to Europe.",
+   "emo": "happy",
+   "to": "italy",
+   "cam": "two"
+  },
+  {
+   "say": "greece",
+   "text": "And the first flat bread? Many old lands made it.",
+   "emo": "normal",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "italy": "sad"
+     }
+    },
+    {
+     "say": "italy",
+     "text": "So my pizza... needed the whole world?",
+     "emo": "sad",
+     "to": "greece",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "say": "greece",
+   "text": "Everybody learns from everybody, my friend.",
+   "emo": "love",
+   "to": "italy",
+   "cam": "two"
+  },
+  {
+   "say": "italy",
+   "text": "Then... I lost the bet.",
+   "emo": "sad",
+   "to": "greece",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "italy": "love"
+     }
+    },
+    {
+     "say": "italy",
+     "text": "Thank you, Greece. For your ideas.",
+     "emo": "love",
+     "to": "greece",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "greece": "shock",
+      "usa": "shock",
+      "france": "shock",
+      "uk": "surprised"
+     }
+    },
+    {
+     "say": "greece",
+     "text": "Did Italy just say thank you?!",
+     "emo": "shock",
+     "to": "uk",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "greece",
+     "h": 0.4,
+     "dur": 0.4,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "music": "triumph",
+     "vol": 0.9
+    },
+    {
+     "emo": {
+      "italy": "happy",
+      "france": "happy",
+      "greece": "happy",
+      "spain": "happy",
+      "usa": "happy",
+      "uk": "happy"
+     }
+    },
+    {
+     "say": "italy",
+     "text": "Pizza for everybody! Forever! I'm a man of my word.",
+     "emo": "happy",
+     "to": "usa",
+     "delivery": "shout",
+     "cam": "low"
+    },
+    {
+     "hop": "france",
+     "h": 0.4,
+     "dur": 0.45,
+     "at": 0.0
+    },
+    {
+     "hop": "greece",
+     "h": 0.4,
+     "dur": 0.45,
+     "at": 0.25
+    },
+    {
+     "hop": "spain",
+     "h": 0.4,
+     "dur": 0.45,
+     "at": 0.5
+    },
+    {
+     "hop": "usa",
+     "h": 0.4,
+     "dur": 0.45,
+     "at": 0.75
+    },
+    {
+     "hop": "uk",
+     "h": 0.4,
+     "dur": 0.45,
+     "at": 1.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "usa": "smug"
+     }
+    },
+    {
+     "say": "usa",
+     "text": "Okay... Italy is the best.",
+     "emo": "smug",
+     "to": "italy",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "say": "uk",
+   "text": "Quietly, though.",
+   "emo": "smug",
+   "to": "usa",
+   "delivery": "whisper",
+   "cam": "cu"
+  },
+  {
+   "say": "france",
+   "text": "...The best at pizza. Only pizza.",
+   "emo": "smug",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "wait": 0.4
+  },
+  {
+   "together": [
+    {
+     "music": "mystery",
+     "vol": 0.85
+    },
+    {
+     "year": "TODAY",
+     "sub": "WHO IS NEXT?",
+     "dur": 4.0
+    },
+    {
+     "move": "greece",
+     "to": [
+      -1.0,
+      3.4
+     ],
+     "style": "walk",
+     "block": false
+    },
+    {
+     "emo": {
+      "greece": "smug"
+     }
+    },
+    {
+     "look": {
+      "italy": "greece",
+      "france": "greece",
+      "spain": "greece",
+      "usa": "greece",
+      "uk": "greece"
+     }
+    },
+    {
+     "wait": 1.0
+    }
+   ]
+  },
+  {
+   "say": "greece",
+   "text": "Nice story, Italy. Now... my turn.",
+   "emo": "smug",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "italy": "surprised",
+      "france": "surprised",
+      "spain": "surprised",
+      "usa": "surprised",
+      "uk": "surprised"
+     }
+    },
+    {
+     "say": "greece",
+     "text": "I am older than all of you.",
+     "emo": "smug",
+     "to": "italy",
+     "cam": "low"
+    }
+   ]
+  },
+  {
+   "say": "italy",
+   "text": "How much older?",
+   "emo": "worried",
+   "to": "greece",
+   "cam": "cu"
+  },
+  {
+   "say": "greece",
+   "text": "Get some pizza. It's a long story.",
+   "emo": "smug",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0.0,
+       2.0,
+       9.0
+      ],
+      "look": [
+       0.0,
+       1.0,
+       0.0
+      ],
+      "fov": 50,
+      "to_pos": [
+       0.0,
+       6.0,
+       16.0
+      ],
+      "to_look": [
+       0.0,
+       2.0,
+       -6.0
+      ],
+      "hold": 3.0
+     }
+    },
+    {
+     "wait": 2.4
+    }
+   ]
+  },
+  {
+   "card": "WHO SHOULD TELL THEIR HISTORY NEXT?",
+   "dur": 3.2
+  }
+ ]
+}

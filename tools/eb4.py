@@ -180,6 +180,8 @@ class Episode:
     def step(self, st, t):
         if "together" in st:
             return max([0.0] + [self.step(s, t) for s in st["together"]])
+        if "at" in st and any(k in st for k in ("move", "move_by", "lift", "spin", "shake", "scene_opt", "gear", "gear_off", "flash")):   # EP54: delayed step
+            at = float(st["at"]); return at + self.step({k: v for k, v in st.items() if k != "at"}, t + at)
         if "scene" in st:
             self.scenes.append({"t": t, "world": st["scene"], "opts": dict(st.get("opts", {}))})
             keep = set(st.get("keep", [])) | set(st.get("place", {}))
@@ -316,6 +318,14 @@ class Episode:
         if "hide" in st or "show" in st:
             name = st.get("hide") or st.get("show")
             self.chars[name]["present"].set(t + float(st.get("at", 0.0)), "show" in st)
+            return 0.0
+        if "year" in st:          # EP54: history-map year badge (top-left), {"year": "753 BC", "sub": "ROME", "dur": s}
+            self.years = getattr(self, "years", []); self.years.append((t, t + float(st.get("dur", 4.5)), st["year"], st.get("sub", ""))); return 0.0
+        if "gear" in st:          # EP54: 3D gear riding on a ball (Leonardo glider), {"gear": name, "kind": "glider", "dur": s}
+            self.gears = getattr(self, "gears", []); self.gears.append((t, t + float(st.get("dur", 1e9)), st["gear"], st.get("kind", "glider"))); return 0.0
+        if "gear_off" in st:
+            for i, g in enumerate(getattr(self, "gears", [])):
+                if g[2] == st["gear_off"] and g[0] <= t < g[1]: self.gears[i] = (g[0], t, g[2], g[3])
             return 0.0
         if "card" in st:          # end title over black
             d = float(st.get("dur", 3.0)); self.cards.append((t, t + d, st["card"])); self.blacks.append((t, t + d))
@@ -749,6 +759,8 @@ def main():
           "shakes": [[int((s0 - t0) * ep.fps), int((s1 - t0) * ep.fps), amp] for (s0, s1, amp) in ep.shakes if s1 > t0 and s0 < t1],
           "flashes": [[int((s0 - t0) * ep.fps), int((s1 - t0) * ep.fps)] for (s0, s1) in ep.flashes if s1 > t0 and s0 < t1],
           "cards": [[int((s0 - t0) * ep.fps), int((s1 - t0) * ep.fps), txt] for (s0, s1, txt) in ep.cards if s1 > t0 and s0 < t1],
+          "years": [[int((s0 - t0) * ep.fps), int((s1 - t0) * ep.fps), y, sub] for (s0, s1, y, sub) in getattr(ep, "years", []) if s1 > t0 and s0 < t1],
+          "gears": [[int((s0 - t0) * ep.fps), int((s1 - t0) * ep.fps), nm, k] for (s0, s1, nm, k) in getattr(ep, "gears", []) if s1 > t0 and s0 < t1],
           "props": props, "hud": [[int(round((h0 - t0) * ep.fps)), k, c - max(0.0, t0 - h0) * r, r] for (h0, k, c, r) in ep.huds if h0 < t1],
           "black": [[int((s0 - t0) * ep.fps), int((s1 - t0) * ep.fps)] for (s0, s1) in ep.blacks if s1 > t0 and s0 < t1]}
     json.dump(tl, open(os.path.join(a.out, "timeline.json"), "w"), separators=(",", ":"))

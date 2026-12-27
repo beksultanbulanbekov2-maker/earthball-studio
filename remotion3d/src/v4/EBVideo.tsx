@@ -35,6 +35,7 @@ export type TL = {
   shakes?: [number, number, number][]; flashes?: [number, number][];
   props?: { id: string; kind: string; text?: string; tr: (number[] | null)[] }[];   // tr per frame: x y z size
   black?: [number, number][]; cards?: [number, number, string][];
+  years?: [number, number, string, string][]; gears?: [number, number, string, string][];   // EP54
   hud?: [number, number, number, number][];          // EP53: [frame, tickets (-1 hides), clock seconds, rate]
 };
 
@@ -93,10 +94,10 @@ const World: React.FC<{ name: string; t: number; opts: any }> = ({ name, t, opts
   if (name === "throne") return <Throne t={t} lite={LITE} {...o} />;
   if (name === "harbor") return <Harbor t={t} lite={LITE} {...o} />;
   if (name === "rome") return <Rome2 t={t} {...o} />;
-  if (name === "venice") return <Venice t={t} />;
-  if (name === "pizzeria") return <Pizzeria t={t} />;
-  if (name === "pisa") return <Pisa t={t} />;
-  if (name === "tuscany") return <Tuscany t={t} />;
+  if (name === "venice") return <Venice t={t} {...o} />;
+  if (name === "pizzeria") return <Pizzeria t={t} {...o} />;
+  if (name === "pisa") return <Pisa t={t} {...o} />;
+  if (name === "tuscany") return <Tuscany t={t} {...o} />;
   if (name === "island") return <Island t={t} lite={LITE} {...o} />;
   if (name === "runway") return <Runway t={t} lite={LITE} {...o} />;
   return <AirportHall t={t} lite={LITE} {...o} />;
@@ -148,6 +149,47 @@ const Hud: React.FC<{ tl: TL; f: number }> = ({ tl, f }) => {
   );
 };
 
+// EP54: history-map year badge (top-left): big year + place, slides in, holds, fades
+const YearBadge: React.FC<{ tl: TL; f: number }> = ({ tl, f }) => {
+  const y = (tl.years || []).find(([a, b]) => f >= a && f < b); if (!y) return null;
+  const k = (f - y[0]) / tl.fps, left = (y[1] - f) / tl.fps;
+  const a = Math.min(1, k / 0.35, left / 0.4); const sx = -60 * (1 - Math.min(1, k / 0.35)) ** 2;
+  return (
+    <div style={{ position: "absolute", left: 46 + sx, top: 38, opacity: a, fontFamily: "Inter, Arial, sans-serif", fontWeight: 900, display: "flex", flexDirection: "column",
+      padding: "10px 30px 14px", borderRadius: 20, background: "linear-gradient(180deg, rgba(250,236,200,0.94), rgba(232,206,150,0.94))", border: "6px solid #1a1206", boxShadow: "0 8px 0 rgba(0,0,0,0.35)" }}>
+      <div style={{ fontSize: 70, lineHeight: 1.0, color: "#c0262e", WebkitTextStroke: "3px #1a1206", letterSpacing: 1 }}>{y[2]}</div>
+      {y[3] ? <div style={{ fontSize: 34, color: "#1a1206", letterSpacing: 6, marginTop: 4 }}>{y[3]}</div> : null}
+    </div>
+  );
+};
+// EP54: Leonardo-style flying machine riding on a ball: wooden spine, two ribbed canvas wings that flap
+const glMat = { wood: new THREE.MeshStandardMaterial({ color: "#7a4e2a", roughness: 0.8 }), cloth: new THREE.MeshStandardMaterial({ color: "#efe0b8", roughness: 0.9, side: THREE.DoubleSide }),
+  ink: new THREE.MeshBasicMaterial({ color: "#1a1206", side: THREE.BackSide }) };
+const Glider: React.FC<{ x: number; y: number; z: number; r: number; turn: number; t: number }> = ({ x, y, z, r, turn, t }) => {
+  const flap = Math.sin(t * 9) * 0.22;
+  const B = (p: [number, number, number], sz: [number, number, number], m: THREE.Material, rot: [number, number, number] = [0, 0, 0], ink = 0.03) => (
+    <group position={p} rotation={rot}><mesh material={m} castShadow><boxGeometry args={sz} /></mesh>
+      <mesh material={glMat.ink}><boxGeometry args={[sz[0] + ink, sz[1] + ink, sz[2] + ink]} /></mesh></group>);
+  const wing = (side: number) => (
+    <group rotation={[0, 0, side * (0.32 + flap)]}>
+      {B([side * 1.05, 0, 0], [1.9, 0.03, 1.15], glMat.cloth)}
+      {B([side * 2.25, 0, -0.12], [0.75, 0.03, 0.75], glMat.cloth, [0, side * 0.35, 0])}
+      {[-0.5, 0, 0.5].map((zz) => <React.Fragment key={zz}>{B([side * 1.2, 0.04, zz], [2.3, 0.05, 0.05], glMat.wood, [0, side * zz * 0.25, 0], 0.02)}</React.Fragment>)}
+      {B([side * 1.1, 0.04, 0.6], [2.2, 0.06, 0.06], glMat.wood, [0, 0, 0], 0.02)}
+    </group>);
+  const top = y + r + 0.32;
+  return (
+    <group position={[x, 0, z]} rotation={[0, turn, 0]}>
+      <group position={[0, top, 0]} rotation={[0.38, 0, 0]}>
+        {wing(1)}{wing(-1)}
+        {B([0, 0.02, 0], [0.1, 0.1, 1.9], glMat.wood)}
+        {B([0, 0.06, -1.05], [0.9, 0.03, 0.45], glMat.cloth)}
+      </group>
+      {[-0.32, 0.32].map((sx) => <React.Fragment key={sx}>{B([sx, top - 0.3, 0], [0.05, 0.6, 0.05], glMat.wood, [0, 0, sx * 0.4], 0.02)}</React.Fragment>)}
+    </group>
+  );
+};
+
 export const EBVideo: React.FC = () => {
   const frame = useCurrentFrame();
   const { width, height, fps } = useVideoConfig();
@@ -182,6 +224,7 @@ export const EBVideo: React.FC = () => {
         <Cam c={c} shake={shake} t={t} />
         {DBG.includes("noworld") ? null : <World name={sc.world} t={(f - sc.f0) / fps} opts={so} />}
         {DBG.includes("noballs") ? null : balls}
+        {(tl.gears || []).filter(([a, b]) => f >= a && f < b).map(([a, b, nm]) => { const v = tl.st[nm]?.[f]; return v ? <Glider key={nm + a} x={v[0]} y={v[1]} z={v[2]} r={v[6]} turn={v[3]} t={t} /> : null; })}
         {(tl.props || []).map((p) => { const v = p.tr[f]; return v ? <Prop key={p.id} p={{ id: p.id, kind: p.kind, text: p.text, x: v[0], y: v[1], z: v[2], s: v[3], rot: 0, t }} /> : null; })}
         {LITE ? null : (
           <EffectComposer multisampling={4}>
@@ -199,6 +242,7 @@ export const EBVideo: React.FC = () => {
         <div style={{ fontFamily: "Inter, Arial, sans-serif", fontWeight: 900, fontSize: 104, color: "#ffd23a", WebkitTextStroke: "14px #000", paintOrder: "stroke fill",
           textAlign: "center", opacity: Math.min(1, (f - card[0]) / 18), transform: `scale(${1 + 0.03 * Math.min(1, (f - card[0]) / 60)})` }}>{card[2]}</div></AbsoluteFill> : null}
       <Hud tl={tl} f={f} />
+      <YearBadge tl={tl} f={f} />
       {IP.nocaps ? null : <Caption tl={tl} f={f} />}
       <Audio src={staticFile("v4/mix.wav")} />
     </AbsoluteFill>
