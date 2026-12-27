@@ -14,7 +14,10 @@ const tex = (key: string, w: number, h: number, draw: (g: CanvasRenderingContext
   TC.set(k, t); return t;
 };
 const MC = new Map<string, THREE.Material>();
-const T = (key: string, p: any) => { let m = MC.get(key); if (!m) { m = new THREE.MeshToonMaterial({ gradientMap: TOON_GRAD, ...p }); MC.set(key, m); } return m; };
+// paint mode (owner 2026-12-27: "yours looks cartoony"): smooth airbrushed shading instead of flat toon bands
+export const HSTYLE = { paint: false };
+const T = (key: string, p: any) => { const k = key + (HSTYLE.paint ? "|p" : ""); let m = MC.get(k);
+  if (!m) { m = HSTYLE.paint ? new THREE.MeshStandardMaterial({ roughness: 0.72, metalness: 0.0, ...p }) : new THREE.MeshToonMaterial({ gradientMap: TOON_GRAD, ...p }); MC.set(k, m); } return m; };
 const B = (key: string, p: any) => { let m = MC.get(key); if (!m) { m = new THREE.MeshBasicMaterial(p); MC.set(key, m); } return m; };
 const INK = "#1c1410";
 const rnd = (s: number) => { let x = s; return () => (x = (x * 16807) % 2147483647) / 2147483647; };
@@ -212,11 +215,15 @@ const Bollard: React.FC<{ p: [number, number, number] }> = ({ p }) => (
   </group>
 );
 
-export const Harbor: React.FC<{ t: number; lite?: boolean; sunX?: number; sunY?: number; rays?: number; burst?: [number, number, number, number] }> = ({ t, sunX = 14, sunY = 16, rays = 1, burst }) => {
+export const Harbor: React.FC<{ t: number; lite?: boolean; sunX?: number; sunY?: number; rays?: number; burst?: [number, number, number, number]; illu?: any }> = ({ t, sunX = 14, sunY = 16, rays = 1, burst, illu }) => {
+  HSTYLE.paint = illu === "paint";
+  const P = HSTYLE.paint;
   return (
     <group>
       <hemisphereLight args={["#d4e4ee", "#4a4038", 0.85]} />
-      <directionalLight position={[sunX, sunY, 6]} intensity={2.4} color="#fff6e6" />
+      <directionalLight position={[sunX, sunY, 6]} intensity={P ? 2.9 : 2.4} color="#fff6e6" castShadow={P} shadow-mapSize-width={2048} shadow-mapSize-height={2048}
+        shadow-camera-left={-14} shadow-camera-right={14} shadow-camera-top={14} shadow-camera-bottom={-14} shadow-camera-near={1} shadow-camera-far={80} shadow-bias={-0.0004} shadow-radius={6} />
+      {P ? <directionalLight position={[-6, 5, -12]} intensity={1.1} color="#bcd8ff" /> : null}
       <directionalLight position={[-12, 6, 10]} intensity={0.5} color="#a8c4d6" />
       {/* sky + sun */}
       <mesh material={B("sky", { map: skyTex(), side: THREE.BackSide, fog: false })} rotation={[0, 1.2, 0]}><sphereGeometry args={[380, 48, 24]} /></mesh>
@@ -231,7 +238,7 @@ export const Harbor: React.FC<{ t: number; lite?: boolean; sunX?: number; sunY?:
         material={B("foam", { color: "#e8f4f2", transparent: true, opacity: 0.75 })}><circleGeometry args={[0.25 + (i % 3) * 0.12, 12]} /></mesh>)}
       <Ferry t={t} />
       {/* the pier */}
-      <mesh position={[4.5, -0.18, 0.5]} material={[T("dside", { map: woodSide() }), T("dside", { map: woodSide() }), T("dtop", { map: planks() }), T("dside", { map: woodSide() }), T("dside", { map: woodSide() }), T("dside", { map: woodSide() })]}>
+      <mesh receiveShadow position={[4.5, -0.18, 0.5]} material={[T("dside", { map: woodSide() }), T("dside", { map: woodSide() }), T("dtop", { map: planks() }), T("dside", { map: woodSide() }), T("dside", { map: woodSide() }), T("dside", { map: woodSide() })]}>
         <boxGeometry args={[17, 0.36, 9]} /></mesh>
       <mesh position={[4.5, -0.18, 0.5]} material={B("inkb", { color: INK, side: THREE.BackSide })} scale={[1.004, 1.15, 1.006]}><boxGeometry args={[17, 0.36, 9]} /></mesh>
       {[-3.6, -0.8, 2.0, 4.8, 7.6, 10.4].map((x) => <Cyl key={x} p={[x, -0.9, -4.1]} r={0.2} h={1.4} m={T("pile", { color: "#5a3a22" })} />)}
