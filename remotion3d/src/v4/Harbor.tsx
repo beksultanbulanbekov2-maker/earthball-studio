@@ -23,16 +23,16 @@ const rnd = (s: number) => { let x = s; return () => (x = (x * 16807) % 21474836
 const planks = () => tex("planks", 1024, 1024, (g, w, h) => {
   const R = rnd(7); const n = 8, pw = w / n;
   for (let i = 0; i < n; i++) {
-    const base = [[150, 98, 58], [138, 88, 52], [160, 108, 64], [128, 82, 48]][i % 4];
+    const base = [[168, 138, 108], [154, 124, 96], [178, 148, 116], [146, 116, 90]][i % 4];
     g.fillStyle = `rgb(${base[0]},${base[1]},${base[2]})`; g.fillRect(i * pw, 0, pw, h);
     // grain strokes
     for (let k = 0; k < 26; k++) {
-      g.strokeStyle = `rgba(${70 + R() * 30},${40 + R() * 20},${20},${0.25 + R() * 0.3})`; g.lineWidth = 1 + R() * 2.2;
+      g.strokeStyle = `rgba(${80 + R() * 20},${62 + R() * 16},${48},${0.3 + R() * 0.3})`; g.lineWidth = 1 + R() * 2.2;
       const x0 = i * pw + R() * pw; g.beginPath(); g.moveTo(x0, 0);
       for (let y = 0; y <= h; y += 64) g.lineTo(x0 + Math.sin(y * 0.01 + k) * (3 + R() * 5), y); g.stroke();
     }
     // light top edge + ink gap
-    g.fillStyle = "rgba(255,220,170,0.22)"; g.fillRect(i * pw + 4, 0, 6, h);
+    g.fillStyle = "rgba(235,225,205,0.3)"; g.fillRect(i * pw + 4, 0, 8, h);
     g.fillStyle = INK; g.fillRect(i * pw - 3, 0, 6, h);
     // plank ends + nails
     const cut = R() * h; g.fillRect(i * pw, cut - 3, pw, 6);
@@ -43,43 +43,43 @@ const planks = () => tex("planks", 1024, 1024, (g, w, h) => {
   }
 }, [3, 3]);
 const woodSide = () => tex("woodside", 512, 128, (g, w, h) => {
-  g.fillStyle = "#6e4528"; g.fillRect(0, 0, w, h); g.fillStyle = "#57351e"; g.fillRect(0, h * 0.55, w, h * 0.45);
+  g.fillStyle = "#6b5440"; g.fillRect(0, 0, w, h); g.fillStyle = "#54412f"; g.fillRect(0, h * 0.55, w, h * 0.45);
   g.fillStyle = INK; g.fillRect(0, 0, w, 6); for (let x = 0; x < w; x += 128) g.fillRect(x, 0, 5, h);
 }, [6, 1]);
 const seaTex = () => tex("sea", 1024, 1024, (g, w, h) => {
-  const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#3f8fa0"); gr.addColorStop(1, "#2c6f86"); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, "#2f6378"); gr.addColorStop(1, "#1f4a5e"); g.fillStyle = gr; g.fillRect(0, 0, w, h);
   const R = rnd(3);
   for (let i = 0; i < 520; i++) {                   // painted wave strokes: dark troughs + light crests
     const x = R() * w, y = R() * h, l = 20 + R() * 70;
-    g.strokeStyle = R() > 0.45 ? `rgba(18,60,80,${0.35 + R() * 0.3})` : `rgba(190,235,240,${0.35 + R() * 0.45})`;
+    g.strokeStyle = R() > 0.45 ? `rgba(12,36,52,${0.4 + R() * 0.3})` : `rgba(215,238,240,${0.45 + R() * 0.45})`;
     g.lineWidth = 2 + R() * 4; g.lineCap = "round"; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + l / 2, y - 6 - R() * 6, x + l, y); g.stroke();
   }
 }, [26, 26]);
-const skyTex = () => tex("sky", 1024, 512, (g, w, h) => {
+const skyTex = () => tex("sky", 2048, 1024, (g, w, h) => {
   const gr = g.createLinearGradient(0, 0, 0, h * 0.5);
-  gr.addColorStop(0, "#3c5568"); gr.addColorStop(0.55, "#7f96a2"); gr.addColorStop(1, "#d8d6c8");
-  g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = "#cfd2c6"; g.fillRect(0, h * 0.5, w, h * 0.5);
+  gr.addColorStop(0, "#3a5568"); gr.addColorStop(0.55, "#7d97a5"); gr.addColorStop(1, "#c3d0d0");
+  g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = "#c3d0d0"; g.fillRect(0, h * 0.5, w, h * 0.5);
   const R = rnd(11);
   const cloud = (cx: number, cy: number, s: number, dark: number) => {   // painted cumulus: shadow base, mid body, lit tops
     const pts = Array.from({ length: 11 }, () => [cx + (R() - 0.5) * s * 3.2, cy + (R() - 0.7) * s * 0.5, s * (0.3 + R() * 0.35)]);
     const sh = (v: number) => Math.round(v);
     const base = [sh(118 - dark * 40), sh(132 - dark * 40), sh(142 - dark * 38)], mid = [sh(178 - dark * 55), sh(184 - dark * 52), sh(184 - dark * 48)], top = [sh(240 - dark * 60), sh(236 - dark * 60), sh(222 - dark * 58)];
-    g.filter = "blur(2px)";
-    for (const [x, y, r] of pts) { g.fillStyle = `rgb(${base})`; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
-    g.fillRect(cx - s * 1.9, cy - s * 0.05, s * 3.8, s * 0.35);
-    for (const [x, y, r] of pts) { g.fillStyle = `rgb(${mid})`; g.beginPath(); g.arc(x - r * 0.05, y - r * 0.2, r * 0.82, 0, 7); g.fill(); }
-    g.filter = "blur(3px)";
-    for (const [x, y, r] of pts) { g.fillStyle = `rgba(${top},0.9)`; g.beginPath(); g.arc(x - r * 0.12, y - r * 0.42, r * 0.52, 0, 7); g.fill(); }
+    
+    const blob = (x: number, y: number, r: number, c: number[], al: number) => { const q = g.createRadialGradient(x, y, r * 0.6, x, y, r);
+      q.addColorStop(0, `rgba(${c},${al})`); q.addColorStop(1, `rgba(${c},0)`); g.fillStyle = q; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+    for (const [x, y, r] of pts) blob(x, y, r, base, 1);
+    for (const [x, y, r] of pts) blob(x - r * 0.05, y - r * 0.2, r * 0.82, mid, 0.95);
+    for (const [x, y, r] of pts) blob(x - r * 0.12, y - r * 0.42, r * 0.52, top, 0.85);
     g.filter = "none";
   };
-  for (let i = 0; i < 16; i++) cloud(R() * w, h * (0.12 + R() * 0.22), 30 + R() * 35, R() * 0.9);
-  for (let i = 0; i < 14; i++) cloud(R() * w, h * (0.4 + R() * 0.07), 13 + R() * 15, 0.1 + R() * 0.3);
+  for (let i = 0; i < 16; i++) cloud(R() * w, h * (0.12 + R() * 0.22), 60 + R() * 70, R() * 0.9);
+  for (let i = 0; i < 14; i++) cloud(R() * w, h * (0.4 + R() * 0.07), 26 + R() * 30, 0.1 + R() * 0.3);
 });
 const raysTex = () => tex("rays", 1024, 1024, (g, w, h) => {
   g.translate(w / 2, h / 2); const R = rnd(5);
   for (let i = 0; i < 26; i++) {
     const a = (i / 26) * Math.PI * 2 + R() * 0.1, sw = 0.03 + R() * 0.05;
-    const gr = g.createRadialGradient(0, 0, 0, 0, 0, w / 2); gr.addColorStop(0, "rgba(255,240,190,0.55)"); gr.addColorStop(1, "rgba(255,240,190,0)");
+    const gr = g.createRadialGradient(0, 0, 0, 0, 0, w / 2); gr.addColorStop(0, "rgba(255,248,220,0.5)"); gr.addColorStop(1, "rgba(255,248,220,0)");
     g.fillStyle = gr; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, w / 2, a, a + sw); g.closePath(); g.fill();
   }
   const c = g.createRadialGradient(0, 0, 0, 0, 0, w * 0.3); c.addColorStop(0, "rgba(255,250,225,1)"); c.addColorStop(0.25, "rgba(255,235,170,0.8)"); c.addColorStop(1, "rgba(255,220,150,0)");
@@ -100,7 +100,7 @@ const winTex = (key: string, cols: number, rows: number, bg: string, big = false
 });
 const hullTex = () => tex("hull", 2048, 512, (g, w, h) => {
   g.fillStyle = "#f1efe8"; g.fillRect(0, 0, w, h * 0.5);
-  g.fillStyle = "#c33a36"; g.fillRect(0, h * 0.5, w, h * 0.5);
+  g.fillStyle = "#b5322f"; g.fillRect(0, h * 0.5, w, h * 0.5);
   g.fillStyle = "#8f2522"; g.fillRect(0, h * 0.85, w, h * 0.15);
   g.fillStyle = INK; g.fillRect(0, h * 0.49, w, 8); g.fillRect(0, 0, w, 10);
   for (let x = 160; x < w - 120; x += 120) {         // portholes
@@ -147,16 +147,16 @@ const HULL_GEO = (() => {                       // top-down hull outline with a 
 
 const Ferry: React.FC<{ t: number }> = ({ t }) => {
   const white = T("fw", { color: "#f2f0ea" });
-  const red = T("fr", { color: "#c73b35" });
+  const red = T("fr", { color: "#b8342f" });
   const black = T("fk", { color: "#1e1e22" });
   const deckM = (k: string, cols: number, rows: number) => [T("ws" + k, { map: winTex(k, cols, rows, "#f2f0ea") }), T("ws" + k, { map: winTex(k, cols, rows, "#f2f0ea") }), white, white, T("ws" + k, { map: winTex(k, cols, rows, "#f2f0ea") }), T("ws" + k, { map: winTex(k, cols, rows, "#f2f0ea") })];
   const bob = Math.sin(t * 1.1) * 0.04;
   return (
-    <group position={[-7.6, -1.25 + bob, -7.4]} rotation={[0, 0.5, Math.sin(t * 0.8) * 0.006]}>
+    <group position={[-10.4, -1.25 + bob, -5.2]} rotation={[0, -0.5, Math.sin(t * 0.8) * 0.006]}>
       <mesh geometry={HULL_GEO} material={T("hull", { map: hullTex() })} />
       <mesh geometry={HULL_GEO} material={B("inkb", { color: INK, side: THREE.BackSide })} scale={[1.006, 1.004, 1.02]} />
       {/* main deck */}
-      <Box p={[0.2, 2.84, 0]} s={[13.6, 0.08, 3.2]} m={T("deck", { color: "#d9d2c2" })} />
+      <Box p={[-1.0, 2.84, 0]} s={[11.6, 0.08, 3.1]} m={T("deck", { color: "#d9d2c2" })} />
       {/* superstructure: 3 decks + bridge */}
       <Box p={[-0.6, 3.55, 0]} s={[9.4, 1.35, 2.9]} m={deckM("a", 14, 1)} />
       <Box p={[0.0, 4.75, 0]} s={[7.0, 1.05, 2.6]} m={deckM("b", 11, 1)} />
@@ -215,12 +215,12 @@ const Bollard: React.FC<{ p: [number, number, number] }> = ({ p }) => (
 export const Harbor: React.FC<{ t: number; lite?: boolean; sunX?: number; sunY?: number; rays?: number; burst?: [number, number, number, number] }> = ({ t, sunX = 14, sunY = 16, rays = 1, burst }) => {
   return (
     <group>
-      <hemisphereLight args={["#e9eef0", "#3d5560", 0.9]} />
-      <directionalLight position={[sunX, sunY, 6]} intensity={2.3} color="#fff1d6" />
+      <hemisphereLight args={["#d4e4ee", "#4a4038", 0.85]} />
+      <directionalLight position={[sunX, sunY, 6]} intensity={2.4} color="#fff6e6" />
       <directionalLight position={[-12, 6, 10]} intensity={0.5} color="#a8c4d6" />
       {/* sky + sun */}
       <mesh material={B("sky", { map: skyTex(), side: THREE.BackSide, fog: false })} rotation={[0, 1.2, 0]}><sphereGeometry args={[380, 48, 24]} /></mesh>
-      <mesh position={[sunX * 9, sunY * 7, -300]} material={B("rays", { map: raysTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.5 * rays, fog: false })}>
+      <mesh position={[sunX * 9, sunY * 7, -300]} material={B("rays", { map: raysTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.28 * rays, fog: false })}>
         <planeGeometry args={[300, 300]} /></mesh>
       {/* sea + far headland */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.9, -100]} material={T("sea", { map: seaTex() })}><planeGeometry args={[900, 700]} /></mesh>
@@ -244,8 +244,7 @@ export const Harbor: React.FC<{ t: number; lite?: boolean; sunX?: number; sunY?:
       <Post p={[5.2, 0, 4.2]} h={0.55} />
       <Bollard p={[-1.6, 0, -3.3]} /><Bollard p={[-2.2, 0, 3.0]} /><Bollard p={[3.0, 0, -3.5]} />
       {/* mooring ropes from the ferry to the bollards */}
-      <Rope a={[-1.6, 0.38, -3.3]} b={[-3.0, 2.0, -4.6]} sag={0.4} r={0.05} />
-      <Rope a={[3.0, 0.38, -3.5]} b={[1.6, 2.2, -2.6]} sag={0.35} r={0.05} />
+      <Rope a={[-1.6, 0.38, -3.3]} b={[-4.6, 1.6, -3.0]} sag={0.5} r={0.05} />
       {/* rope coil */}
       {[0, 1, 2].map((k) => <mesh key={k} position={[-2.6, 0.04 + k * 0.05, 1.6]} rotation={[-Math.PI / 2, 0, 0]} material={T("rope", { color: "#b58d55" })}><torusGeometry args={[0.32 - k * 0.07, 0.045, 8, 28]} /></mesh>)}
       {/* seagulls */}
@@ -253,9 +252,9 @@ export const Harbor: React.FC<{ t: number; lite?: boolean; sunX?: number; sunY?:
         <mesh key={i} position={[x + Math.sin(t * 0.6 + i) * 1.2, y + Math.sin(t * 2.2 + i) * 0.25, z]} material={B("gull", { map: gullTex(), transparent: true, depthWrite: false })} scale={[1.6, 0.8, 1]}>
           <planeGeometry args={[1, 1]} /></mesh>))}
       {/* golden burst behind the tickets */}
-      {burst ? <mesh position={[burst[0], burst[1], burst[2]]} material={B("burst", { map: raysTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.75 })}>
+      {burst ? <mesh position={[burst[0], burst[1], burst[2]]} material={B("burst", { map: raysTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.6, color: "#ffd98a" })}>
         <planeGeometry args={[burst[3], burst[3]]} /></mesh> : null}
-      <fog attach="fog" args={["#b9c6c6", 70, 360]} />
+      <fog attach="fog" args={["#a9bcc4", 90, 380]} />
     </group>
   );
 };

@@ -109,3 +109,4 @@
 - Brow direction: worried = INNER end (towards the nose) HIGH; angry = inner end low. Got it inverted first.
 - Canvas `filter: blur()` on a 2048 px sky made the still time out (33 s): paint skies at 1024x512.
 - When editing a test spec in a loop, re-assign every field you change (camera was silently left old once).
+- Style v2 (owner: "colours/contrast not like the picture"): sky blue-grey (not beige), deep teal sea with white caps, grey-brown weathered planks, neutral S-curve grade (the warm grade + sun haze made everything yellow), sun disc off, glow only behind the tickets, ferry in 3/4 view, tall golden tickets (`ticketv`). Compare side by side with the reference image after every change.

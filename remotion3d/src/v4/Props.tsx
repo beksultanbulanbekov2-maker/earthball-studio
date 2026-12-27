@@ -78,6 +78,23 @@ const DRAW: Record<string, (g: CanvasRenderingContext2D, S: number, text?: strin
     g.font = `900 ${S * 0.09}px Inter, Arial`; g.save(); g.translate(w * 0.36, 0); g.rotate(-Math.PI / 2); g.fillText("ADMIT 1", 0, 0); g.restore();
     g.restore();
   },
+  ticketv: (g, S) => {        // tall golden ticket (reference): scalloped edges, "TICKET" reading upwards, perforation
+    g.save(); g.translate(S / 2, S / 2); g.rotate(0.04);
+    const w = S * 0.4, h = S * 0.86; ink(g); g.lineWidth = S * 0.018;
+    const gr = g.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2); gr.addColorStop(0, "#fff0a8"); gr.addColorStop(0.45, "#f8c83c"); gr.addColorStop(1, "#d98d12");
+    g.fillStyle = gr; g.beginPath(); g.moveTo(-w / 2, -h / 2); g.lineTo(w / 2, -h / 2);
+    for (let i = 0; i < 6; i++) { const y0 = -h / 2 + (i + 0.5) * h / 6; g.lineTo(w / 2, y0 - h * 0.03); g.arc(w / 2, y0, h * 0.03, -Math.PI / 2, Math.PI / 2, true); }
+    g.lineTo(w / 2, h / 2); g.lineTo(-w / 2, h / 2);
+    for (let i = 5; i >= 0; i--) { const y0 = -h / 2 + (i + 0.5) * h / 6; g.lineTo(-w / 2, y0 + h * 0.03); g.arc(-w / 2, y0, h * 0.03, Math.PI / 2, -Math.PI / 2, true); }
+    g.closePath(); g.fill(); g.stroke();
+    g.strokeStyle = "rgba(140,80,0,0.8)"; g.lineWidth = S * 0.008; g.strokeRect(-w * 0.36, -h * 0.44, w * 0.72, h * 0.88);
+    g.setLineDash([S * 0.015, S * 0.015]); g.beginPath(); g.moveTo(-w * 0.42, -h * 0.3); g.lineTo(w * 0.42, -h * 0.3); g.stroke(); g.setLineDash([]);
+    g.fillStyle = "#6a3600"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.font = `800 ${S * 0.035}px Inter, Arial`; g.fillText("ADMISSION", 0, -h * 0.38);
+    g.save(); g.rotate(-Math.PI / 2); g.font = `900 ${S * 0.13}px Inter, Arial`; g.fillText("TICKET", -h * 0.06, 0); g.restore();
+    g.fillStyle = "rgba(255,255,255,0.45)"; g.fillRect(-w * 0.4, -h * 0.47, w * 0.12, h * 0.94);
+    g.restore();
+  },
   half: (g, S) => {
     g.save(); g.translate(S / 2, S / 2); g.rotate(0.2); const w = S * 0.46, h = S * 0.44; ink(g);
     g.fillStyle = "#ffc52e"; g.beginPath(); g.moveTo(-w / 2, -h / 2); g.lineTo(w / 2 - 6, -h / 2);

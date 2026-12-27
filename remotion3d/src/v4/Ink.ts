@@ -23,11 +23,12 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth,
   float e = smoothstep(0.035, 0.09, max(lap * 0.5, g));
   e *= 1.0 - smoothstep(60.0, 160.0, c);  // no lines on the far sky / sea horizon
   vec3 col = inputColor.rgb;
-  // warm golden grade: lift reds/yellows in the highlights, keep teal shadows
+  // neutral, crisp grade like the reference: S-curve contrast, a little more saturation, cool shadows
   float lum = dot(col, vec3(0.299, 0.587, 0.114));
-  col = mix(vec3(lum), col, 1.12);
-  col = mix(col, col * vec3(1.06, 1.0, 0.9), smoothstep(0.35, 0.95, lum));
-  col = mix(col, col * vec3(0.92, 1.0, 1.06), 1.0 - smoothstep(0.05, 0.45, lum));
+  col = mix(vec3(lum), col, 1.15);
+  col = clamp(col, 0.0, 1.0);
+  col = col * col * (3.0 - 2.0 * col) * 0.45 + col * 0.55;
+  col = mix(col, col * vec3(0.93, 0.99, 1.06), 1.0 - smoothstep(0.1, 0.5, lum));
   col += (hash(uv * 1733.0) - 0.5) * 0.025;  // paper grain
   col = mix(col, inkColor, e * strength);
   outputColor = vec4(col, inputColor.a);
