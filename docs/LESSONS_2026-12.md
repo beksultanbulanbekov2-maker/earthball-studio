@@ -110,3 +110,10 @@
 - Canvas `filter: blur()` on a 2048 px sky made the still time out (33 s): paint skies at 1024x512.
 - When editing a test spec in a loop, re-assign every field you change (camera was silently left old once).
 - Style v2 (owner: "colours/contrast not like the picture"): sky blue-grey (not beige), deep teal sea with white caps, grey-brown weathered planks, neutral S-curve grade (the warm grade + sun haze made everything yellow), sun disc off, glow only behind the tickets, ferry in 3/4 view, tall golden tickets (`ticketv`). Compare side by side with the reference image after every change.
+
+## EP54 (2026-12-27)
+- Approved: script 118 lines, title 1 "COUNTRYBALLS: History of Italy... But Italy Says He Invented EVERYTHING".
+- Real voices gave 6:10; reached 7:05 with line_gap 0.75 + ~2.6 s longer establishing beats (no script change).
+- eb4: generic delayed `at` for move/lift/spin/shake/scene_opt/gear/flash; new `year` badge and `gear` (Leonardo glider) steps.
+- Cloud speed for Italy sets: ~9.6 s/frame at 0.75 scale (4 cores) -> full episode ~60-65 h.
+- The container was reclaimed while idle (render died after ~5 min, 1200-frame chunk lost). Use 300-frame chunks so a restart loses little; hourly keep-alive relaunches.
