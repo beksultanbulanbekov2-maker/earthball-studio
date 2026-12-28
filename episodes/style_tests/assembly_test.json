@@ -1,0 +1,11 @@
+{"id":"assembly_test","title":"cartoon style test","format":"landscape","fps":60,"seed":901,"captions":false,"tail":0.2,"style":"cartoon","line_gap":0.3,
+ "cast":{"italy":{"flag":"it","r":0.55,"voice":{"kokoro":"im_nicola","lang":"a"}},"france":{"flag":"fr","r":0.5,"voice":{"kokoro":"bm_fable","lang":"a"}}},
+ "script":[
+  {"scene":"assembly","opts":{},"place":{"italy":[0.0,-3.35],"france":[-4.4,1.55]},
+   "cam":{"shot":"custom","pos":[0.0,3.2,12.5],"look":[0.0,2.0,-3.0],"to_pos":[0.0,2.9,10.5],"to_look":[0.0,2.0,-3.0],"fov":42,"hold":3.0}},
+  {"lift":"italy","h":1.85,"dur":0.01},{"lift":"france","h":1.08,"dur":0.01},
+  {"emo":{"italy":"angry","france":"smug"}},{"look":{"italy":"france","france":"italy"}},
+  {"wait":3.0},
+  {"cam":{"shot":"custom","pos":[-3.2,2.0,4.6],"look":[-4.3,1.75,1.5],"to_pos":[-3.0,1.95,4.1],"to_look":[-4.3,1.75,1.5],"fov":38,"hold":2.5}},
+  {"wait":2.5}
+ ]}

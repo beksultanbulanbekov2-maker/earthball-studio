@@ -127,7 +127,7 @@ export const Ball: React.FC<{ flag: HTMLCanvasElement | null; s: BallState; floo
       {orb && !holo ? <sprite position={[s.x, floorY + sy + s.y, s.z]} scale={[s.r * 3.0, s.r * 3.0, 1]} material={orbM.aura} renderOrder={-1} /> : null}
       <group position={[s.x, floorY + sy + s.y, s.z]} rotation={[0, s.turn, s.tilt]} scale={[sx, sy, sx]}>
         <mesh geometry={SPHERE} material={mat} castShadow />
-        <mesh geometry={SPHERE} material={orb ? orbM.ink : flat ? OUTLINE_MAT : FACE_STYLE.illu ? INK_MAT : OUTLINE_MAT} scale={orb ? 1.035 : cb ? 1.075 : flat ? 1.065 : FACE_STYLE.paint ? 1.03 : illu ? 1.04 : 1.05} />
+        <mesh geometry={SPHERE} material={orb ? orbM.ink : flat ? OUTLINE_MAT : FACE_STYLE.illu ? INK_MAT : OUTLINE_MAT} scale={orb ? 1.035 : FACE_STYLE.cartoon ? 1.05 : cb ? 1.075 : flat ? 1.065 : FACE_STYLE.paint ? 1.03 : illu ? 1.04 : 1.05} />
         {illu && !FACE_STYLE.toon ? <mesh geometry={SPHERE} scale={1.001} renderOrder={3}><meshBasicMaterial map={GLOSS_TEX} transparent depthWrite={false} blending={THREE.AdditiveBlending} /></mesh> : null}
         {orb ? <><mesh geometry={SPHERE} scale={1.001} renderOrder={3} material={orbM.grain} /><mesh geometry={SPHERE} scale={1.004} renderOrder={4} material={ORB_RIM} /></> : null}
         {cb ? <mesh geometry={SPHERE} scale={1.002} renderOrder={3}><meshBasicMaterial map={CB_SHADE} transparent depthWrite={false} /></mesh> : null}
