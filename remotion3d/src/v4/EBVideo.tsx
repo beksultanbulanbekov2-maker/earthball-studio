@@ -206,12 +206,12 @@ export const EBVideo: React.FC = () => {
   // style "paint" (owner 2026-12-27) is the default look for every new episode: every scene/world gets it
   // style "toon" (owner 2026-12-28): 3D world, but everything reads as 2D cartoon drawing (cel bands, thick ink, flat colour)
   const ST = IP.style || (tl as any).style;
-  const so = { ...(sc.opts || {}) }; if ((ST === "paint" || ST === "flat" || ST === "toon" || ST === "cb" || ST === "orb" || ST === "cartoon") && (so.illu === undefined || IP.style)) so.illu = ST; EVFX.ts = (f - sc.f0) / fps; EVFX.crackAt = so.crackAt ?? 999; EVFX.breakAt = so.breakAt ?? 999;
-  FACE_STYLE.illu = !!so.illu && so.illu !== "orb"; FACE_STYLE.orb = so.illu === "orb"; FACE_STYLE.paint = so.illu === "paint"; FACE_STYLE.flat = so.illu === "flat"; FACE_STYLE.toon = so.illu === "toon" || so.illu === "cb" || so.illu === "cartoon"; FACE_STYLE.cb = so.illu === "cb" || so.illu === "cartoon"; FACE_STYLE.cartoon = so.illu === "cartoon";
+  const so = { ...(sc.opts || {}) }; if ((ST === "paint" || ST === "flat" || ST === "toon" || ST === "cb" || ST === "orb" || ST === "cartoon" || ST === "mix") && (so.illu === undefined || IP.style)) so.illu = ST; EVFX.ts = (f - sc.f0) / fps; EVFX.crackAt = so.crackAt ?? 999; EVFX.breakAt = so.breakAt ?? 999;
+  FACE_STYLE.illu = !!so.illu && so.illu !== "orb" && so.illu !== "mix"; FACE_STYLE.orb = so.illu === "orb" || so.illu === "mix"; FACE_STYLE.paint = so.illu === "paint"; FACE_STYLE.flat = so.illu === "flat"; FACE_STYLE.toon = so.illu === "toon" || so.illu === "cb" || so.illu === "cartoon"; FACE_STYLE.cb = so.illu === "cb" || so.illu === "cartoon"; FACE_STYLE.cartoon = so.illu === "cartoon";
   INK_FX.uniforms.get("thick")!.value = so.illu === "paint" ? 1.2 : so.illu === "flat" ? 2.4 : so.illu === "toon" || so.illu === "cb" ? 2.6 : 1.6; INK_FX.uniforms.get("strength")!.value = so.illu === "paint" ? 0.75 : so.illu === "flat" || so.illu === "toon" || so.illu === "cb" ? 1.0 : 0.92;
-  INK_FX.uniforms.get("orb")!.value = so.illu === "orb" ? 1 : 0; if (so.illu === "orb") { INK_FX.uniforms.get("thick")!.value = 1.1; INK_FX.uniforms.get("strength")!.value = 0.55; }
-  INK_FX.uniforms.get("cel")!.value = so.illu === "toon" ? 1 : so.illu === "cb" ? 2 : so.illu === "cartoon" ? -1 : 0;
-  if (so.illu === "cartoon") { INK_FX.uniforms.get("thick")!.value = 1.3; INK_FX.uniforms.get("strength")!.value = 0.7; }
+  INK_FX.uniforms.get("orb")!.value = so.illu === "orb" || so.illu === "mix" ? 1 : 0; if (so.illu === "orb") { INK_FX.uniforms.get("thick")!.value = 1.1; INK_FX.uniforms.get("strength")!.value = 0.55; }
+  INK_FX.uniforms.get("cel")!.value = so.illu === "toon" ? 1 : so.illu === "cb" ? 2 : so.illu === "cartoon" || so.illu === "mix" ? -1 : 0;
+  if (so.illu === "cartoon" || so.illu === "mix") { INK_FX.uniforms.get("thick")!.value = 1.3; INK_FX.uniforms.get("strength")!.value = 0.7; }
   const card = (tl.cards || []).find(([a, b]) => f >= a && f < b);
   const balls: React.ReactNode[] = [];
   for (const [name, arr] of Object.entries(tl.st)) {
@@ -236,8 +236,8 @@ export const EBVideo: React.FC = () => {
         {LITE ? null : (
           <EffectComposer multisampling={4}>
             {so.illu === "paint" ? <N8AO aoRadius={1.2} intensity={2.2} distanceFalloff={0.6} quality="performance" halfRes /> : <></>}
-            <DepthOfField focusDistance={0} focalLength={0.02} bokehScale={so.illu && so.illu !== "orb" ? 0 : (c[7] ?? 2.0)} target={[c[3], c[4], c[5]]} />
-            <Bloom intensity={so.illu === "flat" ? 0 : so.illu === "toon" || so.illu === "cb" ? 0.25 : so.illu === "orb" ? 0.75 : so.illu === "cartoon" ? 0.1 : 0.55} luminanceThreshold={0.82} luminanceSmoothing={0.2} mipmapBlur />
+            <DepthOfField focusDistance={0} focalLength={0.02} bokehScale={so.illu === "mix" ? (c[7] ?? 2.0) * 0.45 : so.illu && so.illu !== "orb" ? 0 : (c[7] ?? 2.0)} target={[c[3], c[4], c[5]]} />
+            <Bloom intensity={so.illu === "flat" ? 0 : so.illu === "toon" || so.illu === "cb" ? 0.25 : so.illu === "orb" ? 0.75 : so.illu === "cartoon" ? 0.1 : so.illu === "mix" ? 0.35 : 0.55} luminanceThreshold={0.82} luminanceSmoothing={0.2} mipmapBlur />
             <Vignette eskil={false} offset={0.22} darkness={so.illu ? 0.38 : 0.62} />
             {so.illu ? <primitive object={INK_FX} /> : <></>}
           </EffectComposer>
