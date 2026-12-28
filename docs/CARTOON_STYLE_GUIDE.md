@@ -33,3 +33,10 @@ Test scene: `episodes/style_tests/assembly_test.json` (world `assembly`, `remoti
 - Windows between the pilasters show a screen-space morning sky with cartoon clouds (sky.png) — must sit in front of the solidified wall (r 10.55).
 - Colour management: Standard view transform (keeps exact toon colours; AgX/Filmic desaturate flat cartoon colours) + compositor: soft fog glow on emissives, lift up/warm gain, gentle S-curve with raised blacks, sat 1.06, very light vignette.
 - QA numbers to check every frame: mean luminance, % pixels < 40 (dark), % pure white (clipping).
+
+## Balanced look = current default (owner 2026-12-28: "50 % soft elegant, 50 % bright vibrant"; morning was too bright/oversaturated)
+- `... assembly_env_v2.py -- out/blender/tex <out.png> <shot> 1920 balanced` (default LOOK).
+- Secondary surfaces soft/restrained: sage-green stone, muted emerald stage, cream-gold walls, soft sky ceiling, softened curtain.
+- Focal elements stay vibrant: gold trims, flags/characters, coral chairs, deep-blue podium stone with medallion.
+- Detail preservation: side walls carry the diamond panel ornament (no flat empty areas); shadow band a bit deeper (SHK 0.5) so stone veins/panel patterns read; grade has no raised blacks, saturation 0.97, light vignette; ink 1.3 px warm dark.
+- QA per frame: mean luminance, mean saturation, % clipped white, edge energy of the top half (background detail must not drop vs the previous version).

@@ -21,8 +21,9 @@ TEX = os.path.abspath(argv[0] if argv else "out/blender/tex")
 OUT = os.path.abspath(argv[1] if len(argv) > 1 else "out/blender/assembly_v2.png")
 SHOT = argv[2] if len(argv) > 2 else "wide"
 RESX = int(argv[3]) if len(argv) > 3 else 1920
-LOOK = argv[4] if len(argv) > 4 else "morning"     # "morning" = bright sunny summer-morning look (owner 2026-12-28); "drama" = v2 contrast look
-M = LOOK == "morning"
+LOOK = argv[4] if len(argv) > 4 else "balanced"   # balanced = owner 2026-12-28 final direction (half soft, half vibrant)     # "morning" = bright sunny summer-morning look (owner 2026-12-28); "drama" = v2 contrast look
+M = LOOK in ("morning", "balanced")
+B = LOOK == "balanced"
 FLAGS = os.path.join(os.path.dirname(TEX), "flags")
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -33,7 +34,7 @@ def srgb(h):
     return tuple(((x + 0.055) / 1.055) ** 2.4 if x > 0.04045 else x / 12.92 for x in c)
 
 SHADOW_TINT = srgb("#8f9fe6") if M else srgb("#5a4fa8")
-SHK = 0.62 if M else 0.28            # how dark the shadow band gets (morning: soft, details stay visible)       # cool violet shadow colour (colour theory: warm light -> cool shadows)
+SHK = (0.5 if B else 0.62) if M else 0.28            # how dark the shadow band gets (morning: soft, details stay visible)       # cool violet shadow colour (colour theory: warm light -> cool shadows)
 MATS = {}
 def toon(name, color=(1, 1, 1), image=None, steps=(0.12, 0.42), lit=(0.0, 0.82, 1.06), shade_mix=0.32, spec=0.0, spec_size=0.06,
          rim=0.0, rim_col=(0.55, 0.95, 1.0), ao=0.55, proj=None, alpha=False, emit=None, emit_strength=1.0, pr=1.0, pk=1.0):
@@ -157,6 +158,19 @@ if M:   # ---- morning palette: light sky blues, fresh greens, sunny gold, cream
     SKY.node_tree.links.new(stc.outputs["Window"], st.inputs[0]); SKY.node_tree.links.new(st.outputs[0], se.inputs[0]); SKY.node_tree.links.new(se.outputs[0], so_.inputs[0])
     se.inputs[1].default_value = 1.0
 
+if B:   # ---- balanced palette: soft/restrained secondary surfaces, vibrant focal elements (gold trims, flags, coral, podium)
+    EMER, EMER2, EMER3 = toon("b_emer", srgb("#45a97c")), toon("b_emer2", srgb("#378f69")), toon("b_emer3", srgb("#66bf93"))
+    NAVY = toon("b_navy", srgb("#2f5f9e")); BLACK = toon("b_black", srgb("#2c4652"))
+    DESK = toon("b_desk", srgb("#5aa98a"), spec=0.25); CORAL = toon("b_coral", srgb("#e8705f"), spec=0.2)
+    STONE = toon("b_stone", image=f"{TEX}/stone_sage.png", spec=0.3, spec_size=0.06)
+    NSTONE = toon("b_nstone", image=f"{TEX}/stone_blue.png", spec=0.35)
+    WALL = toon("b_goldwall", (0.96, 0.9, 0.78), image=f"{TEX}/goldwall.png", lit=(0.0, 0.86, 1.0))
+    PANEL = toon("b_panel", (0.97, 0.92, 0.82), image=f"{TEX}/wallpanel.png", lit=(0.0, 0.86, 1.0))
+    SIDEW = toon("b_side", (0.98, 0.9, 0.76), image=f"{TEX}/wallpanel.png", lit=(0.0, 0.86, 1.0))   # side walls carry the panel ornament too
+    CURT = toon("b_curt", srgb("#9cb8e8"), image=f"{TEX}/curtain.png", rim=0.25)
+    VIOLET, VIOLET2 = toon("b_ceil", srgb("#8db7cf")), toon("b_ceil2", srgb("#c3dde8"))
+    TRIM = toon("b_trim", srgb("#2f9e93")); WOOD = toon("b_wood", srgb("#b97d48"), spec=0.2)
+
 # ------------------------------------------------------------------ modelling helpers
 COL = bpy.data.collections.new("Hall"); sc.collection.children.link(COL)
 def link(o): COL.objects.link(o); return o
@@ -230,8 +244,8 @@ cor = arc_wall("Cornice", (0, -1.5), 10.85, 0.9, -1.28, 1.28, MEANDER, thick=0.5
 base = arc_wall("Skirting", (0, -1.5), 10.9, 0.9, -1.28, 1.28, MEANDER, thick=0.4)
 for k in range(15):
     a = -1.15 + k * (2.3 / 14); x, y = math.sin(a) * 10.72, -1.5 - math.cos(a) * 10.72; rz = -a
-    box(f"Pil{k}", (x, y, 6.2), (0.55, 0.4, 10.6), toon("pil", srgb("#ffc845"), spec=0.3, rim=0.15), rot=(0, 0, rz), bev=0.06)
-    box(f"PilG{k}", (x, y, 6.2), (0.18, 0.46, 10.0), toon("pilg", srgb("#d9861a")), rot=(0, 0, rz), bev=0.03)   # flute groove
+    box(f"Pil{k}", (x, y, 6.2), (0.55, 0.4, 10.6), toon("pil", srgb("#ecc061") if B else srgb("#ffc845"), spec=0.3, rim=0.15), rot=(0, 0, rz), bev=0.06)
+    box(f"PilG{k}", (x, y, 6.2), (0.18, 0.46, 10.0), toon("pilg", srgb("#c98a34") if B else srgb("#d9861a")), rot=(0, 0, rz), bev=0.03)   # flute groove
     box(f"PilB{k}", (x, y, 1.1), (0.85, 0.55, 0.6), GOLD, rot=(0, 0, rz), bev=0.06)
     box(f"PilC{k}", (x, y, 11.5), (0.9, 0.6, 0.55), GOLD, rot=(0, 0, rz), bev=0.06)
     if k < 14:
@@ -255,11 +269,11 @@ tor = bpy.context.active_object; tor.data.materials.append(GOLD)
 for i in range(20):
     a = i / 20 * 2 * math.pi
     box(f"Beam{i}", (math.sin(a) * 8.7, -2.0 - math.cos(a) * 8.7, 10.05), (0.42, 6.4, 0.42), GOLD if i % 2 else BEAM, rot=(0, 0, -a), bev=0.07)
-LAMPS = [(-6.5, -3.0), (-2.2, -4.0), (2.2, -4.0), (6.5, -3.0)]
+LAMPS = [(-6.5, -3.0), (-1.2, -4.0), (1.2, -4.0), (6.5, -3.0)] if B else [(-6.5, -3.0), (-2.2, -4.0), (2.2, -4.0), (6.5, -3.0)]   # balanced: inner lamps clear of the banners
 for i, (x, y) in enumerate(LAMPS):
-    tube(f"LampW{i}", [(x, y, 10.0), (x, y, 8.4)], 0.025, METAL)
-    cyl(f"LampS{i}", (x, y, 8.25), 0.6, 0.34, GOLD, seg=48, r2=0.24, bev=0.02)
-    sphere(f"Bulb{i}", (x, y, 8.05), 0.24, GLOW)
+    tube(f"LampW{i}", [(x, y, 10.0), (x, y, 7.6 if B else 8.4)], 0.025, METAL)
+    cyl(f"LampS{i}", (x, y, 7.45 if B else 8.25), 0.6, 0.34, GOLD, seg=48, r2=0.24, bev=0.02)
+    sphere(f"Bulb{i}", (x, y, 7.25 if B else 8.05), 0.24, GLOW)
 # side walls: layered sections with screens, sconces and plants
 for sd in (-1, 1):
     box(f"Side{sd}", (sd * 9.7, -5.5, 4.6), (3.7, 0.6, 9.2), SIDEW, rot=(0, 0, sd * 0.55), bev=0.08)
@@ -427,15 +441,15 @@ def light(name, kind, loc, energy, color, size=1.0, rot=None, shadow=True, conta
     if rot: o.rotation_euler = rot
     return o
 def aim(o, tgt): d = Vector(tgt) - o.location; o.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
-key = light("Key", "SUN", (0, 0, 20), 3.1 if M else 2.9, (1.0, 0.86, 0.62) if M else (1.0, 0.9, 0.74), size=6 if M else 3,
+key = light("Key", "SUN", (0, 0, 20), (2.7 if B else 3.1) if M else 2.9, (1.0, 0.88, 0.68) if M else (1.0, 0.9, 0.74), size=6 if M else 3,
             rot=Euler((math.radians(60 if M else 50), 0, math.radians(32))))   # morning: lower golden sun, softer shadow edge
-fill = light("Fill", "AREA", (-9, 10, 7), 1700 if M else 900, (0.62, 0.78, 1.0), size=8, shadow=False); aim(fill, (0, -3, 2))
+fill = light("Fill", "AREA", (-9, 10, 7), (1150 if B else 1700) if M else 900, (0.62, 0.78, 1.0), size=8, shadow=False); aim(fill, (0, -3, 2))
 rimL = light("Rim", "AREA", (0, -9.5, 9), 1400, (0.45, 1.0, 0.95), size=6, shadow=False); aim(rimL, (0, -2, 1.5))
 for i, (x, y) in enumerate(LAMPS): light(f"LampL{i}", "POINT", (x, y, 7.8), 70, (1.0, 0.82, 0.5), size=0.4, shadow=False)
-for sd in (-1, 1): light(f"Wash{sd}", "SPOT", (sd * 6, 4, 9), 1100, (1.0, 0.72, 0.38), size=0.5, spot=(55, 0.6)); aim(bpy.data.objects[f"Wash{sd}"], (sd * 6, -9, 5))
+for sd in (-1, 1): light(f"Wash{sd}", "SPOT", (sd * 6, 4, 9), 600 if B else 1100, (1.0, 0.72, 0.38), size=0.5, spot=(70, 1.0) if B else (55, 0.6)); aim(bpy.data.objects[f"Wash{sd}"], (sd * 6, -9, 5))
 sp = light("Spot", "SPOT", (10.5, 3.0, 10.5), 5200, (1.0, 0.93, 0.75), size=0.3, spot=(22, 0.35)); aim(sp, (2.5, -2.5, 1.5))
 wd = bpy.data.worlds.new("W"); sc.world = wd; wd.use_nodes = True
-wd.node_tree.nodes["Background"].inputs[0].default_value = (0.62, 0.8, 1.0, 1) if M else (0.95, 0.72, 0.42, 1); wd.node_tree.nodes["Background"].inputs[1].default_value = 1.1 if M else 0.5
+wd.node_tree.nodes["Background"].inputs[0].default_value = (0.62, 0.8, 1.0, 1) if M else (0.95, 0.72, 0.42, 1); wd.node_tree.nodes["Background"].inputs[1].default_value = (0.8 if B else 1.1) if M else 0.5
 
 # ------------------------------------------------------------------ render settings
 sc.render.engine = "BLENDER_EEVEE"; ee = sc.eevee
@@ -444,27 +458,27 @@ ee.use_soft_shadows = True; ee.shadow_cascade_size = "4096"; ee.shadow_cube_size
 ee.use_bloom = True; ee.bloom_threshold = 1.2; ee.bloom_intensity = 0.04; ee.bloom_radius = 5.0
 sc.view_settings.view_transform = "Standard"; sc.view_settings.look = "None"; sc.view_settings.exposure = 0.0
 sc.render.resolution_x = RESX; sc.render.resolution_y = int(RESX * 9 / 16); sc.render.resolution_percentage = 100
-sc.render.use_freestyle = True; sc.render.line_thickness_mode = "ABSOLUTE"; sc.render.line_thickness = (1.15 if M else 1.5) * RESX / 1920
+sc.render.use_freestyle = True; sc.render.line_thickness_mode = "ABSOLUTE"; sc.render.line_thickness = ((1.3 if B else 1.15) if M else 1.5) * RESX / 1920
 fs = sc.view_layers[0].freestyle_settings; ls = fs.linesets[0] if fs.linesets else fs.linesets.new("L")
 ls.select_by_visibility = True; ls.select_by_edge_types = True
 ls.select_by_collection = True; ls.collection = NOINK; ls.collection_negation = "EXCLUSIVE"
 ls.select_silhouette = True; ls.select_border = True; ls.select_crease = True; fs.crease_angle = math.radians(120)
 if ls.linestyle is None: ls.linestyle = bpy.data.linestyles.new("Ink")
-ls.linestyle.color = (0.2, 0.12, 0.1) if M else (0.07, 0.04, 0.06)
+ls.linestyle.color = ((0.15, 0.1, 0.09) if B else (0.2, 0.12, 0.1)) if M else (0.07, 0.04, 0.06)
 # compositor: glare on emissive lights, teal-orange balance, contrast curve, vignette
 sc.use_nodes = True; ct = sc.node_tree; CN = ct.nodes; CL = ct.links
 for n in list(CN): CN.remove(n)
 rl = CN.new("CompositorNodeRLayers"); comp = CN.new("CompositorNodeComposite")
 gl = CN.new("CompositorNodeGlare"); gl.glare_type = "FOG_GLOW"; gl.quality = "HIGH"; gl.threshold = 1.15; gl.mix = -0.72; gl.size = 7
 cb = CN.new("CompositorNodeColorBalance"); cb.correction_method = "LIFT_GAMMA_GAIN"
-cb.lift = (1.03, 1.03, 1.05) if M else (0.96, 1.0, 1.06); cb.gamma = (1.04, 1.03, 1.0) if M else (1.0, 0.99, 1.0); cb.gain = (1.03, 1.0, 0.95) if M else (1.02, 1.0, 0.96)
-cv = CN.new("CompositorNodeCurveRGB"); c = cv.mapping.curves[3]; c.points[0].location = (0, 0.045 if M else 0.015); c.points[1].location = (1, 0.985 if M else 1)
-c.points.new(0.25, 0.3 if M else 0.2); c.points.new(0.75, 0.8 if M else 0.81); cv.mapping.update()
-hs = CN.new("CompositorNodeHueSat"); hs.inputs["Saturation"].default_value = 1.06 if M else 1.04
+cb.lift = ((1.0, 1.0, 1.02) if B else (1.03, 1.03, 1.05)) if M else (0.96, 1.0, 1.06); cb.gamma = ((1.0, 1.0, 0.99) if B else (1.04, 1.03, 1.0)) if M else (1.0, 0.99, 1.0); cb.gain = (1.03, 1.0, 0.95) if M else (1.02, 1.0, 0.96)
+cv = CN.new("CompositorNodeCurveRGB"); c = cv.mapping.curves[3]; c.points[0].location = (0, (0.02 if B else 0.045) if M else 0.015); c.points[1].location = (1, 0.985 if M else 1)
+c.points.new(0.25, (0.24 if B else 0.3) if M else 0.2); c.points.new(0.75, (0.79 if B else 0.8) if M else 0.81); cv.mapping.update()
+hs = CN.new("CompositorNodeHueSat"); hs.inputs["Saturation"].default_value = (0.97 if B else 1.06) if M else 1.04
 mask = CN.new("CompositorNodeEllipseMask"); mask.width = 1.25; mask.height = 1.3
 blur = CN.new("CompositorNodeBlur"); blur.size_x = int(RESX * 0.18); blur.size_y = int(RESX * 0.18); blur.filter_type = "GAUSS"
 vmix = CN.new("CompositorNodeMixRGB"); vmix.blend_type = "MULTIPLY"
-vr = CN.new("CompositorNodeValToRGB"); vr.color_ramp.elements[0].color = (0.93, 0.92, 0.95, 1) if M else (0.78, 0.74, 0.82, 1); vr.color_ramp.elements[1].color = (1, 1, 1, 1)
+vr = CN.new("CompositorNodeValToRGB"); vr.color_ramp.elements[0].color = ((0.88, 0.86, 0.9, 1) if B else (0.93, 0.92, 0.95, 1)) if M else (0.78, 0.74, 0.82, 1); vr.color_ramp.elements[1].color = (1, 1, 1, 1)
 CL.new(rl.outputs["Image"], gl.inputs[0]); CL.new(gl.outputs[0], cb.inputs[1]); CL.new(cb.outputs[0], cv.inputs[1]); CL.new(cv.outputs[0], hs.inputs[0])
 CL.new(mask.outputs[0], blur.inputs[0]); CL.new(blur.outputs[0], vr.inputs[0])
 CL.new(hs.outputs[0], vmix.inputs[1]); CL.new(vr.outputs[0], vmix.inputs[2]); CL.new(vmix.outputs[0], comp.inputs[0])

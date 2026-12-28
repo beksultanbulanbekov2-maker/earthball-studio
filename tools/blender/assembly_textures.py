@@ -188,3 +188,8 @@ sky()
 stone("stone_sky", (96, 190, 214), (255, 248, 220), (70, 160, 190), 77)
 stone("stone_mint", (110, 214, 186), (255, 246, 214), (80, 186, 160), 91)
 print("morning textures ok")
+
+# ---- balanced look stones (2026-12-28: half soft / half vibrant) ----
+stone("stone_sage", (104, 168, 150), (236, 228, 200), (74, 136, 120), 113)
+stone("stone_blue", (58, 104, 160), (196, 214, 236), (38, 74, 122), 127)
+print("balanced textures ok")
