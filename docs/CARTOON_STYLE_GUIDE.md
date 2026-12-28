@@ -40,3 +40,16 @@ Test scene: `episodes/style_tests/assembly_test.json` (world `assembly`, `remoti
 - Focal elements stay vibrant: gold trims, flags/characters, coral chairs, deep-blue podium stone with medallion.
 - Detail preservation: side walls carry the diamond panel ornament (no flat empty areas); shadow band a bit deeper (SHK 0.5) so stone veins/panel patterns read; grade has no raised blacks, saturation 0.97, light vignette; ink 1.3 px warm dark.
 - QA per frame: mean luminance, mean saturation, % clipped white, edge energy of the top half (background detail must not drop vs the previous version).
+
+## v3 art-direction pass (owner 2026-12-28: "фон бозомук, туман каптагандай, деталдар жоголот")
+Script `tools/blender/assembly_env_v3.py` (v2 untouched). Root causes found and fixed:
+1. toon shader added the shadow colour (shade_mix*0.35) to EVERY pixel -> lavender/grey overlay = haze. Removed.
+2. EEVEE bloom + compositor Fog Glow (threshold 1.15) -> milky halo over the whole frame. Bloom off, glare only above 2.2 (real lamps).
+3. Render pixel filter 1.5 px (Blender default) softened every texture -> 0.75 px + light sharpen (0.12).
+4. Long arcs used one texture stretched over ~28 m (meander 73 px/m, goldwall) -> repeats 8x / 3x.
+5. Vignette multiplied a lavender grey -> neutral grey; blue-tinted AO -> neutral warm; raised blacks removed.
+6. Too much flat fill/world light -> fill 900, world 0.62, key 3.0 (form and separation).
+50/50 balance: secondary surfaces get `sat=` (0.55–0.62) in the toon material (pattern kept, colour calmer); focal objects stay full colour.
+Variety: chair colours cycle (coral/teal/mustard/soft blue/rose), each delegate desk has its own table flag, topiary vs fan palm plants.
+Metrics (top half, wide shot, v2 balanced -> v3): edge detail 16.3 -> 30.5, saturation 128 -> 118, luminance 139 -> 131.
+Animation test: `... wide 1280 balanced anim` -> 60 frames (anticipation, stretch jump, squash land, overshoot settle, lagging hands, France head tilt, eased camera push).
