@@ -55,24 +55,65 @@ const handCol = (flag: HTMLCanvasElement | null) => {
   if (!flag) return "#cc2222";
   try { const d = flag.getContext("2d")!.getImageData(Math.floor(flag.width * 0.08), Math.floor(flag.height * 0.9), 1, 1).data; return `rgb(${d[0]},${d[1]},${d[2]})`; } catch { return "#cc2222"; }
 };
+// "orb" style (Orbitville look, owner prompt 2026-12-28): hard toon terminator, painted grain on the flag, a cool
+// cyan rim light on the shadow edge, a soft aura in the ball's own colour, outline in a dark tone of its own colour.
+export const ORB_GRAD = (() => { const d = new Uint8Array([105, 105, 255, 255]); const t = new THREE.DataTexture(d, 4, 1, THREE.RedFormat);
+  t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
+const ORB_GRAIN = (() => {
+  const c = document.createElement("canvas"); c.width = c.height = 512; const g = c.getContext("2d")!;
+  let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 9000; i++) { const v = rnd() < 0.8 ? 0 : 255; g.fillStyle = `rgba(${v},${v},${v},${v ? 0.03 : 0.03 + rnd() * 0.05})`; g.fillRect(rnd() * 512, rnd() * 512, 1 + rnd() * 3, 1 + rnd() * 2); }
+  g.strokeStyle = "rgba(255,255,255,0.06)"; g.lineWidth = 1.0;
+  for (let i = 0; i < 7; i++) { const x = rnd() * 512, y = rnd() * 512; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 20 + rnd() * 40, y + (rnd() - 0.5) * 18); g.stroke(); }
+  return new THREE.CanvasTexture(c);
+})();
+const ORB_RIM = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  uniforms: { L: { value: new THREE.Vector3(-0.55, 0.65, 0.5).normalize() } },
+  vertexShader: `varying vec3 vN; varying vec3 vV; varying vec3 vW;
+    void main() { vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz);
+      vW = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * mv; }`,
+  fragmentShader: `uniform vec3 L; varying vec3 vN; varying vec3 vV; varying vec3 vW;
+    void main() { float f = pow(1.0 - max(dot(vN, vV), 0.0), 3.0); float sh = smoothstep(-0.25, 0.45, dot(vW, -L));
+      gl_FragColor = vec4(vec3(0.35, 0.82, 1.0) * f * sh * 1.1, 1.0); }`,
+});
+const AURA_TEX = (() => {
+  const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d")!;
+  const gr = g.createRadialGradient(128, 128, 60, 128, 128, 128); gr.addColorStop(0, "rgba(255,255,255,0.55)"); gr.addColorStop(0.45, "rgba(255,255,255,0.18)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(c);
+})();
+const flagAvg = (flag: HTMLCanvasElement | null) => {
+  const c = new THREE.Color("#888888"); if (!flag) return c;
+  try { const d = flag.getContext("2d")!.getImageData(0, 0, flag.width, flag.height).data; let r = 0, gg = 0, b = 0, n = 0;
+    for (let i = 0; i < d.length; i += 4 * 97) { r += d[i]; gg += d[i + 1]; b += d[i + 2]; n++; }
+    c.setRGB(r / n / 255, gg / n / 255, b / n / 255, THREE.SRGBColorSpace); } catch {}
+  return c;
+};
 export const Ball: React.FC<{ flag: HTMLCanvasElement | null; s: BallState; floorY: number; kind?: string; t?: number }> = ({ flag, s, floorY, kind = "", t = 0 }) => {
   const evil = kind.startsWith("evil"), holo = kind.endsWith("holo");
   const flagTex = useMemo(() => {
     if (!flag) return null;
     const t = new THREE.CanvasTexture(flag); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
   }, [flag]);
-  const cb = FACE_STYLE.cb;
+  const cb = FACE_STYLE.cb, orb = FACE_STYLE.orb;
+  const orbM = useMemo(() => { const avg = flagAvg(flag);
+    const hsl = { h: 0, s: 0, l: 0 }; avg.getHSL(hsl);
+    const ink = new THREE.Color().setHSL(hsl.h, Math.min(0.6, hsl.s * 0.8 + 0.1), 0.075);
+    const aura = new THREE.Color().setHSL(hsl.h, Math.min(1, hsl.s + 0.3), 0.6);
+    return { ink: new THREE.MeshBasicMaterial({ color: ink, side: THREE.BackSide }),
+      aura: new THREE.SpriteMaterial({ map: AURA_TEX, color: aura, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.85 }),
+      grain: new THREE.MeshBasicMaterial({ map: ORB_GRAIN, transparent: true, depthWrite: false }) }; }, [flag]);
   const flat = FACE_STYLE.flat || cb;
   const hmat = useMemo(() => new THREE.MeshBasicMaterial({ color: handCol(flag) }), [flag]);
   const illu = FACE_STYLE.illu && !FACE_STYLE.paint && !flat;
-  const mat = useMemo(() => { const m: any = flat ? new THREE.MeshBasicMaterial({ map: flagTex }) : illu ? new THREE.MeshToonMaterial({ map: flagTex, gradientMap: TOON_GRAD }) : new THREE.MeshStandardMaterial({ map: flagTex, roughness: 0.42, metalness: 0.0 }); if (holo) { m.transparent = true; m.opacity = 0.9; m.emissive = new THREE.Color("#ffffff"); m.emissiveMap = flagTex; m.emissiveIntensity = 0.75; } return m; }, [flagTex, holo, illu, flat]);
+  const mat = useMemo(() => { const m: any = orb ? new THREE.MeshToonMaterial({ map: flagTex, gradientMap: ORB_GRAD }) : flat ? new THREE.MeshBasicMaterial({ map: flagTex }) : illu ? new THREE.MeshToonMaterial({ map: flagTex, gradientMap: TOON_GRAD }) : new THREE.MeshStandardMaterial({ map: flagTex, roughness: 0.42, metalness: 0.0 }); if (holo) { m.transparent = true; m.opacity = 0.9; m.emissive = new THREE.Color("#ffffff"); m.emissiveMap = flagTex; m.emissiveIntensity = 0.75; } return m; }, [flagTex, holo, illu, flat, orb]);
   if (FACE_STYLE.paint && mat.roughness !== undefined) { mat.roughness = 0.38; }
   // sleepy "zombie": the flag turns pale green (multiply + soft green glow), no wounds
-  mat.color.setRGB(1 - 0.38 * s.zombie, 1 - 0.05 * s.zombie, 1 - 0.42 * s.zombie);
+  const mk = orb ? 0.9 : 1; mat.color.setRGB(mk * (1 - 0.38 * s.zombie), mk * (1 - 0.05 * s.zombie), mk * (1 - 0.42 * s.zombie));
   if (!holo && mat.emissive) mat.emissive.setRGB(0.10 * s.zombie, 0.22 * s.zombie, 0.08 * s.zombie);
   const face = faceTexture(s.emo, s.blink, s.vis, s.lx, s.ly, s.zombie > 0.5);
-  const fmat = useMemo(() => FACE_STYLE.illu ? new THREE.MeshBasicMaterial({ transparent: true, polygonOffset: true, polygonOffsetFactor: -4, depthWrite: false }) as any
-    : new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -4, depthWrite: false }), [FACE_STYLE.illu]);
+  const fmat = useMemo(() => FACE_STYLE.orb ? new THREE.MeshToonMaterial({ transparent: true, gradientMap: ORB_GRAD, polygonOffset: true, polygonOffsetFactor: -4, depthWrite: false }) as any : FACE_STYLE.illu ? new THREE.MeshBasicMaterial({ transparent: true, polygonOffset: true, polygonOffsetFactor: -4, depthWrite: false }) as any
+    : new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -4, depthWrite: false }), [FACE_STYLE.illu, FACE_STYLE.orb]);
   fmat.map = face; fmat.needsUpdate = true;
   const broken = evil && !holo && EVFX.ts >= EVFX.breakAt, bt = EVFX.ts - EVFX.breakAt;
   const sx = s.r / Math.sqrt(s.sq), sy = s.r * s.sq;
@@ -83,10 +124,12 @@ export const Ball: React.FC<{ flag: HTMLCanvasElement | null; s: BallState; floo
         <planeGeometry args={[1, 1]} />
         <meshBasicMaterial map={SHADOW_TEX} transparent depthWrite={false} opacity={1 / (1 + lift * 2)} />
       </mesh>}
+      {orb && !holo ? <sprite position={[s.x, floorY + sy + s.y, s.z]} scale={[s.r * 3.0, s.r * 3.0, 1]} material={orbM.aura} renderOrder={-1} /> : null}
       <group position={[s.x, floorY + sy + s.y, s.z]} rotation={[0, s.turn, s.tilt]} scale={[sx, sy, sx]}>
         <mesh geometry={SPHERE} material={mat} castShadow />
-        <mesh geometry={SPHERE} material={flat ? OUTLINE_MAT : FACE_STYLE.illu ? INK_MAT : OUTLINE_MAT} scale={cb ? 1.075 : flat ? 1.065 : FACE_STYLE.paint ? 1.03 : illu ? 1.04 : 1.05} />
+        <mesh geometry={SPHERE} material={orb ? orbM.ink : flat ? OUTLINE_MAT : FACE_STYLE.illu ? INK_MAT : OUTLINE_MAT} scale={orb ? 1.035 : cb ? 1.075 : flat ? 1.065 : FACE_STYLE.paint ? 1.03 : illu ? 1.04 : 1.05} />
         {illu && !FACE_STYLE.toon ? <mesh geometry={SPHERE} scale={1.001} renderOrder={3}><meshBasicMaterial map={GLOSS_TEX} transparent depthWrite={false} blending={THREE.AdditiveBlending} /></mesh> : null}
+        {orb ? <><mesh geometry={SPHERE} scale={1.001} renderOrder={3} material={orbM.grain} /><mesh geometry={SPHERE} scale={1.004} renderOrder={4} material={ORB_RIM} /></> : null}
         {cb ? <mesh geometry={SPHERE} scale={1.002} renderOrder={3}><meshBasicMaterial map={CB_SHADE} transparent depthWrite={false} /></mesh> : null}
         {cb ? [-1, 1].map((sd) => <group key={"h" + sd} position={[sd * 0.78, -0.72, 0.42]}>
           <mesh geometry={SPHERE} material={hmat} scale={[0.19, 0.15, 0.17]} /><mesh geometry={SPHERE} material={OUTLINE_MAT} scale={[0.225, 0.185, 0.205]} /></group>) : null}

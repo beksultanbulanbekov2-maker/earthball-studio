@@ -7,6 +7,7 @@ const frag = /* glsl */ `
 uniform float thick;
 uniform float strength;
 uniform float cel;
+uniform float orb;
 uniform vec3 inkColor;
 float vz(vec2 uv) {                       // positive linear view depth
   float d = readDepth(uv);
@@ -41,6 +42,11 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth,
   col = col * col * (3.0 - 2.0 * col) * 0.45 + col * 0.55;
   col = mix(col, col * vec3(0.93, 0.99, 1.06), 1.0 - smoothstep(0.1, 0.5, lum));
   col += (hash(uv * 1733.0) - 0.5) * (cel > 1.5 ? 0.028 : 0.025 * (1.0 - cel));  // paper grain (none in the clean 2D cel look)
+  if (orb > 0.5) {                        // teal-orange grade + fine film grain (Orbitville finish)
+    float l2 = dot(col, vec3(0.299, 0.587, 0.114));
+    col = mix(col * vec3(0.86, 1.0, 1.08), col * vec3(1.08, 1.0, 0.88), smoothstep(0.2, 0.75, l2));
+    col += (hash(uv * 2311.0 + 0.37) - 0.5) * 0.03;
+  }
   col = mix(col, inkColor, e * strength);
   outputColor = vec4(col, inputColor.a);
 }`;
@@ -51,7 +57,7 @@ export class InkEffect extends Effect {
       blendFunction: BlendFunction.NORMAL,
       attributes: EffectAttribute.DEPTH,
       uniforms: new Map<string, THREE.Uniform>([
-        ["thick", new THREE.Uniform(thick)], ["strength", new THREE.Uniform(strength)], ["cel", new THREE.Uniform(0)],
+        ["thick", new THREE.Uniform(thick)], ["strength", new THREE.Uniform(strength)], ["cel", new THREE.Uniform(0)], ["orb", new THREE.Uniform(0)],
         ["inkColor", new THREE.Uniform(new THREE.Color("#1c1410"))],
       ]),
     });

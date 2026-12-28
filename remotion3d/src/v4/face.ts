@@ -5,7 +5,7 @@ import * as THREE from "three";
 
 export const FACE_PX = 512;
 // "illu" = illustrated style (owner reference 2026-12-27): worried brows, sweat drops, screaming mouths, tear streams
-export const FACE_STYLE = { illu: false, paint: false, flat: false, toon: false, cb: false };
+export const FACE_STYLE = { illu: false, paint: false, flat: false, toon: false, cb: false, orb: false };
 const cache = new Map<string, THREE.CanvasTexture>();
 
 type Lid = { cut: number; tilt: number };   // cut: 0 open .. 1 closed ; tilt: + angry (inner low), - sad (outer low)
@@ -21,6 +21,7 @@ export const EMOTIONS = Object.keys(LIDS);
 function eye(g: CanvasRenderingContext2D, cx: number, cy: number, w: number, h: number, side: number, emo: string,
              blink: number, lx: number, ly: number) {
   const L = LIDS[emo] ?? LIDS.normal;
+  if (FACE_STYLE.orb) return orbEye(g, cx, cy, w, h, side, emo, blink, lx, ly, L);
   const big = emo === "surprised" || emo === "shock" || emo === "scared" ? 1.16 : 1.0;
   w *= big; h *= big;
   const cut = Math.min(1, L.cut + blink * (1 - L.cut));
@@ -73,6 +74,63 @@ function eye(g: CanvasRenderingContext2D, cx: number, cy: number, w: number, h: 
   }
 }
 
+// ---- "orb" style (Orbitville look, owner prompt 2026-12-28): brow + eye are one unit. A thick hard-edged dark brow
+// slab lies on top of each eye and cuts it; white half-oval with a thin ink line, small solid dot pupil, no shine.
+const ORB_INK = "#1d1526";
+function orbEye(g: CanvasRenderingContext2D, cx: number, cy: number, w: number, h: number, side: number, emo: string,
+                blink: number, lx: number, ly: number, L: Lid) {
+  const big = emo === "surprised" || emo === "shock" || emo === "scared" ? 1.12 : 1.0;
+  w *= big; h *= big;
+  const raised = emo === "surprised" || emo === "shock" || emo === "scared" || emo === "love" || emo === "happy";
+  const cut = Math.min(1, Math.max(raised ? 0.12 : 0.3, L.cut) + blink * (1 - Math.max(0.3, L.cut)));
+  const lidY = cy - h + 2 * h * cut, tilt = -L.tilt * side * h * 0.95;
+  if (cut >= 0.97) {
+    g.lineWidth = w * 0.22; g.strokeStyle = ORB_INK; g.lineCap = "round"; g.beginPath();
+    g.ellipse(cx, cy + h * 0.1, w * 0.85, h * 0.35, 0, Math.PI * 0.08, Math.PI * 0.92); g.stroke();
+  } else {
+    g.save(); g.beginPath();
+    g.moveTo(cx - w * 1.6, lidY - tilt); g.lineTo(cx + w * 1.6, lidY + tilt); g.lineTo(cx + w * 1.6, cy + h * 2); g.lineTo(cx - w * 1.6, cy + h * 2); g.closePath(); g.clip();
+    g.beginPath(); g.ellipse(cx, cy, w * 1.07, h * 1.07, 0, 0, Math.PI * 2); g.fillStyle = ORB_INK; g.fill();
+    g.beginPath(); g.ellipse(cx, cy, w, h, 0, 0, Math.PI * 2); g.fillStyle = "#fbf6ee"; g.fill();
+    const pr = (emo === "shock" ? 0.15 : 0.21) * w;
+    const px = cx + lx * w * 0.42, py = Math.max(lidY + pr * 1.3, cy + ly * h * 0.3 + h * 0.18);
+    g.fillStyle = ORB_INK; g.beginPath(); g.arc(px, py, pr, 0, Math.PI * 2); g.fill();
+    g.restore();
+  }
+  // the brow slab (emotion is read from its angle); raised a little on surprise
+  const by = lidY + h * 0.04, th = h * 0.4, ex = w * 1.22;
+  g.fillStyle = ORB_INK; g.beginPath();
+  g.moveTo(cx - ex, by - tilt * 1.28 - th * 0.15); g.lineTo(cx + ex, by + tilt * 1.28 - th * 0.15);
+  g.lineTo(cx + ex * 0.96, by + tilt * 1.28 - th); g.lineTo(cx - ex * 0.96, by - tilt * 1.28 - th); g.closePath(); g.fill();
+  if (emo === "angry" || emo === "determined") {          // warm cheek glow on anger / effort
+    const gr = g.createRadialGradient(cx + side * w * 0.3, cy + h * 1.5, 1, cx + side * w * 0.3, cy + h * 1.5, w * 0.8);
+    gr.addColorStop(0, "rgba(255,110,40,0.45)"); gr.addColorStop(1, "rgba(255,110,40,0)"); g.fillStyle = gr;
+    g.fillRect(cx - w * 1.5, cy, w * 3.6, h * 3);
+  }
+}
+function orbMouth(g: CanvasRenderingContext2D, cx: number, cy: number, s: number, emo: string, vis: string) {
+  g.strokeStyle = ORB_INK; g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = s * 0.09;
+  const open = (w: number, h: number, teeth: boolean) => {
+    g.save(); g.beginPath(); g.ellipse(cx, cy, w, h, 0, 0, Math.PI * 2); g.fillStyle = "#2a0c12"; g.fill(); g.clip();
+    g.fillStyle = "#d8404e"; g.beginPath(); g.ellipse(cx, cy + h * 0.75, w * 0.62, h * 0.5, 0, 0, Math.PI * 2); g.fill();
+    if (teeth) { g.fillStyle = "#fbf6ee"; g.fillRect(cx - w, cy - h, w * 2, h * 0.42);
+      g.strokeStyle = ORB_INK; g.lineWidth = s * 0.018; for (let i = -2; i <= 2; i++) { g.beginPath(); g.moveTo(cx + i * w * 0.33, cy - h); g.lineTo(cx + i * w * 0.33, cy - h * 0.58); g.stroke(); } }
+    g.restore(); g.strokeStyle = ORB_INK; g.lineWidth = s * 0.07; g.beginPath(); g.ellipse(cx, cy, w, h, 0, 0, Math.PI * 2); g.stroke();
+  };
+  if (vis === "A") return open(s * 0.3, s * 0.24, true);
+  if (vis === "O") return open(s * 0.16, s * 0.2, false);
+  if (vis === "E") return open(s * 0.32, s * 0.13, true);
+  if (vis === "F") return open(s * 0.18, s * 0.08, true);
+  if (emo === "angry" || emo === "shock") return open(s * 0.28, s * 0.16, true);
+  if (emo === "surprised" || emo === "yawn") return open(s * 0.14, s * 0.17, false);
+  g.beginPath();
+  if (emo === "happy" || emo === "love") { g.moveTo(cx - s * 0.28, cy - s * 0.03); g.quadraticCurveTo(cx, cy + s * 0.24, cx + s * 0.28, cy - s * 0.03); }
+  else if (emo === "smug") { g.moveTo(cx - s * 0.22, cy + s * 0.02); g.quadraticCurveTo(cx + s * 0.06, cy + s * 0.12, cx + s * 0.28, cy - s * 0.12); }   // crooked smirk
+  else if (emo === "sad" || emo === "crying" || emo === "scared" || emo === "worried") { g.moveTo(cx - s * 0.24, cy + s * 0.1); g.quadraticCurveTo(cx, cy - s * 0.1, cx + s * 0.24, cy + s * 0.1); }
+  else { g.moveTo(cx - s * 0.2, cy + s * 0.02); g.lineTo(cx + s * 0.2, cy); }
+  g.stroke();
+}
+
 // mouth shapes: rest (emotion line), A (wide open), O (round), E (wide flat), M (closed), F (small)
 function mouth(g: CanvasRenderingContext2D, cx: number, cy: number, s: number, emo: string, vis: string, lw = 1) {
   g.strokeStyle = "#111"; g.fillStyle = "#3a0d10"; g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = s * 0.07 * lw;
@@ -102,7 +160,7 @@ function mouth(g: CanvasRenderingContext2D, cx: number, cy: number, s: number, e
 
 export function faceTexture(emo: string, blink: number, vis: string, lx: number, ly: number, sleepy = false): THREE.CanvasTexture {
   const b = Math.round(blink * 4) / 4, qx = Math.round(lx * 4) / 4, qy = Math.round(ly * 2) / 2;
-  const key = `${emo}|${b}|${vis}|${qx}|${qy}|${sleepy ? 1 : 0}|${FACE_STYLE.illu ? 1 : 0}|${FACE_STYLE.flat ? 1 : 0}|${FACE_STYLE.cb ? 1 : 0}`;
+  const key = `${emo}|${b}|${vis}|${qx}|${qy}|${sleepy ? 1 : 0}|${FACE_STYLE.illu ? 1 : 0}|${FACE_STYLE.flat ? 1 : 0}|${FACE_STYLE.cb ? 1 : 0}|${FACE_STYLE.orb ? 1 : 0}`;
   const hit = cache.get(key);
   if (hit) { cache.delete(key); cache.set(key, hit); return hit; }        // LRU touch
   // EP52 fix: the cache grew without limit over a long render tab (hundreds of 512px GPU textures), and the GL
@@ -118,7 +176,8 @@ export function faceTexture(emo: string, blink: number, vis: string, lx: number,
     g.strokeStyle = "rgba(70,40,90,0.55)"; g.lineWidth = S * 0.018; g.lineCap = "round";
     for (const cx of [S * 0.33, S * 0.67]) { g.beginPath(); g.ellipse(cx, S * 0.6, S * 0.1, S * 0.035, 0, 0.15, Math.PI - 0.15); g.stroke(); }
   }
-  if (FACE_STYLE.cb) mouth(g, S * 0.5, S * 0.74, S * 0.42, e, vis, 1.6);
+  if (FACE_STYLE.orb) orbMouth(g, S * 0.5, S * 0.76, S * 0.42, e, vis);
+  else if (FACE_STYLE.cb) mouth(g, S * 0.5, S * 0.74, S * 0.42, e, vis, 1.6);
   else if (FACE_STYLE.flat) { if (vis !== "rest" && vis !== "M" || e === "shock" || e === "surprised" || e === "yawn" || e === "happy" || e === "angry") mouth(g, S * 0.5, S * 0.74, S * 0.42, e, vis); }
   else if (FACE_STYLE.illu) illuExtras(g, S, e, vis); else mouth(g, S * 0.5, S * 0.74, S * 0.42, e, vis);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
