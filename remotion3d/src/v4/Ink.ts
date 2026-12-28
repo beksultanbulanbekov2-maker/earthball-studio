@@ -45,7 +45,7 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth,
   if (orb > 0.5) {                        // teal-orange grade + fine film grain (Orbitville finish)
     float l2 = dot(col, vec3(0.299, 0.587, 0.114));
     col = mix(col * vec3(0.86, 1.0, 1.08), col * vec3(1.08, 1.0, 0.88), smoothstep(0.2, 0.75, l2));
-    col += (hash(uv * 2311.0 + 0.37) - 0.5) * 0.03;
+    col += (hash(uv * 2311.0 + 0.37) - 0.5) * (cel < -0.5 ? 0.014 : 0.03);
   }
   col = mix(col, inkColor, e * strength);
   outputColor = vec4(col, inputColor.a);

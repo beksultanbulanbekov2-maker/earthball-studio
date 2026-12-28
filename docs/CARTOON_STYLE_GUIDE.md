@@ -15,3 +15,11 @@ Test scene: `episodes/style_tests/assembly_test.json` (world `assembly`, `remoti
 ## Use
 - Spec `"style": "cartoon"` (or props `{"style":"cartoon"}` for a test render).
 - New worlds for this style must be built like `Assembly.tsx` (toon materials from the start), not old textured worlds with a filter.
+
+## Blender workflow (owner 2026-12-28: "use Blender")
+- Blender 4.0.2 from Ubuntu apt (free, GPL), headless EEVEE works here (surfaceless EGL, ~50 s per 1080p frame for the hall).
+- `python3 tools/blender/assembly_textures.py out/blender/tex` (painted flat textures + faces), flags PNG from our SVGs in `out/blender/flags`.
+- `blender -b -P tools/blender/assembly_env.py -- out/blender/tex out/blender/asm_wide.png wide 1920` (shots: wide, close, pod). Saves the .blend next to the PNG.
+- Toon material = Diffuse -> Shader to RGB -> constant ColorRamp bands x base colour -> Emission; bevel modifiers on all hard surfaces; Freestyle silhouettes/creases (beam excluded via the NoInk collection); Standard view transform.
+- Countryballs: front-projected flag (mapping scale 1/(2r), X mirrored because the camera looks from +Y), face PNG decal with alpha, inverted-hull black ink sphere (reverse faces + backface culling; do NOT also call flip_normals).
+- Next: ball hands, name-plate text, contact shadows, face turned toward the camera per shot.
