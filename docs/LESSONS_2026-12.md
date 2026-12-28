@@ -117,3 +117,10 @@
 - eb4: generic delayed `at` for move/lift/spin/shake/scene_opt/gear/flash; new `year` badge and `gear` (Leonardo glider) steps.
 - Cloud speed for Italy sets: ~9.6 s/frame at 0.75 scale (4 cores) -> full episode ~60-65 h.
 - The container was reclaimed while idle (render died after ~5 min, 1200-frame chunk lost). Use 300-frame chunks so a restart loses little; hourly keep-alive relaunches.
+
+## Blender style test (2026-12-28)
+- download.blender.org is blocked; Ubuntu apt Blender 4.0.2 works headless (EEVEE via surfaceless EGL, ~1.5 min per 1080p hall frame on CPU).
+- Owner's mood choice: bright cheerful sunny-morning cartoon, not dark cinematic. Keep shadows soft and coloured, never black/navy masses.
+- Inverted-hull ink: reverse faces + backface culling only (calling flip_normals as well cancels it).
+- Front-projected flags: the camera looks from +Y, so the X scale is negative; scale = 1/(2r).
+- A point light close to a wall makes a hard toon disc — use area lights or move it away.

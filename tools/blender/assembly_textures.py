@@ -104,3 +104,87 @@ def face(name, lid_tilt, cut, mouth):
 face("angry", 0.55, 0.34, "shout")
 face("smug", 0.1, 0.42, "smile")
 print("faces ok")
+
+# ---- v2 decorative textures (vibrant palette, geometric ornaments) ----
+def meander(w=2048, h=128):
+    im = Image.new("RGB", (w, h), (176, 104, 14)); d = ImageDraw.Draw(im)
+    d.rectangle([0, 10, w, h - 10], fill=(232, 166, 40)); u = h - 40
+    for x in range(0, w, u + 20):
+        y0 = 30; pts = [(x, y0 + u - 20), (x, y0), (x + u, y0), (x + u, y0 + u - 30), (x + 22, y0 + u - 30), (x + 22, y0 + 22), (x + u - 22, y0 + 22)]
+        d.line(pts, fill=(120, 64, 8), width=10)
+    d.rectangle([0, 0, w, 10], fill=(255, 226, 120)); d.rectangle([0, h - 10, w, h], fill=(120, 64, 8))
+    im.save(f"{OUT}/meander.png")
+meander()
+
+def floor2(S=2048):
+    im = Image.new("RGB", (S, S), (22, 132, 92)); d = ImageDraw.Draw(im); cx, cy = S // 2, int(S * 0.3)
+    for i, r in enumerate(range(1500, 100, -100)):
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(22, 132, 92) if i % 2 else (28, 150, 104))
+    for a in range(32):
+        t = a / 32 * 2 * math.pi; d.line([(cx, cy), (cx + math.cos(t) * 2200, cy + math.sin(t) * 2200)], fill=(18, 112, 78), width=8)
+    for r in (1500, 1100, 700):
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(240, 182, 48), width=14)
+    pts = []                                                    # gold compass star inlay
+    for i in range(16):
+        t = -math.pi / 2 + i * math.pi / 8; rr = 600 if i % 2 == 0 else 220
+        pts.append((cx + math.cos(t) * rr, cy + math.sin(t) * rr))
+    d.polygon(pts, fill=(246, 196, 64), outline=(150, 92, 10)); d.line(pts + [pts[0]], fill=(150, 92, 10), width=10)
+    d.ellipse([cx - 140, cy - 140, cx + 140, cy + 140], fill=(16, 96, 140), outline=(246, 196, 64), width=16)
+    im.save(f"{OUT}/floor2.png")
+floor2()
+
+def wallpanel(w=512, h=1024):
+    im = Image.new("RGB", (w, h), (238, 156, 38)); d = ImageDraw.Draw(im)
+    d.rectangle([24, 24, w - 24, h - 24], outline=(196, 104, 18), width=14)
+    d.rectangle([52, 52, w - 52, h - 52], outline=(255, 214, 110), width=6)
+    for y in range(140, h - 120, 120):                           # diamond lattice
+        for x in (w // 2,):
+            d.polygon([(x, y - 50), (x + 70, y), (x, y + 50), (x - 70, y)], outline=(205, 118, 22), width=8)
+            d.ellipse([x - 12, y - 12, x + 12, y + 12], fill=(140, 70, 160))
+    im = mottle(im, 40, [(255, 220, 130), (210, 120, 20)], 20, 70, 50)
+    im.save(f"{OUT}/wallpanel.png")
+wallpanel()
+
+def runner(w=256, h=1024):
+    im = Image.new("RGB", (w, h), (214, 64, 70)); d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, 26, h], fill=(244, 190, 60)); d.rectangle([w - 26, 0, w, h], fill=(244, 190, 60))
+    d.rectangle([34, 0, 44, h], fill=(150, 30, 46)); d.rectangle([w - 44, 0, w - 34, h], fill=(150, 30, 46))
+    im.save(f"{OUT}/runner.png")
+runner()
+
+def banner(w=512, h=1024):
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.polygon([(0, 0), (w, 0), (w, h - 140), (w // 2, h), (0, h - 140)], fill=(20, 118, 178))
+    d.polygon([(26, 26), (w - 26, 26), (w - 26, h - 156), (w // 2, h - 40), (26, h - 156)], outline=(246, 196, 64), width=14)
+    cx, cy = w // 2, int(h * 0.42)
+    d.ellipse([cx - 150, cy - 150, cx + 150, cy + 150], outline=(246, 196, 64), width=14)
+    pts = [(cx + math.cos(-math.pi / 2 + i * math.pi / 5) * (60 if i % 2 else 130), cy + math.sin(-math.pi / 2 + i * math.pi / 5) * (60 if i % 2 else 130)) for i in range(10)]
+    d.polygon(pts, fill=(255, 220, 100))
+    im.save(f"{OUT}/banner.png")
+banner()
+stone("stone_teal", (20, 150, 140), (240, 214, 120), (12, 104, 98), 5)
+stone("stone_navy", (26, 36, 66), (110, 170, 220), (14, 20, 42), 41)
+print("v2 textures ok")
+
+# ---- morning look textures (2026-12-28: bright sunny summer morning) ----
+def sky(w=2048, h=1024):
+    im = Image.new("RGB", (w, h)); d = ImageDraw.Draw(im)
+    for y in range(h):                                   # morning gradient: warm peach horizon -> clear light blue top
+        t = y / h; top = (120, 196, 245); mid = (172, 222, 250); hor = (255, 226, 180)
+        c = [int(top[i] + (mid[i] - top[i]) * min(1, t * 1.6)) for i in range(3)] if t < 0.62 else \
+            [int(mid[i] + (hor[i] - mid[i]) * (t - 0.62) / 0.38) for i in range(3)]
+        d.line([(0, y), (w, y)], fill=tuple(c))
+    rnd = random.Random(7); cl = Image.new("RGBA", (w, h), (0, 0, 0, 0)); cd = ImageDraw.Draw(cl)
+    for _ in range(9):                                   # puffy cartoon clouds, warm-lit bottoms
+        cx, cy, s = rnd.randint(80, w - 80), rnd.randint(90, int(h * 0.6)), rnd.randint(60, 120)
+        for k in range(6):
+            ox, oy, r = cx + (k - 2.5) * s * 0.55, cy + rnd.randint(-s // 3, s // 4), int(s * rnd.uniform(0.55, 0.95))
+            cd.ellipse([ox - r, oy - r + 8, ox + r, oy + r + 8], fill=(255, 214, 190, 255))
+        for k in range(6):
+            ox, oy, r = cx + (k - 2.5) * s * 0.55, cy + rnd.randint(-s // 3, s // 4) - 6, int(s * rnd.uniform(0.5, 0.88))
+            cd.ellipse([ox - r, oy - r, ox + r, oy + r], fill=(255, 255, 252, 255))
+    im.paste(cl, (0, 0), cl); im.save(f"{OUT}/sky.png")
+sky()
+stone("stone_sky", (96, 190, 214), (255, 248, 220), (70, 160, 190), 77)
+stone("stone_mint", (110, 214, 186), (255, 246, 214), (80, 186, 160), 91)
+print("morning textures ok")
