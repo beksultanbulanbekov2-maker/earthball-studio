@@ -5,7 +5,7 @@ import * as THREE from "three";
 
 export const FACE_PX = 512;
 // "illu" = illustrated style (owner reference 2026-12-27): worried brows, sweat drops, screaming mouths, tear streams
-export const FACE_STYLE = { illu: false, paint: false, flat: false, toon: false };
+export const FACE_STYLE = { illu: false, paint: false, flat: false, toon: false, cb: false };
 const cache = new Map<string, THREE.CanvasTexture>();
 
 type Lid = { cut: number; tilt: number };   // cut: 0 open .. 1 closed ; tilt: + angry (inner low), - sad (outer low)
@@ -24,7 +24,7 @@ function eye(g: CanvasRenderingContext2D, cx: number, cy: number, w: number, h: 
   const big = emo === "surprised" || emo === "shock" || emo === "scared" ? 1.16 : 1.0;
   w *= big; h *= big;
   const cut = Math.min(1, L.cut + blink * (1 - L.cut));
-  const ow = w * (FACE_STYLE.flat ? 0.2 : 0.13);
+  const ow = w * (FACE_STYLE.flat || FACE_STYLE.cb ? 0.22 : 0.13);
   // the eye area (ellipse) minus the lid (a tilted half-plane from the top)
   const lidY = cy - h + 2 * h * cut;                  // y of the lid edge at the eye centre
   const tilt = -L.tilt * side * h * 0.9;              // L.tilt + : inner corner (towards nose) lower = angry; - = sad (EP52 fix: sign was inverted)
@@ -54,6 +54,7 @@ function eye(g: CanvasRenderingContext2D, cx: number, cy: number, w: number, h: 
     g.bezierCurveTo(px - s * 1.1, py - s * 0.1, px - s * 0.5, py - s * 0.95, px, py - s * 0.35);
     g.bezierCurveTo(px + s * 0.5, py - s * 0.95, px + s * 1.1, py - s * 0.1, px, py + s * 0.55); g.fill();
   } else { g.beginPath(); g.ellipse(px, py, pr, pr * 1.15, 0, 0, Math.PI * 2); g.fill(); }
+  if (FACE_STYLE.cb) { g.restore(); lidLine(); if (emo === "crying") tear(); return; }   // cb: plain dot pupil, no shine
   // shine
   g.fillStyle = "rgba(255,255,255,0.95)";
   g.beginPath(); g.arc(px - pr * 0.35, py - pr * 0.45, pr * 0.28, 0, Math.PI * 2); g.fill();
@@ -73,8 +74,8 @@ function eye(g: CanvasRenderingContext2D, cx: number, cy: number, w: number, h: 
 }
 
 // mouth shapes: rest (emotion line), A (wide open), O (round), E (wide flat), M (closed), F (small)
-function mouth(g: CanvasRenderingContext2D, cx: number, cy: number, s: number, emo: string, vis: string) {
-  g.strokeStyle = "#111"; g.fillStyle = "#3a0d10"; g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = s * 0.07;
+function mouth(g: CanvasRenderingContext2D, cx: number, cy: number, s: number, emo: string, vis: string, lw = 1) {
+  g.strokeStyle = "#111"; g.fillStyle = "#3a0d10"; g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = s * 0.07 * lw;
   const open = (w: number, h: number) => {
     g.beginPath(); g.ellipse(cx, cy, w, h, 0, 0, Math.PI * 2); g.fill(); g.stroke();
     if (h > s * 0.12) { g.fillStyle = "#e0566a"; g.beginPath(); g.ellipse(cx, cy + h * 0.45, w * 0.55, h * 0.38, 0, 0, Math.PI * 2); g.fill(); }
@@ -101,7 +102,7 @@ function mouth(g: CanvasRenderingContext2D, cx: number, cy: number, s: number, e
 
 export function faceTexture(emo: string, blink: number, vis: string, lx: number, ly: number, sleepy = false): THREE.CanvasTexture {
   const b = Math.round(blink * 4) / 4, qx = Math.round(lx * 4) / 4, qy = Math.round(ly * 2) / 2;
-  const key = `${emo}|${b}|${vis}|${qx}|${qy}|${sleepy ? 1 : 0}|${FACE_STYLE.illu ? 1 : 0}|${FACE_STYLE.flat ? 1 : 0}`;
+  const key = `${emo}|${b}|${vis}|${qx}|${qy}|${sleepy ? 1 : 0}|${FACE_STYLE.illu ? 1 : 0}|${FACE_STYLE.flat ? 1 : 0}|${FACE_STYLE.cb ? 1 : 0}`;
   const hit = cache.get(key);
   if (hit) { cache.delete(key); cache.set(key, hit); return hit; }        // LRU touch
   // EP52 fix: the cache grew without limit over a long render tab (hundreds of 512px GPU textures), and the GL
@@ -117,7 +118,8 @@ export function faceTexture(emo: string, blink: number, vis: string, lx: number,
     g.strokeStyle = "rgba(70,40,90,0.55)"; g.lineWidth = S * 0.018; g.lineCap = "round";
     for (const cx of [S * 0.33, S * 0.67]) { g.beginPath(); g.ellipse(cx, S * 0.6, S * 0.1, S * 0.035, 0, 0.15, Math.PI - 0.15); g.stroke(); }
   }
-  if (FACE_STYLE.flat) { if (vis !== "rest" && vis !== "M" || e === "shock" || e === "surprised" || e === "yawn" || e === "happy" || e === "angry") mouth(g, S * 0.5, S * 0.74, S * 0.42, e, vis); }
+  if (FACE_STYLE.cb) mouth(g, S * 0.5, S * 0.74, S * 0.42, e, vis, 1.6);
+  else if (FACE_STYLE.flat) { if (vis !== "rest" && vis !== "M" || e === "shock" || e === "surprised" || e === "yawn" || e === "happy" || e === "angry") mouth(g, S * 0.5, S * 0.74, S * 0.42, e, vis); }
   else if (FACE_STYLE.illu) illuExtras(g, S, e, vis); else mouth(g, S * 0.5, S * 0.74, S * 0.42, e, vis);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   cache.set(key, t); return t;

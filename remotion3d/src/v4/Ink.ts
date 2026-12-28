@@ -26,9 +26,11 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth,
   vec3 col = inputColor.rgb;
   if (cel > 0.5) {                        // 2D cel look: flatten shading into 3 clean tone bands, keep the hue
     float L0 = dot(col, vec3(0.299, 0.587, 0.114));
-    float q = mix(0.30, 0.62, smoothstep(0.24, 0.30, L0));
-    q = mix(q, 0.86, smoothstep(0.52, 0.58, L0));
-    q = mix(q, 1.0, smoothstep(0.86, 0.92, L0));
+    float sw = cel > 1.5 ? 0.07 : 0.03;      // cel 2 (cb style): softer band edges like airbrushed 2D shading
+    float q = mix(0.30, 0.62, smoothstep(0.27 - sw, 0.27 + sw, L0));
+    q = mix(q, 0.86, smoothstep(0.55 - sw, 0.55 + sw, L0));
+    q = mix(q, 1.0, smoothstep(0.89 - sw, 0.89 + sw, L0));
+    q = mix(L0, q, smoothstep(0.08, 0.2, L0));   // ink lines and deep darks stay black
     col = clamp(col * (q / max(L0, 0.03)), 0.0, 1.0);
     e = max(e, smoothstep(0.02, 0.05, max(lap * 0.35, g)) * 0.9);   // more interior contour lines, like a drawing
   }
@@ -38,7 +40,7 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth,
   col = clamp(col, 0.0, 1.0);
   col = col * col * (3.0 - 2.0 * col) * 0.45 + col * 0.55;
   col = mix(col, col * vec3(0.93, 0.99, 1.06), 1.0 - smoothstep(0.1, 0.5, lum));
-  col += (hash(uv * 1733.0) - 0.5) * 0.025 * (1.0 - cel);  // paper grain (none in the clean 2D cel look)
+  col += (hash(uv * 1733.0) - 0.5) * (cel > 1.5 ? 0.028 : 0.025 * (1.0 - cel));  // paper grain (none in the clean 2D cel look)
   col = mix(col, inkColor, e * strength);
   outputColor = vec4(col, inputColor.a);
 }`;

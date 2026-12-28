@@ -40,13 +40,30 @@ const GLOSS_TEX = (() => {
   g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
   const t = new THREE.CanvasTexture(c); return t;
 })();
+// "cb" style (owner reference 2026-12-28, classic 2D countryball look): flat flag, soft airbrush shade toward the
+// lower right, very thick black outline, small stubby hands in the flag's colour
+const CB_SHADE = (() => {
+  const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d")!;
+  const gr = g.createRadialGradient(100, 90, 20, 128, 128, 150);
+  gr.addColorStop(0, "rgba(0,0,0,0)"); gr.addColorStop(0.55, "rgba(0,0,0,0.04)"); gr.addColorStop(0.85, "rgba(0,0,0,0.2)"); gr.addColorStop(1, "rgba(0,0,0,0.32)");
+  g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+  const hl = g.createRadialGradient(80, 62, 2, 80, 62, 40); hl.addColorStop(0, "rgba(255,255,255,0.16)"); hl.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = hl; g.fillRect(0, 0, 256, 256);
+  const t = new THREE.CanvasTexture(c); return t;
+})();
+const handCol = (flag: HTMLCanvasElement | null) => {
+  if (!flag) return "#cc2222";
+  try { const d = flag.getContext("2d")!.getImageData(Math.floor(flag.width * 0.08), Math.floor(flag.height * 0.9), 1, 1).data; return `rgb(${d[0]},${d[1]},${d[2]})`; } catch { return "#cc2222"; }
+};
 export const Ball: React.FC<{ flag: HTMLCanvasElement | null; s: BallState; floorY: number; kind?: string; t?: number }> = ({ flag, s, floorY, kind = "", t = 0 }) => {
   const evil = kind.startsWith("evil"), holo = kind.endsWith("holo");
   const flagTex = useMemo(() => {
     if (!flag) return null;
     const t = new THREE.CanvasTexture(flag); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
   }, [flag]);
-  const flat = FACE_STYLE.flat;
+  const cb = FACE_STYLE.cb;
+  const flat = FACE_STYLE.flat || cb;
+  const hmat = useMemo(() => new THREE.MeshBasicMaterial({ color: handCol(flag) }), [flag]);
   const illu = FACE_STYLE.illu && !FACE_STYLE.paint && !flat;
   const mat = useMemo(() => { const m: any = flat ? new THREE.MeshBasicMaterial({ map: flagTex }) : illu ? new THREE.MeshToonMaterial({ map: flagTex, gradientMap: TOON_GRAD }) : new THREE.MeshStandardMaterial({ map: flagTex, roughness: 0.42, metalness: 0.0 }); if (holo) { m.transparent = true; m.opacity = 0.9; m.emissive = new THREE.Color("#ffffff"); m.emissiveMap = flagTex; m.emissiveIntensity = 0.75; } return m; }, [flagTex, holo, illu, flat]);
   if (FACE_STYLE.paint && mat.roughness !== undefined) { mat.roughness = 0.38; }
@@ -68,8 +85,11 @@ export const Ball: React.FC<{ flag: HTMLCanvasElement | null; s: BallState; floo
       </mesh>}
       <group position={[s.x, floorY + sy + s.y, s.z]} rotation={[0, s.turn, s.tilt]} scale={[sx, sy, sx]}>
         <mesh geometry={SPHERE} material={mat} castShadow />
-        <mesh geometry={SPHERE} material={flat ? OUTLINE_MAT : FACE_STYLE.illu ? INK_MAT : OUTLINE_MAT} scale={flat ? 1.065 : FACE_STYLE.paint ? 1.03 : illu ? 1.04 : 1.05} />
+        <mesh geometry={SPHERE} material={flat ? OUTLINE_MAT : FACE_STYLE.illu ? INK_MAT : OUTLINE_MAT} scale={cb ? 1.075 : flat ? 1.065 : FACE_STYLE.paint ? 1.03 : illu ? 1.04 : 1.05} />
         {illu && !FACE_STYLE.toon ? <mesh geometry={SPHERE} scale={1.001} renderOrder={3}><meshBasicMaterial map={GLOSS_TEX} transparent depthWrite={false} blending={THREE.AdditiveBlending} /></mesh> : null}
+        {cb ? <mesh geometry={SPHERE} scale={1.002} renderOrder={3}><meshBasicMaterial map={CB_SHADE} transparent depthWrite={false} /></mesh> : null}
+        {cb ? [-1, 1].map((sd) => <group key={"h" + sd} position={[sd * 0.78, -0.72, 0.42]}>
+          <mesh geometry={SPHERE} material={hmat} scale={[0.19, 0.15, 0.17]} /><mesh geometry={SPHERE} material={OUTLINE_MAT} scale={[0.225, 0.185, 0.205]} /></group>) : null}
         {kind === "monkey" ? <MonkeyGear t={t} /> : null}
         {kind === "captain" ? <CaptainHat /> : null}
         {kind === "laurel" ? <Laurel /> : null}
