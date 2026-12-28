@@ -69,7 +69,7 @@ export const Ball: React.FC<{ flag: HTMLCanvasElement | null; s: BallState; floo
       <group position={[s.x, floorY + sy + s.y, s.z]} rotation={[0, s.turn, s.tilt]} scale={[sx, sy, sx]}>
         <mesh geometry={SPHERE} material={mat} castShadow />
         <mesh geometry={SPHERE} material={flat ? OUTLINE_MAT : FACE_STYLE.illu ? INK_MAT : OUTLINE_MAT} scale={flat ? 1.065 : FACE_STYLE.paint ? 1.03 : illu ? 1.04 : 1.05} />
-        {illu ? <mesh geometry={SPHERE} scale={1.001} renderOrder={3}><meshBasicMaterial map={GLOSS_TEX} transparent depthWrite={false} blending={THREE.AdditiveBlending} /></mesh> : null}
+        {illu && !FACE_STYLE.toon ? <mesh geometry={SPHERE} scale={1.001} renderOrder={3}><meshBasicMaterial map={GLOSS_TEX} transparent depthWrite={false} blending={THREE.AdditiveBlending} /></mesh> : null}
         {kind === "monkey" ? <MonkeyGear t={t} /> : null}
         {kind === "captain" ? <CaptainHat /> : null}
         {kind === "laurel" ? <Laurel /> : null}

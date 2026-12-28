@@ -5,7 +5,7 @@ import * as THREE from "three";
 
 export const FACE_PX = 512;
 // "illu" = illustrated style (owner reference 2026-12-27): worried brows, sweat drops, screaming mouths, tear streams
-export const FACE_STYLE = { illu: false, paint: false, flat: false };
+export const FACE_STYLE = { illu: false, paint: false, flat: false, toon: false };
 const cache = new Map<string, THREE.CanvasTexture>();
 
 type Lid = { cut: number; tilt: number };   // cut: 0 open .. 1 closed ; tilt: + angry (inner low), - sad (outer low)

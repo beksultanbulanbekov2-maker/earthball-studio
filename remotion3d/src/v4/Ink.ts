@@ -6,6 +6,7 @@ import { Effect, EffectAttribute, BlendFunction } from "postprocessing";
 const frag = /* glsl */ `
 uniform float thick;
 uniform float strength;
+uniform float cel;
 uniform vec3 inkColor;
 float vz(vec2 uv) {                       // positive linear view depth
   float d = readDepth(uv);
@@ -23,13 +24,21 @@ void mainImage(const in vec4 inputColor, const in vec2 uv, const in float depth,
   float e = smoothstep(0.035, 0.09, max(lap * 0.5, g));
   e *= 1.0 - smoothstep(60.0, 160.0, c);  // no lines on the far sky / sea horizon
   vec3 col = inputColor.rgb;
+  if (cel > 0.5) {                        // 2D cel look: flatten shading into 3 clean tone bands, keep the hue
+    float L0 = dot(col, vec3(0.299, 0.587, 0.114));
+    float q = mix(0.30, 0.62, smoothstep(0.24, 0.30, L0));
+    q = mix(q, 0.86, smoothstep(0.52, 0.58, L0));
+    q = mix(q, 1.0, smoothstep(0.86, 0.92, L0));
+    col = clamp(col * (q / max(L0, 0.03)), 0.0, 1.0);
+    e = max(e, smoothstep(0.02, 0.05, max(lap * 0.35, g)) * 0.9);   // more interior contour lines, like a drawing
+  }
   // neutral, crisp grade like the reference: S-curve contrast, a little more saturation, cool shadows
   float lum = dot(col, vec3(0.299, 0.587, 0.114));
   col = mix(vec3(lum), col, 1.15);
   col = clamp(col, 0.0, 1.0);
   col = col * col * (3.0 - 2.0 * col) * 0.45 + col * 0.55;
   col = mix(col, col * vec3(0.93, 0.99, 1.06), 1.0 - smoothstep(0.1, 0.5, lum));
-  col += (hash(uv * 1733.0) - 0.5) * 0.025;  // paper grain
+  col += (hash(uv * 1733.0) - 0.5) * 0.025 * (1.0 - cel);  // paper grain (none in the clean 2D cel look)
   col = mix(col, inkColor, e * strength);
   outputColor = vec4(col, inputColor.a);
 }`;
@@ -40,7 +49,7 @@ export class InkEffect extends Effect {
       blendFunction: BlendFunction.NORMAL,
       attributes: EffectAttribute.DEPTH,
       uniforms: new Map<string, THREE.Uniform>([
-        ["thick", new THREE.Uniform(thick)], ["strength", new THREE.Uniform(strength)],
+        ["thick", new THREE.Uniform(thick)], ["strength", new THREE.Uniform(strength)], ["cel", new THREE.Uniform(0)],
         ["inkColor", new THREE.Uniform(new THREE.Color("#1c1410"))],
       ]),
     });

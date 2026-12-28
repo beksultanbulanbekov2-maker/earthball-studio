@@ -202,9 +202,12 @@ export const EBVideo: React.FC = () => {
   const shake = (tl.shakes || []).reduce((a, [f0, f1, amp]) => (f >= f0 && f < f1 ? Math.max(a, amp * (1 - (f - f0) / (f1 - f0))) : a), 0);
   const flash = (tl.flashes || []).reduce((a, [f0, f1]) => (f >= f0 && f < f1 ? Math.max(a, 1 - (f - f0) / (f1 - f0)) : a), 0);
   // style "paint" (owner 2026-12-27) is the default look for every new episode: every scene/world gets it
-  const so = { ...(sc.opts || {}) }; if (((tl as any).style === "paint" || (tl as any).style === "flat") && so.illu === undefined) so.illu = (tl as any).style; EVFX.ts = (f - sc.f0) / fps; EVFX.crackAt = so.crackAt ?? 999; EVFX.breakAt = so.breakAt ?? 999;
-  FACE_STYLE.illu = !!so.illu; FACE_STYLE.paint = so.illu === "paint"; FACE_STYLE.flat = so.illu === "flat";
-  INK_FX.uniforms.get("thick")!.value = so.illu === "paint" ? 1.2 : so.illu === "flat" ? 2.4 : 1.6; INK_FX.uniforms.get("strength")!.value = so.illu === "paint" ? 0.75 : so.illu === "flat" ? 1.0 : 0.92;
+  // style "toon" (owner 2026-12-28): 3D world, but everything reads as 2D cartoon drawing (cel bands, thick ink, flat colour)
+  const ST = IP.style || (tl as any).style;
+  const so = { ...(sc.opts || {}) }; if ((ST === "paint" || ST === "flat" || ST === "toon") && (so.illu === undefined || IP.style)) so.illu = ST; EVFX.ts = (f - sc.f0) / fps; EVFX.crackAt = so.crackAt ?? 999; EVFX.breakAt = so.breakAt ?? 999;
+  FACE_STYLE.illu = !!so.illu; FACE_STYLE.paint = so.illu === "paint"; FACE_STYLE.flat = so.illu === "flat"; FACE_STYLE.toon = so.illu === "toon";
+  INK_FX.uniforms.get("thick")!.value = so.illu === "paint" ? 1.2 : so.illu === "flat" ? 2.4 : so.illu === "toon" ? 2.6 : 1.6; INK_FX.uniforms.get("strength")!.value = so.illu === "paint" ? 0.75 : so.illu === "flat" || so.illu === "toon" ? 1.0 : 0.92;
+  INK_FX.uniforms.get("cel")!.value = so.illu === "toon" ? 1 : 0;
   const card = (tl.cards || []).find(([a, b]) => f >= a && f < b);
   const balls: React.ReactNode[] = [];
   for (const [name, arr] of Object.entries(tl.st)) {
@@ -230,7 +233,7 @@ export const EBVideo: React.FC = () => {
           <EffectComposer multisampling={4}>
             {so.illu === "paint" ? <N8AO aoRadius={1.2} intensity={2.2} distanceFalloff={0.6} quality="performance" halfRes /> : <></>}
             <DepthOfField focusDistance={0} focalLength={0.02} bokehScale={so.illu ? 0 : (c[7] ?? 2.0)} target={[c[3], c[4], c[5]]} />
-            <Bloom intensity={so.illu === "flat" ? 0 : 0.55} luminanceThreshold={0.82} luminanceSmoothing={0.2} mipmapBlur />
+            <Bloom intensity={so.illu === "flat" ? 0 : so.illu === "toon" ? 0.25 : 0.55} luminanceThreshold={0.82} luminanceSmoothing={0.2} mipmapBlur />
             <Vignette eskil={false} offset={0.22} darkness={so.illu ? 0.38 : 0.62} />
             {so.illu ? <primitive object={INK_FX} /> : <></>}
           </EffectComposer>
