@@ -1,0 +1,289 @@
+// EARTHBALL 2D test scene: illustrated assembly hall + two countryballs, layered for 2.5D parallax, animated per frame.
+// window.setFrame(f) draws frame f (60 fps). Style rules: docs/STYLE_GUIDE_2D.md
+const W = 1920, H = 1080, FPS = 60, NF = 240;
+const NS = 'http://www.w3.org/2000/svg';
+const INK = '#23180f';
+
+// ---------------------------------------------------------------- helpers
+const hex = (c) => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const toHex = (a) => '#' + a.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+const shade = (c, k) => toHex(hex(c).map(v => v * k));
+const mixc = (a, b, t) => toHex(hex(a).map((v, i) => v + (hex(b)[i] - v) * t));
+let uid = 0; const id = (p) => p + (uid++);
+// shape with coloured line art (line = darker version of its own fill)
+const P = (d, fill, lw = 2.5, extra = '') => `<path d="${d}" fill="${fill}" stroke="${fill === 'none' ? INK : shade(fill, 0.55)}" stroke-width="${lw}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
+const R = (x, y, w, h, fill, r = 6, lw = 2.5, extra = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${shade(fill, 0.55)}" stroke-width="${lw}" ${extra}/>`;
+const C = (x, y, r, fill, lw = 2.5, extra = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${shade(fill, 0.55)}" stroke-width="${lw}" ${extra}/>`;
+const E = (x, y, rx, ry, fill, lw = 2.5, extra = '') => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${fill === 'none' ? INK : shade(fill, 0.55)}" stroke-width="${lw}" ${extra}/>`;
+const SH = (d, a = 0.25) => `<path d="${d}" fill="#3a2c6a" opacity="${a}"/>`;            // cel shadow shape
+const HL = (d, a = 0.45) => `<path d="${d}" fill="#ffffff" opacity="${a}"/>`;            // highlight shape
+const L = (x1, y1, x2, y2, col, lw = 2.5) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${lw}" stroke-linecap="round"/>`;
+const rnd = (() => { let s = 12345; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
+const star = (cx, cy, r, fill, rot = 0) => { let d = ''; for (let i = 0; i < 10; i++) { const rr = i % 2 ? r * 0.42 : r, a = -Math.PI / 2 + rot + i * Math.PI / 5; d += (i ? 'L' : 'M') + (cx + Math.cos(a) * rr).toFixed(1) + ' ' + (cy + Math.sin(a) * rr).toFixed(1); } return P(d + 'Z', fill, 2); };
+
+// curved back wall geometry (concave wall seen from inside: edges are closer, so wider and taller)
+const wallTop = (x) => 128 - 90 * ((x - 960) / 960) ** 2, wallBase = (x) => 590 + 80 * ((x - 960) / 960) ** 2;
+const colX = (t) => 960 + 1010 * Math.tan(t) / Math.tan(1.02);                   // t in [-1.02, 1.02]
+
+// ---------------------------------------------------------------- flags (drawn, for balls + poles)
+function flagArt(code, x, y, w, h) {
+  const r = (xx, yy, ww, hh, c) => `<rect x="${x + xx * w}" y="${y + yy * h}" width="${ww * w + 0.6}" height="${hh * h + 0.6}" fill="${c}"/>`;
+  if (code === 'it') return r(0, 0, 1 / 3, 1, '#159a4e') + r(1 / 3, 0, 1 / 3, 1, '#f7f5ef') + r(2 / 3, 0, 1 / 3, 1, '#d4303a');
+  if (code === 'fr') return r(0, 0, 1 / 3, 1, '#23409a') + r(1 / 3, 0, 1 / 3, 1, '#f7f5ef') + r(2 / 3, 0, 1 / 3, 1, '#d4303a');
+  if (code === 'es') return r(0, 0, 1, 1, '#c8202e') + r(0, 0.25, 1, 0.5, '#f6c32c');
+  if (code === 'gr') { let s = ''; for (let i = 0; i < 9; i++) s += r(0, i / 9, 1, 1 / 9, i % 2 ? '#f7f5ef' : '#2a63b8'); return s + r(0, 0, 0.37, 5 / 9, '#2a63b8') + r(0.15, 0, 0.07, 5 / 9, '#f7f5ef') + r(0, 2 / 9, 0.37, 1 / 9, '#f7f5ef'); }
+  if (code === 'us') { let s = ''; for (let i = 0; i < 13; i++) s += r(0, i / 13, 1, 1 / 13, i % 2 ? '#f7f5ef' : '#c8202e'); s += r(0, 0, 0.4, 7 / 13, '#283f8f');
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 4; j++) s += `<circle cx="${x + (0.05 + i * 0.075) * w}" cy="${y + (0.08 + j * 0.13) * h}" r="${w * 0.012}" fill="#fff"/>`; return s; }
+  if (code === 'gb') { const cx = x + w / 2, cy = y + h / 2;
+    return r(0, 0, 1, 1, '#23409a') + `<path d="M${x} ${y}L${x + w} ${y + h}M${x + w} ${y}L${x} ${y + h}" stroke="#f7f5ef" stroke-width="${h * 0.2}"/><path d="M${x} ${y}L${x + w} ${y + h}M${x + w} ${y}L${x} ${y + h}" stroke="#d4303a" stroke-width="${h * 0.07}"/>` +
+      r(0, 0.4, 1, 0.2, '#f7f5ef') + r(0.43, 0, 0.14, 1, '#f7f5ef') + r(0, 0.44, 1, 0.12, '#d4303a') + r(0.46, 0, 0.08, 1, '#d4303a'); }
+  return r(0, 0, 1, 1, '#888');
+}
+
+// ---------------------------------------------------------------- background layers (static art)
+function layerFar() {
+  let s = '';
+  // ceiling: violet coffers with beams converging to a vanishing point above the frame
+  s += `<rect x="-200" y="-200" width="${W + 400}" height="${430}" fill="#4b3f7a"/>`;
+  for (let i = -9; i <= 9; i++) { const xb = 960 + i * 150, xt = 960 + i * 60; s += P(`M${xb - 14} ${wallTop(xb) - 4} L${xt - 6} -120 L${xt + 6} -120 L${xb + 14} ${wallTop(xb) - 4} Z`, '#6a58a8', 2); }
+  for (let k = 0; k < 3; k++) { const y0 = 20 + k * 34; let d = 'M-50 ' + (y0 + 30); for (let x = -50; x <= W + 50; x += 40) d += ` L${x} ${y0 + 30 - 26 * (1 - ((x - 960) / 1100) ** 2) + 0}`; s += `<path d="${d}" fill="none" stroke="#f0b23a" stroke-width="${3 - k * 0.6}" opacity="0.8"/>`; }
+  // gold wall body
+  let wd = `M-60 ${wallTop(-60)}`; for (let x = -60; x <= W + 60; x += 20) wd += ` L${x} ${wallTop(x)}`; for (let x = W + 60; x >= -60; x -= 20) wd += ` L${x} ${wallBase(x)}`;
+  s += P(wd + 'Z', '#f2b84b', 2);
+  // columns + arched windows between them
+  const N = 14; const xs = []; for (let i = 0; i <= N; i++) xs.push(colX(-1.02 + i * 2.04 / N));
+  for (let i = 0; i < N; i++) {
+    const a = xs[i], b = xs[i + 1], cw = (b - a), mx = (a + b) / 2, top = wallTop(mx) + 70 + cw * 0.05, bot = wallBase(mx) - 150, ww = cw * 0.52;
+    const x0 = mx - ww / 2, x1 = mx + ww / 2, ar = ww / 2;
+    const win = `M${x0} ${bot} L${x0} ${top + ar} A${ar} ${ar} 0 0 1 ${x1} ${top + ar} L${x1} ${bot} Z`;
+    const gid = id('sky');
+    s += `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc8f0"/><stop offset="1" stop-color="#d4f1ff"/></linearGradient><clipPath id="c${gid}"><path d="${win}"/></clipPath></defs>`;
+    s += P(`M${x0 - 10} ${bot + 10} L${x0 - 10} ${top + ar} A${ar + 10} ${ar + 10} 0 0 1 ${x1 + 10} ${top + ar} L${x1 + 10} ${bot + 10} Z`, '#f8d58a', 2);   // window surround
+    s += `<path d="${win}" fill="url(#${gid})"/>`;
+    // clouds seen through the window (one continuous sky: positions in screen space)
+    s += `<g clip-path="url(#c${gid})">`;
+    for (const [cx, cy, sc] of [[300, 260, 1.2], [760, 210, 0.9], [1180, 290, 1.1], [1620, 230, 1.0], [980, 360, 0.7], [520, 400, 0.8], [1450, 420, 0.75]]) {
+      s += `<g transform="translate(${cx} ${cy}) scale(${sc})"><path d="M-70 18 Q-74 -14 -40 -14 Q-30 -44 4 -34 Q22 -56 50 -30 Q82 -30 76 2 Q90 18 70 24 Z" fill="#ffffff" stroke="#b9d9ef" stroke-width="2"/><path d="M-62 18 Q-20 30 70 22 L70 26 Q0 34 -66 22 Z" fill="#cfe4f4"/></g>`;
+    }
+    s += `</g>`;
+    s += `<path d="${win}" fill="none" stroke="#c98a2e" stroke-width="2.5"/>`;
+    s += L(mx, top + 4, mx, bot, '#f7e3b0', Math.max(2, cw * 0.025)); for (let k = 1; k < 4; k++) { const yy = top + ar + (bot - top - ar) * k / 4; s += L(x0, yy, x1, yy, '#f7e3b0', Math.max(2, cw * 0.02)); }
+    s += P(`M${x0 - 14} ${bot + 10} L${x1 + 14} ${bot + 10} L${x1 + 8} ${bot + 22} L${x0 - 8} ${bot + 22} Z`, '#f8d58a', 2);   // sill
+    // wainscot panel with diamond under the window
+    const py = bot + 34, ph = wallBase(mx) - 40 - py;
+    if (ph > 20) { s += R(x0 - 4, py, ww + 8, ph, '#eaa83e', 6, 2); s += P(`M${mx} ${py + 8} L${x1 - 8} ${py + ph / 2} L${mx} ${py + ph - 8} L${x0 + 8} ${py + ph / 2} Z`, '#f6c463', 2); s += C(mx, py + ph / 2, Math.min(6, ph / 8), '#7c5cc4', 1.5); }
+  }
+  for (let i = 0; i <= N; i++) {   // pilasters with cel shade on the right, fluting, capital and base
+    const x = xs[i], t = -1.02 + i * 2.04 / N, w = 22 + 16 * t * t, top = wallTop(x) + 18, bot = wallBase(x);
+    s += R(x - w / 2, top, w, bot - top, '#f8cf72', 4, 2);
+    s += `<rect x="${x + w * 0.12}" y="${top}" width="${w * 0.38}" height="${bot - top}" fill="#d9952f" opacity="0.55"/>`;
+    s += L(x - w * 0.18, top + 30, x - w * 0.18, bot - 30, '#e9ad4a', 1.6);
+    s += R(x - w * 0.8, top - 6, w * 1.6, 22, '#f0b23a', 4, 2); s += R(x - w * 0.75, bot - 26, w * 1.5, 26, '#f0b23a', 4, 2);
+  }
+  // cornice with meander band
+  let cd = `M-60 ${wallTop(-60) - 6}`; for (let x = -60; x <= W + 60; x += 20) cd += ` L${x} ${wallTop(x) - 6}`; for (let x = W + 60; x >= -60; x -= 20) cd += ` L${x} ${wallTop(x) + 22}`;
+  s += P(cd + 'Z', '#e09a2c', 2);
+  for (let x = -40; x < W + 40; x += 34) { const y = wallTop(x) + 2; s += `<path d="M${x} ${y + 14} L${x} ${y} L${x + 22} ${y} L${x + 22} ${y + 10} L${x + 8} ${y + 10} L${x + 8} ${y + 5}" fill="none" stroke="#8a4f12" stroke-width="2"/>`; }
+  // wall base skirting
+  let bd = `M-60 ${wallBase(-60) - 16}`; for (let x = -60; x <= W + 60; x += 20) bd += ` L${x} ${wallBase(x) - 16}`; for (let x = W + 60; x >= -60; x -= 20) bd += ` L${x} ${wallBase(x) + 4}`;
+  s += P(bd + 'Z', '#b8743f', 2);
+  return s;
+}
+// swaying chandeliers (animated)
+function chandelier(x, y, sway) {
+  let s = `<g transform="rotate(${sway} ${x} -10)">`;
+  s += L(x, -10, x, y - 30, '#5a4630', 2.5);
+  s += P(`M${x - 46} ${y} Q${x} ${y + 36} ${x + 46} ${y} L${x + 30} ${y - 14} L${x - 30} ${y - 14} Z`, '#f0b23a', 2.5);
+  s += SH(`M${x} ${y - 14} L${x + 30} ${y - 14} L${x + 46} ${y} Q${x + 20} ${y + 24} ${x} ${y + 27} Z`, 0.22);
+  for (const dx of [-38, -13, 13, 38]) { s += `<circle cx="${x + dx}" cy="${y + 8}" r="20" fill="#fff4c8" opacity="0.35"/>` + C(x + dx, y + 8, 8, '#fff2c0', 2); }
+  s += C(x, y - 22, 9, '#f0b23a', 2) + `</g>`; return s;
+}
+function layerMid() {
+  let s = '';
+  // hanging banners (blue pennants with a gold star)
+  for (const x of [560, 1360]) { s += P(`M${x - 58} 150 L${x + 58} 150 L${x + 58} 300 L${x} 340 L${x - 58} 300 Z`, '#2f6fbf', 2.5); s += P(`M${x - 46} 160 L${x + 46} 160 L${x + 46} 292 L${x} 324 L${x - 46} 292 Z`, 'none', 0, `stroke="#f2c24a" stroke-width="4" fill="none"`);
+    s += C(x, 225, 30, 'none', 0, `stroke="#f2c24a" stroke-width="4" fill="none"`) + star(x, 225, 22, '#f6cf55'); s += R(x - 70, 140, 140, 14, '#b8743f', 6, 2); s += SH(`M${x + 10} 150 L${x + 58} 150 L${x + 58} 300 L${x + 10} 318 Z`, 0.18); }
+  // presidium: green marble wall with veins + gold cap, wood bench, three chairs behind
+  s += R(650, 330, 620, 270, '#3fa37f', 10, 2.5);
+  for (let k = 0; k < 18; k++) { let x = 660 + rnd() * 600, y = 340 + rnd() * 250, d = `M${x} ${y}`; for (let j = 0; j < 6; j++) { x += 14 + rnd() * 20; y += (rnd() - 0.5) * 22; d += ` L${x.toFixed(0)} ${y.toFixed(0)}`; } s += `<path d="${d}" fill="none" stroke="#a6e6cb" stroke-width="1.6" opacity="0.8"/>`; }
+  for (let i = 1; i < 4; i++) s += L(650 + i * 155, 334, 650 + i * 155, 598, '#2b7f62', 1.5); s += L(654, 465, 1266, 465, '#2b7f62', 1.5);
+  s += SH('M1150 330 L1270 330 L1270 600 L1150 600 Z', 0.15);
+  for (const x of [790, 960, 1130]) { s += R(x - 34, 226, 68, 92, '#2f4e8c', 14, 2.5) + R(x - 26, 234, 52, 70, '#3d63aa', 10, 2) + R(x - 38, 222, 76, 12, '#f0b23a', 6, 2); }
+  s += R(624, 312, 672, 24, '#b8743f', 8, 2.5) + `<rect x="630" y="330" width="660" height="6" fill="#8a5229"/>`; s += R(640, 300, 640, 12, '#f0b23a', 5, 2);
+  for (const x of [760, 960, 1160]) s += L(x, 300, x + 10, 278, '#2a2420', 3) + C(x + 11, 276, 5, '#2a2420', 2);
+  s += `<rect x="660" y="340" width="600" height="5" fill="#7df0e0" opacity="0.8"/>`;   // cyan light strip under the bench
+  // navy stone side blocks with gold trim and glowing caps
+  for (const [x0, x1] of [[380, 650], [1270, 1540]]) {
+    s += R(x0, 430, x1 - x0, 170, '#2f4e8c', 10, 2.5) + R(x0 + 18, 452, x1 - x0 - 36, 126, '#3fa37f', 8, 2);
+    for (let k = 0; k < 6; k++) { let x = x0 + 26 + rnd() * (x1 - x0 - 60), y = 462 + rnd() * 100, d = `M${x} ${y}`; for (let j = 0; j < 4; j++) { x += 12 + rnd() * 16; y += (rnd() - 0.5) * 16; d += ` L${x.toFixed(0)} ${y.toFixed(0)}`; } s += `<path d="${d}" fill="none" stroke="#a6e6cb" stroke-width="1.4"/>`; }
+    s += R(x0 - 8, 420, x1 - x0 + 16, 16, '#f0b23a', 6, 2) + R(x0 - 8, 592, x1 - x0 + 16, 12, '#f0b23a', 5, 2);
+    s += SH(`M${x1 - 50} 436 L${x1} 436 L${x1} 600 L${x1 - 50} 600 Z`, 0.2);
+  }
+  for (const x of [650, 1270]) s += R(x - 18, 392, 36, 40, '#f0b23a', 6, 2) + `<circle cx="${x}" cy="384" r="26" fill="#fff4c8" opacity="0.35"/>` + C(x, 384, 13, '#fff2c0', 2);
+  return s;
+}
+function flagPole(x, code, t, ph) {   // pole + waving flag (animated wave)
+  let s = R(x - 4, 200, 8, 236, '#e0a032', 4, 2) + C(x, 196, 8, '#f0b23a', 2);
+  const fw = 96, fh = 62, gid = id('fl'); let d = '', d2 = '';
+  const wave = (u) => Math.sin(u * 5 - t * 4 + ph) * 6 * u;
+  for (let i = 0; i <= 12; i++) { const u = i / 12; d += (i ? 'L' : 'M') + (x + 4 + u * fw) + ' ' + (206 + wave(u)); }
+  for (let i = 12; i >= 0; i--) { const u = i / 12; d += 'L' + (x + 4 + u * fw) + ' ' + (206 + fh + wave(u)); }
+  s += `<defs><clipPath id="${gid}"><path d="${d}Z"/></clipPath></defs><g clip-path="url(#${gid})">${flagArt(code, x + 4, 196, fw, fh + 20)}</g>`;
+  for (let i = 0; i < 4; i++) { const u0 = i / 4 + 0.05; d2 += `M${x + 4 + u0 * fw} ${206 + wave(u0)} L${x + 4 + (u0 + 0.12) * fw} ${206 + fh + wave(u0 + 0.12)}`; }
+  s += `<path d="${d2}" stroke="#000" stroke-width="10" opacity="0.07"/>`;
+  s += `<path d="${d}Z" fill="none" stroke="#3a2a20" stroke-width="2"/>`;
+  return s;
+}
+function plants() {
+  let s = '';
+  // left: clipped topiary (two stacked spheres) in a terracotta pot
+  s += P('M300 600 L360 600 L352 540 L308 540 Z', '#d9643a', 2.5) + R(298, 530, 64, 14, '#e8794c', 5, 2) + L(330, 530, 330, 470, '#6e4526', 6);
+  s += C(330, 470, 52, '#45b35a', 2.5) + SH('M330 418 A52 52 0 0 1 330 522 A40 52 0 0 0 330 418 Z', 0.25) + HL('M300 452 A22 14 -30 0 1 322 440 A18 10 -30 0 1 300 452 Z', 0.4);
+  s += C(330, 398, 36, '#5cc46a', 2.5) + HL('M310 388 A14 9 -30 0 1 326 380 A12 7 -30 0 1 310 388 Z', 0.45);
+  // right: fan palm, individual blades
+  s += P('M1260 600 L1330 600 L1320 540 L1270 540 Z', '#c75a37', 2.5) + R(1258, 530, 74, 14, '#d86b44', 5, 2) + L(1295, 530, 1295, 470, '#6e4526', 7);
+  for (let k = 0; k < 9; k++) { const a = -Math.PI * 0.95 + k * Math.PI * 0.9 / 8, r = 92 - Math.abs(k - 4) * 6, ex = 1295 + Math.cos(a) * r, ey = 470 + Math.sin(a) * r * 0.8;
+    const nx = -Math.sin(a) * 12, ny = Math.cos(a) * 12; s += P(`M1295 470 Q${(1295 + ex) / 2 + nx} ${(470 + ey) / 2 + ny} ${ex} ${ey} Q${(1295 + ex) / 2 - nx} ${(470 + ey) / 2 - ny} 1295 470 Z`, k % 2 ? '#3aa857' : '#4cbd66', 2); }
+  return s;
+}
+function layerStage() {
+  let s = '';
+  // floor + inlay
+  s += `<rect x="-200" y="${590}" width="${W + 400}" height="${H}" fill="#2e8f78"/>`;
+  for (let i = -10; i <= 10; i++) s += L(960 + i * 40, 600, 960 + i * 260, 1100, '#277c68', 2);
+  // stage tiers (largest first), each: side band + top ellipse + gold rim
+  for (const [cy, rx, ry, h, top, side] of [[700, 760, 120, 26, '#35ad71', '#2a8a58'], [664, 560, 92, 26, '#3dbb7c', '#2e9562'], [632, 360, 62, 24, '#47c887', '#349f69']]) {
+    s += P(`M${960 - rx} ${cy} A${rx} ${ry} 0 0 0 ${960 + rx} ${cy} L${960 + rx} ${cy + h} A${rx} ${ry} 0 0 1 ${960 - rx} ${cy + h} Z`, side, 2.5);
+    s += E(960, cy, rx, ry, top, 2.5); s += E(960, cy, rx - 8, ry - 4, 'none', 0, `stroke="#f5c344" stroke-width="5" fill="none"`);
+    s += SH(`M${960 + rx * 0.35} ${cy + ry * 0.93} A${rx} ${ry} 0 0 0 ${960 + rx} ${cy} L${960 + rx} ${cy + h} A${rx} ${ry} 0 0 1 ${960 + rx * 0.35} ${cy + ry * 0.93 + h} Z`, 0.18);
+  }
+  // red carpet runner with gold border, stepping down the tiers
+  s += P('M912 640 L1008 640 L1036 1090 L884 1090 Z', '#d9473f', 2.5) + `<path d="M920 640 L896 1090 M1000 640 L1024 1090" stroke="#f5c344" stroke-width="5"/>`;
+  for (const y of [694, 754, 822]) s += L(890, y, 1030, y, '#9e2a25', 3);
+  // podium: navy body, gold frame, medallion star, wood top, mics
+  s += SH('M1060 640 L1120 650 L1080 470 L1060 470 Z', 0.0);
+  s += `<ellipse cx="960" cy="644" rx="120" ry="14" fill="#1d3b2c" opacity="0.35"/>`;
+  s += R(862, 470, 196, 172, '#2f4e8c', 10, 3) + R(878, 490, 164, 136, 'none', 8, 0, `stroke="#f0b23a" stroke-width="5" fill="none"`);
+  s += SH('M1010 470 L1058 470 L1058 642 L1010 642 Z', 0.25);
+  s += C(960, 558, 44, '#f0b23a', 3) + C(960, 558, 34, '#f6cd59', 2) + star(960, 558, 24, '#fff0b0');
+  s += R(846, 458, 228, 20, '#b8743f', 8, 3) + HL('M856 462 L1040 462 L1036 467 L860 467 Z', 0.4);
+  s += R(856, 632, 208, 14, '#f0b23a', 5, 2.5);
+  return s;
+}
+function podiumMics() { return L(920, 458, 908, 418, '#2a2420', 3.5) + C(906, 414, 6, '#2a2420', 2) + L(1000, 458, 1012, 418, '#2a2420', 3.5) + C(1014, 414, 6, '#2a2420', 2); }
+function layerNear() {
+  let s = '';
+  // side staircases with gold rails and ball finials
+  for (const sd of [-1, 1]) {
+    for (let k = 0; k < 5; k++) { const x0 = sd < 0 ? 380 - k * 56 : 1540 + k * 56, y = 600 - 0 - k * 0; const top = 600 - (5 - k) * 30;
+      const xa = sd < 0 ? x0 - 56 : x0, xb = sd < 0 ? x0 : x0 + 56;
+      s += P(`M${xa} ${top} L${xb} ${top} L${xb} 640 L${xa} 640 Z`, k % 2 ? '#3dbb7c' : '#35ad71', 2.5) + `<rect x="${xa}" y="${top}" width="56" height="8" fill="#5fd496"/>`; }
+    const xA = sd < 0 ? 380 : 1540, xB = sd < 0 ? 100 : 1820, yA = 430, yB = 560;
+    for (let k = 0; k <= 5; k++) { const u = k / 5, x = xA + (xB - xA) * u, y = yA + (yB - yA) * u, base = 600 - (5 - Math.min(4, Math.floor(u * 5))) * 30 + 30; s += L(x, y, x, Math.max(y + 20, base), '#e0a032', 4); }
+    s += L(xA, yA, xB, yB, '#c98a2e', 9) + L(xA, yA - 2, xB, yB - 2, '#f2c24a', 5);
+    s += C(xA, 436, 9, '#f2c24a', 2);
+  }
+  s += `<g transform="translate(170 40)">${plants()}</g>`;
+  // delegate desks on the right (three designs: chair colour, flag, plate, screen)
+  const desks = [[1400, 760, '#f06b5b', 'us'], [1600, 800, '#2fa8a0', 'gb'], [1800, 840, '#e8b23a', 'gr']];
+  for (const [x, y, chair, fl] of desks) {
+    s += R(x - 40, y - 120, 80, 96, chair, 16, 2.5) + R(x - 30, y - 110, 60, 70, shade(chair, 1.12), 12, 2) + SH(`M${x + 10} ${y - 118} L${x + 40} ${y - 118} L${x + 40} ${y - 26} L${x + 10} ${y - 26} Z`, 0.2);
+    s += `<ellipse cx="${x}" cy="${y + 96}" rx="110" ry="12" fill="#14382c" opacity="0.35"/>`;
+    s += R(x - 100, y - 20, 200, 110, '#b8743f', 10, 2.5) + R(x - 84, y - 4, 168, 70, '#a5652f', 8, 2) + `<rect x="${x - 86}" y="${y + 70}" width="172" height="5" fill="#f0b23a"/>`;
+    s += SH(`M${x + 50} ${y - 20} L${x + 100} ${y - 20} L${x + 100} ${y + 90} L${x + 50} ${y + 90} Z`, 0.2);
+    s += R(x - 112, y - 36, 224, 22, '#4fcca0', 8, 2.5) + HL(`M${x - 104} ${y - 32} L${x + 100} ${y - 32} L${x + 98} ${y - 28} L${x - 102} ${y - 28} Z`, 0.35);
+    s += R(x - 70, y - 86, 64, 44, '#222b36', 6, 2.5) + `<rect x="${x - 64}" y="${y - 80}" width="52" height="32" rx="3" fill="#3f8fd0"/>` + C(x - 38, y - 64, 9, 'none', 0, `fill="none" stroke="#bfe6ff" stroke-width="2"`) + L(x - 38, y - 42, x - 38, y - 36, '#222b36', 4);
+    s += R(x + 22, y - 58, 58, 22, '#3a2a1e', 4, 2) + `<rect x="${x + 28}" y="${y - 52}" width="46" height="4" fill="#f0d9a0"/>`;
+    s += L(x + 92, y - 36, x + 92, y - 96, '#d9a03a', 3) + `<g>${flagArt(fl, x + 92, y - 96, 36, 24)}</g><rect x="${x + 92}" y="${y - 96}" width="36" height="24" fill="none" stroke="#3a2a20" stroke-width="1.5"/>`;
+    s += `<path d="M${x - 10} ${y - 36} l14 -6 l22 4 l-14 6 Z" fill="#fbf8ef" stroke="#c9c2ae" stroke-width="1.5"/>`;
+  }
+  return s;
+}
+function frontDesk() {
+  let s = '';
+  s += `<ellipse cx="420" cy="1012" rx="360" ry="22" fill="#14382c" opacity="0.4"/>`;
+  s += P('M90 800 L760 790 L760 1010 L90 1010 Z', '#b8743f', 3) + P('M120 830 L730 822 L730 980 L120 980 Z', '#a5652f', 2.5);
+  s += `<path d="M130 900 L720 894" stroke="#f0b23a" stroke-width="6"/>`; s += SH('M620 790 L760 790 L760 1010 L620 1010 Z', 0.22);
+  s += P('M60 772 L790 762 L796 800 L66 810 Z', '#4fcca0', 3) + HL('M76 776 L770 766 L772 772 L78 782 Z', 0.4);
+  s += `<path d="M150 784 l70 -14 l90 8 l-70 14 Z" fill="#fbf8ef" stroke="#c9c2ae" stroke-width="2"/>` + `<path d="M170 782 l60 -10 M180 787 l64 -10 M188 792 l50 -8" stroke="#7d8bb0" stroke-width="2"/>`;
+  s += R(560, 720, 150, 44, '#3a2a1e', 6, 2.5) + `<rect x="574" y="732" width="122" height="7" fill="#f0d9a0"/>` + `<rect x="574" y="746" width="80" height="5" fill="#f0d9a0" opacity="0.7"/>`;
+  s += L(700, 770, 690, 700, '#2a2420', 4) + C(688, 694, 8, '#2a2420', 2);
+  return s;
+}
+function rails() {
+  let s = '';
+  for (const [x0, x1] of [[-20, 760], [1160, 1940]]) { s += L(x0, 940, x1, 930, '#22252b', 12) + L(x0, 990, x1, 982, '#22252b', 8); for (let k = 0; k <= 4; k++) { const x = x0 + (x1 - x0) * k / 4; s += L(x, 936, x, 1090, '#22252b', 11); } s += L(x0, 936, x1, 926, '#5a6270', 3); }
+  return s;
+}
+
+// ---------------------------------------------------------------- countryball (animated)
+function ball({ cx, cy, r, flag, sx = 1, sy = 1, tilt = 0, eye = {}, mouth = 'none', hands = [0, 0], blink = 0 }) {
+  const gid = id('b'); const by = cy + r;   // squash anchored at the bottom
+  let s = `<g transform="translate(${cx} ${by}) rotate(${tilt}) scale(${sx} ${sy}) translate(${-cx} ${-by})">`;
+  s += `<defs><clipPath id="${gid}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath></defs>`;
+  for (const k of [-1, 1]) { const hx = cx + k * r * 0.84, hy = cy + r * 0.58 + hands[k < 0 ? 0 : 1]; s += `<circle cx="${hx}" cy="${hy}" r="${r * 0.18}" fill="${eye.hand || '#fff'}" stroke="${INK}" stroke-width="5"/>`; }
+  s += `<g clip-path="url(#${gid})">${flagArt(flag, cx - r, cy - r, r * 2, r * 2)}`;
+  s += `<path d="M${cx + r * 0.2} ${cy + r} A${r} ${r} 0 0 0 ${cx + r} ${cy - r * 0.1} A${r * 1.15} ${r * 1.15} 0 0 1 ${cx + r * 0.2} ${cy + r} Z" fill="#3a2c6a" opacity="0.28"/>`;   // cel shadow crescent
+  s += `<ellipse cx="${cx - r * 0.42}" cy="${cy - r * 0.5}" rx="${r * 0.24}" ry="${r * 0.13}" transform="rotate(-35 ${cx - r * 0.42} ${cy - r * 0.5})" fill="#fff" opacity="0.55"/></g>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${INK}" stroke-width="6"/>`;
+  // eyes: white ovals, ink outline, dot pupils; lids cut by the flag colour line; brows for anger
+  const ex = r * 0.3, ey = cy - r * 0.08, erx = r * 0.2, ery = r * 0.26;
+  for (const k of [-1, 1]) {
+    const x = cx + k * ex + (eye.dx || 0), lid = Math.max(eye.lid || 0, blink), eid = id('e');
+    s += `<defs><clipPath id="${eid}"><rect x="${x - erx - 6}" y="${ey - ery + ery * 2 * lid}" width="${erx * 2 + 12}" height="${ery * 2 + 6}"/></clipPath></defs>`;
+    s += `<g clip-path="url(#${eid})"><ellipse cx="${x}" cy="${ey}" rx="${erx}" ry="${ery}" fill="#fff" stroke="${INK}" stroke-width="4.5"/>`;
+    s += `<circle cx="${x + (eye.px || 0) * erx * 0.5}" cy="${ey + (eye.py || 0) * ery * 0.5}" r="${r * 0.07}" fill="${INK}"/></g>`;
+    if (lid > 0.02) s += L(x - erx - 2, ey - ery + ery * 2 * lid, x + erx + 2, ey - ery + ery * 2 * lid, INK, 4.5);
+    if (eye.brow) s += L(x - erx * 1.1, ey - ery - 6 - k * eye.brow * 8 * -1, x + erx * 1.1, ey - ery - 6 + k * eye.brow * 8 * -1, INK, 5.5);
+  }
+  const my = cy + r * 0.42;
+  if (mouth === 'smile') s += `<path d="M${cx - r * 0.2} ${my} Q${cx} ${my + r * 0.16} ${cx + r * 0.22} ${my - r * 0.04}" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
+  if (mouth === 'smug') s += `<path d="M${cx - r * 0.12} ${my + 2} Q${cx + r * 0.05} ${my + r * 0.1} ${cx + r * 0.24} ${my - r * 0.08}" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
+  if (typeof mouth === 'number') { const o = mouth; s += `<ellipse cx="${cx}" cy="${my}" rx="${r * (0.14 + o * 0.06)}" ry="${r * (0.05 + o * 0.16)}" fill="#5a1418" stroke="${INK}" stroke-width="4"/><ellipse cx="${cx}" cy="${my + r * (0.02 + o * 0.08)}" rx="${r * 0.08 * (0.5 + o)}" ry="${r * 0.04 * (0.4 + o)}" fill="#e25a5f"/>`; }
+  return s + `</g>`;
+}
+
+// ---------------------------------------------------------------- animation curves
+const clamp01 = (v) => Math.max(0, Math.min(1, v));
+const ease = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function track(keys, t) {   // keys: [[time, value], ...] eased between keys
+  if (t <= keys[0][0]) return keys[0][1];
+  for (let i = 0; i < keys.length - 1; i++) { const [t0, v0] = keys[i], [t1, v1] = keys[i + 1]; if (t <= t1) { const u = ease((t - t0) / (t1 - t0)); return v0 + (v1 - v0) * u; } }
+  return keys[keys.length - 1][1];
+}
+
+// ---------------------------------------------------------------- compose
+const STATIC = { far: layerFar(), mid: layerMid(), stage: layerStage(), near: layerNear(), desk: frontDesk(), rails: rails() };
+const root = document.getElementById('root');
+function layer(svg, depth, push) {   // 2.5D parallax: deeper layers scale less around the focus point
+  const k = 1 + push * depth, fx = 960, fy = 500;
+  return `<g transform="translate(${fx} ${fy}) scale(${k}) translate(${-fx} ${-fy})">${svg}</g>`;
+}
+window.setFrame = (f) => {
+  uid = 1000; const t = f / FPS;
+  const push = 0.075 * ease(clamp01(t / 4));
+  // Italy: anticipation -> stretch jump -> squash land -> overshoot settle, then shouting bob
+  const isx = track([[0, 1], [0.45, 1], [0.7, 1.14], [0.82, 0.88], [1.05, 1.0], [1.28, 0.9], [1.38, 1.18], [1.55, 0.95], [1.72, 1.03], [1.9, 1]], t);
+  const isy = 1 / isx;
+  const ijump = track([[0, 0], [0.7, 0], [1.05, -120], [1.32, 0], [4, 0]], t);
+  const shout = t > 1.9 ? Math.abs(Math.sin((t - 1.9) * 9)) : 0, bob = t > 1.9 ? Math.sin((t - 1.9) * 18) * 2.5 : 0;
+  const iHands = [track([[0, 0], [0.7, 6], [0.82, -26], [1.05, -14], [1.3, -30], [1.45, 10], [1.7, 0]], t), track([[0, 0], [0.72, 6], [0.86, -22], [1.1, -18], [1.34, -26], [1.5, 8], [1.75, 0]], t)];
+  const iBlink = t > 2.9 && t < 3.05 ? 1 - Math.abs((t - 2.975) / 0.075) : 0;
+  const italy = ball({ cx: 960, cy: 404 + ijump + bob, r: 64, flag: 'it', sx: isx, sy: isy, tilt: track([[0, 0], [0.82, -3], [1.05, 2], [1.4, 0]], t), mouth: t > 1.9 ? 0.25 + shout * 0.75 : (t > 0.8 && t < 1.4 ? 0.6 : 'smile'),
+    eye: { brow: t > 1.9 ? 1 : 0, py: t > 0.8 && t < 1.3 ? -0.6 : 0, hand: '#159a4e' }, hands: iHands, blink: iBlink });
+  // France: skeptical — eye roll up, head tilt, smug lids, breathing
+  const fr = track([[0, 0], [1.0, 0], [1.4, 1], [2.4, 1], [2.8, 0.2]], t), breath = 1 + Math.sin(t * 2.2) * 0.012;
+  const fBlink = t > 3.4 && t < 3.55 ? 1 - Math.abs((t - 3.475) / 0.075) : 0;
+  const france = ball({ cx: 430, cy: 688, r: 86, flag: 'fr', sx: 1 / breath, sy: breath, tilt: track([[0, 0], [1.1, 0], [1.6, 7], [2.6, 6], [3.2, -2], [4, 0]], t),
+    eye: { lid: 0.42, px: 0.5 - fr * 0.3, py: 0.25 - fr * 1.1, hand: '#23409a' }, mouth: 'smug', hands: [Math.sin(t * 2.2) * 2, Math.sin(t * 2.2 + 1) * 2], blink: fBlink });
+  const sway = Math.sin(t * 1.6) * 1.2;
+  const svg =
+    layer(STATIC.far, 0.35, push) +
+    layer(STATIC.mid + flagPole(392, 'it', t, 0) + flagPole(520, 'fr', t, 1.3) + flagPole(1290, 'es', t, 2.1) + flagPole(1418, 'gb', t, 0.6) + chandelier(760, 120, sway) + chandelier(1160, 120, -sway * 0.8) , 0.55, push) +
+    layer(STATIC.stage + podiumMics() + italy, 0.75, push) +
+    layer(STATIC.near, 0.95, push) +
+    layer(STATIC.desk + france, 1.15, push) +
+    layer(STATIC.rails, 1.4, push);
+  root.innerHTML = svg;
+};
+window.NF = NF; window.setFrame(0); window.READY = true;
