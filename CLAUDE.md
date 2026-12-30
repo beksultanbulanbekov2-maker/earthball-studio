@@ -4,6 +4,12 @@ Channel: EARTHBALL — original English countryballs cartoons for a US audience.
 This repo replaces the lost `countryballs-studio` (the cloud copy was never pushed and vanished on 2026-12-16; the laptop copy
 was deleted). Everything important is committed and pushed here after every important step.
 
+## 2D production system (owner 2026-12-30, permanent) - read FIRST for every new video
+- Style: `docs/studio/ART_STYLE_BIBLE.md` (approved 2D look v3, references in `docs/studio/APPROVED_STYLE_REFERENCES/`). Never change it between episodes.
+- Pipeline: `docs/studio/AUTOMATIC_VIDEO_PIPELINE.md` -> `python3 tools/make2d.py episodes/<id>/episode.json` (topic -> spec by Claude, everything else automatic).
+- Also: STORYTELLING_GUIDELINES, BACKGROUND_DESIGN_GUIDE, CHARACTER_DESIGN_GUIDE, ANIMATION_RULES, SOUND_AND_EDITING_GUIDE,
+  RENDERING_GUIDE, QUALITY_CONTROL_CHECKLIST, PROJECT_MEMORY, ASSET_LIBRARY, PROJECT_TEMPLATES (all in `docs/studio/`).
+
 ## Read first, every session
 1. `docs/ULTIMATE_STUDIO_MASTER.md` — owner's permanent master instructions (2026-12-14, highest priority).
 2. `docs/OWNER_INSTRUCTIONS.md` — the ORIGINAL owner rules #1–#60 (recovered 2026-12-17 from a deleted laptop copy) + #61–#62. `docs/OWNER_RULES.md` = short English summary.
