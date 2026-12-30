@@ -734,6 +734,20 @@
    "dur": 0.4
   },
   {
+   "move": "usa",
+   "to": [
+    -3.0,
+    0.3
+   ],
+   "style": "slide",
+   "dur": 0.001,
+   "silent": true,
+   "block": false
+  },
+  {
+   "wait": 0.02
+  },
+  {
    "show": "usa"
   },
   {
@@ -838,6 +852,20 @@
    "wait": 0.4
   },
   {
+   "move": "italy",
+   "to": [
+    6.2,
+    0.5
+   ],
+   "style": "slide",
+   "dur": 0.001,
+   "silent": true,
+   "block": false
+  },
+  {
+   "wait": 0.02
+  },
+  {
    "show": "italy"
   },
   {
@@ -915,6 +943,20 @@
    "vol": 0.5
   },
   {
+   "move": "uk",
+   "to": [
+    -6.4,
+    0.5
+   ],
+   "style": "slide",
+   "dur": 0.001,
+   "silent": true,
+   "block": false
+  },
+  {
+   "wait": 0.02
+  },
+  {
    "show": "uk"
   },
   {
@@ -963,6 +1005,20 @@
   {
    "sfx": "boing",
    "vol": 0.6
+  },
+  {
+   "move": "france",
+   "to": [
+    8.4,
+    0.9
+   ],
+   "style": "slide",
+   "dur": 0.001,
+   "silent": true,
+   "block": false
+  },
+  {
+   "wait": 0.02
   },
   {
    "show": "france"

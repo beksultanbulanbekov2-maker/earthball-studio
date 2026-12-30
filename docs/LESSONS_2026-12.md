@@ -134,3 +134,7 @@
 - A set-piece rocket must stay in frame while its line plays: split the climb into a slow part (in frame, with the line) and a fast exit part.
 - The limiter loop must aim at -14 +/-0.6 LUFS. Accepting -15.0 was on the QC edge.
 - Floors must cover everything up to the horizon (`cam.ground`). The first floor quad ended at a near-z line and left an empty band in low shots.
+- Owner 2026-12-30: flat vector backgrounds read as "a child's Paint drawing". Backgrounds are painted plates now (coloured line, 3+ tones, fractal shapes, soft clouds, grain); only characters keep the black ink.
+- An SVG filter whose result is only the noise REPLACES the artwork (first bake was pure purple noise). Grain must be merged over SourceGraphic (feMerge).
+- A far panorama must be anchored to the camera horizon (and scaled with fpx). Fixed screen placement hid the mountains in wide shots and the Earth in Moon shots.
+- SVG <image> in innerHTML frames: preload the plates and await image.decode() before every capture, otherwise frames can miss the background.

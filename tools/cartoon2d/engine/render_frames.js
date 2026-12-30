@@ -5,8 +5,9 @@ const ROOT = path.resolve(__dirname, '../../..'); const A = process.argv.slice(2
 const opt = (k, d) => { const i = A.indexOf(k); return i >= 0 ? A[i + 1] : d; };
 const tl = path.resolve(A[0]), out = path.resolve(A[1]);
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png' };
-const srv = http.createServer((q, s) => { const p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); fs.readFile(p, (e, d) => { if (e) { s.writeHead(404); s.end(); } else { s.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream' }); s.end(d); } }); });
+const srv = http.createServer((q, s) => { const p = path.join(ROOT, decodeURIComponent(q.url.split('?')[0])); fs.readFile(p, (e, d) => { if (e) { s.writeHead(404); s.end(); } else { s.writeHead(200, { 'Content-Type': MIME[path.extname(p)] || 'application/octet-stream', 'Cache-Control': 'max-age=3600' }); s.end(d); } }); });
 (async () => {
+  await require('./bake_plates.js').bake(path.join(ROOT, 'out', 'cartoon2d', 'plates'));   // painted plates (cached)
   await new Promise(r => srv.listen(0, r)); const port = srv.address().port;
   const url = `http://127.0.0.1:${port}/tools/cartoon2d/engine/index.html?tl=/${path.relative(ROOT, tl)}`;
   const T = JSON.parse(fs.readFileSync(tl, 'utf8')); const W = T.w, H = T.h;

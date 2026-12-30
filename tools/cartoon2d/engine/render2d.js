@@ -2,7 +2,7 @@
 // eb4 decides timing, positions, acting, lip-sync and camera in 3D world units; here every ball, prop and world layer is
 // projected through that camera and drawn as an illustration (2.5D layers: sky -> wall plane -> floor -> depth-sorted
 // billboards and balls -> FX -> captions). window.setFrame(f) then the page is screenshotted.
-import { WORLDS, PROPS, ROCKETS, EXTRA_PATTERNS } from './worlds.js';
+import { WORLDS, PROPS, ROCKETS, EXTRA_PATTERNS, PLATE_URLS } from './worlds.js';
 
 const Q = new URLSearchParams(location.search);
 const TL = await (await fetch(Q.get('tl'))).json();
@@ -26,6 +26,7 @@ function makeCam(c, shx, shy) {
   const clipZ = (q) => { const d = sub(q, P); const zc = dot(d, f); if (zc >= 0.35) return q; const k = (0.35 - zc) / Math.max(1e-3, -f[2]); return [q[0], q[1], q[2] - k]; };
   cam.quad = (pts, fill, lw = 3) => `<path d="M${pts.map(q => cam.p(clipZ(q)).slice(0, 2).map(v => v.toFixed(1)).join(' ')).join(' L')} Z" fill="${fill}" ${lw ? `stroke="#17100c" stroke-width="${lw}"` : ''} stroke-linejoin="round"/>`;
   cam.line = (a, b, lw = 2) => { const A = cam.p(clipZ(a)), B = cam.p(clipZ(b)); return `<line x1="${A[0].toFixed(1)}" y1="${A[1].toFixed(1)}" x2="${B[0].toFixed(1)}" y2="${B[1].toFixed(1)}" stroke="#17100c" stroke-width="${lw}" opacity="0.55"/>`; };
+  cam.hz = cam.p([P[0] + f[0] * 4000, 0, P[2] + f[2] * 4000])[1];   // screen y of the horizon
   cam.ground = (fill) => { const hz = cam.p([P[0] + f[0] * 4000, 0, P[2] + f[2] * 4000])[1]; const y = Math.max(-50, Math.min(H, hz)); return `<rect x="-50" y="${y.toFixed(1)}" width="${W + 100}" height="${H - y + 60}" fill="${fill}"/>`; };
   cam.disc = (cx, cz, rr, fill, lw = 3) => { const pts = []; for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2; pts.push([cx + Math.cos(a) * rr, 0.003, cz + Math.sin(a) * rr]); } return cam.quad(pts, fill, lw); };
   return cam;
@@ -99,7 +100,10 @@ function sceneSVG(f, t, push = 0) {
   return back + front;
 }
 
-window.setFrame = (f) => {
+// painted plates must be decoded before a frame is captured
+await Promise.all(PLATE_URLS.map(u => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; })));
+const settle = () => Promise.all([...root.querySelectorAll('image')].map(i => (i.decode ? i.decode().catch(() => {}) : null)));
+window.setFrame = async (f) => {
   uid = 1000; const t = f / TL.fps;
   const card = (TL.cards || []).find(([a, b]) => f >= a && f < b), blk = (TL.black || []).find(([a, b]) => f >= a && f < b && !card);
   let svg = PATTERNS + EXTRA_PATTERNS;
@@ -111,12 +115,12 @@ window.setFrame = (f) => {
     const words = card[2].replace(/&/g, '&amp;').split(' '), half = Math.ceil(words.length / 2), lines = [words.slice(0, half).join(' '), words.slice(half).join(' ')];
     svg += `<g transform="translate(${W / 2} ${H / 2}) scale(${sc.toFixed(3)}) rotate(${(-3 + Math.sin(t * 3)).toFixed(2)})">` +
       lines.map((l, i) => `<text x="0" y="${-30 + i * 130}" font-family="Arial Black, Arial" font-weight="900" font-size="118" text-anchor="middle" fill="${i ? '#ffffff' : '#ffd23a'}" stroke="#17100c" stroke-width="18" paint-order="stroke" stroke-linejoin="round">${l}</text>`).join('') + `</g>`;
-    root.innerHTML = svg; return;
+    root.innerHTML = svg; await settle(); return;
   }
   svg += sceneSVG(f, t);
   if (TL.flashes.find(([a, b]) => f >= a && f < b)) svg += `<rect width="${W}" height="${H}" fill="#fff" opacity="0.85"/>`;
   svg += caption(f);
   if (blk) svg += `<rect width="${W}" height="${H}" fill="#0b0b12"/>`;
-  root.innerHTML = svg;
+  root.innerHTML = svg; await settle();
 };
-window.NF = TL.n; window.setFrame(0); window.READY = true;
+window.NF = TL.n; await window.setFrame(0); window.READY = true;

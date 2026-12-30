@@ -15,6 +15,20 @@ const lattice = (x, y, w, h, col) => { let s = `<rect x="${x}" y="${y}" width="$
   for (let i = 0; i < n; i++) { const yy = y + i * h / n; s += `<path d="M${x} ${yy} L${x + w} ${yy + h / n} M${x + w} ${yy} L${x} ${yy + h / n} M${x} ${yy} L${x + w} ${yy}" stroke="${col}" stroke-width="6"/>`; }
   return s + `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#17100c" stroke-width="3"/>`; };
 
+// ---------------------------------------------------------------- painted plates (plates.js, baked by bake_plates.js)
+const PLATE = (n) => `/out/cartoon2d/plates/${n}.png`;
+export const PLATE_URLS = ['launch_sky', 'launch_wall', 'moon_sky', 'moon_wall', 'grain'].map(PLATE);
+const skyPlate = (name, top, bottom, under) => (cam) => {
+  // far panorama at "infinity": its mountain foot (plate y 930) sits on the camera horizon, scaled with the lens, panned with yaw
+  const k = cam.fpx / 1158, base = cam.hz + 6, ox = cam.W / 2 - 2000 * k - cam.yaw * cam.fpx * 0.6, oy = base - 930 * k;
+  return `<defs><linearGradient id="skyfb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bottom}"/></linearGradient></defs>` +
+    `<rect width="${cam.W}" height="${cam.H}" fill="url(#skyfb)"/><image href="${PLATE(name)}" x="${ox.toFixed(1)}" y="${oy.toFixed(1)}" width="${(4000 * k).toFixed(1)}" height="${(1000 * k).toFixed(1)}" preserveAspectRatio="none"/>` +
+    `<rect x="-50" y="${(oy + 990 * k).toFixed(1)}" width="${cam.W + 100}" height="${cam.H * 3}" fill="${under}"/>`;
+};
+const grainOver = (cam, op = 0.5) => `<defs><pattern id="grainp" width="512" height="512" patternUnits="userSpaceOnUse"><image href="${PLATE('grain')}" width="512" height="512"/></pattern></defs><rect width="${cam.W}" height="${cam.H}" fill="url(#grainp)" opacity="${op}"/>`;
+// painted grass tufts / pebbles scattered on the ground plane (projected, depth-scaled)
+const TUFTS = (() => { let r = 77; const R = () => ((r = (r * 16807) % 2147483647) / 2147483647); const a = []; for (let i = 0; i < 260; i++) a.push([R() * 36 - 18, -R() * 16 + 5.5, R()]); return a; })();
+
 // ---------------------------------------------------------------- LAUNCH FIELD (space race)
 const LAUNCH_WALL = (() => {
   const AW = 4400, AH = 1300; let s = '';
@@ -63,16 +77,21 @@ function skyDay(cam) {
   return s + `</g>`;
 }
 function floorGrass(cam) {
-  let s = cam.ground('#55b553');
-  // mowing stripes: bands of constant x, projected as quads
-  for (let x = -24; x < 24; x += 2) if ((x / 2) % 2) s += cam.quad([[x, 0, -11], [x + 2, 0, -11], [x + 2, 0, 6], [x, 0, 6]], '#62c35f', 0);
-  // concrete apron with seams
-  s += cam.quad([[-9, 0.001, -6], [9, 0.001, -6], [9, 0.001, 3.2], [-9, 0.001, 3.2]], '#c9c4b8', 4);
-  for (let x = -9; x <= 9; x += 1.5) s += cam.line([x, 0.002, -6], [x, 0.002, 3.2], 2);
-  for (let z = -6; z <= 3.2; z += 1.5) s += cam.line([-9, 0.002, z], [9, 0.002, z], 2);
-  // launch pads: yellow/black hazard rings
-  for (const px of [-6, -3, 0, 3, 6]) { s += cam.disc(px, -2.6, 1.15, '#f6c32c', 4); s += cam.disc(px, -2.6, 0.85, '#3a3f48', 3); s += cam.disc(px, -2.6, 0.25, '#f6c32c', 2); }
-  return s;
+  // painted lawn: depth gradient (lighter far, richer near), soft mowing bands, worn concrete apron, hazard pads with wear
+  let s = `<defs><linearGradient id="lawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc768"/><stop offset="1" stop-color="#3f9a45"/></linearGradient>
+    <linearGradient id="apron" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d3c6"/><stop offset="1" stop-color="#b9b2a3"/></linearGradient></defs>`;
+  s += cam.ground('url(#lawn)');
+  for (let x = -24; x < 24; x += 2) if ((x / 2) % 2) s += cam.quad([[x, 0, -11], [x + 2, 0, -11], [x + 2, 0, 6], [x, 0, 6]], '#8fd87a', 0).replace('<path', '<path opacity="0.28"');
+  s += cam.quad([[-9, 0.001, -6], [9, 0.001, -6], [9, 0.001, 3.2], [-9, 0.001, 3.2]], 'url(#apron)', 0);
+  s += cam.quad([[-9, 0.001, -6], [9, 0.001, -6], [9, 0.001, 3.2], [-9, 0.001, 3.2]], 'none', 3).replace('stroke="#17100c"', 'stroke="#6d665a"');
+  for (let x = -9; x <= 9; x += 1.5) s += cam.line([x, 0.002, -6], [x, 0.002, 3.2], 1.6).replace('stroke="#17100c"', 'stroke="#857d6e"');
+  for (let z = -6; z <= 3.2; z += 1.5) s += cam.line([-9, 0.002, z], [9, 0.002, z], 1.6).replace('stroke="#17100c"', 'stroke="#857d6e"');
+  for (const [cx, cz, rr] of [[-4.2, -4.4, 0.9], [2.2, -0.6, 1.2], [6.6, 1.4, 0.7], [-7.6, 0.8, 1.0], [0.6, -5.0, 0.6]]) s += cam.disc(cx, cz, rr, '#8f8676', 0).replace('<path', '<path opacity="0.16"');
+  for (const px of [-6, -3, 0, 3, 6]) { s += cam.disc(px, -2.6, 1.22, '#2b2f36', 0).replace('<path', '<path opacity="0.25"'); s += cam.disc(px, -2.6, 1.15, '#f2bf2e', 2.5).replace('stroke="#17100c"', 'stroke="#6b4a12"'); s += cam.disc(px, -2.6, 0.85, '#3a3f48', 2).replace('stroke="#17100c"', 'stroke="#1e2126"'); s += cam.disc(px + 0.12, -2.55, 0.6, '#2a2e35', 0); s += cam.disc(px, -2.6, 0.22, '#f2bf2e', 2).replace('stroke="#17100c"', 'stroke="#6b4a12"'); }
+  // grass tufts outside the apron
+  for (const [x, z, k] of TUFTS) { if (x > -9.3 && x < 9.3 && z > -6.3 && z < 3.5) continue; const p = cam.p([x, 0, z]); if (p[2] < 0.6 || p[0] < -40 || p[0] > cam.W + 40 || p[1] > cam.H + 40) continue; const sc = p[3] / 100 * (0.5 + k * 0.6);
+    s += `<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) scale(${sc.toFixed(3)})"><path d="M-14 0 Q-12 -18 -18 -30 Q-6 -16 -4 0 M-4 0 Q-2 -26 2 -40 Q6 -22 6 0 M6 0 Q12 -16 20 -26 Q14 -10 14 0 Z" fill="${k > 0.5 ? '#2f7f3a' : '#5bb352'}" stroke="#2a6a31" stroke-width="2"/></g>`; }
+  return s + grainOver(cam, 0.35);
 }
 
 // ---------------------------------------------------------------- MOON
@@ -104,12 +123,17 @@ function skyMoon(cam) {
   return s + `</g>`;
 }
 function floorMoon(cam) {
-  let s = cam.ground('#c4bfd6');
+  let s = `<defs><linearGradient id="regolith" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bdb7d6"/><stop offset="1" stop-color="#9690b4"/></linearGradient></defs>`;
+  s += cam.ground('url(#regolith)');
   for (const [cx, cz, rr] of [[-7, -6, 1.6], [5.5, -9, 2.2], [-2, -12, 1.2], [8, -3, 0.9], [-9.5, -1, 1.1], [1.5, -4.2, 0.7], [-4.5, 1.2, 0.6], [11, -12, 2.6], [-13, -10, 2.0]]) {
-    s += cam.disc(cx, cz, rr * 1.15, '#d6d1e6', 3); s += cam.disc(cx, cz + rr * 0.08, rr, '#9c96b6', 3); s += cam.disc(cx + rr * 0.12, cz + rr * 0.15, rr * 0.7, '#8a84a6', 0);
+    s += cam.disc(cx, cz, rr * 1.18, '#d3cee6', 0).replace('<path', '<path opacity="0.9"');
+    s += cam.disc(cx, cz, rr, '#8f88ad', 2).replace('stroke="#17100c"', 'stroke="#5f587f"');
+    s += cam.disc(cx - rr * 0.1, cz - rr * 0.12, rr * 0.82, '#6f6890', 0);
+    s += cam.disc(cx + rr * 0.08, cz + rr * 0.1, rr * 0.7, '#a49dc2', 0);
   }
-  for (let i = 0; i < 60; i++) { const x = ((i * 977) % 300) / 10 - 15, z = -((i * 613) % 180) / 10 + 2; s += cam.disc(x, z, 0.06 + (i % 4) * 0.03, '#a8a2c0', 1.5); }
-  return s;
+  for (const [x, z, k] of TUFTS) { const p = cam.p([x, 0, z]); if (p[2] < 0.6 || p[0] < -40 || p[0] > cam.W + 40 || p[1] > cam.H + 40) continue; const sc = p[3] / 100 * (0.3 + k * 0.5);
+    s += `<g transform="translate(${p[0].toFixed(1)} ${p[1].toFixed(1)}) scale(${sc.toFixed(3)})"><ellipse cx="6" cy="2" rx="22" ry="6" fill="#4f4870" opacity="0.35"/><path d="M-16 0 q4 -18 16 -18 q14 0 16 18 Z" fill="${k > 0.5 ? '#b3acce' : '#a39cc0'}" stroke="#6f6890" stroke-width="2"/><path d="M-8 -10 q6 -6 12 -4" stroke="#e6e2f2" stroke-width="3" fill="none" stroke-linecap="round"/></g>`; }
+  return s + grainOver(cam, 0.4);
 }
 
 // ---------------------------------------------------------------- props (billboards, cm, origin bottom-centre)
@@ -159,9 +183,9 @@ export const PROPS = {
 export const ROCKETS = new Set(['rocket_us', 'rocket_it', 'rocket_fr', 'rocket_gb', 'rocket_jp']);
 
 export const WORLDS = {
-  launchfield: { sky: skyDay, wall: { z: -11, x0: 0, w: 38, h: 11, ...LAUNCH_WALL }, floor: floorGrass, light: { rim: '#ffe08a', dir: -1 },
+  launchfield: { sky: skyPlate('launch_sky', '#2d7fdc', '#cfe9fb', '#7894c9'), wall: { z: -11, x0: 0, w: 38, h: 11, AW: 4400, AH: 1300, art: `<image href="${PLATE('launch_wall')}" width="4400" height="1300" preserveAspectRatio="none"/>` }, floor: floorGrass, light: { rim: '#ffe08a', dir: -1 },
     scenery: [{ kind: 'cone', x: -8.6, z: 2.6 }, { kind: 'cone', x: 8.4, z: 2.4 }, { kind: 'barrel', x: -10.2, z: -1.5 }, { kind: 'barrel', x: -9.4, z: -2.6 }, { kind: 'barrel', x: 9.8, z: -2.0 }, { kind: 'cone', x: 0, z: 3.6, s: 0.8 }] },
-  moon: { sky: skyMoon, wall: { z: -20, x0: 0, w: 50, h: 11, ...MOON_WALL }, floor: floorMoon, light: { rim: '#9fd8ff', dir: 1 },
+  moon: { sky: skyPlate('moon_sky', '#04061a', '#2a2f6e', '#8e87ad'), wall: { z: -20, x0: 0, w: 70, h: 15.4, AW: 5000, AH: 1100, art: `<image href="${PLATE('moon_wall')}" width="5000" height="1100" preserveAspectRatio="none"/>` }, floor: floorMoon, light: { rim: '#9fd8ff', dir: 1 },
     scenery: [{ kind: 'rock', x: -6.5, z: -3.5, s: 1.4 }, { kind: 'rock', x: 7.5, z: -5, s: 1.8 }, { kind: 'rock', x: -10, z: 1, s: 1.0 }, { kind: 'rock', x: 10, z: 1.5, s: 0.9 }, { kind: 'rock', x: 2.5, z: -10, s: 2.2 }] },
 };
 export const EXTRA_PATTERNS = `<defs><pattern id="brickp" width="40" height="22" patternUnits="userSpaceOnUse"><rect width="40" height="22" fill="none"/><path d="M0 0 H40 M0 11 H40 M10 0 V11 M30 11 V22" stroke="#17100c" stroke-width="2.4" opacity="0.75"/></pattern></defs>`;

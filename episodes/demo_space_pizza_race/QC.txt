@@ -1,13 +1,13 @@
-EARTHBALL 2D auto QC demo_space_pizza_race 2026-12-30 08:37
+EARTHBALL 2D auto QC demo_space_pizza_race 2026-12-30 09:37
 
-file: demo_space_pizza_race_1080p.mp4  1920x1080  fps 60/1  dur 66.80s  size 37.4 MB  audio aac 48000
+file: demo_space_pizza_race_1080p.mp4  1920x1080  fps 60/1  dur 66.88s  size 56.1 MB  audio aac 48000
 black segments: none
 frozen >2.5s: none
 silence >2s: none
 loudness: -14.5 LUFS (target -14 +/-1), true peak -2.7 dBFS (max -1.0)
 AUTO QC: PASS
 
-file: demo_space_pizza_race_720p.mp4  1280x720  fps 60/1  dur 66.80s  size 16.9 MB  audio aac 48000
+file: demo_space_pizza_race_720p.mp4  1280x720  fps 60/1  dur 66.88s  size 20.9 MB  audio aac 48000
 black segments: none
 frozen >2.5s: none
 silence >2s: none
@@ -15,4 +15,4 @@ loudness: -14.5 LUFS (target -14 +/-1), true peak -2.7 dBFS (max -1.0)
 AUTO QC: PASS
 
 framing (faces inside the frame on every line): PASS
-video_qc: PASS demo_space_pizza_race_1080p.mp4: 66.8s
+video_qc: PASS demo_space_pizza_race_1080p.mp4: 66.9s

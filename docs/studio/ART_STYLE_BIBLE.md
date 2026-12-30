@@ -50,6 +50,19 @@ See ANIMATION_RULES.md (anticipation, squash & stretch with volume kept, overlap
 ## 9. Rendering standard
 1920x1080 (Shorts 1080x1920), 60 fps, H.264 CRF 18, AAC 320k, -14 LUFS, <= -1.2 dBTP. See RENDERING_GUIDE.md.
 
+## 9b. Backgrounds = painted plates (owner 2026-12-30, permanent)
+Owner: flat vector backgrounds "look like a children's Paint drawing - must be professional". Backgrounds are now
+painted plates (`tools/cartoon2d/engine/plates.js`, baked once to PNG by `bake_plates.js`, cached by hash):
+- NO black ink in backgrounds: coloured line (dark of the local colour, 2-3.5 px). Bold black ink is for characters
+  and story props only, which makes them pop off the painting.
+- Every surface has 3+ tones: lit face, mid, shadow face, plus highlights and ambient occlusion under overhangs.
+- Fractal silhouettes (mountains with shoulders, irregular snow with drips, rolling hills), never zigzags/triangles.
+- Clouds: soft-shaded cumulus (shadow body, soft mid, sunlit tops), no outlines, no dot patterns.
+- Atmospheric depth: farther ranges lighter/bluer with a coloured haze at their foot (never grey fog).
+- Brush/grain texture over plates and floors (subtle).
+- Trees: stroke-under silhouette + 4 foliage tones + ground shadow; crowds and props painted, not icons.
+- The sky panorama sits on the camera horizon and scales with the lens (render2d `cam.hz`).
+
 ## 10. Never
 Generic AI-looking art, primitive shapes, fog/haze, random restyling between episodes, weapons/war/gore, copying
 another channel's characters, thumbnails or designs (reference images teach style only).
