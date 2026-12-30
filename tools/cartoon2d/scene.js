@@ -287,3 +287,105 @@ window.setFrame = (f) => {
   root.innerHTML = svg;
 };
 window.NF = NF; window.setFrame(0); window.READY = true;
+
+// ================================================================ PRO countryball (thumbnail-grade painted look)
+// painted volume: flag + core shadow gradient + coloured rim light + bounce + glossy specular; thick ink; expressive eye/mouth shapes
+const INK2 = '#1b0f0f';
+function eyeShape(cx, cy, w, h, dir, anger, open = 1) {   // dir = +1 if the nose is to the right
+  const hh = h * open, oT = [cx - dir * w, cy - hh], iT = [cx + dir * w, cy - hh + anger * hh * 1.1];
+  return `M${oT[0]} ${oT[1]} L${iT[0]} ${iT[1]} Q${cx + dir * w * 1.15} ${cy + hh * 0.95} ${cx} ${cy + hh} Q${cx - dir * w * 1.15} ${cy + hh * 0.95} ${oT[0]} ${oT[1]} Z`;
+}
+function ballPro({ cx, cy, r, flag, look = 1, expr = 'angry', rim = '#ffb040', rimDir = -1, sx = 1, sy = 1, tilt = 0, mouthOpen = 1, blink = 0, vein = 0, tears = 0, sweat = 0, t = 0 }) {
+  const g = id('bp'), by = cy + r;
+  let s = `<g transform="translate(${cx} ${by}) rotate(${tilt}) scale(${sx} ${sy}) translate(${-cx} ${-by})"><defs>
+    <clipPath id="c${g}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>
+    <radialGradient id="s${g}" cx="${cx - r * 0.3 * rimDir * -1}" cy="${cy - r * 0.42}" r="${r * 1.45}" gradientUnits="userSpaceOnUse"><stop offset="0.35" stop-color="#20103a" stop-opacity="0"/><stop offset="0.78" stop-color="#20103a" stop-opacity="0.38"/><stop offset="1" stop-color="#12081f" stop-opacity="0.7"/></radialGradient>
+    <mask id="m${g}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff"/><circle cx="${cx - rimDir * r * 0.2}" cy="${cy + r * 0.06}" r="${r * 1.0}" fill="#000"/></mask>
+    <filter id="f${g}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${r * 0.045}"/></filter>
+    <filter id="h${g}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${r * 0.05}"/></filter></defs>`;
+  s += `<circle cx="${cx + r * 0.05}" cy="${cy + r * 0.08}" r="${r * 1.02}" fill="#000" opacity="0.25" filter="url(#h${g})"/>`;   // soft drop shadow
+  s += `<g clip-path="url(#c${g})">${flagArt(flag, cx - r, cy - r, r * 2, r * 2)}`;
+  s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#s${g})"/>`;
+  s += `<ellipse cx="${cx}" cy="${cy + r * 0.95}" rx="${r * 0.7}" ry="${r * 0.25}" fill="${rim}" opacity="0.18" filter="url(#h${g})"/>`;   // bounce
+  s += `<rect x="${cx - r}" y="${cy - r}" width="${r * 2}" height="${r * 2}" fill="${rim}" mask="url(#m${g})" filter="url(#f${g})" opacity="0.8"/>`;   // rim light
+  s += `<ellipse cx="${cx - r * 0.38}" cy="${cy - r * 0.52}" rx="${r * 0.3}" ry="${r * 0.16}" transform="rotate(-32 ${cx - r * 0.38} ${cy - r * 0.52})" fill="#fff" opacity="0.5" filter="url(#h${g})"/>`;
+  s += `<ellipse cx="${cx - r * 0.46}" cy="${cy - r * 0.56}" rx="${r * 0.1}" ry="${r * 0.05}" transform="rotate(-32 ${cx - r * 0.46} ${cy - r * 0.56})" fill="#fff" opacity="0.9"/></g>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${INK2}" stroke-width="${r * 0.052}"/>`;
+  // face, turned toward `look` (3/4 view: features shift and the far eye narrows)
+  const fx = cx + look * r * 0.22, ey = cy - r * 0.12, w = r * 0.2, h = r * 0.2, lw = r * 0.036;
+  const anger = expr === 'angry' || expr === 'grit' ? 0.85 : expr === 'scared' ? -0.35 : 0;
+  for (const k of [-1, 1]) {
+    const far = (k === -look), ex = fx + k * r * 0.27 * (far ? 0.85 : 1), ww = w * (far ? 0.8 : 1), dir = -k, eid = id('e');
+    const open = Math.max(0.06, (expr === 'scared' ? 1.25 : expr === 'smug' ? 0.55 : 1) * (1 - blink));
+    const d = eyeShape(ex, ey, ww, h * (expr === 'scared' ? 1.25 : 1), dir, anger, open / (expr === 'scared' ? 1.25 : 1));
+    s += `<defs><clipPath id="${eid}"><path d="${d}"/></clipPath></defs><path d="${d}" fill="#fff"/>`;
+    s += `<g clip-path="url(#${eid})"><circle cx="${ex + look * ww * 0.35}" cy="${ey + h * 0.15}" r="${ww * (expr === 'scared' ? 0.22 : 0.32)}" fill="${INK2}"/><circle cx="${ex + look * ww * 0.25}" cy="${ey}" r="${ww * 0.09}" fill="#fff"/>`;
+    if (tears) s += `<path d="M${ex - ww * 1.2} ${ey + h * 0.35} Q${ex} ${ey + h * 0.15 + Math.sin(t * 9) * 2} ${ex + ww * 1.2} ${ey + h * 0.35} L${ex + ww * 1.2} ${ey + h * 1.3} L${ex - ww * 1.2} ${ey + h * 1.3} Z" fill="#7fd0ff" opacity="0.85"/>`;
+    s += `</g><path d="${d}" fill="none" stroke="${INK2}" stroke-width="${lw}" stroke-linejoin="round"/>`;
+    if (anger > 0) {   // heavy brow wedge following the slanted lid, thicker at the inner end
+      const oT = [ex - dir * ww * 1.1, ey - h * open - h * 0.18], iT = [ex + dir * ww * 1.2, ey - h * open + anger * h * open * 1.1 - h * 0.05];
+      s += `<path d="M${oT[0]} ${oT[1]} L${iT[0]} ${iT[1]} L${iT[0]} ${iT[1] - h * 0.5} L${oT[0]} ${oT[1] - h * 0.22} Z" fill="${INK2}" stroke="${INK2}" stroke-width="${lw * 0.6}" stroke-linejoin="round"/>`;
+    }
+    if (expr === 'scared') s += `<path d="M${ex - ww} ${ey - h * 1.55} Q${ex} ${ey - h * 1.75 + k * 4} ${ex + ww} ${ey - h * 1.45 - k * h * 0.25}" fill="none" stroke="${INK2}" stroke-width="${lw * 1.3}" stroke-linecap="round"/>`;
+    if (tears) { const tx = ex + ww * 0.6 * -look, y0 = ey + h * 0.9, len = r * 0.55 * tears; s += `<path d="M${tx - ww * 0.18} ${y0} Q${tx - ww * 0.3} ${y0 + len * 0.5} ${tx - ww * 0.1 + Math.sin(t * 6 + k) * 3} ${y0 + len} L${tx + ww * 0.25} ${y0 + len} Q${tx + ww * 0.3} ${y0 + len * 0.5} ${tx + ww * 0.18} ${y0} Z" fill="#8fd8ff" stroke="#2f7fb8" stroke-width="${lw * 0.5}"/>`; }
+  }
+  // mouth
+  const mx = fx, my = cy + r * 0.38, mw = r * 0.3, mo = mouthOpen;
+  if (expr === 'angry') {   // shouting: corners pulled down, top + bottom teeth, tongue
+    const top = my - r * 0.06, cyc = top + r * 0.07, bot = my + r * (0.1 + 0.2 * mo), mid = id('mo');
+    const bw = mw * 0.72, d = `M${mx - mw} ${cyc} Q${mx} ${top - r * 0.07} ${mx + mw} ${cyc} L${mx + bw} ${bot} Q${mx} ${bot - r * 0.06} ${mx - bw} ${bot} Z`;
+    s += `<defs><clipPath id="${mid}"><path d="${d}"/></clipPath></defs><path d="${d}" fill="#3a0c12"/><g clip-path="url(#${mid})">`;
+    s += `<path d="M${mx - mw} ${cyc + r * 0.03} Q${mx} ${top + r * 0.02} ${mx + mw} ${cyc + r * 0.03} L${mx + mw} ${top - r * 0.1} L${mx - mw} ${top - r * 0.1} Z" fill="#fff"/>`;
+    for (let i = 1; i < 6; i++) s += L(mx - mw + i * mw / 3, top - r * 0.08, mx - mw + i * mw / 3, top + r * 0.04, '#bdb3aa', lw * 0.35);
+    s += `<path d="M${mx - bw - 4} ${bot + 2} Q${mx} ${bot - r * 0.06} ${mx + bw + 4} ${bot + 2} L${mx + bw} ${bot - r * 0.07} Q${mx} ${bot - r * 0.13} ${mx - bw} ${bot - r * 0.07} Z" fill="#fff"/>`; for (let i = 1; i < 5; i++) s += L(mx - bw + i * bw / 2.5, bot - r * 0.12, mx - bw + i * bw / 2.5, bot, "#bdb3aa", lw * 0.35);
+    s += `<ellipse cx="${mx + look * mw * 0.12}" cy="${bot - r * 0.1}" rx="${mw * 0.4}" ry="${r * 0.045}" fill="#e2545c"/></g><path d="${d}" fill="none" stroke="${INK2}" stroke-width="${lw}" stroke-linejoin="round"/>`;
+  }
+  if (expr === 'grit') {    // clenched teeth, corners pulled down
+    const d = `M${mx - mw} ${my + r * 0.05} Q${mx} ${my - r * 0.08} ${mx + mw} ${my + r * 0.05} Q${mx + mw * 0.85} ${my + r * 0.16} ${mx} ${my + r * 0.14} Q${mx - mw * 0.85} ${my + r * 0.16} ${mx - mw} ${my + r * 0.05} Z`;
+    s += `<path d="${d}" fill="#fff" stroke="${INK2}" stroke-width="${lw}" stroke-linejoin="round"/>` + L(mx - mw * 0.92, my + r * 0.055, mx + mw * 0.92, my + r * 0.055, INK2, lw * 0.6);
+    for (let i = 1; i < 6; i++) { const x = mx - mw + i * mw / 3; s += L(x, my - r * 0.02, x, my + r * 0.13, INK2, lw * 0.45); }
+  }
+  if (expr === 'smug') s += `<path d="M${mx - mw * 0.8} ${my + r * 0.02} Q${mx} ${my + r * 0.16} ${mx + mw} ${my - r * 0.06}" fill="none" stroke="${INK2}" stroke-width="${lw}" stroke-linecap="round"/>`;
+  if (expr === 'scared') s += `<path d="M${mx - mw * 0.6} ${my + r * 0.1} q${mw * 0.2} ${-r * 0.06} ${mw * 0.4} 0 t${mw * 0.4} 0 t${mw * 0.4} 0" fill="none" stroke="${INK2}" stroke-width="${lw}" stroke-linecap="round"/>`;
+  if (vein) { const vx = cx - look * r * 0.48, vy = cy - r * 0.62, k = r * 0.09 * (1 + vein * 0.25);
+    s += `<g transform="translate(${vx} ${vy}) scale(${k / 10})" fill="none" stroke="#e8202c" stroke-width="3.2" stroke-linecap="round"><path d="M-9 -3 Q-4 -3 -3 -9 M3 -9 Q4 -3 9 -3 M9 3 Q4 3 3 9 M-3 9 Q-4 3 -9 3"/></g>`; }
+  if (sweat) { const sx2 = cx + look * r * 0.62, sy2 = cy - r * 0.55 + sweat * r * 0.15; s += `<path d="M${sx2} ${sy2 - r * 0.1} Q${sx2 + r * 0.07} ${sy2 + r * 0.02} ${sx2} ${sy2 + r * 0.05} Q${sx2 - r * 0.07} ${sy2 + r * 0.02} ${sx2} ${sy2 - r * 0.1} Z" fill="#a8e2ff" stroke="#2f7fb8" stroke-width="${lw * 0.5}"/>`; }
+  return s + `</g>`;
+}
+
+// ================================================================ SHOT: face-off close-up (?shot=faceoff)
+if (new URLSearchParams(location.search).get('shot') === 'faceoff') {
+  const BG = STATIC.far + STATIC.mid + STATIC.stage;
+  const NF2 = 210;
+  window.NF = NF2;
+  window.setFrame = (f) => {
+    uid = 1000; const t = f / FPS;
+    const push = 1 + 0.06 * ease(clamp01(t / 3.5)), shake = t > 1.2 && t < 1.6 ? Math.sin(t * 90) * 7 * (1.6 - t) / 0.4 : 0;
+    let s = `<defs><filter id="bgb" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="5"/><feColorMatrix type="saturate" values="1.35"/></filter>
+      <radialGradient id="gw" cx="0.15" cy="0.6" r="0.75"><stop offset="0" stop-color="#ff7a1a" stop-opacity="0.75"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
+      <radialGradient id="gc" cx="0.88" cy="0.5" r="0.7"><stop offset="0" stop-color="#18c8ff" stop-opacity="0.7"/><stop offset="1" stop-color="#18c8ff" stop-opacity="0"/></radialGradient>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+    s += `<g transform="translate(${960 + shake} ${540}) scale(${push}) translate(-960 -540)">`;
+    s += `<g filter="url(#bgb)" transform="translate(960 420) scale(1.9) translate(-960 -380)">${BG}</g>`;
+    s += `<rect width="1920" height="1080" fill="url(#gw)"/><rect width="1920" height="1080" fill="url(#gc)"/>`;
+    // speed lines from the clash point
+    for (let i = 0; i < 46; i++) { const a = i / 46 * Math.PI * 2 + 0.07, w0 = 0.012 + (i % 3) * 0.006, r0 = 260 + (i * 37 % 120) + (t * 400 % 80), r1 = 1400;
+      s += `<path d="M${960 + Math.cos(a) * r0} ${520 + Math.sin(a) * r0} L${960 + Math.cos(a - w0) * r1} ${520 + Math.sin(a - w0) * r1} L${960 + Math.cos(a + w0) * r1} ${520 + Math.sin(a + w0) * r1} Z" fill="#fff" opacity="0.14"/>`; }
+    // bokeh drifting
+    for (let i = 0; i < 26; i++) { const x = (i * 211 + t * (20 + i % 5 * 9)) % 2000 - 40, y = (i * 137) % 1080, rr = 10 + i % 4 * 9; s += `<circle cx="${x}" cy="${y}" r="${rr}" fill="${i % 2 ? '#ffd27a' : '#9fe8ff'}" opacity="0.22"/>`; }
+    // clash: two energy fronts meeting in the middle with a crackling seam + sparks
+    { const pul = 1 + Math.sin(t * 20) * 0.08; let d = '';
+      for (let i = 0; i < 32; i++) { const a = i / 32 * Math.PI * 2 + t * 0.6, rr = (i % 2 ? 70 : 190 + (i * 53 % 70)) * pul; d += (i ? 'L' : 'M') + (960 + Math.cos(a) * rr * 0.75) + ' ' + (520 + Math.sin(a) * rr); }
+      s += `<path d="${d}Z" fill="#fff3b0" opacity="0.9" filter="url(#glow)"/><circle cx="960" cy="520" r="${80 * pul}" fill="#ffffff" filter="url(#glow)"/>`; }
+    for (let i = 0; i < 40; i++) { const ph = (t * 1.6 + i * 0.137) % 1, a = i * 2.39, d = ph * 420, x = 960 + Math.cos(a) * d * 1.4, y = 520 + Math.sin(a) * d * 0.8; s += `<circle cx="${x}" cy="${y}" r="${5 * (1 - ph) + 1}" fill="${i % 2 ? '#ffe08a' : '#bff3ff'}" opacity="${1 - ph}"/>`; }
+    // Italy (left) shouting, France (right) gritting, then France's eye twitch and a vein
+    const shout = t < 0.5 ? ease(t / 0.5) * 0.4 : t < 1.2 ? 0.4 + 0.6 * ease((t - 0.5) / 0.7) : 0.75 + Math.abs(Math.sin((t - 1.2) * 8)) * 0.25;
+    const isq = t > 0.9 && t < 1.3 ? 1 + Math.sin((t - 0.9) / 0.4 * Math.PI) * 0.06 : 1;
+    s += ballPro({ cx: 520 + (t > 1.0 ? 30 * ease(clamp01((t - 1.0) / 0.3)) : -20 * ease(clamp01(t / 1.0))), cy: 640, r: 420, flag: 'it', look: 1, expr: 'angry', rim: '#ffa23a', rimDir: -1, sx: isq, sy: 1 / isq, tilt: 4 + Math.sin(t * 3) * 1.5, mouthOpen: shout, blink: 0, vein: t > 1.4 ? 1 + Math.sin(t * 14) * 0.3 : 0, t });
+    const recoil = t > 1.25 ? ease(clamp01((t - 1.25) / 0.25)) - 0.4 * ease(clamp01((t - 1.5) / 0.5)) : 0;
+    s += ballPro({ cx: 1430 + recoil * 40, cy: 610 - recoil * 10, r: 380, flag: 'fr', look: -1, expr: 'grit', rim: '#3fd8ff', rimDir: 1, tilt: -5 + recoil * 4, blink: t > 2.6 && t < 2.72 ? 1 : 0, sweat: t > 1.6 ? clamp01((t - 1.6) / 1.5) : 0, vein: t > 2.0 ? 1 + Math.sin(t * 16) * 0.3 : 0, t });
+    s += `</g>`;
+    root.innerHTML = s;
+  };
+  window.setFrame(0);
+}

@@ -38,3 +38,14 @@
 ## Animation
 - 60 fps output; key poses with ease in/out, anticipation, squash & stretch (volume kept), follow-through on hands,
   overlapping secondary motion (flags wave, lamps sway, papers lift), blinks every 2–4 s, camera moves eased.
+
+## Character look v2 (owner 2026-12-30, reference: top countryballs channels' thumbnails — style only, never copy)
+- Countryballs are painted, not flat: flag + core-shadow radial gradient (light from upper-left) + soft coloured rim
+  light from the scene's key colour + bounce light + glossy specular (soft blob + sharp dot), soft drop shadow.
+- Ink: ball outline r*0.052, features r*0.036, warm black `#1b0f0f`.
+- Faces turn toward the listener (3/4: features shift r*0.22, far eye narrower). Expressions: angry (heavy brow
+  wedge, slanted lids, shouting mouth with corners down and both teeth rows), grit (clenched teeth), smug, scared
+  (tall eyes, wavy mouth), tears (pooled + streaming), extras: anger vein, sweat drop.
+- Dramatic shots: big close-ups, blurred saturated set behind (blur 5 + saturate 1.35), warm/cool colour split
+  glows, speed lines, bokeh, energy burst between rivals, camera push + shake on the hit. No weapons ever.
+- Tool: `tools/cartoon2d/scene.js` `ballPro()`; shot `?shot=faceoff`.
