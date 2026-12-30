@@ -146,11 +146,11 @@ s += [
     say("greece", "Without air in the way, yes. True.", "smug", "spain", cam="cu"),
     # the scary lean: USA is too heavy
     tog({"scene_opt": {"leanAt": 0.0}}, {"music": "tension", "vol": 0.95}, {"sfx": "rumble", "vol": 0.8}, {"shake": 0.2, "dur": 1.2},
-        {"move_by": "usa", "dx": 0.75, "style": "slide", "dur": 1.4, "block": False}, {"move_by": "italy", "dx": 0.7, "style": "slide", "dur": 1.4, "block": False},
+        {"move_by": "usa", "dx": 0.75, "style": "slide", "dur": 1.4, "block": False}, {"move_by": "italy", "dx": 1.3, "style": "slide", "dur": 1.4, "block": False},
         emo(usa="scared", italy="shock"), cam(**C([-1.5, 21.0, -11.5], [-1.0, 20.2, -17.8], fov=44)),
         say("usa", "Wait. Why is the tower moving?", "scared", "italy", cam="keep")),
     tog(say("usa", "I'm too heavy! It's leaning MORE!", "scared", "italy", delivery="shout", cam="keep"),
-        cam(**C([12.0, 3.0, -4.0], [-1.0, 12.0, -20.0], fov=62)), {"sfx": "crack", "vol": 0.6}),
+        cam(**C([4.0, 23.5, -9.5], [-1.2, 16.5, -19.0], fov=52)), {"sfx": "crack", "vol": 0.6}),
     tog(emo(**{n: "shock" for n in GROUND}), say("france", "USA, don't move! Not one centimeter!", "shock", "usa", delivery="shout", cam="cu")),
     say("spain", "Roll to the other side! Slowly!", "worried", "usa", delivery="shout", cam="cu"),
     tog(cam(**C([0.9, 21.0, -14.2], [-0.4, 20.4, -17.8], fov=40)), say("usa", "Slowly... slowly...", "scared", "italy", delivery="whisper", cam="keep"),

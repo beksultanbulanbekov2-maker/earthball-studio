@@ -4,7 +4,8 @@
  "format": "landscape",
  "fps": 60,
  "seed": 5401,
- "style": "paint",
+ "style": "cb",
+ "renderer": "cartoon2d",
  "music_db": -16,
  "voice_takes": 2,
  "captions": true,
@@ -1827,7 +1828,7 @@
     },
     {
      "move_by": "italy",
-     "dx": 0.7,
+     "dx": 1.3,
      "style": "slide",
      "dur": 1.4,
      "block": false
@@ -1877,16 +1878,16 @@
      "cam": {
       "shot": "custom",
       "pos": [
-       12.0,
-       3.0,
-       -4.0
+       4.0,
+       23.5,
+       -9.5
       ],
       "look": [
-       -1.0,
-       12.0,
-       -20.0
+       -1.2,
+       16.5,
+       -19.0
       ],
-      "fov": 62
+      "fov": 52
      }
     },
     {

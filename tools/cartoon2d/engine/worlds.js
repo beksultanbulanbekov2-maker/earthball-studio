@@ -17,7 +17,10 @@ const lattice = (x, y, w, h, col) => { let s = `<rect x="${x}" y="${y}" width="$
 
 // ---------------------------------------------------------------- painted plates (plates.js, baked by bake_plates.js)
 const PLATE = (n) => `/out/cartoon2d/plates/${n}.png`;
-export const PLATE_URLS = ['launch_sky', 'launch_wall', 'moon_sky', 'moon_wall', 'grain'].map(PLATE);
+import { ITALY_WORLDS, ITALY_PLATE_URLS } from './italy.js';
+const BASE_PLATES = ['launch_sky', 'launch_wall', 'moon_sky', 'moon_wall', 'grain'].map(PLATE);
+export const PLATE_URLS = [...BASE_PLATES];
+export const plateUrlsFor = (worlds) => [...BASE_PLATES, ...(worlds.some(w => ITALY_WORLDS[w]) ? ITALY_PLATE_URLS : [])];
 const skyPlate = (name, top, bottom, under) => (cam) => {
   // far panorama at "infinity": its mountain foot (plate y 930) sits on the camera horizon, scaled with the lens, panned with yaw
   const k = cam.fpx / 1158, base = cam.hz + 6, ox = cam.W / 2 - 2000 * k - cam.yaw * cam.fpx * 0.6, oy = base - 930 * k;
@@ -226,6 +229,7 @@ export const PROPS = {
 export const ROCKETS = new Set(['rocket_us', 'rocket_it', 'rocket_fr', 'rocket_gb', 'rocket_jp']);
 
 export const WORLDS = {
+  ...ITALY_WORLDS,
   launchfield: { sky: skyPlate('launch_sky', '#2d7fdc', '#cfe9fb', '#7894c9'), wall: { z: -11, x0: 0, w: 38, h: 11, AW: 4400, AH: 1300, art: `<image href="${PLATE('launch_wall')}" width="4400" height="1300" preserveAspectRatio="none"/>` }, floor: floorGrass, light: { rim: '#ffe08a', dir: -1 },
     scenery: [{ kind: 'cone', x: -8.6, z: 2.6 }, { kind: 'cone', x: 8.4, z: 2.4 }, { kind: 'barrel', x: -10.2, z: -1.5 }, { kind: 'barrel', x: -9.4, z: -2.6 }, { kind: 'barrel', x: 9.8, z: -2.0 }, { kind: 'cone', x: 0, z: 3.6, s: 0.8 }] },
   moon: { sky: skyPlate('moon_sky', '#04061a', '#2a2f6e', '#8e87ad'), wall: { z: -20, x0: 0, w: 70, h: 15.4, AW: 5000, AH: 1100, art: `<image href="${PLATE('moon_wall')}" width="5000" height="1100" preserveAspectRatio="none"/>` }, floor: floorMoon, light: { rim: '#9fd8ff', dir: 1 },

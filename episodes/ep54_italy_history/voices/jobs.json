@@ -1,0 +1,1440 @@
+[
+ {
+  "id": "france_56039372",
+  "text": "Italy, you only invented one thing. Pizza.",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/france_56039372.wav"
+ },
+ {
+  "id": "italy_75550015",
+  "text": "ONE thing?! I invented EVERYTHING!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "angry",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_75550015.wav"
+ },
+ {
+  "id": "usa_08647185",
+  "text": "Prove it, spaghetti boy.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/usa_08647185.wav"
+ },
+ {
+  "id": "italy_23132247",
+  "text": "A bet! I show you 3000 years of history.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_23132247.wav"
+ },
+ {
+  "id": "uk_65524222",
+  "text": "And if you lose?",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/uk_65524222.wav"
+ },
+ {
+  "id": "italy_50542088",
+  "text": "I cook pizza for you. Forever.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_50542088.wav"
+ },
+ {
+  "id": "usa_82934346",
+  "text": "Deal! I'm hungry already.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/usa_82934346.wav"
+ },
+ {
+  "id": "spain_15406269",
+  "text": "And if he wins?",
+  "voice": {
+   "kokoro": "am_michael",
+   "lang": "a",
+   "pitch": -0.5
+  },
+  "emo": "surprised",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/spain_15406269.wav"
+ },
+ {
+  "id": "italy_65053794",
+  "text": "You all say: \"Italy is the best.\" Loudly.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_65053794.wav"
+ },
+ {
+  "id": "greece_30251935",
+  "text": "This will be... interesting.",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/greece_30251935.wav"
+ },
+ {
+  "id": "italy_70195100",
+  "text": "Chapter one. Rome! The city of me!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_70195100.wav"
+ },
+ {
+  "id": "italy_89752462",
+  "text": "The story says two baby brothers started it.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "normal",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_89752462.wav"
+ },
+ {
+  "id": "italy_41300008",
+  "text": "And a wolf raised them!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "surprised",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_41300008.wav"
+ },
+ {
+  "id": "usa_83228147",
+  "text": "A WOLF babysitter?! Cool!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/usa_83228147.wav"
+ },
+ {
+  "id": "uk_80757655",
+  "text": "That explains a lot about Italy.",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/uk_80757655.wav"
+ },
+ {
+  "id": "italy_76002836",
+  "text": "It's a legend. A beautiful legend!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "angry",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_76002836.wav"
+ },
+ {
+  "id": "italy_91873740",
+  "text": "Look at this! The Colosseum! I built it!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_91873740.wav"
+ },
+ {
+  "id": "greece_35895858",
+  "text": "With my ideas, Italy.",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/greece_35895858.wav"
+ },
+ {
+  "id": "italy_14518802",
+  "text": "Small ideas! I made them BIG!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "angry",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_14518802.wav"
+ },
+ {
+  "id": "spain_86174382",
+  "text": "How many people fit inside?",
+  "voice": {
+   "kokoro": "am_michael",
+   "lang": "a",
+   "pitch": -0.5
+  },
+  "emo": "surprised",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/spain_86174382.wav"
+ },
+ {
+  "id": "italy_54475311",
+  "text": "Fifty thousand! Like a giant stadium!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_54475311.wav"
+ },
+ {
+  "id": "usa_30614177",
+  "text": "Pfff. My stadiums are bigger.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/usa_30614177.wav"
+ },
+ {
+  "id": "italy_35648105",
+  "text": "Yours are 50 years old. Mine is almost 2000!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_35648105.wav"
+ },
+ {
+  "id": "usa_88540569",
+  "text": "...Okay, that's a good point.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "sad",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/usa_88540569.wav"
+ },
+ {
+  "id": "italy_93846295",
+  "text": "And it had a roof made of cloth!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_93846295.wav"
+ },
+ {
+  "id": "france_67190709",
+  "text": "A cloth roof? For the sun?",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "surprised",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/france_67190709.wav"
+ },
+ {
+  "id": "italy_86943433",
+  "text": "Exactly! Shade for fifty thousand people!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_86943433.wav"
+ },
+ {
+  "id": "uk_65769349",
+  "text": "So Italy invented... the umbrella.",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/uk_65769349.wav"
+ },
+ {
+  "id": "italy_81842921",
+  "text": "YES! Write that down!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_81842921.wav"
+ },
+ {
+  "id": "greece_73988163",
+  "text": "He did not.",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/greece_73988163.wav"
+ },
+ {
+  "id": "italy_43398500",
+  "text": "And roads! I built so many roads!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_43398500.wav"
+ },
+ {
+  "id": "italy_78152277",
+  "text": "Eighty thousand kilometers of stone roads!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_78152277.wav"
+ },
+ {
+  "id": "spain_31410701",
+  "text": "That's twice around the whole Earth!",
+  "voice": {
+   "kokoro": "am_michael",
+   "lang": "a",
+   "pitch": -0.5
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/spain_31410701.wav"
+ },
+ {
+  "id": "italy_12585728",
+  "text": "That's why they say...",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_12585728.wav"
+ },
+ {
+  "id": "italy_91277668",
+  "text": "\"All roads lead to Rome!\"",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_91277668.wav"
+ },
+ {
+  "id": "france_98360098",
+  "text": "Then where is the road to Venice?",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/france_98360098.wav"
+ },
+ {
+  "id": "italy_53326353",
+  "text": "Funny you ask...",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_53326353.wav"
+ },
+ {
+  "id": "italy_34050712",
+  "text": "Venice! No roads. Only water!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_34050712.wav"
+ },
+ {
+  "id": "france_92138499",
+  "text": "Then how do I get home?!",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/france_92138499.wav"
+ },
+ {
+  "id": "italy_65461117",
+  "text": "By gondola! Very romantic.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "love",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_65461117.wav"
+ },
+ {
+  "id": "spain_32081490",
+  "text": "How do houses stand on water?",
+  "voice": {
+   "kokoro": "am_michael",
+   "lang": "a",
+   "pitch": -0.5
+  },
+  "emo": "surprised",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/spain_32081490.wav"
+ },
+ {
+  "id": "italy_29420148",
+  "text": "Venice sits on 118 tiny islands.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "normal",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_29420148.wav"
+ },
+ {
+  "id": "italy_18484050",
+  "text": "And millions of wooden posts under the houses!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_18484050.wav"
+ },
+ {
+  "id": "uk_96944023",
+  "text": "A whole city on sticks. Brave.",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/uk_96944023.wav"
+ },
+ {
+  "id": "france_40816748",
+  "text": "I will take the gondola. Watch me.",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/france_40816748.wav"
+ },
+ {
+  "id": "france_17236335",
+  "text": "Elegant... balanced... beautiful...",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/france_17236335.wav"
+ },
+ {
+  "id": "france_36288322",
+  "text": "NON NON NON!",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/france_36288322.wav"
+ },
+ {
+  "id": "usa_49820096",
+  "text": "Ha-ha! France is swimming!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/usa_49820096.wav"
+ },
+ {
+  "id": "spain_03310880",
+  "text": "Grab my hand, France!",
+  "voice": {
+   "kokoro": "am_michael",
+   "lang": "a",
+   "pitch": -0.5
+  },
+  "emo": "worried",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/spain_03310880.wav"
+ },
+ {
+  "id": "france_09411792",
+  "text": "My beautiful face! It's wet!",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "crying",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/france_09411792.wav"
+ },
+ {
+  "id": "italy_63489077",
+  "text": "Okay, okay. Venice gets one point.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_63489077.wav"
+ },
+ {
+  "id": "uk_71551727",
+  "text": "For what? Drowning France?",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/uk_71551727.wav"
+ },
+ {
+  "id": "italy_86424954",
+  "text": "For being beautiful! Next!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_86424954.wav"
+ },
+ {
+  "id": "uk_05118994",
+  "text": "Your tower is falling over!",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/uk_05118994.wav"
+ },
+ {
+  "id": "italy_88583953",
+  "text": "It's not falling. It's leaning!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_88583953.wav"
+ },
+ {
+  "id": "italy_64066159",
+  "text": "For more than 800 years!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_64066159.wav"
+ },
+ {
+  "id": "greece_55547277",
+  "text": "Why did you build it crooked?",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "surprised",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/greece_55547277.wav"
+ },
+ {
+  "id": "italy_32273078",
+  "text": "I didn't! The ground was too soft!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "angry",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_32273078.wav"
+ },
+ {
+  "id": "italy_31801786",
+  "text": "It started leaning while we were building.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_31801786.wav"
+ },
+ {
+  "id": "usa_90662421",
+  "text": "So you just... kept building?",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "surprised",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/usa_90662421.wav"
+ },
+ {
+  "id": "italy_90346146",
+  "text": "Of course! Now everybody comes to see it!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_90346146.wav"
+ },
+ {
+  "id": "italy_31566207",
+  "text": "A famous man from Pisa had a question.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "normal",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_31566207.wav"
+ },
+ {
+  "id": "italy_30430261",
+  "text": "Galileo! What falls faster? Heavy or light?",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_30430261.wav"
+ },
+ {
+  "id": "usa_19592566",
+  "text": "Heavy! Obviously! Big things win!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/usa_19592566.wav"
+ },
+ {
+  "id": "italy_06396066",
+  "text": "Let's test it. USA, you are heavy.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_06396066.wav"
+ },
+ {
+  "id": "usa_03582090",
+  "text": "Hey! It's muscle!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "angry",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/usa_03582090.wav"
+ },
+ {
+  "id": "italy_67670142",
+  "text": "Drop the big ball and the small ball!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_67670142.wav"
+ },
+ {
+  "id": "spain_03881541",
+  "text": "They landed... at the same time!",
+  "voice": {
+   "kokoro": "am_michael",
+   "lang": "a",
+   "pitch": -0.5
+  },
+  "emo": "shock",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/spain_03881541.wav"
+ },
+ {
+  "id": "italy_90934525",
+  "text": "Heavy and light fall the same!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_90934525.wav"
+ },
+ {
+  "id": "greece_02033195",
+  "text": "Without air in the way, yes. True.",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/greece_02033195.wav"
+ },
+ {
+  "id": "usa_42118428",
+  "text": "Wait. Why is the tower moving?",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "scared",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/usa_42118428.wav"
+ },
+ {
+  "id": "usa_18930542",
+  "text": "I'm too heavy! It's leaning MORE!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "scared",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/usa_18930542.wav"
+ },
+ {
+  "id": "france_82658386",
+  "text": "USA, don't move! Not one centimeter!",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/france_82658386.wav"
+ },
+ {
+  "id": "spain_61569793",
+  "text": "Roll to the other side! Slowly!",
+  "voice": {
+   "kokoro": "am_michael",
+   "lang": "a",
+   "pitch": -0.5
+  },
+  "emo": "worried",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/spain_61569793.wav"
+ },
+ {
+  "id": "usa_71275335",
+  "text": "Slowly... slowly...",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "scared",
+  "delivery": "whisper",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/usa_71275335.wav"
+ },
+ {
+  "id": "usa_28717922",
+  "text": "...I'm alive! And the tower too!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/usa_28717922.wav"
+ },
+ {
+  "id": "uk_24284807",
+  "text": "That's the most exercise USA has done in years.",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/uk_24284807.wav"
+ },
+ {
+  "id": "italy_71737679",
+  "text": "See? Even my tower is strong!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_71737679.wav"
+ },
+ {
+  "id": "italy_31202477",
+  "text": "Chapter four. Tuscany! The land of artists!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_31202477.wav"
+ },
+ {
+  "id": "italy_38765120",
+  "text": "Here lived Leonardo da Vinci!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "love",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_38765120.wav"
+ },
+ {
+  "id": "france_41915861",
+  "text": "The Mona Lisa is in Paris. Just saying.",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/france_41915861.wav"
+ },
+ {
+  "id": "italy_44265569",
+  "text": "Because Leonardo took it with him! Rude!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "angry",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_44265569.wav"
+ },
+ {
+  "id": "italy_34391312",
+  "text": "Leonardo drew flying machines! 500 years ago!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_34391312.wav"
+ },
+ {
+  "id": "usa_20878115",
+  "text": "Before airplanes? No way!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "surprised",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/usa_20878115.wav"
+ },
+ {
+  "id": "italy_86602338",
+  "text": "I built one from his drawing. Watch!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_86602338.wav"
+ },
+ {
+  "id": "spain_95152148",
+  "text": "Italy... are you sure about this?",
+  "voice": {
+   "kokoro": "am_michael",
+   "lang": "a",
+   "pitch": -0.5
+  },
+  "emo": "worried",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/spain_95152148.wav"
+ },
+ {
+  "id": "italy_65573578",
+  "text": "Leonardo was a genius. I am Italy.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_65573578.wav"
+ },
+ {
+  "id": "italy_69395771",
+  "text": "What can go wrong?!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_69395771.wav"
+ },
+ {
+  "id": "italy_82302291",
+  "text": "I'M FLYING! I'M REALLY FLYING!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_82302291.wav"
+ },
+ {
+  "id": "greece_74922756",
+  "text": "He's flying! I'm... impressed.",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "surprised",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/greece_74922756.wav"
+ },
+ {
+  "id": "italy_76909831",
+  "text": "Uh... how do I stop?",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_76909831.wav"
+ },
+ {
+  "id": "uk_69549492",
+  "text": "Leonardo never drew that part.",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/uk_69549492.wav"
+ },
+ {
+  "id": "italy_71815529",
+  "text": "HAY BALE! HAY BALE!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_71815529.wav"
+ },
+ {
+  "id": "spain_91584342",
+  "text": "Italy! Are you okay?!",
+  "voice": {
+   "kokoro": "am_michael",
+   "lang": "a",
+   "pitch": -0.5
+  },
+  "emo": "worried",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/spain_91584342.wav"
+ },
+ {
+  "id": "italy_63051739",
+  "text": "Perfect landing. I planned it.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_63051739.wav"
+ },
+ {
+  "id": "usa_22502990",
+  "text": "Okay... that was actually awesome.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/usa_22502990.wav"
+ },
+ {
+  "id": "italy_40141935",
+  "text": "Last chapter. Pizza! Born in Naples!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_40141935.wav"
+ },
+ {
+  "id": "italy_02817802",
+  "text": "The story says: 1889, a pizza for a queen.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "love",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_02817802.wav"
+ },
+ {
+  "id": "italy_06331550",
+  "text": "Red, white, green. Like my flag!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_06331550.wav"
+ },
+ {
+  "id": "usa_23028228",
+  "text": "Cool. I made it bigger!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/usa_23028228.wav"
+ },
+ {
+  "id": "italy_31171760",
+  "text": "So? I win! I invented everything!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_31171760.wav"
+ },
+ {
+  "id": "spain_39503025",
+  "text": "Italy... where did tomatoes come from?",
+  "voice": {
+   "kokoro": "am_michael",
+   "lang": "a",
+   "pitch": -0.5
+  },
+  "emo": "normal",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/spain_39503025.wav"
+ },
+ {
+  "id": "italy_66148805",
+  "text": "Tomatoes? From... uh...",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_66148805.wav"
+ },
+ {
+  "id": "spain_77236729",
+  "text": "From the Americas. Ships brought them to Europe.",
+  "voice": {
+   "kokoro": "am_michael",
+   "lang": "a",
+   "pitch": -0.5
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/spain_77236729.wav"
+ },
+ {
+  "id": "greece_38095916",
+  "text": "And the first flat bread? Many old lands made it.",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "normal",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/greece_38095916.wav"
+ },
+ {
+  "id": "italy_43869521",
+  "text": "So my pizza... needed the whole world?",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "sad",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_43869521.wav"
+ },
+ {
+  "id": "greece_85129189",
+  "text": "Everybody learns from everybody, my friend.",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "love",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/greece_85129189.wav"
+ },
+ {
+  "id": "italy_69703846",
+  "text": "Then... I lost the bet.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "sad",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_69703846.wav"
+ },
+ {
+  "id": "italy_31101242",
+  "text": "Thank you, Greece. For your ideas.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "love",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_31101242.wav"
+ },
+ {
+  "id": "greece_30848536",
+  "text": "Did Italy just say thank you?!",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/greece_30848536.wav"
+ },
+ {
+  "id": "italy_58609341",
+  "text": "Pizza for everybody! Forever! I'm a man of my word.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_58609341.wav"
+ },
+ {
+  "id": "usa_13561430",
+  "text": "Okay... Italy is the best.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/usa_13561430.wav"
+ },
+ {
+  "id": "uk_69731102",
+  "text": "Quietly, though.",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "whisper",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/uk_69731102.wav"
+ },
+ {
+  "id": "france_67028270",
+  "text": "...The best at pizza. Only pizza.",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/france_67028270.wav"
+ },
+ {
+  "id": "greece_38593464",
+  "text": "Nice story, Italy. Now... my turn.",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/greece_38593464.wav"
+ },
+ {
+  "id": "greece_73530770",
+  "text": "I am older than all of you.",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/greece_73530770.wav"
+ },
+ {
+  "id": "italy_66706525",
+  "text": "How much older?",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/italy_66706525.wav"
+ },
+ {
+  "id": "greece_27627596",
+  "text": "Get some pizza. It's a long story.",
+  "voice": {
+   "kokoro": "am_liam",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "episodes/ep54_italy_history/voices/greece_27627596.wav"
+ }
+]

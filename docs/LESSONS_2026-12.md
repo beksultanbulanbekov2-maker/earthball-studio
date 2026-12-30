@@ -144,3 +144,10 @@
 - 10 mouth shapes (rest A E O U M F L S TH; VIS indices 6–9 appended, old 3D indices untouched). render2d turns them into continuous lip parameters (open, width, round, teeth, tongue, bite) blended with a ±3-frame gaussian (co-articulation) — no snapping; M closures are forced at 20 % so lips still meet.
 - Jelly: damped springs (5.5 Hz squash, 3.2 Hz lean) driven by mouth-opening speed + body squash, volume kept (sx≈1/sy), soft-clipped with tanh to ±7 %. First try at ±12 % turned balls into eggs — keep it subtle.
 - Props redrawn: cylinder gradients (3–5 tones), seams + rivets, bolted portholes with glass gradient, curved fins with highlight, ribbed nozzles, brick-by-brick oven with stone arch and live fire, scored floured baguette, willow-pattern porcelain teapot with gold trim, painted flame (white core) + shaded smoke puffs. Bold black ink kept.
+
+## 2026-12-30 EP54 (Italy) in the 2D studio
+- Wall plates seen at a steep angle must be mapped as a triangle strip mesh (each triangle an exact affine), not one affine for the whole wall (the Colosseum bent into a ribbon) and not per-strip affines (steps/seams). `wallLayer` in render2d.js.
+- Caption word widths must be measured (canvas measureText); the old fixed 0.55*fs guess merged caps words ("NONNONNON", "Howmany"). Long lines shrink to fit.
+- Balls standing on a moving prop (leaning tower) keep world positions: keep them well inside the ledge, or the lean leaves them floating. Check the scary-moment shot from a high camera so the ledge is visible.
+- A wide establishing shot on a key emotional line hides the speaker: the line "I'm too heavy!" needs the speaker readable.
+- Worlds with `walls` draw floor first, then walls (a Venice bridge was hidden under the water floor). Flower pots/props must not sit between the close-up camera and faces.

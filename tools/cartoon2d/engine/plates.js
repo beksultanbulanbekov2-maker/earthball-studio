@@ -229,7 +229,9 @@ function grainTile() {
     <feColorMatrix type="matrix" values="0 0 0 0 0.1  0 0 0 0 0.08  0 0 0 0 0.15  0 0 0 1.6 -0.55"/></filter></defs><rect width="512" height="512" filter="url(#gt)"/>` };
 }
 
+import { ITALY_PLATES } from './plates_italy.js';
 export const PLATES = {
+  ...ITALY_PLATES,
   launch_sky: { scale: 1, ...launchSky() }, launch_wall: { scale: 1.5, ...launchWall() },
   moon_sky: { scale: 1, ...moonSky() }, moon_wall: { scale: 1.4, ...moonWall() }, grain: { scale: 1, ...grainTile() },
 };

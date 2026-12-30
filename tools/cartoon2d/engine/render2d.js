@@ -2,7 +2,7 @@
 // eb4 decides timing, positions, acting, lip-sync and camera in 3D world units; here every ball, prop and world layer is
 // projected through that camera and drawn as an illustration (2.5D layers: sky -> wall plane -> floor -> depth-sorted
 // billboards and balls -> FX -> captions). window.setFrame(f) then the page is screenshotted.
-import { WORLDS, PROPS, ROCKETS, EXTRA_PATTERNS, PLATE_URLS } from './worlds.js';
+import { WORLDS, PROPS, ROCKETS, EXTRA_PATTERNS, plateUrlsFor } from './worlds.js';
 
 const Q = new URLSearchParams(location.search);
 const TL = await (await fetch(Q.get('tl'))).json();
@@ -67,11 +67,33 @@ function makeCam(c, shx, shy) {
   return cam;
 }
 // upright illustrated plane at z = wall.z: affine map of the art through three projected corners
+// exact affine that maps 3 art points to 3 screen points
+function affine3(a, b, c, A, B, C) {
+  const det = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]);
+  const m = (k) => { const pa = A[k], pb = B[k], pc = C[k];
+    const x = ((pb - pa) * (c[1] - a[1]) - (pc - pa) * (b[1] - a[1])) / det, y = ((pc - pa) * (b[0] - a[0]) - (pb - pa) * (c[0] - a[0])) / det;
+    return [x, y, pa - x * a[0] - y * a[1]]; };
+  const X = m(0), Y = m(1); return [X[0], Y[0], X[1], Y[1], X[2], Y[2]];
+}
 function wallLayer(cam, wl) {
-  const s = wl.w / wl.AW, x0 = wl.x0 - wl.w / 2, top = wl.AH * s;
-  const TL_ = cam.p([x0, top, wl.z]), TR = cam.p([x0 + wl.w, top, wl.z]), BL = cam.p([x0, 0, wl.z]);
-  const m = [(TR[0] - TL_[0]) / wl.AW, (TR[1] - TL_[1]) / wl.AW, (BL[0] - TL_[0]) / wl.AH, (BL[1] - TL_[1]) / wl.AH, TL_[0], TL_[1]].map(v => v.toFixed(4));
-  return `<g transform="matrix(${m.join(' ')})">${wl.art}</g>`;
+  // upright plane mapped as a strip mesh of triangles, each with its own exact affine transform: shared edges match
+  // exactly, so the wall keeps true perspective at steep angles without seams or steps
+  const s = wl.w / wl.AW, x0 = wl.x0 - wl.w / 2, y0 = wl.y0 || 0, top = y0 + (wl.h || wl.AH * s);
+  const n = wl.strips || (wl.w > 20 ? 16 : 8); let out = '';
+  for (let i = 0; i < n; i++) {
+    const u0 = i / n, u1 = (i + 1) / n, xa = x0 + wl.w * u0, xb = x0 + wl.w * u1;
+    const TL_ = cam.p([xa, top, wl.z]), TR = cam.p([xb, top, wl.z]), BL = cam.p([xa, y0, wl.z]), BR = cam.p([xb, y0, wl.z]);
+    if (TL_[2] < 0.5 || TR[2] < 0.5) continue;
+    if (Math.max(TL_[0], TR[0], BL[0], BR[0]) < -50 || Math.min(TL_[0], TR[0], BL[0], BR[0]) > W + 50) continue;
+    const ax = wl.AW * u0, bx = wl.AW * u1, H_ = wl.AH, e = 2.5;   // e: art-px overlap so triangles never leave hairline gaps
+    for (const [tri, sc] of [[[[ax, 0], [bx, 0], [ax, H_]], [TL_, TR, BL]], [[[bx, 0], [bx, H_], [ax, H_]], [TR, BR, BL]]]) {
+      const m = affine3(tri[0], tri[1], tri[2], sc[0], sc[1], sc[2]).map(v => v.toFixed(5)), cx = (tri[0][0] + tri[1][0] + tri[2][0]) / 3, cy = (tri[0][1] + tri[1][1] + tri[2][1]) / 3;
+      const grow = tri.map(([x, y]) => { const dx = x - cx, dy = y - cy, l = Math.hypot(dx, dy) || 1; return `${(x + dx / l * e).toFixed(1)},${(y + dy / l * e).toFixed(1)}`; }).join(' ');
+      const cid = `wcl${uid++}`;
+      out += `<g transform="matrix(${m.join(' ')})"><clipPath id="${cid}"><polygon points="${grow}"/></clipPath><g clip-path="url(#${cid})">${wl.art}</g></g>`;
+    }
+  }
+  return out;
 }
 // billboard at a world point (bottom-centre), art in cm
 function billboard(cam, kind, x, y, z, s = 1, extra = '') {
@@ -94,9 +116,13 @@ function flameAt(cam, x, y, z, s, t) {   // painted exhaust: gradient flame with
 }
 
 // ---------------------------------------------------------------- captions (comic, word-by-word highlight)
+// true text width (Arial Black caps are much wider than a fixed per-letter guess: words ran together)
+const _mc = document.createElement('canvas').getContext('2d'), _mcache = {};
+function measureCap(w, fs) { const k = w + '|' + fs; if (_mcache[k] == null) { _mc.font = `900 ${fs}px "Arial Black", Arial`; _mcache[k] = _mc.measureText(w).width; } return _mcache[k]; }
 function caption(f) {
   const cap = TL.caps.find(c => f >= c.f0 && f < c.f1); if (!cap) return '';
-  const fs = 66, words = cap.words, gap = 20; let widths = words.map(([w]) => w.length * fs * 0.55 + 14), tot = widths.reduce((a, b) => a + b, 0) + gap * (words.length - 1);
+  const words = cap.words, gap = 22; let fs = 66; let widths = words.map(([w]) => measureCap(w, fs) + 14), tot = widths.reduce((a, b) => a + b, 0) + gap * (words.length - 1);
+  if (tot > W - 120) { const k = (W - 120) / tot; fs *= k; widths = widths.map(v => v * k); tot = widths.reduce((a, b) => a + b, 0) + gap * (words.length - 1); }
   let x = W / 2 - tot / 2, s = '';
   words.forEach(([w, a], i) => { const on = f >= a, pop = on && f - a < 5 ? 1.08 : 1, cx = x + widths[i] / 2;
     s += `<text x="${cx}" y="${H - 80}" transform="translate(${cx} ${H - 100}) scale(${pop}) translate(${-cx} ${-(H - 100)})" font-family="Arial Black, Arial" font-weight="900" font-size="${fs}" text-anchor="middle" fill="${on ? '#ffd23a' : '#ffffff'}" stroke="#000" stroke-width="12" paint-order="stroke" stroke-linejoin="round">${w.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text>`;
@@ -104,17 +130,51 @@ function caption(f) {
   return s;
 }
 
+// EP54: golden laurel wreath on a ball (kind "laurel"), leaves along two arcs over the top, turned with the face
+function laurel(cx, top, R, look, tilt, by) {
+  let s = `<g transform="rotate(${tilt.toFixed(2)} ${cx.toFixed(1)} ${by.toFixed(1)})">`;
+  const ox = cx + look * R * 0.12;
+  for (const sd of [-1, 1]) for (let i = 0; i < 9; i++) { const a = 0.32 + i * 0.13, x = ox + sd * Math.sin(a) * R * 0.78, y = top + R * 0.36 - Math.cos(a) * R * 0.3, rot = sd * (a * 57.3 + 35);
+    const lw = Math.max(1, R * 0.018).toFixed(1);
+    s += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${(R * 0.045).toFixed(1)}" ry="${(R * 0.1).toFixed(1)}" transform="rotate(${rot.toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${i % 2 ? '#e8c24a' : '#d4a52e'}" stroke="#17100c" stroke-width="${lw}"/>`; }
+  s += `<path d="M${(ox - R * 0.74).toFixed(1)} ${(top + R * 0.36).toFixed(1)} Q${ox.toFixed(1)} ${(top - R * 0.02).toFixed(1)} ${(ox + R * 0.74).toFixed(1)} ${(top + R * 0.36).toFixed(1)}" fill="none" stroke="#8a6a1a" stroke-width="${Math.max(1, R * 0.02).toFixed(1)}"/>`;
+  return s + `</g>`;
+}
+// EP54: Leonardo-style flying machine on a ball: wooden spine, two ribbed canvas wings that flap
+function glider(cx, cy, R, look, t) {
+  const fl = Math.sin(t * 9) * 10, span = R * 2.6; let s = '';
+  for (const sd of [-1, 1]) { const ang = sd * (14 + fl);
+    s += `<g transform="rotate(${(-ang).toFixed(1)} ${cx.toFixed(1)} ${cy.toFixed(1)})"><path d="M${cx.toFixed(1)} ${cy.toFixed(1)} Q${(cx + sd * span * 0.5).toFixed(1)} ${(cy - R * 0.5).toFixed(1)} ${(cx + sd * span).toFixed(1)} ${(cy - R * 0.1).toFixed(1)} L${(cx + sd * span * 0.92).toFixed(1)} ${(cy + R * 0.32).toFixed(1)} Q${(cx + sd * span * 0.5).toFixed(1)} ${(cy + R * 0.12).toFixed(1)} ${cx.toFixed(1)} ${(cy + R * 0.3).toFixed(1)} Z" fill="#efe0b8" stroke="#17100c" stroke-width="${Math.max(2, R * 0.05).toFixed(1)}" stroke-linejoin="round"/>`;
+    for (let k = 1; k <= 4; k++) { const u = k / 5; s += `<path d="M${cx.toFixed(1)} ${(cy + R * 0.05).toFixed(1)} L${(cx + sd * span * u).toFixed(1)} ${(cy - R * 0.35 * Math.sin(Math.PI * u) + R * 0.12 * u).toFixed(1)}" stroke="#7a4e2a" stroke-width="${Math.max(1.5, R * 0.035).toFixed(1)}"/>`; }
+    s += `<path d="M${(cx + sd * span * 0.15).toFixed(1)} ${(cy + R * 0.22).toFixed(1)} Q${(cx + sd * span * 0.5).toFixed(1)} ${(cy + R * 0.05).toFixed(1)} ${(cx + sd * span * 0.9).toFixed(1)} ${(cy + R * 0.25).toFixed(1)}" stroke="#c9b48a" stroke-width="${Math.max(1, R * 0.02).toFixed(1)}" fill="none"/></g>`; }
+  s += `<rect x="${(cx - R * 0.06).toFixed(1)}" y="${(cy - R * 0.2).toFixed(1)}" width="${(R * 0.12).toFixed(1)}" height="${(R * 0.55).toFixed(1)}" fill="#7a4e2a" stroke="#17100c" stroke-width="${Math.max(1.5, R * 0.03).toFixed(1)}"/>`;
+  return s;
+}
+const gliderStruts = (cx, cy, R) => [-0.32, 0.32].map(k => `<path d="M${(cx + k * R).toFixed(1)} ${(cy - R * 0.85).toFixed(1)} L${(cx + k * R * 0.6).toFixed(1)} ${(cy - R * 1.22).toFixed(1)}" stroke="#7a4e2a" stroke-width="${Math.max(2, R * 0.05).toFixed(1)}" stroke-linecap="round"/>`).join('');
+// EP54: history year badge (top-left), slides in and fades out
+function yearBadge(f) {
+  const y = (TL.years || []).find(([a, b]) => f >= a && f < b); if (!y) return '';
+  const k = (f - y[0]) / TL.fps, left = (y[1] - f) / TL.fps, a = Math.max(0, Math.min(1, k / 0.35, left / 0.4)), sx = -80 * (1 - Math.min(1, k / 0.35)) ** 2;
+  const w = Math.max(y[2].length * 46, (y[3] || '').length * 26) + 80, h = y[3] ? 148 : 100;
+  return `<g transform="translate(${(50 + sx).toFixed(1)} 40)" opacity="${a.toFixed(2)}"><defs><linearGradient id="ybg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#faecc8"/><stop offset="1" stop-color="#e8ce96"/></linearGradient></defs>` +
+    `<rect x="4" y="10" width="${w}" height="${h}" rx="22" fill="#000" opacity="0.35"/><rect width="${w}" height="${h}" rx="22" fill="url(#ybg)" stroke="#1a1206" stroke-width="7"/>` +
+    `<path d="M18 18 h${w - 36}" stroke="#fff8e4" stroke-width="5" opacity="0.7" stroke-linecap="round"/>` +
+    `<text x="${w / 2}" y="78" font-family="Arial Black, Arial" font-weight="900" font-size="72" text-anchor="middle" fill="#c0262e" stroke="#1a1206" stroke-width="4" paint-order="stroke">${y[2]}</text>` +
+    (y[3] ? `<text x="${w / 2}" y="126" font-family="Arial Black, Arial" font-weight="900" font-size="34" letter-spacing="5" text-anchor="middle" fill="#1a1206">${y[3].replace(/&/g, '&amp;')}</text>` : '') + `</g>`;
+}
+
 function sceneSVG(f, t, push = 0) {
   const sc = [...TL.scenes].reverse().find(s => f >= s.f0) || TL.scenes[0]; const world = WORLDS[sc.world] || WORLDS.launchfield;
   const sh = TL.shakes.find(([a, b]) => f >= a && f < b); const amp = sh ? sh[2] * 40 * (1 - (f - sh[0]) / Math.max(1, sh[1] - sh[0])) : 0;
   const c = TL.cam[f].slice(); if (push) c[6] = c[6] * (1 - push);
   const cam = makeCam(c, Math.sin(t * 87) * amp, Math.cos(t * 71) * amp);
-  const items = [];
+  const items = [], ctx = { t, f, ts: t - (sc.opts?._t0 ?? sc.f0 / TL.fps), o: sc.opts || {} };
+  if (world.dyn) for (const it of world.dyn(cam, ctx)) if (it && it.svg) items.push(it);
   for (const sc2 of world.scenery) { const b = billboard(cam, sc2.kind, sc2.x, sc2.y || 0, sc2.z, sc2.s || 1); if (b) items.push(b); }
   for (const p of TL.props) { const v = p.tr[f]; if (!v) continue;
     if (f - sc.f0 <= 1 && f > 0 && sc.f0 > 0 && p.tr[sc.f0 - 1] && !p.tr[f + 2]) continue;   // removed at the cut: no 1-frame leftover in the new scene
     const prev = p.tr[Math.max(0, f - 3)], climbing = ROCKETS.has(p.kind) && prev && v[1] - prev[1] > 0.02;
-    const b = billboard(cam, p.kind, v[0], v[1], v[2], v[3]); if (!b) continue;
+    const b = billboard(cam, p.kind, v[0], v[1], v[2], v[3] * (p.kind === 'pizza' ? 0.6 : 1)); if (!b) continue;
     if (climbing) b.svg = flameAt(cam, v[0], v[1], v[2], v[3], t) + b.svg;
     if (v[1] < 0.6) b.svg = shadow(cam, v[0], v[2], 0.9 * v[3], v[1]) + b.svg;
     items.push(b); }
@@ -132,19 +192,32 @@ function sceneSVG(f, t, push = 0) {
     const mp = { o: p[0], w: p[1], u: p[2], tt: p[3], tb: p[4], tg: p[5], tu: p[6], to: p[7], bite: p[8], e: Math.max(e, p[0]) };
     const ball = ballPro({ cx: pc[0], cy: pc[1], r: R, flag, look, expr, vis, mp: mp.e > 0.02 ? mp : null, rim: world.light.rim, rimDir: world.light.dir, sx: jsx / Math.sqrt(sq), sy: jsy * sq,
       tilt: -tilt * 57.3 + A.jr[f] * 57.3, blink, hands: [0, 0], handCol: HAND[flag] || '#ffffff', mouthOpen: 0.6, t, ...(ex || {}) });
-    items.push({ z: pc[2], svg: shadow(cam, x, z, r * 1.05, y) + ball });
+    let deco = '';
+    if (TL.chars[name].kind === 'laurel') deco += laurel(pc[0], pc[1] - R * sq * jsy, R, look, -tilt * 57.3 + A.jr[f] * 57.3, pc[1] + R * sq);
+    const gear = (TL.gears || []).find(([a, b, nm]) => nm === name && f >= a && f < b);
+    let body = ball + deco;
+    if (gear) body = glider(pc[0], pc[1] - R * 1.25, R, look, t) + body + gliderStruts(pc[0], pc[1], R);
+    const wt = world.water;   // half-submerged in canal water: clip below the water line, add a ripple ring
+    if (wt && y < wt.y + 0.05 && x > wt.x0 && x < wt.x1) {
+      const wl = cam.p([x, wt.y, z])[1], cid = 'wc' + name;
+      body = `<defs><clipPath id="${cid}"><rect x="-10" y="-10" width="${W + 20}" height="${(wl + 10).toFixed(1)}"/></clipPath></defs><g clip-path="url(#${cid})">${body}</g>` +
+        `<ellipse cx="${pc[0].toFixed(1)}" cy="${wl.toFixed(1)}" rx="${(R * (1.15 + 0.08 * Math.sin(t * 6))).toFixed(1)}" ry="${(R * 0.22).toFixed(1)}" fill="none" stroke="#f4fbfa" stroke-width="${Math.max(2, R * 0.06).toFixed(1)}" opacity="0.85"/>`;
+      items.push({ z: pc[2], svg: body }); continue;
+    }
+    items.push({ z: pc[2], svg: shadow(cam, x, z, r * 1.05, y) + body });
   }
   items.sort((a, b) => b.z - a.z);
   // depth of field on close shots (approved face-off look): everything well behind the subject is softly blurred
   const dof = c[6] < 38 && subj < Infinity ? Math.min(4.5, (38 - c[6]) * 0.75) : 0;
-  let back = world.sky(cam) + wallLayer(cam, world.wall) + world.floor(cam), front = '';
+  const wallsSvg = (world.walls || [world.wall]).map(w => wallLayer(cam, w)).join('');
+  let back = world.walls ? world.sky(cam) + world.floor(cam, ctx) + wallsSvg : world.sky(cam) + wallsSvg + world.floor(cam, ctx), front = '';
   for (const it of items) { if (dof && it.z > subj + 1.4) back += it.svg; else front += it.svg; }
   if (dof) back = `<filter id="dof" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="${dof.toFixed(2)}"/></filter><g filter="url(#dof)">${back}</g>`;
   return back + front;
 }
 
 // painted plates must be decoded before a frame is captured
-await Promise.all(PLATE_URLS.map(u => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; })));
+await Promise.all(plateUrlsFor(TL.scenes.map(s => s.world)).map(u => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = u; })));
 const settle = () => Promise.all([...root.querySelectorAll('image')].map(i => (i.decode ? i.decode().catch(() => {}) : null)));
 window.setFrame = async (f) => {
   uid = 1000; const t = f / TL.fps;
@@ -162,6 +235,7 @@ window.setFrame = async (f) => {
   }
   svg += sceneSVG(f, t);
   if (TL.flashes.find(([a, b]) => f >= a && f < b)) svg += `<rect width="${W}" height="${H}" fill="#fff" opacity="0.85"/>`;
+  svg += yearBadge(f);
   svg += caption(f);
   if (blk) svg += `<rect width="${W}" height="${H}" fill="#0b0b12"/>`;
   root.innerHTML = svg; await settle();
