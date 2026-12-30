@@ -49,3 +49,10 @@
 - Dramatic shots: big close-ups, blurred saturated set behind (blur 5 + saturate 1.35), warm/cool colour split
   glows, speed lines, bokeh, energy burst between rivals, camera push + shake on the hit. No weapons ever.
 - Tool: `tools/cartoon2d/scene.js` `ballPro()`; shot `?shot=faceoff`.
+
+## v3 (owner 2026-12-30: "more patterns, more black lines, make it cooler")
+- All background line art is bold black ink `#17100c`, 1.6x weight (min 2.2 px); characters r*0.064 outline.
+- Ornament patterns everywhere: damask on the gold wall, rosette coffers on the ceiling, lattice + rosette floor
+  tiles, gold diamond carpet, gold filigree on the podium, scale pattern on banners.
+- Cel shadows carry ink hatching (diagonal lines); balls get hatched shadow side, inked flag seams, eye-bag lines,
+  frown wrinkles. Close-up background blur reduced to 2.2 so patterns stay readable.

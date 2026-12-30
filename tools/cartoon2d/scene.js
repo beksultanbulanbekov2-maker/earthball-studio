@@ -11,11 +11,13 @@ const shade = (c, k) => toHex(hex(c).map(v => v * k));
 const mixc = (a, b, t) => toHex(hex(a).map((v, i) => v + (hex(b)[i] - v) * t));
 let uid = 0; const id = (p) => p + (uid++);
 // shape with coloured line art (line = darker version of its own fill)
-const P = (d, fill, lw = 2.5, extra = '') => `<path d="${d}" fill="${fill}" stroke="${fill === 'none' ? INK : shade(fill, 0.55)}" stroke-width="${lw}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
-const R = (x, y, w, h, fill, r = 6, lw = 2.5, extra = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${shade(fill, 0.55)}" stroke-width="${lw}" ${extra}/>`;
-const C = (x, y, r, fill, lw = 2.5, extra = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${shade(fill, 0.55)}" stroke-width="${lw}" ${extra}/>`;
-const E = (x, y, rx, ry, fill, lw = 2.5, extra = '') => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${fill === 'none' ? INK : shade(fill, 0.55)}" stroke-width="${lw}" ${extra}/>`;
-const SH = (d, a = 0.25) => `<path d="${d}" fill="#3a2c6a" opacity="${a}"/>`;            // cel shadow shape
+// v3 (owner 2026-12-30: "more patterns, more black lines"): bold black ink on every shape, 1.6x weight
+const INKBG = '#17100c', LW = (lw) => Math.max(2.2, lw * 1.6);
+const P = (d, fill, lw = 2.5, extra = '') => `<path ${extra} d="${d}" fill="${fill}" stroke="${INKBG}" stroke-width="${LW(lw)}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const R = (x, y, w, h, fill, r = 6, lw = 2.5, extra = '') => `<rect ${extra} x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${INKBG}" stroke-width="${LW(lw)}"/>`;
+const C = (x, y, r, fill, lw = 2.5, extra = '') => `<circle ${extra} cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${INKBG}" stroke-width="${LW(lw)}"/>`;
+const E = (x, y, rx, ry, fill, lw = 2.5, extra = '') => `<ellipse ${extra} cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${INKBG}" stroke-width="${LW(lw)}"/>`;
+const SH = (d, a = 0.25) => `<path d="${d}" fill="#3a2c6a" opacity="${a}"/><path d="${d}" fill="url(#hatch)" opacity="${Math.min(0.55, a * 2)}"/>`;   // cel shadow + ink hatching
 const HL = (d, a = 0.45) => `<path d="${d}" fill="#ffffff" opacity="${a}"/>`;            // highlight shape
 const L = (x1, y1, x2, y2, col, lw = 2.5) => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${lw}" stroke-linecap="round"/>`;
 const rnd = (() => { let s = 12345; return () => ((s = (s * 16807) % 2147483647) / 2147483647); })();
@@ -25,6 +27,26 @@ const star = (cx, cy, r, fill, rot = 0) => { let d = ''; for (let i = 0; i < 10;
 const wallTop = (x) => 128 - 90 * ((x - 960) / 960) ** 2, wallBase = (x) => 590 + 80 * ((x - 960) / 960) ** 2;
 const colX = (t) => 960 + 1010 * Math.tan(t) / Math.tan(1.02);                   // t in [-1.02, 1.02]
 
+// ---------------------------------------------------------------- ornament patterns (ink line art)
+const PATTERNS = `<defs>
+ <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="9" stroke="#17100c" stroke-width="2"/></pattern>
+ <pattern id="damask" width="64" height="88" patternUnits="userSpaceOnUse">
+  <g fill="none" stroke="#8a4f12" stroke-width="2" stroke-linecap="round">
+   <path d="M32 10 C22 22 22 34 32 44 C42 34 42 22 32 10 Z"/><path d="M32 44 C20 44 12 36 14 26 M32 44 C44 44 52 36 50 26"/><path d="M32 44 L32 58 M24 58 L40 58"/>
+   <path d="M14 26 c-6 -2 -8 6 -2 8 M50 26 c6 -2 8 6 2 8"/><circle cx="32" cy="28" r="3"/>
+   <path d="M0 66 C8 74 8 82 0 88 M64 66 C56 74 56 82 64 88"/><circle cx="0" cy="0" r="4"/><circle cx="64" cy="0" r="4"/><circle cx="0" cy="88" r="4"/><circle cx="64" cy="88" r="4"/></g></pattern>
+ <pattern id="floorp" width="120" height="120" patternUnits="userSpaceOnUse">
+  <rect width="120" height="120" fill="#2e8f78"/><path d="M60 0 L120 60 L60 120 L0 60 Z" fill="#329a81" stroke="#17100c" stroke-width="2.5"/>
+  <path d="M60 30 L90 60 L60 90 L30 60 Z" fill="#2a8470" stroke="#17100c" stroke-width="2"/><circle cx="60" cy="60" r="9" fill="#f0b23a" stroke="#17100c" stroke-width="2"/>
+  <g stroke="#17100c" stroke-width="2" fill="#f6d06a"><path d="M60 46 l3 8 l-3 3 l-3 -3 Z"/><path d="M60 74 l3 -8 l-3 -3 l-3 3 Z"/><path d="M46 60 l8 3 l3 -3 l-3 -3 Z"/><path d="M74 60 l-8 3 l-3 -3 l3 -3 Z"/></g>
+  <circle cx="0" cy="0" r="6" fill="#f0b23a" stroke="#17100c" stroke-width="2"/><circle cx="120" cy="0" r="6" fill="#f0b23a" stroke="#17100c" stroke-width="2"/><circle cx="0" cy="120" r="6" fill="#f0b23a" stroke="#17100c" stroke-width="2"/><circle cx="120" cy="120" r="6" fill="#f0b23a" stroke="#17100c" stroke-width="2"/></pattern>
+ <pattern id="carpetp" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20 4 L36 20 L20 36 L4 20 Z" fill="none" stroke="#f5c344" stroke-width="2.5"/><circle cx="20" cy="20" r="4" fill="#f5c344" stroke="#17100c" stroke-width="1.5"/><circle cx="0" cy="0" r="2.5" fill="#17100c"/><circle cx="40" cy="40" r="2.5" fill="#17100c"/><circle cx="40" cy="0" r="2.5" fill="#17100c"/><circle cx="0" cy="40" r="2.5" fill="#17100c"/></pattern>
+ <pattern id="coffer" width="90" height="70" patternUnits="userSpaceOnUse"><rect x="6" y="6" width="78" height="58" rx="6" fill="#55479a" stroke="#17100c" stroke-width="2.5"/><rect x="16" y="14" width="58" height="42" rx="4" fill="#4b3f7a" stroke="#17100c" stroke-width="2"/>
+  <g transform="translate(45 35)" stroke="#17100c" stroke-width="1.8" fill="#f0b23a"><circle r="6"/><path d="M0 -15 q5 7 0 9 q-5 -2 0 -9 M0 15 q5 -7 0 -9 q-5 2 0 9 M-15 0 q7 5 9 0 q-2 -5 -9 0 M15 0 q-7 5 -9 0 q2 -5 9 0"/></g></pattern>
+ <pattern id="filig" width="56" height="40" patternUnits="userSpaceOnUse"><g fill="none" stroke="#f0b23a" stroke-width="2.2" stroke-linecap="round"><path d="M0 20 C10 4 20 4 28 20 C36 36 46 36 56 20"/><path d="M14 12 c-6 0 -6 -8 0 -8 M42 28 c6 0 6 8 0 8"/><circle cx="28" cy="20" r="3" fill="#f0b23a"/></g></pattern>
+ <pattern id="scales" width="30" height="20" patternUnits="userSpaceOnUse"><path d="M0 20 A15 15 0 0 1 30 20 M-15 10 A15 15 0 0 1 15 10 M15 10 A15 15 0 0 1 45 10" fill="none" stroke="#17100c" stroke-width="1.6" opacity="0.6"/></pattern>
+</defs>`;
+const PAT = (d, id, a = 1) => `<path d="${d}" fill="url(#${id})" opacity="${a}"/>`;
 // ---------------------------------------------------------------- flags (drawn, for balls + poles)
 function flagArt(code, x, y, w, h) {
   const r = (xx, yy, ww, hh, c) => `<rect x="${x + xx * w}" y="${y + yy * h}" width="${ww * w + 0.6}" height="${hh * h + 0.6}" fill="${c}"/>`;
@@ -44,12 +66,12 @@ function flagArt(code, x, y, w, h) {
 function layerFar() {
   let s = '';
   // ceiling: violet coffers with beams converging to a vanishing point above the frame
-  s += `<rect x="-200" y="-200" width="${W + 400}" height="${430}" fill="#4b3f7a"/>`;
+  s += `<rect x="-200" y="-200" width="${W + 400}" height="${430}" fill="#4b3f7a"/><rect x="-200" y="-200" width="${W + 400}" height="${430}" fill="url(#coffer)"/>`;
   for (let i = -9; i <= 9; i++) { const xb = 960 + i * 150, xt = 960 + i * 60; s += P(`M${xb - 14} ${wallTop(xb) - 4} L${xt - 6} -120 L${xt + 6} -120 L${xb + 14} ${wallTop(xb) - 4} Z`, '#6a58a8', 2); }
   for (let k = 0; k < 3; k++) { const y0 = 20 + k * 34; let d = 'M-50 ' + (y0 + 30); for (let x = -50; x <= W + 50; x += 40) d += ` L${x} ${y0 + 30 - 26 * (1 - ((x - 960) / 1100) ** 2) + 0}`; s += `<path d="${d}" fill="none" stroke="#f0b23a" stroke-width="${3 - k * 0.6}" opacity="0.8"/>`; }
   // gold wall body
   let wd = `M-60 ${wallTop(-60)}`; for (let x = -60; x <= W + 60; x += 20) wd += ` L${x} ${wallTop(x)}`; for (let x = W + 60; x >= -60; x -= 20) wd += ` L${x} ${wallBase(x)}`;
-  s += P(wd + 'Z', '#f2b84b', 2);
+  s += P(wd + 'Z', '#f2b84b', 2) + PAT(wd + 'Z', 'damask', 0.55);
   // columns + arched windows between them
   const N = 14; const xs = []; for (let i = 0; i <= N; i++) xs.push(colX(-1.02 + i * 2.04 / N));
   for (let i = 0; i < N; i++) {
@@ -149,8 +171,8 @@ function plants() {
 function layerStage() {
   let s = '';
   // floor + inlay
-  s += `<rect x="-200" y="${590}" width="${W + 400}" height="${H}" fill="#2e8f78"/>`;
-  for (let i = -10; i <= 10; i++) s += L(960 + i * 40, 600, 960 + i * 260, 1100, '#277c68', 2);
+  s += `<g transform="translate(960 590) scale(1 0.42) rotate(0)"><rect x="-3000" y="0" width="6000" height="1400" fill="url(#floorp)" transform="translate(-60 0)"/></g>`;
+  s += L(-200, 592, W + 200, 592, INKBG, 4);
   // stage tiers (largest first), each: side band + top ellipse + gold rim
   for (const [cy, rx, ry, h, top, side] of [[700, 760, 120, 26, '#35ad71', '#2a8a58'], [664, 560, 92, 26, '#3dbb7c', '#2e9562'], [632, 360, 62, 24, '#47c887', '#349f69']]) {
     s += P(`M${960 - rx} ${cy} A${rx} ${ry} 0 0 0 ${960 + rx} ${cy} L${960 + rx} ${cy + h} A${rx} ${ry} 0 0 1 ${960 - rx} ${cy + h} Z`, side, 2.5);
@@ -158,12 +180,12 @@ function layerStage() {
     s += SH(`M${960 + rx * 0.35} ${cy + ry * 0.93} A${rx} ${ry} 0 0 0 ${960 + rx} ${cy} L${960 + rx} ${cy + h} A${rx} ${ry} 0 0 1 ${960 + rx * 0.35} ${cy + ry * 0.93 + h} Z`, 0.18);
   }
   // red carpet runner with gold border, stepping down the tiers
-  s += P('M912 640 L1008 640 L1036 1090 L884 1090 Z', '#d9473f', 2.5) + `<path d="M920 640 L896 1090 M1000 640 L1024 1090" stroke="#f5c344" stroke-width="5"/>`;
+  s += P('M912 640 L1008 640 L1036 1090 L884 1090 Z', '#d9473f', 2.5) + PAT('M920 640 L1000 640 L1026 1090 L894 1090 Z', 'carpetp') + `<path d="M920 640 L896 1090 M1000 640 L1024 1090" stroke="#f5c344" stroke-width="5"/>`;
   for (const y of [694, 754, 822]) s += L(890, y, 1030, y, '#9e2a25', 3);
   // podium: navy body, gold frame, medallion star, wood top, mics
   s += SH('M1060 640 L1120 650 L1080 470 L1060 470 Z', 0.0);
   s += `<ellipse cx="960" cy="644" rx="120" ry="14" fill="#1d3b2c" opacity="0.35"/>`;
-  s += R(862, 470, 196, 172, '#2f4e8c', 10, 3) + R(878, 490, 164, 136, 'none', 8, 0, `stroke="#f0b23a" stroke-width="5" fill="none"`);
+  s += R(862, 470, 196, 172, '#2f4e8c', 10, 3) + `<rect x="870" y="478" width="180" height="156" fill="url(#filig)" opacity="0.8"/>` + R(878, 490, 164, 136, 'none', 8, 0, `stroke="#f0b23a" stroke-width="5" fill="none"`);
   s += SH('M1010 470 L1058 470 L1058 642 L1010 642 Z', 0.25);
   s += C(960, 558, 44, '#f0b23a', 3) + C(960, 558, 34, '#f6cd59', 2) + star(960, 558, 24, '#fff0b0');
   s += R(846, 458, 228, 20, '#b8743f', 8, 3) + HL('M856 462 L1040 462 L1036 467 L860 467 Z', 0.4);
@@ -269,13 +291,13 @@ window.setFrame = (f) => {
   const shout = t > 1.9 ? Math.abs(Math.sin((t - 1.9) * 9)) : 0, bob = t > 1.9 ? Math.sin((t - 1.9) * 18) * 2.5 : 0;
   const iHands = [track([[0, 0], [0.7, 6], [0.82, -26], [1.05, -14], [1.3, -30], [1.45, 10], [1.7, 0]], t), track([[0, 0], [0.72, 6], [0.86, -22], [1.1, -18], [1.34, -26], [1.5, 8], [1.75, 0]], t)];
   const iBlink = t > 2.9 && t < 3.05 ? 1 - Math.abs((t - 2.975) / 0.075) : 0;
-  const italy = ball({ cx: 960, cy: 404 + ijump + bob, r: 64, flag: 'it', sx: isx, sy: isy, tilt: track([[0, 0], [0.82, -3], [1.05, 2], [1.4, 0]], t), mouth: t > 1.9 ? 0.25 + shout * 0.75 : (t > 0.8 && t < 1.4 ? 0.6 : 'smile'),
-    eye: { brow: t > 1.9 ? 1 : 0, py: t > 0.8 && t < 1.3 ? -0.6 : 0, hand: '#159a4e' }, hands: iHands, blink: iBlink });
+  const italy = ballPro({ cx: 960, cy: 404 + ijump + bob, r: 66, flag: 'it', look: -1, expr: t > 1.9 ? 'angry' : 'happy', rim: '#ffd27a', rimDir: -1, sx: isx, sy: isy, tilt: track([[0, 0], [0.82, -3], [1.05, 2], [1.4, 0]], t),
+    mouthOpen: t > 1.9 ? 0.25 + shout * 0.75 : (t > 0.8 && t < 1.4 ? 1 : 0.3), hands: iHands, handCol: '#159a4e', blink: iBlink, vein: t > 2.2 ? 1 + Math.sin(t * 14) * 0.3 : 0, t });
   // France: skeptical — eye roll up, head tilt, smug lids, breathing
   const fr = track([[0, 0], [1.0, 0], [1.4, 1], [2.4, 1], [2.8, 0.2]], t), breath = 1 + Math.sin(t * 2.2) * 0.012;
   const fBlink = t > 3.4 && t < 3.55 ? 1 - Math.abs((t - 3.475) / 0.075) : 0;
-  const france = ball({ cx: 430, cy: 688, r: 86, flag: 'fr', sx: 1 / breath, sy: breath, tilt: track([[0, 0], [1.1, 0], [1.6, 7], [2.6, 6], [3.2, -2], [4, 0]], t),
-    eye: { lid: 0.42, px: 0.5 - fr * 0.3, py: 0.25 - fr * 1.1, hand: '#23409a' }, mouth: 'smug', hands: [Math.sin(t * 2.2) * 2, Math.sin(t * 2.2 + 1) * 2], blink: fBlink });
+  const france = ballPro({ cx: 430, cy: 688, r: 88, flag: 'fr', look: 1, expr: 'smug', rim: '#8fe3ff', rimDir: -1, sx: 1 / breath, sy: breath, tilt: track([[0, 0], [1.1, 0], [1.6, 7], [2.6, 6], [3.2, -2], [4, 0]], t),
+    hands: [Math.sin(t * 2.2) * 2, Math.sin(t * 2.2 + 1) * 2], handCol: '#23409a', blink: fBlink, sweat: 0, t });
   const sway = Math.sin(t * 1.6) * 1.2;
   const svg =
     layer(STATIC.far, 0.35, push) +
@@ -284,9 +306,8 @@ window.setFrame = (f) => {
     layer(STATIC.near, 0.95, push) +
     layer(STATIC.desk + france, 1.15, push) +
     layer(STATIC.rails, 1.4, push);
-  root.innerHTML = svg;
+  root.innerHTML = PATTERNS + svg;
 };
-window.NF = NF; window.setFrame(0); window.READY = true;
 
 // ================================================================ PRO countryball (thumbnail-grade painted look)
 // painted volume: flag + core shadow gradient + coloured rim light + bounce + glossy specular; thick ink; expressive eye/mouth shapes
@@ -295,7 +316,7 @@ function eyeShape(cx, cy, w, h, dir, anger, open = 1) {   // dir = +1 if the nos
   const hh = h * open, oT = [cx - dir * w, cy - hh], iT = [cx + dir * w, cy - hh + anger * hh * 1.1];
   return `M${oT[0]} ${oT[1]} L${iT[0]} ${iT[1]} Q${cx + dir * w * 1.15} ${cy + hh * 0.95} ${cx} ${cy + hh} Q${cx - dir * w * 1.15} ${cy + hh * 0.95} ${oT[0]} ${oT[1]} Z`;
 }
-function ballPro({ cx, cy, r, flag, look = 1, expr = 'angry', rim = '#ffb040', rimDir = -1, sx = 1, sy = 1, tilt = 0, mouthOpen = 1, blink = 0, vein = 0, tears = 0, sweat = 0, t = 0 }) {
+function ballPro({ hands = null, handCol = '#ffffff', cx, cy, r, flag, look = 1, expr = 'angry', rim = '#ffb040', rimDir = -1, sx = 1, sy = 1, tilt = 0, mouthOpen = 1, blink = 0, vein = 0, tears = 0, sweat = 0, t = 0 }) {
   const g = id('bp'), by = cy + r;
   let s = `<g transform="translate(${cx} ${by}) rotate(${tilt}) scale(${sx} ${sy}) translate(${-cx} ${-by})"><defs>
     <clipPath id="c${g}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>
@@ -304,13 +325,18 @@ function ballPro({ cx, cy, r, flag, look = 1, expr = 'angry', rim = '#ffb040', r
     <filter id="f${g}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="${r * 0.045}"/></filter>
     <filter id="h${g}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${r * 0.05}"/></filter></defs>`;
   s += `<circle cx="${cx + r * 0.05}" cy="${cy + r * 0.08}" r="${r * 1.02}" fill="#000" opacity="0.25" filter="url(#h${g})"/>`;   // soft drop shadow
+  if (hands) for (const k of [-1, 1]) { const hx = cx + k * r * 0.86, hy = cy + r * 0.6 + hands[k < 0 ? 0 : 1];
+    s += `<circle cx="${hx}" cy="${hy}" r="${r * 0.2}" fill="${handCol}" stroke="${INK2}" stroke-width="${r * 0.05}"/><ellipse cx="${hx - r * 0.05}" cy="${hy - r * 0.07}" rx="${r * 0.07}" ry="${r * 0.04}" fill="#fff" opacity="0.45"/>`; }
   s += `<g clip-path="url(#c${g})">${flagArt(flag, cx - r, cy - r, r * 2, r * 2)}`;
   s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="url(#s${g})"/>`;
+  for (const u of (flag === 'it' || flag === 'fr' ? [1 / 3, 2 / 3] : flag === 'es' ? [] : [])) s += L(cx - r + u * 2 * r, cy - r, cx - r + u * 2 * r, cy + r, INK2, r * 0.012);   // inked stripe seams
+  { const hid = id('hm'); s += `<defs><mask id="${hid}"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff"/><circle cx="${cx - rimDir * -1 * 0 - r * 0.22 * (rimDir < 0 ? -1 : 1)}" cy="${cy - r * 0.16}" r="${r * 0.98}" fill="#000"/></mask></defs>`;
+    for (let i = -14; i <= 14; i++) { const x0 = cx + i * r * 0.075; s += `<line x1="${x0 - r * 0.5}" y1="${cy + r}" x2="${x0 + r * 0.5}" y2="${cy - r}" stroke="${INK2}" stroke-width="${r * 0.011}" mask="url(#${hid})" opacity="0.55"/>`; } }   // ink hatching on the shadow side
   s += `<ellipse cx="${cx}" cy="${cy + r * 0.95}" rx="${r * 0.7}" ry="${r * 0.25}" fill="${rim}" opacity="0.18" filter="url(#h${g})"/>`;   // bounce
   s += `<rect x="${cx - r}" y="${cy - r}" width="${r * 2}" height="${r * 2}" fill="${rim}" mask="url(#m${g})" filter="url(#f${g})" opacity="0.8"/>`;   // rim light
   s += `<ellipse cx="${cx - r * 0.38}" cy="${cy - r * 0.52}" rx="${r * 0.3}" ry="${r * 0.16}" transform="rotate(-32 ${cx - r * 0.38} ${cy - r * 0.52})" fill="#fff" opacity="0.5" filter="url(#h${g})"/>`;
   s += `<ellipse cx="${cx - r * 0.46}" cy="${cy - r * 0.56}" rx="${r * 0.1}" ry="${r * 0.05}" transform="rotate(-32 ${cx - r * 0.46} ${cy - r * 0.56})" fill="#fff" opacity="0.9"/></g>`;
-  s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${INK2}" stroke-width="${r * 0.052}"/>`;
+  s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${INK2}" stroke-width="${r * 0.064}"/>`;
   // face, turned toward `look` (3/4 view: features shift and the far eye narrows)
   const fx = cx + look * r * 0.22, ey = cy - r * 0.12, w = r * 0.2, h = r * 0.2, lw = r * 0.036;
   const anger = expr === 'angry' || expr === 'grit' ? 0.85 : expr === 'scared' ? -0.35 : 0;
@@ -326,9 +352,11 @@ function ballPro({ cx, cy, r, flag, look = 1, expr = 'angry', rim = '#ffb040', r
       const oT = [ex - dir * ww * 1.1, ey - h * open - h * 0.18], iT = [ex + dir * ww * 1.2, ey - h * open + anger * h * open * 1.1 - h * 0.05];
       s += `<path d="M${oT[0]} ${oT[1]} L${iT[0]} ${iT[1]} L${iT[0]} ${iT[1] - h * 0.5} L${oT[0]} ${oT[1] - h * 0.22} Z" fill="${INK2}" stroke="${INK2}" stroke-width="${lw * 0.6}" stroke-linejoin="round"/>`;
     }
+    s += `<path d="M${ex - ww * 0.7} ${ey + h * 1.25} Q${ex} ${ey + h * 1.45} ${ex + ww * 0.7} ${ey + h * 1.25}" fill="none" stroke="${INK2}" stroke-width="${lw * 0.55}" stroke-linecap="round" opacity="0.8"/>`;   // eye-bag line
     if (expr === 'scared') s += `<path d="M${ex - ww} ${ey - h * 1.55} Q${ex} ${ey - h * 1.75 + k * 4} ${ex + ww} ${ey - h * 1.45 - k * h * 0.25}" fill="none" stroke="${INK2}" stroke-width="${lw * 1.3}" stroke-linecap="round"/>`;
     if (tears) { const tx = ex + ww * 0.6 * -look, y0 = ey + h * 0.9, len = r * 0.55 * tears; s += `<path d="M${tx - ww * 0.18} ${y0} Q${tx - ww * 0.3} ${y0 + len * 0.5} ${tx - ww * 0.1 + Math.sin(t * 6 + k) * 3} ${y0 + len} L${tx + ww * 0.25} ${y0 + len} Q${tx + ww * 0.3} ${y0 + len * 0.5} ${tx + ww * 0.18} ${y0} Z" fill="#8fd8ff" stroke="#2f7fb8" stroke-width="${lw * 0.5}"/>`; }
   }
+  if (anger > 0) for (const k of [-1, 1]) s += `<path d="M${fx + k * r * 0.03} ${ey - h * 0.55} q${k * r * 0.015} ${-r * 0.03} 0 ${-r * 0.07}" fill="none" stroke="${INK2}" stroke-width="${lw * 0.6}" stroke-linecap="round"/>`;   // frown wrinkles
   // mouth
   const mx = fx, my = cy + r * 0.38, mw = r * 0.3, mo = mouthOpen;
   if (expr === 'angry') {   // shouting: corners pulled down, top + bottom teeth, tongue
@@ -345,6 +373,8 @@ function ballPro({ cx, cy, r, flag, look = 1, expr = 'angry', rim = '#ffb040', r
     s += `<path d="${d}" fill="#fff" stroke="${INK2}" stroke-width="${lw}" stroke-linejoin="round"/>` + L(mx - mw * 0.92, my + r * 0.055, mx + mw * 0.92, my + r * 0.055, INK2, lw * 0.6);
     for (let i = 1; i < 6; i++) { const x = mx - mw + i * mw / 3; s += L(x, my - r * 0.02, x, my + r * 0.13, INK2, lw * 0.45); }
   }
+  if (expr === 'happy') { const d = `M${mx - mw} ${my - r * 0.02} Q${mx} ${my + r * 0.02} ${mx + mw} ${my - r * 0.02} Q${mx + mw * 0.8} ${my + r * 0.26 * (0.5 + mo * 0.5)} ${mx} ${my + r * 0.26 * (0.5 + mo * 0.5)} Q${mx - mw * 0.8} ${my + r * 0.26 * (0.5 + mo * 0.5)} ${mx - mw} ${my - r * 0.02} Z`, mid = id('mh');
+    s += `<defs><clipPath id="${mid}"><path d="${d}"/></clipPath></defs><path d="${d}" fill="#3a0c12"/><g clip-path="url(#${mid})"><rect x="${mx - mw}" y="${my - r * 0.06}" width="${mw * 2}" height="${r * 0.09}" fill="#fff"/><ellipse cx="${mx}" cy="${my + r * 0.24 * (0.5 + mo * 0.5)}" rx="${mw * 0.5}" ry="${r * 0.07}" fill="#e2545c"/></g><path d="${d}" fill="none" stroke="${INK2}" stroke-width="${lw}" stroke-linejoin="round"/>`; }
   if (expr === 'smug') s += `<path d="M${mx - mw * 0.8} ${my + r * 0.02} Q${mx} ${my + r * 0.16} ${mx + mw} ${my - r * 0.06}" fill="none" stroke="${INK2}" stroke-width="${lw}" stroke-linecap="round"/>`;
   if (expr === 'scared') s += `<path d="M${mx - mw * 0.6} ${my + r * 0.1} q${mw * 0.2} ${-r * 0.06} ${mw * 0.4} 0 t${mw * 0.4} 0 t${mw * 0.4} 0" fill="none" stroke="${INK2}" stroke-width="${lw}" stroke-linecap="round"/>`;
   if (vein) { const vx = cx - look * r * 0.48, vy = cy - r * 0.62, k = r * 0.09 * (1 + vein * 0.25);
@@ -361,7 +391,7 @@ if (new URLSearchParams(location.search).get('shot') === 'faceoff') {
   window.setFrame = (f) => {
     uid = 1000; const t = f / FPS;
     const push = 1 + 0.06 * ease(clamp01(t / 3.5)), shake = t > 1.2 && t < 1.6 ? Math.sin(t * 90) * 7 * (1.6 - t) / 0.4 : 0;
-    let s = `<defs><filter id="bgb" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="5"/><feColorMatrix type="saturate" values="1.35"/></filter>
+    let s = `<defs><filter id="bgb" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="2.2"/><feColorMatrix type="saturate" values="1.3"/></filter>
       <radialGradient id="gw" cx="0.15" cy="0.6" r="0.75"><stop offset="0" stop-color="#ff7a1a" stop-opacity="0.75"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
       <radialGradient id="gc" cx="0.88" cy="0.5" r="0.7"><stop offset="0" stop-color="#18c8ff" stop-opacity="0.7"/><stop offset="1" stop-color="#18c8ff" stop-opacity="0"/></radialGradient>
       <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
@@ -385,7 +415,8 @@ if (new URLSearchParams(location.search).get('shot') === 'faceoff') {
     const recoil = t > 1.25 ? ease(clamp01((t - 1.25) / 0.25)) - 0.4 * ease(clamp01((t - 1.5) / 0.5)) : 0;
     s += ballPro({ cx: 1430 + recoil * 40, cy: 610 - recoil * 10, r: 380, flag: 'fr', look: -1, expr: 'grit', rim: '#3fd8ff', rimDir: 1, tilt: -5 + recoil * 4, blink: t > 2.6 && t < 2.72 ? 1 : 0, sweat: t > 1.6 ? clamp01((t - 1.6) / 1.5) : 0, vein: t > 2.0 ? 1 + Math.sin(t * 16) * 0.3 : 0, t });
     s += `</g>`;
-    root.innerHTML = s;
+    root.innerHTML = PATTERNS + s;
   };
-  window.setFrame(0);
 }
+if (!window.NF) window.NF = NF;
+window.setFrame(0); window.READY = true;
