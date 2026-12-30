@@ -21,9 +21,10 @@ const skyP = (name, top, bottom, under) => (cam) => {
 const wallP = (name, z, x0, w, h, y0 = 0) => { const p = ITALY_PLATES[name]; return { z, x0, w, h, y0, AW: p.w, AH: p.h, art: `<image href="${PL(name)}" width="${p.w}" height="${p.h}" preserveAspectRatio="none"/>` }; };
 // camera-facing sprite, bottom centre at (x, y, z), s = scale of its natural size (art cm)
 function spr(cam, name, x, y, z, s = 1, rot = 0, extra = '') {
-  const p = ITALY_PLATES[name], q = cam.p([x, y, z]); if (q[2] < 0.4) return null;
+  const p = ITALY_PLATES[name], q = cam.p([x, y, z]); if (q[2] < 1.8) return null;   // props right at the lens never block a close-up
+  const fade = q[2] < 2.6 ? `opacity="${((q[2] - 1.8) / 0.8).toFixed(2)}"` : '';
   const k = q[3] / 100 * s, w = p.w * k, h = p.h * k; if (q[0] + w < -200 || q[0] - w > cam.W + 200 || h < 1.5) return null;
-  return { z: q[2], svg: `<g transform="translate(${f1(q[0])} ${f1(q[1])}) rotate(${(rot * 57.2958).toFixed(2)})">${extra}<image href="${PL(name)}" x="${f1(-w / 2)}" y="${f1(-h)}" width="${f1(w)}" height="${f1(h)}" preserveAspectRatio="none"/></g>` };
+  return { z: q[2], svg: `<g ${fade} transform="translate(${f1(q[0])} ${f1(q[1])}) rotate(${(rot * 57.2958).toFixed(2)})">${extra}<image href="${PL(name)}" x="${f1(-w / 2)}" y="${f1(-h)}" width="${f1(w)}" height="${f1(h)}" preserveAspectRatio="none"/></g>` };
 }
 const quad = (cam, pts, fill, lw = 3, extra = '') => cam.quad(pts, fill, lw).replace('/>', ` ${extra}/>`);
 const depth = (cam, X) => cam.p(X)[2];
@@ -81,7 +82,8 @@ function building(cam, side, xf, z0, z1, h, col, opt = {}) {
   }
   // roof (terracotta), seen from above only
   if (P[1] > h) s += quad(cam, [[xf, h, z0], [xf, h, z1], [xb, h, z1], [xb, h, z0]], '#b8553a', 3);
-  return { z: depth(cam, [xf, h * 0.4, Math.min(z1, P[2] - 1)]) + 0.5, svg: s };
+  // street buildings stand behind everything on the street (balls, lamps, boats are always on the camera side of a facade)
+  return { z: 1000 + depth(cam, [xf, h * 0.4, Math.min(z1, P[2] - 1)]), svg: s };
 }
 function shade(hex, k) { const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = (n >> 8) & 255, b = n & 255; const f = (c) => Math.round(Math.max(0, Math.min(255, k < 0 ? c * (1 + k) : c + (255 - c) * k)));
   return '#' + ((1 << 24) + (f(r) << 16) + (f(g) << 8) + f(b)).toString(16).slice(1); }

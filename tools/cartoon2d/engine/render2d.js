@@ -59,7 +59,14 @@ function makeCam(c, shx, shy) {
   const cam = { P, f, W, H, fpx, yaw: Math.atan2(f[0], -f[2]), pitch: Math.asin(f[1]), zNear: P[2] - 0.6 };
   cam.p = (X) => { const d = sub(X, P), zc = Math.max(0.05, dot(d, f)); return [W / 2 + dot(d, r) / zc * fpx + shx, H / 2 - dot(d, u) / zc * fpx + shy, zc, fpx / zc]; };
   const clipZ = (q) => { const d = sub(q, P); const zc = dot(d, f); if (zc >= 0.35) return q; const k = (0.35 - zc) / Math.max(1e-3, -f[2]); return [q[0], q[1], q[2] - k]; };
-  cam.quad = (pts, fill, lw = 3) => `<path d="M${pts.map(q => cam.p(clipZ(q)).slice(0, 2).map(v => v.toFixed(1)).join(' ')).join(' L')} Z" fill="${fill}" ${lw ? `stroke="#17100c" stroke-width="${lw}"` : ''} stroke-linejoin="round"/>`;
+  // polygon clipped against the near plane (true edge clipping: moving single vertices bent faces seen from beside them)
+  cam.clipPoly = (pts) => { const N = 0.35, dz = (q) => dot(sub(q, P), f) - N, out = [];
+    for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length], da = dz(a), db = dz(b);
+      if (da >= 0) out.push(a);
+      if ((da >= 0) !== (db >= 0)) { const k = da / (da - db); out.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]); } }
+    return out; };
+  cam.quad = (pts, fill, lw = 3) => { const cp = cam.clipPoly(pts); if (cp.length < 3) return '<g/>';
+    return `<path d="M${cp.map(q => cam.p(q).slice(0, 2).map(v => v.toFixed(1)).join(' ')).join(' L')} Z" fill="${fill}" ${lw ? `stroke="#17100c" stroke-width="${lw}"` : ''} stroke-linejoin="round"/>`; };
   cam.line = (a, b, lw = 2) => { const A = cam.p(clipZ(a)), B = cam.p(clipZ(b)); return `<line x1="${A[0].toFixed(1)}" y1="${A[1].toFixed(1)}" x2="${B[0].toFixed(1)}" y2="${B[1].toFixed(1)}" stroke="#17100c" stroke-width="${lw}" opacity="0.55"/>`; };
   cam.hz = cam.p([P[0] + f[0] * 4000, 0, P[2] + f[2] * 4000])[1];   // screen y of the horizon
   cam.ground = (fill) => { const hz = cam.p([P[0] + f[0] * 4000, 0, P[2] + f[2] * 4000])[1]; const y = Math.max(-50, Math.min(H, hz)); return `<rect x="-50" y="${y.toFixed(1)}" width="${W + 100}" height="${H - y + 60}" fill="${fill}"/>`; };

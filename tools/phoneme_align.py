@@ -39,6 +39,29 @@ def word_visemes(ph):
     return out or [("E", 1.0)]
 
 
+ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def _num(n):
+    if n < 20: return ONES[n]
+    if n < 100: return TENS[n // 10] + ("" if n % 10 == 0 else " " + ONES[n % 10])
+    if n < 1000: return ONES[n // 100] + " hundred" + ("" if n % 100 == 0 else " " + _num(n % 100))
+    if n < 1000000: return _num(n // 1000) + " thousand" + ("" if n % 1000 == 0 else " " + _num(n % 1000))
+    return str(n)
+
+
+def spoken(word):
+    """how a script word is said: digits are spelled out (1889 -> eighteen eighty nine, 3000 -> three thousand).
+    Without this the aligner dropped every number word and captions lost "3000", "800", "500"."""
+    m = re.fullmatch(r"(\D*?)(\d[\d,]*)(\D*)", word)
+    if not m: return word
+    n = int(m.group(2).replace(",", ""))
+    if 1100 <= n <= 1999 and n % 100 != 0: sp = _num(n // 100) + " " + _num(n % 100)      # years
+    else: sp = _num(n)
+    return (m.group(1) + " " + sp + " " + m.group(3)).strip()
+
+
 def main():
     jobs = json.load(open(sys.argv[1], encoding="utf-8"))
     out_p = os.path.join(os.path.dirname(os.path.abspath(sys.argv[1])), "phonemes.json")
@@ -52,7 +75,7 @@ def main():
     for j in todo:
         text = re.sub(r"\*[^*]*\*", "", j["text"]).replace("—", " ")
         script = [w for w in text.split() if w.strip()]
-        clean = [re.sub(r"[^A-Z']", "", w.upper()) for w in script]
+        clean = [re.sub(r"[^A-Z']", "", spoken(w).upper()) for w in script]
         keep = [i for i, c in enumerate(clean) if c]
         w, sr = sf.read(j["out"], dtype="float32")
         if w.ndim > 1: w = w.mean(axis=1)
@@ -80,7 +103,7 @@ def main():
             t0, t1 = min(fr) / fps, max(fr) / fps
             t1 = max(t1, t0 + 0.08)
             words.append([script[i], round(t0, 3), round(t1, 3)])
-            ph = "".join(tk.phonemes or "" for tk in g2p(script[i])[1] if tk.phonemes and tk.phonemes not in "!?.,;:")
+            ph = "".join(tk.phonemes or "" for tk in g2p(spoken(script[i]))[1] if tk.phonemes and tk.phonemes not in "!?.,;:")
             seq_v = word_visemes(ph); tot = sum(wt for _, wt in seq_v); t = t0
             for shape, wt in seq_v:
                 d = (t1 - t0) * wt / tot; vis.append([shape, round(t, 3), round(t + d, 3)]); t += d
