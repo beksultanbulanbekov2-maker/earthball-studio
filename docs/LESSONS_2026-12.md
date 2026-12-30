@@ -124,3 +124,13 @@
 - Inverted-hull ink: reverse faces + backface culling only (calling flip_normals as well cancels it).
 - Front-projected flags: the camera looks from +Y, so the X scale is negative; scale = 1/(2r).
 - A point light close to a wall makes a hard toon disc — use area lights or move it away.
+
+## 2026-12-30 - 2D production system (cartoon2d engine + make2d.py), first demo
+- The eb4 director stays the brain (timing, lip-sync, camera, mix); the new 2D engine only DRAWS its timeline. Do not fork timing logic into the renderer.
+- eb4 close shots use fov 32 (made for 3D balls). In 2D the inked balls filled the frame and the top got cut: the renderer widens fov<40 by 0.8x the gap (32 -> 38.4).
+- Close shots need depth of field (approved face-off look): blur 4.5 px for fov 32 on everything >1.4 m behind the nearest ball. 2.6 px was invisible. Cost: render speed 13 -> 7 fps (4-core container).
+- A static dark end card fails QC (black + freeze). The end card now shows the final scene blurred with a slow push and a bouncing title.
+- Props with no `dur` live forever, also into the next scene (baguette halves appeared on the Moon before France arrived). Always `prop_off` story props before a scene change. The renderer also drops a prop that ends within 2 frames of a cut (float rounding left one stray frame).
+- A set-piece rocket must stay in frame while its line plays: split the climb into a slow part (in frame, with the line) and a fast exit part.
+- The limiter loop must aim at -14 +/-0.6 LUFS. Accepting -15.0 was on the QC edge.
+- Floors must cover everything up to the horizon (`cam.ground`). The first floor quad ended at a near-z line and left an empty band in low shots.

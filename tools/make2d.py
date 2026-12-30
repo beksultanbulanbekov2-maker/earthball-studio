@@ -26,14 +26,14 @@ def node():
 def master_audio(mix, out_dir):
     """two-pass linear loudnorm, then pick the first limiter setting whose AAC encode is -14 +/-1 LUFS and <= -1.2 dBTP"""
     master = os.path.join(out_dir, "master.wav"); make_ep.loudnorm(mix, master, TP=-2.0); m4a = None
-    for vol, lim in ((0.0, 0.70), (0.6, 0.63), (1.0, 0.60), (1.4, 0.56), (0.0, 0.50)):
+    for vol, lim in ((1.0, 0.70), (1.6, 0.66), (2.2, 0.63), (2.8, 0.60), (0.0, 0.70)):
         cand = master + f".v{vol}.wav"; m4a = cand + ".m4a"
         run(["ffmpeg", "-v", "error", "-y", "-i", master, "-af", f"volume={vol}dB,aresample=192000,alimiter=limit={lim}:attack=0.5:release=50:level=false,aresample=48000", "-c:a", "pcm_s16le", cand])
         run(["ffmpeg", "-v", "error", "-y", "-i", cand, "-c:a", "aac", "-b:a", "320k", "-ar", "48000", m4a])
         eb = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", m4a, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr
         I = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", eb)[-1]); tp = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", eb)[-1])
         print(f"audio test vol {vol:+.1f} lim {lim}: {I:.1f} LUFS, {tp:.1f} dBTP", flush=True)
-        if tp <= -1.2 and -15.0 <= I <= -13.0: return m4a
+        if tp <= -1.2 and -14.6 <= I <= -13.4: return m4a
     return m4a
 
 
@@ -104,7 +104,8 @@ def main():
     open(rep, "a").write("framing (faces inside the frame on every line): " + ("PASS" if not bad else "FAIL\n  " + "\n  ".join(bad)) + "\n")
     qd = os.path.join(out, "qc"); os.makedirs(qd, exist_ok=True)
     dur = tl["n"] / tl["fps"]
-    run([sys.executable, os.path.join(ROOT, "tools", "video_qc.py"), f1080, f"{dur:.2f}", os.path.join(qd, "contact_sheet.jpg")])
+    vq = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "video_qc.py"), f1080, f"{dur:.2f}", os.path.join(qd, "contact_sheet.jpg")], capture_output=True, text=True)
+    open(rep, "a").write("video_qc: " + vq.stdout.strip().splitlines()[-1] + "\n"); ok = ok and vq.returncode == 0
     for i, s in enumerate(director["shots"]):
         t = float(s["t"]) - a.start; te = (float(director["shots"][i + 1]["t"]) if i + 1 < len(director["shots"]) else director["duration"]) - a.start
         tm = max(0.0, min(dur - 0.05, (t + te) / 2))

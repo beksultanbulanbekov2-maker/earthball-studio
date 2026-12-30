@@ -1,0 +1,233 @@
+[
+ {
+  "id": "usa_81293853",
+  "text": "Ten seconds! First pizza on the Moon wins!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/demo_space_pizza_race/voices/usa_81293853.wav"
+ },
+ {
+  "id": "italy_65833337",
+  "text": "Easy. I invented pizza. The Moon is mine.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/demo_space_pizza_race/voices/italy_65833337.wav"
+ },
+ {
+  "id": "france_81582364",
+  "text": "Italy... your rocket is an oven.",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/demo_space_pizza_race/voices/france_81582364.wav"
+ },
+ {
+  "id": "italy_96553772",
+  "text": "A FAST oven!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "angry",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/demo_space_pizza_race/voices/italy_96553772.wav"
+ },
+ {
+  "id": "uk_56220526",
+  "text": "Mine is a teapot. Tea on the Moon, lads.",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/demo_space_pizza_race/voices/uk_56220526.wav"
+ },
+ {
+  "id": "japan_07885640",
+  "text": "Mine is quiet. And on time.",
+  "voice": {
+   "kokoro": "am_echo",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/demo_space_pizza_race/voices/japan_07885640.wav"
+ },
+ {
+  "id": "usa_42689644",
+  "text": "Three! Two! One! GO!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/demo_space_pizza_race/voices/usa_42689644.wav"
+ },
+ {
+  "id": "france_09283734",
+  "text": "Mon dieu! My bread!",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "shock",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/demo_space_pizza_race/voices/france_09283734.wav"
+ },
+ {
+  "id": "italy_84362572",
+  "text": "Come on, come on! It needs to preheat!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/demo_space_pizza_race/voices/italy_84362572.wav"
+ },
+ {
+  "id": "italy_98797600",
+  "text": "Preheated! Andiamo!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/demo_space_pizza_race/voices/italy_98797600.wav"
+ },
+ {
+  "id": "usa_18140038",
+  "text": "FIRST on the Moon! I win!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/demo_space_pizza_race/voices/usa_18140038.wav"
+ },
+ {
+  "id": "japan_02142484",
+  "text": "You are four minutes late.",
+  "voice": {
+   "kokoro": "am_echo",
+   "lang": "a"
+  },
+  "emo": "normal",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/demo_space_pizza_race/voices/japan_02142484.wav"
+ },
+ {
+  "id": "usa_52069845",
+  "text": "WHAT?! Okay... but where is your pizza?",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "surprised",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/demo_space_pizza_race/voices/usa_52069845.wav"
+ },
+ {
+  "id": "japan_86398614",
+  "text": "I forgot the pizza.",
+  "voice": {
+   "kokoro": "am_echo",
+   "lang": "a"
+  },
+  "emo": "sad",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/demo_space_pizza_race/voices/japan_86398614.wav"
+ },
+ {
+  "id": "italy_90199949",
+  "text": "Pizza delivery! Still hot from the oven!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/demo_space_pizza_race/voices/italy_90199949.wav"
+ },
+ {
+  "id": "uk_87708958",
+  "text": "Tea, anyone? I took the scenic route.",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/demo_space_pizza_race/voices/uk_87708958.wav"
+ },
+ {
+  "id": "france_60457415",
+  "text": "I brought the bread. Well... half of it.",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/demo_space_pizza_race/voices/france_60457415.wav"
+ },
+ {
+  "id": "usa_79928668",
+  "text": "So who actually won?",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/demo_space_pizza_race/voices/usa_79928668.wav"
+ },
+ {
+  "id": "italy_89221382",
+  "text": "The one with the pizza.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/demo_space_pizza_race/voices/italy_89221382.wav"
+ }
+]

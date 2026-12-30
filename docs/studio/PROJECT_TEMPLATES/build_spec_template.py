@@ -32,18 +32,20 @@ S += [{"cam": {"shot": "custom", "pos": [0, 1.5, 10.5], "look": [0, 2.6, -3], "f
 S += [{"hide": n} for n in PAD] + [{"prop_off": n} for n in PAD]
 S += [rocket("fr", "rocket_fr", [-6, 0, -2.6], [-6, 5.5, -2.6], 1.1, life=1.1), rocket("gb", "rocket_gb", [-3, 0, -2.6], [-3, 9, -2.6], 6.0, life=6.0),
       rocket("us", "rocket_us", [0, 0, -2.6], [0, 30, -2.6], 2.6, life=2.6), rocket("jp", "rocket_jp", [6, 0, -2.6], [6, 30, -2.6], 2.3, life=2.3),
-      rocket("it", "rocket_it", [3, 0, -2.6], life=4.2), {"sfx": "launch", "vol": 0.9}, {"shake": 0.35, "dur": 1.6}, {"wait": 1.1}]
+      rocket("it", "rocket_it", [3, 0, -2.6]), {"sfx": "launch", "vol": 0.9}, {"shake": 0.35, "dur": 1.6}, {"wait": 1.1}]
 S += [{"sfx": "crack", "vol": 0.8},
-      rocket("fr_a", "baguette_half", [-6, 5.5, -2.6], [-7.8, 0, -0.8], 1.0, life=1.2), rocket("fr_b", "baguette_half", [-6, 5.5, -2.6], [-4.6, 0, -0.4], 1.0, life=1.2),
+      rocket("fr_a", "baguette_half", [-6, 5.5, -2.6], [-7.4, 0, -1.6], 0.9), rocket("fr_b", "baguette_half", [-6, 5.5, -2.6], [-4.9, 0, -1.2], 0.9),
       {"cam": {"shot": "custom", "pos": [-4.5, 2.2, 5.5], "look": [-6, 3.0, -2.2], "fov": 46, "to_pos": [-4.8, 1.6, 5.0], "to_look": [-6, 1.0, -1.5], "hold": 2.4}},
       say("france", "Mon dieu! My bread!", "shock", None, cam="keep"), {"sfx": "boom", "vol": 0.6}]
 S += [{"cam": {"shot": "custom", "pos": [3.6, 1.7, 6.2], "look": [3, 1.8, -2.6], "fov": 44, "to_pos": [3.4, 1.5, 5.4], "to_look": [3, 1.6, -2.6], "hold": 2.8}},
       say("italy", "Come on, come on! It needs to preheat!", "worried", None, cam="keep"),
       {"sfx": "boom", "vol": 0.9}, {"shake": 0.5, "dur": 0.8},
-      rocket("it2", "rocket_it", [3, 0, -2.6], [3, 32, -2.6], 1.4, life=1.6),
-      {"cam": {"shot": "custom", "pos": [3.4, 1.4, 7.5], "look": [3, 3, -2.6], "fov": 52, "to_pos": [3.4, 1.4, 7.5], "to_look": [3, 10, -2.6], "hold": 1.8}},
-      say("italy", "Preheated! Andiamo!", "happy", None, delivery="shout", cam="keep"), {"wait": 0.4}]
+      {"prop_off": "it"}, rocket("it2", "rocket_it", [3, 0, -2.6], [3, 4.5, -2.6], 2.4, life=2.6),
+      {"cam": {"shot": "custom", "pos": [3.4, 1.4, 8.5], "look": [3, 2.6, -2.6], "fov": 52, "to_pos": [3.4, 1.6, 8.5], "to_look": [3, 5.0, -2.6], "hold": 2.6}},
+      say("italy", "Preheated! Andiamo!", "happy", None, delivery="shout", cam="keep"), {"wait": 0.3},
+      rocket("it3", "rocket_it", [3, 4.5, -2.6], [3, 40, -2.6], 1.2, life=1.2), {"wait": 1.0}]
 # ---------------- SCENE 2: the Moon (twist: Japan is already there)
+S += [{"prop_off": "fr_a"}, {"prop_off": "fr_b"}]
 S += [{"scene": "moon", "place": {"japan": [3.0, 0.6]},
        "cam": {"shot": "custom", "pos": [0, 2.6, 12], "look": [0, 1.6, -4], "fov": 50, "to_pos": [0, 2.0, 10], "to_look": [0, 1.3, -3], "hold": 3.2}},
       {"music": "wonder", "vol": 0.8}, {"amb": "moon", "vol": 0.5}, {"emo": {"japan": "sleepy"}},
