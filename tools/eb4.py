@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 SR = 48000
 EMOS = ["normal", "happy", "angry", "sad", "scared", "surprised", "shock", "smug", "sleepy", "crying", "closed", "love",
         "worried", "determined", "yawn"]
-VIS = ["rest", "A", "O", "E", "M", "F"]
+VIS = ["rest", "A", "O", "E", "M", "F", "U", "L", "S", "TH"]   # 6.. only used by the 2D renderer (phoneme lip-sync)
 
 
 def H(s):
@@ -73,6 +73,9 @@ class Episode:
         self.props = {}; self.blacks = []; self.cards = []; self.huds = []
         self.voice_dir = os.path.join(base, "voices")
         self.words = json.load(open(os.path.join(self.voice_dir, "words.json"))) if os.path.exists(os.path.join(self.voice_dir, "words.json")) else {}
+        # phoneme lip-sync (tools/phoneme_align.py: wav2vec2 forced alignment + misaki phonemes), 2D renderer only
+        pp = os.path.join(self.voice_dir, "phonemes.json")
+        self.phon = json.load(open(pp)) if os.path.exists(pp) and spec.get("renderer") == "cartoon2d" else {}
         self.compile(spec["script"])
         self.duration = self.t + float(spec.get("tail", 1.5))
 
@@ -207,8 +210,9 @@ class Episode:
                 self.chars[st["to"]]["look"].set(t, name)
             pan = st.get("pan")
             self.audio.append({"t": t + lead, "w": w, "gain": float(st.get("gain", 1.0)), "who": name, "pan": pan, "kind": "voice"})
-            words = self.words.get(lid) or self.fake_words(text, dur)
-            c["talks"].append((t + lead, dur, w, words))
+            ph = self.phon.get(lid)
+            words = (ph or {}).get("words") or self.words.get(lid) or self.fake_words(text, dur)
+            c["talks"].append((t + lead, dur, w, words, (ph or {}).get("vis")))
             self.lines.append({"t0": t + lead, "t1": t + lead + dur, "who": name, "to": st.get("to"), "emo": st.get("emo"),
                                "delivery": st.get("delivery"), "words": [[x, a + t + lead, b + t + lead] for (x, a, b) in words],
                                "cam": st.get("cam"), "loud": st.get("delivery") == "shout" or str(st.get("emo")) in ("shock", "angry")})
@@ -439,10 +443,15 @@ def char_frame(ep, name, t, prev):
         if 0 <= t - t0 < 0.6: e = t - t0; sq *= 1 + a * math.exp(-e * 7) * math.cos(e * 26)
     # talking: amplitude, viseme
     vis = "rest"; amp = 0.0
-    for (t0, dur, w, words) in c["talks"]:
+    for (t0, dur, w, words, pvis) in c["talks"]:
         if t0 <= t < t0 + dur:
             i = int((t - t0) * SR); seg = w[max(0, i - 600): i + 600]
             amp = float(np.sqrt(np.mean(seg ** 2)) / 0.18) if len(seg) else 0.0
+            if pvis:                                  # phoneme-accurate mouth shapes; the mouth leads the sound by ~40 ms
+                tt = t - t0 + 0.04
+                vis = next((v for (v, a, b) in pvis if a <= tt < b), "rest")
+                if amp < 0.035 and vis not in ("M", "F"): vis = "rest"
+                continue
             for (wd, a, b) in words:
                 if a <= t - t0 < b:
                     vis = viseme(wd, (t - t0 - a) / max(1e-3, b - a)) if amp > 0.12 else "M"

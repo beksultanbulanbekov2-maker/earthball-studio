@@ -275,13 +275,47 @@ function track(keys, t) {   // keys: [[time, value], ...] eased between keys
   return keys[keys.length - 1][1];
 }
 // ================================================================ PRO countryball (thumbnail-grade painted look)
+// parametric speaking mouth (phoneme lip-sync): mp = {o open, w width, u round, tt/tb upper/lower teeth, tg tongue,
+// tu tongue up (L), to tongue out (TH), bite (F: upper teeth on lower lip)}; the emotion bends the corners
+function speakMouth(mx, my, mw, r, lw, mp, expr, look) {
+  let { o, w, u, tt, tb, tg, tu, to, bite } = mp;
+  if (expr === 'angry' || expr === 'grit') { tt = Math.max(tt, 0.85 * Math.min(1, o * 3)); tb = Math.max(tb, 0.6 * Math.min(1, o * 3)); w = Math.min(1.15, w * 1.12); }
+  if (expr === 'happy' || expr === 'love') tt = Math.max(tt, 0.6 * Math.min(1, o * 3));
+  const cDown = { angry: 0.045, sad: 0.04, scared: 0.03, crying: 0.04, worried: 0.025 }[expr] || 0, cUp = { happy: 0.05, smug: 0.03, love: 0.04 }[expr] || 0;
+  const cL = r * (cDown - cUp * (expr === 'smug' ? 0.2 : 1)), cR = r * (cDown - cUp);
+  const W = mw * (0.5 + 0.55 * w) * (1 - 0.36 * u), H = r * (0.02 + 0.3 * o), yy = my + r * 0.05, dx = look * mw * 0.06;
+  const L0 = [mx + dx - W, yy + cL], R0 = [mx + dx + W, yy + cR];
+  if (o < 0.045) {   // closed / pressed lips (M B P), slight lip roll and corner tucks
+    let s = `<path d="M${L0[0]} ${L0[1]} Q${mx + dx} ${yy + r * 0.018 - (cUp - cDown) * r * 0.6} ${R0[0]} ${R0[1]}" fill="none" stroke="#1b0f0f" stroke-width="${lw * 1.05}" stroke-linecap="round"/>`;
+    s += `<path d="M${mx + dx - W * 0.45} ${yy + r * 0.06} Q${mx + dx} ${yy + r * 0.085} ${mx + dx + W * 0.45} ${yy + r * 0.06}" fill="none" stroke="#1b0f0f" stroke-width="${lw * 0.45}" stroke-linecap="round" opacity="0.45"/>`;
+    for (const [x, y, k] of [[L0[0], L0[1], -1], [R0[0], R0[1], 1]]) s += `<path d="M${x - k * r * 0.012} ${y - r * 0.02} q${k * r * 0.02} ${r * 0.02} 0 ${r * 0.04}" fill="none" stroke="#1b0f0f" stroke-width="${lw * 0.5}" stroke-linecap="round"/>`;
+    return s;
+  }
+  const up = H * (0.5 + 0.35 * u), dn = H * (1.1 + 0.3 * u), mid = 'sm' + (uid++);
+  const d = `M${L0[0]} ${L0[1]} C${mx + dx - W * 0.6} ${yy - up} ${mx + dx + W * 0.6} ${yy - up} ${R0[0]} ${R0[1]} C${mx + dx + W * 0.65} ${yy + dn} ${mx + dx - W * 0.65} ${yy + dn} ${L0[0]} ${L0[1]} Z`;
+  const yt = yy - up * 0.75, yb = yy + dn * 0.75;
+  let s = `<defs><clipPath id="${mid}"><path d="${d}"/></clipPath></defs><path d="${d}" fill="#3a0c12"/><g clip-path="url(#${mid})">`;
+  s += `<ellipse cx="${mx + dx}" cy="${yy + H * 0.1}" rx="${W * 0.7}" ry="${H * 0.5}" fill="#5a1620" opacity="0.8"/>`;                      // throat depth
+  if (tg > 0.02) s += `<ellipse cx="${mx + dx + look * W * 0.12}" cy="${yb}" rx="${W * 0.62}" ry="${H * 0.42 * (0.4 + tg)}" fill="#e2545c"/><path d="M${mx + dx} ${yb - H * 0.25 * tg} v${H * 0.3}" stroke="#b83a44" stroke-width="${lw * 0.4}"/>`;
+  if (tb > 0.02) s += `<path d="M${mx + dx - W} ${yb + H * 0.4} L${mx + dx - W} ${yb - H * 0.42 * tb} Q${mx + dx} ${yb - H * 0.6 * tb} ${mx + dx + W} ${yb - H * 0.42 * tb} L${mx + dx + W} ${yb + H * 0.4} Z" fill="#f4efe6"/>`;
+  if (tt > 0.02) { const tbot = yt + H * (0.25 + 0.5 * tt); s += `<path d="M${mx + dx - W} ${yt - H} L${mx + dx - W} ${tbot - H * 0.08} Q${mx + dx} ${tbot + H * 0.1} ${mx + dx + W} ${tbot - H * 0.08} L${mx + dx + W} ${yt - H} Z" fill="#fbf8f2"/>`;
+    for (let i = 1; i < 4; i++) s += `<path d="M${mx + dx - W + i * W / 2} ${tbot - H * 0.05} v${-H * 0.3}" stroke="#c9bfb4" stroke-width="${lw * 0.3}"/>`; }
+  if (tu > 0.02) s += `<ellipse cx="${mx + dx}" cy="${yt + H * 0.55}" rx="${W * 0.32}" ry="${H * 0.36 * tu}" fill="#e2545c" stroke="#b83a44" stroke-width="${lw * 0.3}"/>`;
+  if (to > 0.02) s += `<ellipse cx="${mx + dx}" cy="${yy + H * 0.35}" rx="${W * 0.46}" ry="${H * 0.5 * to}" fill="#ef6670" stroke="#b83a44" stroke-width="${lw * 0.35}"/>`;
+  s += `</g><path d="${d}" fill="none" stroke="#1b0f0f" stroke-width="${lw}" stroke-linejoin="round"/>`;
+  if (bite > 0.02) s += `<path d="M${mx + dx - W * 0.55} ${yt} L${mx + dx - W * 0.5} ${yy + H * 0.55} Q${mx + dx} ${yy + H * 0.75} ${mx + dx + W * 0.5} ${yy + H * 0.55} L${mx + dx + W * 0.55} ${yt} Z" fill="#fbf8f2" stroke="#1b0f0f" stroke-width="${lw * 0.55}" opacity="${bite}"/>`;
+  s += `<path d="M${mx + dx - W * 0.35} ${yy + dn * 0.95 + r * 0.03} Q${mx + dx} ${yy + dn * 1.05 + r * 0.04} ${mx + dx + W * 0.35} ${yy + dn * 0.95 + r * 0.03}" fill="none" stroke="#1b0f0f" stroke-width="${lw * 0.42}" stroke-linecap="round" opacity="0.4"/>`;   // lower-lip crease
+  if (cUp > 0.03) for (const [x, y, k] of [[L0[0], L0[1], -1], [R0[0], R0[1], 1]]) s += `<path d="M${x + k * r * 0.005} ${y + r * 0.03} q${k * r * 0.03} ${-r * 0.02} ${k * r * 0.012} ${-r * 0.06}" fill="none" stroke="#1b0f0f" stroke-width="${lw * 0.5}" stroke-linecap="round"/>`;
+  return s;
+}
+
 // painted volume: flag + core shadow gradient + coloured rim light + bounce + glossy specular; thick ink; expressive eye/mouth shapes
 const INK2 = '#1b0f0f';
 function eyeShape(cx, cy, w, h, dir, anger, open = 1) {   // dir = +1 if the nose is to the right
   const hh = h * open, oT = [cx - dir * w, cy - hh], iT = [cx + dir * w, cy - hh + anger * hh * 1.1];
   return `M${oT[0]} ${oT[1]} L${iT[0]} ${iT[1]} Q${cx + dir * w * 1.15} ${cy + hh * 0.95} ${cx} ${cy + hh} Q${cx - dir * w * 1.15} ${cy + hh * 0.95} ${oT[0]} ${oT[1]} Z`;
 }
-function ballPro({ vis = 'rest', lid = 0, hands = null, handCol = '#ffffff', cx, cy, r, flag, look = 1, expr = 'angry', rim = '#ffb040', rimDir = -1, sx = 1, sy = 1, tilt = 0, mouthOpen = 1, blink = 0, vein = 0, tears = 0, sweat = 0, t = 0 }) {
+function ballPro({ mp = null, vis = 'rest', lid = 0, hands = null, handCol = '#ffffff', cx, cy, r, flag, look = 1, expr = 'angry', rim = '#ffb040', rimDir = -1, sx = 1, sy = 1, tilt = 0, mouthOpen = 1, blink = 0, vein = 0, tears = 0, sweat = 0, t = 0 }) {
   const g = id('bp'), by = cy + r;
   let s = `<g transform="translate(${cx} ${by}) rotate(${tilt}) scale(${sx} ${sy}) translate(${-cx} ${-by})"><defs>
     <clipPath id="c${g}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>
@@ -305,7 +339,7 @@ function ballPro({ vis = 'rest', lid = 0, hands = null, handCol = '#ffffff', cx,
   // face, turned toward `look` (3/4 view: features shift and the far eye narrows)
   const fx = cx + look * r * 0.22, ey = cy - r * 0.12, w = r * 0.2, h = r * 0.2, lw = r * 0.036;
   const anger = { angry: 0.85, grit: 0.85, determined: 0.5, scared: -0.35, surprised: -0.2, sad: -0.6 }[expr] || 0;
-  const talking = vis && vis !== 'rest';
+  const talking = mp ? mp.e > 0.02 : (vis && vis !== 'rest');
   for (const k of [-1, 1]) {
     const far = (k === -look), ex = fx + k * r * 0.27 * (far ? 0.85 : 1), ww = w * (far ? 0.8 : 1), dir = -k, eid = id('e');
     const open = Math.max(0.06, (expr === 'scared' || expr === 'surprised' ? 1.25 : expr === 'smug' ? 0.55 : expr === 'sleepy' ? 0.4 : 1) * (1 - Math.max(blink, lid)));
@@ -327,11 +361,13 @@ function ballPro({ vis = 'rest', lid = 0, hands = null, handCol = '#ffffff', cx,
   // mouth
   const mx = fx, my = cy + r * 0.38, mw = r * 0.3, mo = (vis && vis !== 'rest') ? ({ A: 1, O: 0.85, E: 0.55, M: 0.08, F: 0.25 }[vis] ?? 0.5) : mouthOpen;
   const OPEN = { A: 1, O: 0.85, E: 0.55, M: 0.04, F: 0.25 }, WID = { A: 1, O: 0.6, E: 1.15, M: 0.9, F: 0.9 };
-  if (talking && !(expr === 'angry' || expr === 'happy')) {   // generic speaking mouth, flavoured by the emotion
+  if (talking && mp) {
+    s += speakMouth(mx, my, mw, r, lw, mp, expr, look);
+  } else if (talking && !(expr === 'angry' || expr === 'happy')) {   // generic speaking mouth, flavoured by the emotion
     const o = OPEN[vis] ?? 0.5, ww2 = mw * 0.62 * (WID[vis] ?? 1), hh2 = r * (0.03 + 0.17 * o), yy = my + r * 0.04 + (anger < -0.3 ? r * 0.02 : 0), mid = id('mt');
     const d = `M${mx - ww2} ${yy} Q${mx} ${yy - hh2 * 0.7 - (expr === 'sad' ? -r * 0.03 : r * 0.02)} ${mx + ww2} ${yy} Q${mx + ww2 * 0.9} ${yy + hh2 * 1.3} ${mx} ${yy + hh2 * 1.3} Q${mx - ww2 * 0.9} ${yy + hh2 * 1.3} ${mx - ww2} ${yy} Z`;
     s += `<defs><clipPath id="${mid}"><path d="${d}"/></clipPath></defs><path d="${d}" fill="#3a0c12"/><g clip-path="url(#${mid})"><rect x="${mx - ww2}" y="${yy - hh2}" width="${ww2 * 2}" height="${hh2 * 0.75}" fill="#fff"/><ellipse cx="${mx}" cy="${yy + hh2 * 1.25}" rx="${ww2 * 0.55}" ry="${hh2 * 0.5}" fill="#e2545c"/></g><path d="${d}" fill="none" stroke="${INK2}" stroke-width="${lw}" stroke-linejoin="round"/>`;
-  } else if (expr === 'angry') {   // shouting: corners pulled down, top + bottom teeth, tongue
+  } else if (expr === 'angry' && !mp) {   // shouting: corners pulled down, top + bottom teeth, tongue
     const top = my - r * 0.06, cyc = top + r * 0.07, bot = my + r * (0.1 + 0.2 * mo), mid = id('mo');
     const bw = mw * 0.72, d = `M${mx - mw} ${cyc} Q${mx} ${top - r * 0.07} ${mx + mw} ${cyc} L${mx + bw} ${bot} Q${mx} ${bot - r * 0.06} ${mx - bw} ${bot} Z`;
     s += `<defs><clipPath id="${mid}"><path d="${d}"/></clipPath></defs><path d="${d}" fill="#3a0c12"/><g clip-path="url(#${mid})">`;
@@ -348,7 +384,7 @@ function ballPro({ vis = 'rest', lid = 0, hands = null, handCol = '#ffffff', cx,
     s += `<path d="${d}" fill="#fff" stroke="${INK2}" stroke-width="${lw}" stroke-linejoin="round"/>` + L(mx - mw * 0.92, my + r * 0.055, mx + mw * 0.92, my + r * 0.055, INK2, lw * 0.6);
     for (let i = 1; i < 6; i++) { const x = mx - mw + i * mw / 3; s += L(x, my - r * 0.02, x, my + r * 0.13, INK2, lw * 0.45); }
   }
-  if (expr === 'happy') { const d = `M${mx - mw} ${my - r * 0.02} Q${mx} ${my + r * 0.02} ${mx + mw} ${my - r * 0.02} Q${mx + mw * 0.8} ${my + r * 0.26 * (0.5 + mo * 0.5)} ${mx} ${my + r * 0.26 * (0.5 + mo * 0.5)} Q${mx - mw * 0.8} ${my + r * 0.26 * (0.5 + mo * 0.5)} ${mx - mw} ${my - r * 0.02} Z`, mid = id('mh');
+  if (expr === 'happy' && !(talking && mp)) { const d = `M${mx - mw} ${my - r * 0.02} Q${mx} ${my + r * 0.02} ${mx + mw} ${my - r * 0.02} Q${mx + mw * 0.8} ${my + r * 0.26 * (0.5 + mo * 0.5)} ${mx} ${my + r * 0.26 * (0.5 + mo * 0.5)} Q${mx - mw * 0.8} ${my + r * 0.26 * (0.5 + mo * 0.5)} ${mx - mw} ${my - r * 0.02} Z`, mid = id('mh');
     s += `<defs><clipPath id="${mid}"><path d="${d}"/></clipPath></defs><path d="${d}" fill="#3a0c12"/><g clip-path="url(#${mid})"><rect x="${mx - mw}" y="${my - r * 0.06}" width="${mw * 2}" height="${r * 0.09}" fill="#fff"/><ellipse cx="${mx}" cy="${my + r * 0.24 * (0.5 + mo * 0.5)}" rx="${mw * 0.5}" ry="${r * 0.07}" fill="#e2545c"/></g><path d="${d}" fill="none" stroke="${INK2}" stroke-width="${lw}" stroke-linejoin="round"/>`; }
   if (!talking && expr === 'smug') s += `<path d="M${mx - mw * 0.8} ${my + r * 0.02} Q${mx} ${my + r * 0.16} ${mx + mw} ${my - r * 0.06}" fill="none" stroke="${INK2}" stroke-width="${lw}" stroke-linecap="round"/>`;
   if (!talking && expr === 'scared') s += `<path d="M${mx - mw * 0.6} ${my + r * 0.1} q${mw * 0.2} ${-r * 0.06} ${mw * 0.4} 0 t${mw * 0.4} 0 t${mw * 0.4} 0" fill="none" stroke="${INK2}" stroke-width="${lw}" stroke-linecap="round"/>`;

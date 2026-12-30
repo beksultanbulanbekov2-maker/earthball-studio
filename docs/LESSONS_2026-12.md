@@ -138,3 +138,9 @@
 - An SVG filter whose result is only the noise REPLACES the artwork (first bake was pure purple noise). Grain must be merged over SourceGraphic (feMerge).
 - A far panorama must be anchored to the camera horizon (and scaled with fpx). Fixed screen placement hid the mountains in wide shots and the Earth in Moon shots.
 - SVG <image> in innerHTML frames: preload the plates and await image.decode() before every capture, otherwise frames can miss the background.
+
+## 2026-12-30 — 2D lip-sync v2, jelly speech, detailed props (owner: «ооздору англисче тамгалары оозуна туура келуу керек ... резинадай желедей ... буюмдар деталдуу»)
+- Whisper word stamps were up to 1 s off on short words (e.g. "The Moon is mine" all collapsed on 3.22 s), so mouths drifted. Now `tools/phoneme_align.py` (in `.venv-cb`, free): wav2vec2 CTC forced alignment of the script on the recording + misaki G2P phonemes -> `voices/phonemes.json`; eb4 uses it for `renderer: cartoon2d` (mouth leads the sound by 40 ms, closes on silence, M/B/P/F/V always kept). make2d runs it automatically after align.py.
+- 10 mouth shapes (rest A E O U M F L S TH; VIS indices 6–9 appended, old 3D indices untouched). render2d turns them into continuous lip parameters (open, width, round, teeth, tongue, bite) blended with a ±3-frame gaussian (co-articulation) — no snapping; M closures are forced at 20 % so lips still meet.
+- Jelly: damped springs (5.5 Hz squash, 3.2 Hz lean) driven by mouth-opening speed + body squash, volume kept (sx≈1/sy), soft-clipped with tanh to ±7 %. First try at ±12 % turned balls into eggs — keep it subtle.
+- Props redrawn: cylinder gradients (3–5 tones), seams + rivets, bolted portholes with glass gradient, curved fins with highlight, ribbed nozzles, brick-by-brick oven with stone arch and live fire, scored floured baguette, willow-pattern porcelain teapot with gold trim, painted flame (white core) + shaded smoke puffs. Bold black ink kept.

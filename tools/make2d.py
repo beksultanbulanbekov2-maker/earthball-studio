@@ -81,6 +81,7 @@ def main():
         jobs = make_ep.voice_jobs(spec, base); os.makedirs(os.path.join(base, "voices"), exist_ok=True)
         jp = os.path.join(base, "voices", "jobs.json"); json.dump(jobs, open(jp, "w", encoding="utf-8"), indent=1)
         run([make_ep.venv_py(), os.path.join(ROOT, "tools", "voices.py"), jp]); run([make_ep.venv_py(), os.path.join(ROOT, "tools", "align.py"), jp])
+        run([make_ep.venv_py(), os.path.join(ROOT, "tools", "phoneme_align.py"), jp])   # phoneme-accurate mouths (wav2vec2 + misaki)
     # 2) director -> timeline + mix
     cmd = [sys.executable, os.path.join(ROOT, "tools", "eb4.py"), spec_p, "--start", str(a.start), "--out", tld]
     if a.end: cmd += ["--end", str(a.end)]
