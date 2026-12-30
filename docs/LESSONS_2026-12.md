@@ -151,3 +151,9 @@
 - Balls standing on a moving prop (leaning tower) keep world positions: keep them well inside the ledge, or the lean leaves them floating. Check the scary-moment shot from a high camera so the ledge is visible.
 - A wide establishing shot on a key emotional line hides the speaker: the line "I'm too heavy!" needs the speaker readable.
 - Worlds with `walls` draw floor first, then walls (a Venice bridge was hidden under the water floor). Flower pots/props must not sit between the close-up camera and faces.
+
+### 2026-12-30 EP54 (2nd render)
+- Digits vanish from captions: wav2vec2 alignment drops digit tokens. phoneme_align.py now spells numbers for alignment (years 1100–1999 read in pairs) while captions keep the digits.
+- Camera inside a building's depth range distorted quads (per-vertex clipZ). Fixed with true near-plane polygon clipping (cam.clipPoly) and street buildings sorted behind street items (z = 1000 + depth).
+- Props at the lens (table/chair → "green pole"): sprites closer than depth 1.8 are skipped, fade in 1.8–2.6.
+- Always look at a 1-per-10 s contact sheet of the real MP4 before delivering; AUTO QC PASS alone missed all three defects.
