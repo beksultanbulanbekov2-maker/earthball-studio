@@ -157,3 +157,4 @@
 - Camera inside a building's depth range distorted quads (per-vertex clipZ). Fixed with true near-plane polygon clipping (cam.clipPoly) and street buildings sorted behind street items (z = 1000 + depth).
 - Props at the lens (table/chair → "green pole"): sprites closer than depth 1.8 are skipped, fade in 1.8–2.6.
 - Always look at a 1-per-10 s contact sheet of the real MP4 before delivering; AUTO QC PASS alone missed all three defects.
+- Thumbnail text must say the title's topic (owner 2026-12-31: EP54 'HISTORY OF ITALY', following the reference look: main ball big in front of the landmark). A clever quote alone ('I INVENTED EVERYTHING') was rejected.
