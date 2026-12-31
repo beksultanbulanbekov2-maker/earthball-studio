@@ -30,6 +30,6 @@ def text(s, size, y, fill, x=None):
     w = d.textlength(s, font=f); x = (W - w) / 2 if x is None else x
     sh = layer(); ImageDraw.Draw(sh).text((x + 7, y + 9), s, font=f, fill=(0, 0, 0, 210)); im.alpha_composite(sh.filter(ImageFilter.GaussianBlur(5)))
     d.text((x, y), s, font=f, fill=fill, stroke_width=max(8, size // 10), stroke_fill='black')
-text("I INVENTED", 104, 455, 'white', x=60)
-text("EVERYTHING!", 128, 560, '#ffd23a', x=50)
+text("ITALY INVENTED", 96, 462, "white", x=50)
+text("EVERYTHING?!", 128, 560, '#ffd23a', x=50)
 im.convert('RGB').save(sys.argv[2], quality=92)
