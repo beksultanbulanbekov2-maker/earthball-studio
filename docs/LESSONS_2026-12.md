@@ -166,3 +166,4 @@
   (it assumed 16:9 and cut the side balls); 720p copy for vertical = 720x1280 (it was upscaled to 1280x2276); make2d framing check mirrors the render camera.
 - A row of 3 balls must be tighter in vertical (spacing ~1.2); gag moments (someone lying down, sliding away) get explicit cameras so the joke is in frame.
 - final_gate needs thumbnail_1280x720.jpg for Shorts too: tools/shorts/thumb169.py makes it from the vertical cover (tools/shorts/cover.py).
+- Background waiters must never pgrep -f a pattern that appears in their own command line (it matches itself forever; short02/03 re-render sat idle ~1 h). Wait on the PID (kill -0) instead.
