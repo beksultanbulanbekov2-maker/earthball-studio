@@ -1,0 +1,462 @@
+{
+ "id": "short02_pineapple_pizza",
+ "title": "USA Orders PINEAPPLE Pizza in Italy",
+ "format": "short",
+ "fps": 60,
+ "seed": 6201,
+ "style": "cb",
+ "renderer": "cartoon2d",
+ "music_db": -16,
+ "voice_takes": 2,
+ "captions": true,
+ "cast": {
+  "usa": {
+   "flag": "us",
+   "r": 0.58,
+   "voice": {
+    "kokoro": "am_fenrir",
+    "lang": "a"
+   }
+  },
+  "italy": {
+   "flag": "it",
+   "r": 0.56,
+   "kind": "laurel",
+   "voice": {
+    "kokoro": "im_nicola",
+    "lang": "a"
+   }
+  },
+  "uk": {
+   "flag": "gb",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "bm_george",
+    "lang": "a"
+   }
+  }
+ },
+ "tail": 0.8,
+ "line_gap": 0.35,
+ "script": [
+  {
+   "scene": "pizzeria",
+   "opts": {},
+   "place": {
+    "usa": [
+     -1.15,
+     2.2
+    ],
+    "italy": [
+     0.1,
+     2.2
+    ],
+    "uk": [
+     1.3,
+     2.2
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     0.1,
+     1.9,
+     10.5
+    ],
+    "look": [
+     0.1,
+     0.9,
+     0.0
+    ],
+    "fov": 50,
+    "to_pos": [
+     0.1,
+     1.5,
+     8.8
+    ],
+    "to_look": [
+     0.1,
+     0.8,
+     0.0
+    ],
+    "hold": 2.0
+   }
+  },
+  {
+   "music": "quirk",
+   "vol": 0.8
+  },
+  {
+   "amb": "island_day",
+   "vol": 0.3
+  },
+  {
+   "emo": {
+    "usa": "happy",
+    "italy": "happy",
+    "uk": "normal"
+   }
+  },
+  {
+   "look": {
+    "usa": "italy",
+    "uk": "italy"
+   }
+  },
+  {
+   "look": {
+    "italy": "usa"
+   }
+  },
+  {
+   "wait": 1.6
+  },
+  {
+   "together": [
+    {
+     "say": "usa",
+     "text": "One pizza, please!",
+     "emo": "happy",
+     "to": "italy",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "usa",
+     "h": 0.35,
+     "dur": 0.4,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "prop": {
+      "id": "pz",
+      "kind": "pizza",
+      "on": "italy",
+      "off": [
+       0.75,
+       0.3
+      ],
+      "size": 0.7
+     },
+     "dur": 60.0
+    },
+    {
+     "sfx": "chime",
+     "vol": 0.5
+    },
+    {
+     "say": "italy",
+     "text": "Of course, my friend!",
+     "emo": "happy",
+     "to": "usa",
+     "cam": "two"
+    }
+   ]
+  },
+  {
+   "say": "usa",
+   "text": "With pineapple.",
+   "emo": "happy",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "music": "off"
+    },
+    {
+     "emo": {
+      "italy": "shock",
+      "uk": "shock"
+     }
+    },
+    {
+     "sfx": "hit",
+     "vol": 0.6
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0.1,
+       1.0,
+       5.4
+      ],
+      "look": [
+       0.1,
+       0.75,
+       2.2
+      ],
+      "fov": 44,
+      "hold": 1.4
+     }
+    },
+    {
+     "wait": 1.4
+    }
+   ]
+  },
+  {
+   "say": "italy",
+   "text": "Say that again.",
+   "emo": "shock",
+   "to": "usa",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "say": "usa",
+     "text": "PINEAPPLE!",
+     "emo": "happy",
+     "to": "italy",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "usa",
+     "h": 0.4,
+     "dur": 0.4,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "music": "comedy",
+     "vol": 0.85
+    },
+    {
+     "say": "italy",
+     "text": "Mamma mia!",
+     "emo": "shock",
+     "delivery": "shout",
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       0.1,
+       1.1,
+       6.2
+      ],
+      "look": [
+       0.1,
+       0.7,
+       2.2
+      ],
+      "fov": 46
+     }
+    },
+    {
+     "hop": "italy",
+     "h": 0.5,
+     "dur": 0.45,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "faint": "italy",
+     "dur": 0.45
+    },
+    {
+     "sfx": "hit",
+     "vol": 0.8,
+     "at": 0.35
+    },
+    {
+     "shake": 0.15,
+     "dur": 0.3,
+     "at": 0.35
+    },
+    {
+     "wait": 0.9
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "uk": "worried",
+      "usa": "worried"
+     }
+    },
+    {
+     "look": {
+      "usa": "italy",
+      "uk": "italy"
+     }
+    },
+    {
+     "say": "uk",
+     "text": "He's not moving.",
+     "emo": "worried",
+     "to": "usa",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "say": "uk",
+   "text": "Quick! Say something Italian!",
+   "emo": "worried",
+   "to": "usa",
+   "delivery": "shout",
+   "cam": "cu"
+  },
+  {
+   "say": "usa",
+   "text": "Uh... spaghetti? Extra cheese?",
+   "emo": "worried",
+   "to": "italy",
+   "cam": "cu"
+  },
+  {
+   "together": [
+    {
+     "unfaint": "italy",
+     "dur": 0.4
+    },
+    {
+     "hop": "italy",
+     "h": 0.55,
+     "dur": 0.45,
+     "at": 0.0
+    },
+    {
+     "emo": {
+      "italy": "happy"
+     }
+    },
+    {
+     "sfx": "boing",
+     "vol": 0.5
+    },
+    {
+     "say": "italy",
+     "text": "Extra cheese? I'm alive!",
+     "emo": "happy",
+     "to": "usa",
+     "delivery": "shout",
+     "cam": "two"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "uk": "smug"
+     }
+    },
+    {
+     "say": "uk",
+     "text": "Fun fact: pineapple pizza was invented in Canada.",
+     "emo": "smug",
+     "to": "italy",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "italy": "shock"
+     }
+    },
+    {
+     "say": "italy",
+     "text": "CANADA?!",
+     "emo": "shock",
+     "to": "uk",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "italy",
+     "h": 0.45,
+     "dur": 0.4,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "usa": "happy"
+     }
+    },
+    {
+     "say": "usa",
+     "text": "And ketchup on top, please.",
+     "emo": "happy",
+     "to": "italy",
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -0.95,
+       0.9,
+       5.3
+      ],
+      "look": [
+       -1.15,
+       0.6,
+       2.2
+      ],
+      "fov": 44
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "faint": "italy",
+     "dur": 0.45
+    },
+    {
+     "sfx": "hit",
+     "vol": 0.8,
+     "at": 0.35
+    },
+    {
+     "shake": 0.15,
+     "dur": 0.3,
+     "at": 0.35
+    },
+    {
+     "wait": 0.9
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "uk": "smug"
+     }
+    },
+    {
+     "say": "uk",
+     "text": "And he's gone again.",
+     "emo": "smug",
+     "to": "usa",
+     "cam": "two"
+    }
+   ]
+  },
+  {
+   "wait": 0.6
+  }
+ ]
+}

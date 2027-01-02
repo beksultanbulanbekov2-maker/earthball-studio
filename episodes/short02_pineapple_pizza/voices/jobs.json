@@ -1,0 +1,170 @@
+[
+ {
+  "id": "usa_66821804",
+  "text": "One pizza, please!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short02_pineapple_pizza/voices/usa_66821804.wav"
+ },
+ {
+  "id": "italy_07903251",
+  "text": "Of course, my friend!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short02_pineapple_pizza/voices/italy_07903251.wav"
+ },
+ {
+  "id": "usa_55238727",
+  "text": "With pineapple.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short02_pineapple_pizza/voices/usa_55238727.wav"
+ },
+ {
+  "id": "italy_29274749",
+  "text": "Say that again.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "shock",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short02_pineapple_pizza/voices/italy_29274749.wav"
+ },
+ {
+  "id": "usa_60783155",
+  "text": "PINEAPPLE!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short02_pineapple_pizza/voices/usa_60783155.wav"
+ },
+ {
+  "id": "italy_65291335",
+  "text": "Mamma mia!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short02_pineapple_pizza/voices/italy_65291335.wav"
+ },
+ {
+  "id": "uk_65970828",
+  "text": "He's not moving.",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short02_pineapple_pizza/voices/uk_65970828.wav"
+ },
+ {
+  "id": "uk_39677900",
+  "text": "Quick! Say something Italian!",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short02_pineapple_pizza/voices/uk_39677900.wav"
+ },
+ {
+  "id": "usa_19615714",
+  "text": "Uh... spaghetti? Extra cheese?",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short02_pineapple_pizza/voices/usa_19615714.wav"
+ },
+ {
+  "id": "italy_30084243",
+  "text": "Extra cheese? I'm alive!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short02_pineapple_pizza/voices/italy_30084243.wav"
+ },
+ {
+  "id": "uk_65249374",
+  "text": "Fun fact: pineapple pizza was invented in Canada.",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short02_pineapple_pizza/voices/uk_65249374.wav"
+ },
+ {
+  "id": "italy_36491213",
+  "text": "CANADA?!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short02_pineapple_pizza/voices/italy_36491213.wav"
+ },
+ {
+  "id": "usa_97902229",
+  "text": "And ketchup on top, please.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short02_pineapple_pizza/voices/usa_97902229.wav"
+ },
+ {
+  "id": "uk_80026704",
+  "text": "And he's gone again.",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short02_pineapple_pizza/voices/uk_80026704.wav"
+ }
+]

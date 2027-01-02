@@ -1,0 +1,160 @@
+[
+ {
+  "id": "usa_56830999",
+  "text": "Italy! Where do I park my car?",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short03_venice_car/voices/usa_56830999.wav"
+ },
+ {
+  "id": "italy_63261512",
+  "text": "In Venice? There are no cars.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short03_venice_car/voices/italy_63261512.wav"
+ },
+ {
+  "id": "usa_31812057",
+  "text": "No cars?! Then where are the roads?",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short03_venice_car/voices/usa_31812057.wav"
+ },
+ {
+  "id": "italy_40718523",
+  "text": "We have water roads! Canals!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short03_venice_car/voices/italy_40718523.wav"
+ },
+ {
+  "id": "usa_33737896",
+  "text": "Okay. Where is the water taxi?",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "normal",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short03_venice_car/voices/usa_33737896.wav"
+ },
+ {
+  "id": "italy_30049164",
+  "text": "You take a gondola. Very romantic.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "love",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short03_venice_car/voices/italy_30049164.wav"
+ },
+ {
+  "id": "usa_49429190",
+  "text": "Too slow. I'll just jump across!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short03_venice_car/voices/usa_49429190.wav"
+ },
+ {
+  "id": "france_42477865",
+  "text": "Don't do it. Trust me.",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "worried",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short03_venice_car/voices/france_42477865.wav"
+ },
+ {
+  "id": "usa_20269247",
+  "text": "Relax! I'm a great jumper!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short03_venice_car/voices/usa_20269247.wav"
+ },
+ {
+  "id": "usa_36397478",
+  "text": "Why is your road so WET?!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "crying",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short03_venice_car/voices/usa_36397478.wav"
+ },
+ {
+  "id": "france_64224954",
+  "text": "Welcome to the club.",
+  "voice": {
+   "kokoro": "bm_fable",
+   "lang": "a",
+   "expressive": 0.1
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short03_venice_car/voices/france_64224954.wav"
+ },
+ {
+  "id": "italy_89657843",
+  "text": "Venice: 118 islands, zero cars...",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short03_venice_car/voices/italy_89657843.wav"
+ },
+ {
+  "id": "italy_53623143",
+  "text": "...and one wet American.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short03_venice_car/voices/italy_53623143.wav"
+ }
+]

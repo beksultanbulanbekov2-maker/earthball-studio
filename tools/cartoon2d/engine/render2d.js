@@ -55,9 +55,10 @@ const norm = (a) => { const l = Math.hypot(...a) || 1; return [a[0] / l, a[1] / 
 function makeCam(c, shx, shy) {
   const P = [c[0], c[1], c[2]], f = norm(sub([c[3], c[4], c[5]], P)), r = norm(cross(f, [0, 1, 0])), u = cross(r, f);
   // 2D framing: eb4's close shots (fov ~32) are tuned for 3D balls; the inked 2D balls read better with a bit more air
-  const fov = c[6] + Math.max(0, 40 - c[6]) * 0.8, fpx = (H / 2) / Math.tan(fov * Math.PI / 360);
+  // vertical Shorts: a little wider and the optical centre raised to 40 % height, so faces sit high and the captions (70 %) stay below the balls
+  const vert = H > W, fov0 = c[6] + Math.max(0, 40 - c[6]) * 0.8, fov = vert ? Math.min(75, fov0 * 1.22) : fov0, fpx = (H / 2) / Math.tan(fov * Math.PI / 360), CY = vert ? H * 0.40 : H / 2;
   const cam = { P, f, W, H, fpx, yaw: Math.atan2(f[0], -f[2]), pitch: Math.asin(f[1]), zNear: P[2] - 0.6 };
-  cam.p = (X) => { const d = sub(X, P), zc = Math.max(0.05, dot(d, f)); return [W / 2 + dot(d, r) / zc * fpx + shx, H / 2 - dot(d, u) / zc * fpx + shy, zc, fpx / zc]; };
+  cam.p = (X) => { const d = sub(X, P), zc = Math.max(0.05, dot(d, f)); return [W / 2 + dot(d, r) / zc * fpx + shx, CY - dot(d, u) / zc * fpx + shy, zc, fpx / zc]; };
   const clipZ = (q) => { const d = sub(q, P); const zc = dot(d, f); if (zc >= 0.35) return q; const k = (0.35 - zc) / Math.max(1e-3, -f[2]); return [q[0], q[1], q[2] - k]; };
   // polygon clipped against the near plane (true edge clipping: moving single vertices bent faces seen from beside them)
   cam.clipPoly = (pts) => { const N = 0.35, dz = (q) => dot(sub(q, P), f) - N, out = [];
@@ -128,12 +129,20 @@ const _mc = document.createElement('canvas').getContext('2d'), _mcache = {};
 function measureCap(w, fs) { const k = w + '|' + fs; if (_mcache[k] == null) { _mc.font = `900 ${fs}px "Arial Black", Arial`; _mcache[k] = _mc.measureText(w).width; } return _mcache[k]; }
 function caption(f) {
   const cap = TL.caps.find(c => f >= c.f0 && f < c.f1); if (!cap) return '';
-  const words = cap.words, gap = 22; let fs = 66; let widths = words.map(([w]) => measureCap(w, fs) + 14), tot = widths.reduce((a, b) => a + b, 0) + gap * (words.length - 1);
-  if (tot > W - 120) { const k = (W - 120) / tot; fs *= k; widths = widths.map(v => v * k); tot = widths.reduce((a, b) => a + b, 0) + gap * (words.length - 1); }
-  let x = W / 2 - tot / 2, s = '';
-  words.forEach(([w, a], i) => { const on = f >= a, pop = on && f - a < 5 ? 1.08 : 1, cx = x + widths[i] / 2;
-    s += `<text x="${cx}" y="${H - 80}" transform="translate(${cx} ${H - 100}) scale(${pop}) translate(${-cx} ${-(H - 100)})" font-family="Arial Black, Arial" font-weight="900" font-size="${fs}" text-anchor="middle" fill="${on ? '#ffd23a' : '#ffffff'}" stroke="#000" stroke-width="12" paint-order="stroke" stroke-linejoin="round">${w.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text>`;
-    x += widths[i] + gap; });
+  const words = cap.words, gap = 22, vert = H > W, maxW = W - 120;
+  let fs = vert ? 76 : 66; let widths = words.map(([w]) => measureCap(w, fs) + 14);
+  // lines: landscape = one line (shrunk to fit); vertical Shorts = wrap to lines, placed above the Shorts UI (~70 % height)
+  let lines = [[0, words.length]];
+  if (vert) { lines = []; let a = 0, acc = 0;
+    words.forEach((_, i) => { const wd = widths[i] + (i > a ? gap : 0); if (i > a && acc + wd > maxW) { lines.push([a, i]); a = i; acc = widths[i]; } else acc += wd; });
+    lines.push([a, words.length]); }
+  const lw = ([a, b]) => widths.slice(a, b).reduce((x, y) => x + y, 0) + gap * (b - a - 1);
+  const widest = Math.max(...lines.map(lw)); if (widest > maxW) { const k = maxW / widest; fs *= k; widths = widths.map(v => v * k); }
+  const lh = fs * 1.18, y0 = vert ? H * 0.70 - (lines.length - 1) * lh / 2 : H - 80; let s = '';
+  lines.forEach((ln, li) => { let x = W / 2 - lw(ln) / 2; const y = y0 + li * lh;
+    for (let i = ln[0]; i < ln[1]; i++) { const [w, a] = words[i], on = f >= a, pop = on && f - a < 5 ? 1.08 : 1, cx = x + widths[i] / 2;
+      s += `<text x="${cx}" y="${y}" transform="translate(${cx} ${y - 20}) scale(${pop}) translate(${-cx} ${-(y - 20)})" font-family="Arial Black, Arial" font-weight="900" font-size="${fs}" text-anchor="middle" fill="${on ? '#ffd23a' : '#ffffff'}" stroke="#000" stroke-width="12" paint-order="stroke" stroke-linejoin="round">${w.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</text>`;
+      x += widths[i] + gap; } });
   return s;
 }
 

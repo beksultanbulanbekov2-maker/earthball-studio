@@ -158,3 +158,11 @@
 - Props at the lens (table/chair → "green pole"): sprites closer than depth 1.8 are skipped, fade in 1.8–2.6.
 - Always look at a 1-per-10 s contact sheet of the real MP4 before delivering; AUTO QC PASS alone missed all three defects.
 - Thumbnail text must say the title's topic (owner 2026-12-31: EP54 'HISTORY OF ITALY', following the reference look: main ball big in front of the landmark). A clever quote alone ('I INVENTED EVERYTHING') was rejected.
+
+## 2027-01-02 Anecdote Shorts in the 2D engine (short02–04)
+- Owner asked for 3 funny standalone anecdote Shorts (like short01): one place, 3 characters, setup → escalation → punchline, one true fact, ~30–40 s.
+- Vertical 2D fixes (landscape unchanged): captions wrap to 2 lines at 70 % height (above the Shorts UI) instead of shrinking at the bottom;
+  camera optical centre at 40 % height and fov x1.22 so faces sit high and captions stay under the balls; eb4 group/two-shot distance uses the 9:16 width
+  (it assumed 16:9 and cut the side balls); 720p copy for vertical = 720x1280 (it was upscaled to 1280x2276); make2d framing check mirrors the render camera.
+- A row of 3 balls must be tighter in vertical (spacing ~1.2); gag moments (someone lying down, sliding away) get explicit cameras so the joke is in frame.
+- final_gate needs thumbnail_1280x720.jpg for Shorts too: tools/shorts/thumb169.py makes it from the vertical cover (tools/shorts/cover.py).

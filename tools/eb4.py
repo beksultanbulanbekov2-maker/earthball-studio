@@ -505,7 +505,7 @@ def cam_pose(ep, shot, t, subj, other, k, rnd, turn_of=lambda n: 0.0):
     if shot == "wide" or subj is None:
         pts = np.array([P(n) for n in present]); c = pts.mean(axis=0)
         span = max(2.5, pts[:, 0].max() - pts[:, 0].min() + 2.2)
-        d = span / (2 * math.tan(math.radians(40 / 2))) / (16 / 9) * 1.15 * (1.06 - 0.08 * k)
+        d = span / (2 * math.tan(math.radians(40 / 2))) / (16 / 9 if ep.land else 9 / 16 * 1.25) * 1.15 * (1.06 - 0.08 * k)   # vertical: narrow frame (render2d widens fov x1.22)
         az = math.radians(rnd[0] * 14 + 6 * (k - 0.5))
         return c + np.array([math.sin(az) * d, 1.2 + 0.25 * d * 0.15, math.cos(az) * d]), c + np.array([0, 0.15, 0]), 40
     s = P(subj); r = ep.chars[subj]["r"]
@@ -530,7 +530,7 @@ def cam_pose(ep, shot, t, subj, other, k, rnd, turn_of=lambda n: 0.0):
     if shot in ("two", "ots"):
         if o is None: return cam_pose(ep, "cu", t, subj, None, k, rnd, turn_of)
         c = (s + o) / 2; span = abs(s[0] - o[0]) + 2.4 * r * 2
-        d = span / (2 * math.tan(math.radians(36 / 2))) / (16 / 9) * 1.25 * (1.04 - 0.06 * k)
+        d = span / (2 * math.tan(math.radians(36 / 2))) / (16 / 9 if ep.land else 9 / 16 * 1.25) * 1.25 * (1.04 - 0.06 * k)
         az = math.radians(side * (8 + 10 * rnd[1]))
         return c + np.array([math.sin(az) * d, 0.55 + 0.1 * d * 0.1, math.cos(az) * d]), c + np.array([0, 0.05, 0]), 36
     return cam_pose(ep, "wide", t, None, None, k, rnd, turn_of)

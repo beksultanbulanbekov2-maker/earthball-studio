@@ -1,0 +1,510 @@
+{
+ "id": "short04_pisa_fix",
+ "title": "USA Tries to FIX the Leaning Tower",
+ "format": "short",
+ "fps": 60,
+ "seed": 6401,
+ "style": "cb",
+ "renderer": "cartoon2d",
+ "music_db": -16,
+ "voice_takes": 2,
+ "captions": true,
+ "cast": {
+  "usa": {
+   "flag": "us",
+   "r": 0.58,
+   "voice": {
+    "kokoro": "am_fenrir",
+    "lang": "a"
+   }
+  },
+  "italy": {
+   "flag": "it",
+   "r": 0.56,
+   "kind": "laurel",
+   "voice": {
+    "kokoro": "im_nicola",
+    "lang": "a"
+   }
+  },
+  "uk": {
+   "flag": "gb",
+   "r": 0.5,
+   "voice": {
+    "kokoro": "bm_george",
+    "lang": "a"
+   }
+  }
+ },
+ "tail": 0.8,
+ "line_gap": 0.35,
+ "script": [
+  {
+   "scene": "pisa",
+   "opts": {},
+   "place": {
+    "usa": [
+     -0.6,
+     -13.6
+    ],
+    "italy": [
+     1.1,
+     -13.4
+    ],
+    "uk": [
+     2.8,
+     -13.4
+    ]
+   },
+   "cam": {
+    "shot": "custom",
+    "pos": [
+     4.0,
+     1.0,
+     -2.0
+    ],
+    "look": [
+     -2.0,
+     11.0,
+     -20.0
+    ],
+    "fov": 58,
+    "to_pos": [
+     2.0,
+     1.0,
+     -7.0
+    ],
+    "to_look": [
+     0.6,
+     2.2,
+     -16.0
+    ],
+    "hold": 2.2
+   }
+  },
+  {
+   "music": "quirk",
+   "vol": 0.8
+  },
+  {
+   "amb": "island_day",
+   "vol": 0.35
+  },
+  {
+   "emo": {
+    "usa": "worried",
+    "italy": "happy",
+    "uk": "normal"
+   }
+  },
+  {
+   "look": {
+    "usa": "italy",
+    "uk": "italy"
+   }
+  },
+  {
+   "look": {
+    "italy": "usa"
+   }
+  },
+  {
+   "wait": 1.8
+  },
+  {
+   "together": [
+    {
+     "say": "usa",
+     "text": "Italy! Your tower is broken!",
+     "emo": "worried",
+     "to": "italy",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "usa",
+     "h": 0.35,
+     "dur": 0.4,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "italy": "smug"
+     }
+    },
+    {
+     "say": "italy",
+     "text": "It's not broken. It's leaning.",
+     "emo": "smug",
+     "to": "usa",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "usa": "determined"
+     }
+    },
+    {
+     "say": "usa",
+     "text": "Don't worry. I'll fix it for free!",
+     "emo": "determined",
+     "to": "italy",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "italy": "shock"
+     }
+    },
+    {
+     "say": "italy",
+     "text": "NO! Don't touch my tower!",
+     "emo": "shock",
+     "to": "usa",
+     "delivery": "shout",
+     "cam": "cu"
+    },
+    {
+     "hop": "italy",
+     "h": 0.45,
+     "dur": 0.4,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      -2.0,
+      -16.6
+     ],
+     "style": "run",
+     "block": false,
+     "dur": 0.8
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       1.5,
+       1.4,
+       -9.5
+      ],
+      "look": [
+       -2.2,
+       3.2,
+       -18.0
+      ],
+      "fov": 56,
+      "hold": 1.0
+     }
+    },
+    {
+     "wait": 0.9
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "sfx": "rumble",
+     "vol": 0.6
+    },
+    {
+     "shake": 0.12,
+     "dur": 1.0
+    },
+    {
+     "emo": {
+      "usa": "angry"
+     }
+    },
+    {
+     "say": "usa",
+     "text": "Push... push... almost!",
+     "emo": "angry",
+     "delivery": "shout",
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       -0.6,
+       1.1,
+       -12.8
+      ],
+      "look": [
+       -2.0,
+       1.0,
+       -16.8
+      ],
+      "fov": 46
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "uk": "surprised"
+     }
+    },
+    {
+     "look": {
+      "uk": "usa",
+      "italy": "usa"
+     }
+    },
+    {
+     "say": "uk",
+     "text": "Is it moving?",
+     "emo": "surprised",
+     "to": "italy",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move_by": "usa",
+     "dx": 1.4,
+     "style": "slide",
+     "dur": 1.2,
+     "block": false
+    },
+    {
+     "emo": {
+      "italy": "smug"
+     }
+    },
+    {
+     "say": "italy",
+     "text": "Yes. USA is moving.",
+     "emo": "smug",
+     "to": "uk",
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       1.4,
+       1.5,
+       -9.6
+      ],
+      "look": [
+       -0.6,
+       0.9,
+       -15.6
+      ],
+      "fov": 52
+     }
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "usa": "sad"
+     }
+    },
+    {
+     "say": "usa",
+     "text": "Okay... new plan.",
+     "emo": "sad",
+     "to": "italy",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "move": "usa",
+     "to": [
+      -0.3,
+      -13.6
+     ],
+     "style": "walk",
+     "block": false,
+     "dur": 1.0
+    },
+    {
+     "look": {
+      "italy": "usa",
+      "uk": "usa"
+     }
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       1.1,
+       1.6,
+       -7.6
+      ],
+      "look": [
+       0.9,
+       1.6,
+       -16.0
+      ],
+      "fov": 56,
+      "hold": 1.0
+     }
+    },
+    {
+     "wait": 1.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "italy": "happy"
+     }
+    },
+    {
+     "say": "italy",
+     "text": "We fixed it already. Now it leans a little less.",
+     "emo": "happy",
+     "to": "usa",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "usa": "surprised"
+     }
+    },
+    {
+     "say": "usa",
+     "text": "So it's still crooked... on purpose?",
+     "emo": "surprised",
+     "to": "italy",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "say": "italy",
+     "text": "Crooked is famous! Everybody takes photos!",
+     "emo": "happy",
+     "to": "usa",
+     "delivery": "shout",
+     "cam": "two"
+    },
+    {
+     "hop": "italy",
+     "h": 0.45,
+     "dur": 0.4,
+     "at": 0.0
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "usa": "happy"
+     }
+    },
+    {
+     "say": "usa",
+     "text": "Then take my photo! I'm leaning too!",
+     "emo": "happy",
+     "to": "uk",
+     "delivery": "shout",
+     "cam": "cu"
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "faint": "usa",
+     "dur": 0.5
+    },
+    {
+     "sfx": "hit",
+     "vol": 0.7,
+     "at": 0.4
+    },
+    {
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       1.0,
+       1.4,
+       -6.2
+      ],
+      "look": [
+       1.0,
+       0.8,
+       -13.6
+      ],
+      "fov": 56,
+      "hold": 0.8
+     }
+    },
+    {
+     "wait": 0.8
+    }
+   ]
+  },
+  {
+   "together": [
+    {
+     "emo": {
+      "uk": "smug"
+     }
+    },
+    {
+     "say": "uk",
+     "text": "That's not leaning. That's lying down.",
+     "emo": "smug",
+     "to": "usa",
+     "cam": {
+      "shot": "custom",
+      "pos": [
+       1.0,
+       1.4,
+       -6.2
+      ],
+      "look": [
+       1.0,
+       0.8,
+       -13.6
+      ],
+      "fov": 56,
+      "to_pos": [
+       1.0,
+       1.3,
+       -6.8
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "wait": 0.6
+  }
+ ]
+}

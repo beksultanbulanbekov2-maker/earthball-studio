@@ -1,0 +1,158 @@
+[
+ {
+  "id": "usa_66384610",
+  "text": "Italy! Your tower is broken!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "worried",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short04_pisa_fix/voices/usa_66384610.wav"
+ },
+ {
+  "id": "italy_55458880",
+  "text": "It's not broken. It's leaning.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short04_pisa_fix/voices/italy_55458880.wav"
+ },
+ {
+  "id": "usa_53726656",
+  "text": "Don't worry. I'll fix it for free!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "determined",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short04_pisa_fix/voices/usa_53726656.wav"
+ },
+ {
+  "id": "italy_28865466",
+  "text": "NO! Don't touch my tower!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "shock",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short04_pisa_fix/voices/italy_28865466.wav"
+ },
+ {
+  "id": "usa_54295448",
+  "text": "Push... push... almost!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "angry",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short04_pisa_fix/voices/usa_54295448.wav"
+ },
+ {
+  "id": "uk_09973509",
+  "text": "Is it moving?",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "surprised",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short04_pisa_fix/voices/uk_09973509.wav"
+ },
+ {
+  "id": "italy_59714254",
+  "text": "Yes. USA is moving.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short04_pisa_fix/voices/italy_59714254.wav"
+ },
+ {
+  "id": "usa_77506617",
+  "text": "Okay... new plan.",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "sad",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short04_pisa_fix/voices/usa_77506617.wav"
+ },
+ {
+  "id": "italy_05612925",
+  "text": "We fixed it already. Now it leans a little less.",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short04_pisa_fix/voices/italy_05612925.wav"
+ },
+ {
+  "id": "usa_06774144",
+  "text": "So it's still crooked... on purpose?",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "surprised",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short04_pisa_fix/voices/usa_06774144.wav"
+ },
+ {
+  "id": "italy_04889782",
+  "text": "Crooked is famous! Everybody takes photos!",
+  "voice": {
+   "kokoro": "im_nicola",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short04_pisa_fix/voices/italy_04889782.wav"
+ },
+ {
+  "id": "usa_28390740",
+  "text": "Then take my photo! I'm leaning too!",
+  "voice": {
+   "kokoro": "am_fenrir",
+   "lang": "a"
+  },
+  "emo": "happy",
+  "delivery": "shout",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short04_pisa_fix/voices/usa_28390740.wav"
+ },
+ {
+  "id": "uk_46538145",
+  "text": "That's not leaning. That's lying down.",
+  "voice": {
+   "kokoro": "bm_george",
+   "lang": "a"
+  },
+  "emo": "smug",
+  "delivery": "",
+  "takes": 2,
+  "out": "/home/user/earthball-studio/episodes/short04_pisa_fix/voices/uk_46538145.wav"
+ }
+]

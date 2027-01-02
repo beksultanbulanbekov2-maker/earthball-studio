@@ -45,8 +45,10 @@ def face_checks(tl, director):
         P = c[:3]; T = c[3:6]; f = [T[i] - P[i] for i in range(3)]; l = math.sqrt(sum(v * v for v in f)); f = [v / l for v in f]
         r = [-f[2], 0, f[0]]; l = math.sqrt(r[0] ** 2 + r[2] ** 2) or 1; r = [r[0] / l, 0, r[2] / l]
         u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]]
-        d = [X[i] - P[i] for i in range(3)]; zc = max(0.05, sum(d[i] * f[i] for i in range(3))); fp = H / 2 / math.tan(math.radians(c[6] / 2))
-        return W / 2 + sum(d[i] * r[i] for i in range(3)) / zc * fp, H / 2 - sum(d[i] * u[i] for i in range(3)) / zc * fp, fp / zc
+        d = [X[i] - P[i] for i in range(3)]; zc = max(0.05, sum(d[i] * f[i] for i in range(3)))
+        fov = c[6] + max(0, 40 - c[6]) * 0.8; vert = H > W; fov = min(75, fov * 1.22) if vert else fov   # same as render2d makeCam
+        fp = H / 2 / math.tan(math.radians(fov / 2)); cy = H * 0.40 if vert else H / 2
+        return W / 2 + sum(d[i] * r[i] for i in range(3)) / zc * fp, cy - sum(d[i] * u[i] for i in range(3)) / zc * fp, fp / zc
     for ln in director["lines"]:
         who = ln["who"]; arr = tl["st"].get(who)
         if not arr: continue
@@ -96,7 +98,7 @@ def main():
     suf = f"_{a.name}" if a.name else ""; f1080 = os.path.join(out, f"{eid}{suf}_1080p.mp4"); f720 = f1080.replace("_1080p", "_720p")
     run(["ffmpeg", "-v", "error", "-y", "-i", vid, "-i", m4a, "-map", "0:v", "-map", "1:a", "-r", "60", "-c:v", "libx264", "-preset", "slow", "-crf", "18",
          "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p", "-c:a", "copy", "-shortest", "-movflags", "+faststart", f1080])
-    run(["ffmpeg", "-v", "error", "-y", "-i", f1080, "-vf", "scale=1280:-2:flags=lanczos", "-r", "60", "-c:v", "libx264", "-preset", "slow", "-crf", "21",
+    run(["ffmpeg", "-v", "error", "-y", "-i", f1080, "-vf", "scale=1280:-2:flags=lanczos" if tl["w"] > tl["h"] else "scale=720:-2:flags=lanczos", "-r", "60", "-c:v", "libx264", "-preset", "slow", "-crf", "21",
          "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", f720])
     # 5) QC: technical checks, framing checks, contact sheet + one still per shot (for the visual inspection)
     rep = os.path.join(out, "QC.txt"); open(rep, "w").write(f"EARTHBALL 2D auto QC {eid} {time.strftime('%Y-%m-%d %H:%M')}\n\n")
